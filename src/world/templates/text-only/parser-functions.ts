@@ -169,6 +169,9 @@ const isNumeric = (str = '') => {
   return /\d/.test(str) && /^[-+]?[\d.]+(e[-+]?\d+)?$/i.test(str) && str.split('.').length <= 2
 }
 
+// same string, or two numbers with the same value (1.0 = 1)
+const sameValue = (a: string, b: string) => a === b || (isNumeric(a) && isNumeric(b) && Number(a) === Number(b))
+
 const templates = {
   // {{#expr: 1 + 2 }} → 3
   '#expr': (tmpl) => {
@@ -223,14 +226,14 @@ const templates = {
             return { data: null, replacement: c }
           }
           fallback = c
-        } else if (c.trim() === val) {
+        } else if (sameValue(c.trim(), val)) {
           fallthrough = true
         }
         continue
       }
       let key = c.slice(0, eq).trim()
       let out = c.slice(eq + 1).trim()
-      if (fallthrough || key === val || (isNumeric(key) && isNumeric(val) && Number(key) === Number(val))) {
+      if (fallthrough || sameValue(key, val)) {
         return { data: null, replacement: out }
       }
       if (key === '#default') {

@@ -84,6 +84,9 @@ test('#switch', (t) => {
     ['{{#switch: z | a = 1 | other}}', 'other'],
     ['{{#switch: z | a = 1 | b = 2}}', ''],
     ['{{#switch: 2 | 2.0 = two }}', 'two'],
+    // fall-through values compare as numbers too
+    ['{{#switch: 1.0 | 1 | 2 = one or two | other}}', 'one or two'],
+    ['{{#switch: 05 | 4 | 5 | 6 = mid | #default = out}}', 'mid'],
     ['{{#switch: fr | en = English | fr = French }}', 'French'],
   ])
   t.end()
