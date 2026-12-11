@@ -59,6 +59,13 @@ const naiive_split = function (text) {
 // stop joining chunks at this length, so that a long run of abbreviations stays cheap
 const maxSentence = 5000
 
+// With an italic open too, MediaWiki reads a ''' straight after a word as an apostrophe and an italic,
+// like l'''Odyssée'' or ''[[Time]]'''s
+const isElision = function (str: string) {
+  const italics = str.match(/(?<!')''(?!')/g) || []
+  return italics.length % 2 !== 0 && /[^\s']'''/.test(str)
+}
+
 // if this looks like a period within a wikipedia link, return false
 const isBalanced = function (str) {
   str ||= ''
@@ -79,7 +86,7 @@ const isBalanced = function (str) {
   }
   //make sure bold wikimarkup is closed too
   const bold = str.match(/'''/g)
-  if (bold && bold.length % 2 !== 0 && str.length < 900) {
+  if (bold && bold.length % 2 !== 0 && str.length < 900 && !isElision(str)) {
     return false
   }
   return true

@@ -43,7 +43,8 @@ const findChildren = (obj: NestedNode, depth = 1) => {
 const findTemplates = (wiki: string) => {
   let list = findFlat(wiki)
   list = list.map(createNode)
-  list = list.map(findChildren)
+  // not map(findChildren), which would pass the index as a depth
+  list = list.map((node) => findChildren(node))
   return list
 }
 
