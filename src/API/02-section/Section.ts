@@ -1,7 +1,7 @@
-import fmtName from '../../parse/templates/parse/toJSON/_fmtName.ts'
+import matchesClue from '../_lib/templateClue.ts'
+import topInfoboxes from '../_lib/infoboxes.ts'
 import Images from '../03-paragraph/image/Images.ts'
 import Infobox from './infobox/Infobox.ts'
-import Infoboxes from './infobox/Infoboxes.ts'
 import Link from '../03-paragraph/link/Link.ts'
 import Links from '../03-paragraph/link/Links.ts'
 import List from '../03-paragraph/list/List.ts'
@@ -79,15 +79,19 @@ class Section {
         arr.push(new Link(l))
       })
     }
-    this.infoboxes().forEach((templ) => {
-      arr.push(templ.links())
+    // an infobox knows its links by field
+    const boxes = topInfoboxes(this.#data.templates)
+    boxes.forEach((t) => {
+      arr.push(new Infobox(t, this.#info).links())
     })
     this.references().forEach((s) => {
       arr.push(s.links())
     })
-    this.templates().forEach((template) => {
-      arr.push(template.links())
-    })
+    this.#data.templates
+      .filter((t) => !boxes.includes(t))
+      .forEach((t) => {
+        arr.push(new Template(t).links())
+      })
     this.tables().forEach((t) => {
       arr.push(t.links())
     })
@@ -108,22 +112,17 @@ class Section {
   templates(clue?: string) {
     let arr = this.#data.templates.map((t) => new Template(t))
     if (clue) {
-      return Templates.from(arr.filter((t) => t.type === clue || fmtName(t.json().template) === fmtName(clue)))
+      return Templates.from(arr.filter((t) => matchesClue(t, clue)))
     }
     return Templates.from(arr)
-  }
-
-  infoboxes() {
-    const arr = this.#data.infoboxes || []
-    return Infoboxes.from(arr.map((t) => new Infobox(t, this.#info)))
   }
 
   coordinates() {
     let arr = this.templates('coord')
     let list = arr.map((tmpl) => ({ ...tmpl.json().data, wiki: tmpl.wikitext() }))
-    //try to get coord from infoboxes
-    let inf = this.infoboxes()[0]
-    const coordinates = inf?.coordinates()
+    //try to get coord from the first infobox
+    const box = topInfoboxes(this.#data.templates)[0]
+    const coordinates = box ? new Infobox(box, this.#info).coordinates() : null
     if (coordinates) {
       list.push(coordinates)
     }
@@ -183,7 +182,6 @@ class Section {
       index: this.#data.index,
       templates: this.templates().map((t) => t.json(format)),
       tables: this.tables().map((t) => t.json(format)),
-      infoboxes: this.infoboxes().map((i) => i.json(format)),
       references: this.references().map((r) => r.json(format)),
       paragraphs: this.paragraphs().map((p) => p.json(format)),
       lists: this.lists().map((l) => l.json(format)),
@@ -207,7 +205,6 @@ class Section {
       wiki: '',
       index: 0,
       templates: [],
-      infoboxes: [],
       references: [],
       parts: [],
     })

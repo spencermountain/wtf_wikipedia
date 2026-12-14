@@ -62,7 +62,7 @@ test('Toronto-Zh', (t) => {
     "Toronto-Zh: '教育' section, 1st sentence text"
   )
   t.equal(doc.sections()[18].title(), '体育', 'Toronto-Zh: section [18] title')
-  t.equal(doc.infoboxes()[1].get('utc_offset').text(), '-5', 'Toronto-Zh: infobox utc_offset')
+  t.equal(doc.infoboxes()[0].get('utc_offset').text(), '-5', 'Toronto-Zh: infobox utc_offset')
   t.equal(
     doc.section('高速公路').sentences()[0].links()[2].page(),
     '安大略401號省道',

@@ -98,7 +98,6 @@ const contracts = {
     links: 'array',
     tables: 'array',
     templates: 'array',
-    infoboxes: 'array',
     coordinates: 'array',
     lists: 'array',
     parts: 'array',

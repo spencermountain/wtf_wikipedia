@@ -30,7 +30,6 @@ const parseSections = function (pageWiki: string, opts: DocInfo = defaults) {
       index,
       remaining: wiki,
       templates: [],
-      infoboxes: [],
       references,
       parts: [],
     }

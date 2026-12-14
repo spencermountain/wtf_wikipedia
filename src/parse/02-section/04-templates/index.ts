@@ -9,8 +9,7 @@ const sectionTemplates = (section: SectionData, opts: DocInfo = defaults) => {
   // find named syntax like __TOC__
   section = parseLiterals(section)
   // full template parser
-  const { infoboxes, references, templates, remaining } = parse(section.remaining, opts)
-  section.infoboxes = infoboxes
+  const { references, templates, remaining } = parse(section.remaining, opts)
   // Keep references and special templates extracted by earlier stages.
   // one at a time, since push(...list) overflows on a very long list
   references.forEach((ref) => section.references.push(ref))

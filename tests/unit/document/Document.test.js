@@ -557,14 +557,14 @@ test('tables - get - if the clue is a number return the table at that index', (t
 test('templates - get - return all templates', (t) => {
   t.deepEqual(
     page.templates().map((te) => te.json().template),
-    ['coord', 'gallery'],
+    ['Infobox person', 'coord', 'gallery'],
     'template names'
   )
   t.end()
 })
 
 test('templates - get - if the clue is a number return the template at that index', (t) => {
-  t.deepEqual(page.templates()[0].json().data, { display: 'title', lat: 43.65, lon: -79.38 }, 'indexed template JSON')
+  t.deepEqual(page.templates()[1].json().data, { display: 'title', lat: 43.65, lon: -79.38 }, 'indexed template JSON')
   t.end()
 })
 

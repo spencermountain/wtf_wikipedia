@@ -42,8 +42,9 @@ declare class Document {
   debug(): Document
   domain: string | null
   images(): ImageCollection
+  /** every infobox on the page, in page order; an infobox is a template of kind 'infobox' */
   infoboxes(): InfoboxCollection
-  /** Selects the most important infobox, or null when none exist. */
+  /** the main infobox: the first in the lead section, else the first anywhere, or null */
   infobox(): Infobox | null
   isDisambig(): boolean
   isDisambiguation(): boolean
@@ -70,6 +71,7 @@ declare class Document {
   sections(): SectionCollection
   sentences(): Collection<Sentence>
   tables(): Collection<Table>
+  /** all templates, infoboxes included; a clue matches a template's name, type or kind (eg. 'infobox') */
   templates(clue?: string): TemplateCollection
   /** The first template, or the first with the given name; null when none. */
   template(clue?: string): Template | null
@@ -96,7 +98,6 @@ declare class Section {
   depth(): number
   images(): ImageCollection
   index(): number | null
-  infoboxes(): InfoboxCollection
   json(format?: JsonFormat): Record<string, unknown>
   links(): LinkCollection
   lists(): Collection<List>
@@ -106,6 +107,7 @@ declare class Section {
   references(): Collection<Reference>
   sentences(): Collection<Sentence>
   tables(): Collection<Table>
+  /** all templates, infoboxes included; a clue matches a template's name, type or kind (eg. 'infobox') */
   templates(clue?: string): TemplateCollection
   text(): string
   title(): string

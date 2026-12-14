@@ -1,6 +1,8 @@
-import fmtName from '../../parse/templates/parse/toJSON/_fmtName.ts'
+import matchesClue from '../_lib/templateClue.ts'
+import topInfoboxes from '../_lib/infoboxes.ts'
 import Image from '../03-paragraph/image/Image.ts'
 import Images from '../03-paragraph/image/Images.ts'
+import Infobox from '../02-section/infobox/Infobox.ts'
 import Infoboxes from '../02-section/infobox/Infoboxes.ts'
 import Links from '../03-paragraph/link/Links.ts'
 import Lists from '../03-paragraph/list/Lists.ts'
@@ -18,6 +20,19 @@ import sectionMap from './_sectionMap.ts'
 import parseImage from '../../parse/03-paragraph/02-images/parse.ts'
 import { isUrl, fileOf } from '../_lib/pageImage.ts'
 import type { PageData, DocInfo, WorldData } from '../../types/index.ts'
+
+// the main infobox, as plain strings
+const flatInfobox = (box: Infobox | null) => {
+  if (!box) {
+    return null
+  }
+  const json = box.json()
+  const data = {}
+  Object.entries(json.data).forEach(([k, v]: [string, any]) => {
+    data[k] = Array.isArray(v) ? v.map((b) => b.text) : v.text
+  })
+  return { template: json.template, data }
+}
 
 class Document {
   #data: PageData
@@ -255,7 +270,7 @@ class Document {
   templates(clue?: string) {
     const items = this.sections().flatMap((sec) => sec.templates())
     if (clue) {
-      return Templates.from(items.filter((t) => t.type === clue || fmtName(t.json().template) === fmtName(clue)))
+      return Templates.from(items.filter((t) => matchesClue(t, clue)))
     }
     return Templates.from(items)
   }
@@ -277,17 +292,10 @@ class Document {
     return sectionMap(this, 'coordinates', null)
   }
 
+  // every infobox on the page, in page order. an infobox is a template of kind 'infobox'
   infoboxes() {
-    let arr = this.sections().flatMap((sec) => sec.infoboxes())
-    //sort them by biggest-first
-    const sizes = new Map(arr.map((box) => [box, Object.keys(box.json().data).length]))
-    arr = arr.sort((a, b) => {
-      if (sizes.get(a) > sizes.get(b)) {
-        return -1
-      }
-      return 1
-    })
-
+    const sections = this.#data.sections || []
+    const arr = sections.flatMap((sec) => topInfoboxes(sec.templates).map((t) => new Infobox(t, this.#info)))
     return Infoboxes.from(arr)
   }
 
@@ -308,6 +316,7 @@ class Document {
     data.wikidata = this.wikidata
     data.description = this.description
     data.intro = this.intro()
+    data.infobox = flatInfobox(this.infobox())
     data.isStub = this.isStub()
     data.isDisambiguation = this.isDisambiguation()
     data.isRedirect = this.isRedirect()
@@ -338,7 +347,12 @@ class Document {
     return this
   }
 
+  // the main infobox - the first one in the lead section, or the first anywhere
   infobox() {
+    const lead = topInfoboxes(this.#data.sections?.[0]?.templates || [])[0]
+    if (lead) {
+      return new Infobox(lead, this.#info)
+    }
     return this.infoboxes()[0] ?? null
   }
 

@@ -2,14 +2,12 @@ import type { TemplateData } from '../../types/index.ts'
 
 const referenceKinds = new Set(['citation', 'refn', 'sfn', 'harvnb', 'source'])
 
-// Route recognized interpretations without consulting argument names.
+// citations are references; everything else, infoboxes included, is a template
 const sortOut = (templates: TemplateData[]) => {
-  const res = { infoboxes: [], references: [], others: [] }
+  const res = { references: [], others: [] }
   templates.forEach((obj) => {
     if (referenceKinds.has(obj.kind)) {
       res.references.push(obj)
-    } else if (obj.kind === 'infobox' && obj.data.subbox?.text !== 'yes') {
-      res.infoboxes.push(obj)
     } else {
       res.others.push(obj)
     }

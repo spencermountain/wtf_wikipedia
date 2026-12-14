@@ -87,7 +87,6 @@ export interface SectionData {
   index: number
   remaining?: string
   templates: TemplateData[]
-  infoboxes: InfoboxData[]
   references: ReferenceData[]
   parts: PartData[]
 }

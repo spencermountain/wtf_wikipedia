@@ -121,7 +121,7 @@ The types of boats provided at each station and the launching methods vary depen
 hello there
 `
   const doc = wtf(str)
-  t.equal(doc.templates().length, 3, 'got several templates')
+  t.equal(doc.templates().length, 4, 'got several templates, the infobox included')
   t.equal(doc.infoboxes().length, 1, 'got one infobox')
   t.equal(doc.citations().length, 1, 'got citation template')
   t.equal(doc.templates('main').length, 1, 'got main template')
@@ -137,7 +137,7 @@ test('templates in infobox', (t) => {
   }}
   '''Arts Club of Chicago''' is a private club located in the [[Near North Side, Chicago|Near North Side]] `
   const doc = wtf(str)
-  t.equal(doc.templates().length, 1, 'got one template')
+  t.equal(doc.templates().length, 2, 'got the infobox and its coord template')
   t.equal(doc.infoboxes().length, 1, 'got one infobox')
   t.equal(doc.images().length, 1, 'got one image')
   t.equal(doc.images().length, 1, 'got one image')
