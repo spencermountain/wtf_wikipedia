@@ -474,7 +474,7 @@ test('images - get - finds inline, and gallery images', (t) => {
 
 test('image - get - return the first image on the page', (t) => {
   t.equal(page.images()[0].file(), 'File:Crest.jpg', 'first image filename')
-  t.equal(page.images()?.[0].url(), 'https://wikipedia.org/wiki/Special:Redirect/file/Crest.jpg', 'first image URL')
+  t.equal(page.images()?.[0].url(), 'https://en.wikipedia.org/wiki/Special:Redirect/file/Crest.jpg', 'first image URL')
   t.end()
 })
 

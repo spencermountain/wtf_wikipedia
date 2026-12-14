@@ -9,6 +9,8 @@ import type {
 
 type JsonFormat = 'sm' | 'md' | 'lg' | 'xl'
 
+type DateJson = { year: number; month?: number; date?: number }
+
 type FormattingJson = { text: string; wiki?: string; start: number; end: number }
 
 declare class Image {
@@ -101,9 +103,20 @@ declare class Section {
 
 declare class Infobox {
   readonly kind: string | null
-  get(key: string): Block | undefined
+  /** The field, or the first field that exists when given several keys */
+  get(key: string | string[]): Block | undefined
   getFirst(keys: string[]): Block | undefined
   getAll(keys: string[]): Collection<Block>
+  /** Field text, or null when the field is missing */
+  getText(key: string | string[]): string | null
+  /** First number in the field, commas removed: '8,804,190 (2020)' → 8804190 */
+  getNumber(key: string | string[]): number | null
+  /** Year, month and day found in the field's text */
+  getDate(key: string | string[]): DateJson | null
+  /** One entry per line or hlist item */
+  getList(key: string | string[]): string[]
+  /** Page title of the field's first link, or the url of an external one */
+  getLink(key: string | string[]): string | null
   /** Selects the preferred image, or undefined when none exist. */
   image(): Image | undefined
   images(): Collection<Image>

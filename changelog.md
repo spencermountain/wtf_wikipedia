@@ -57,6 +57,8 @@
   - **[fix]** - link .json() no longer includes an undefined text key
   - **[fix]** - API fetchList handles an empty batch result without reducing an empty array
 
+- **[change]** -
+
 ---
 
 #### 10.5.0 [Jun 2026]

@@ -108,7 +108,7 @@ test('html: lists', (t) => {
 
 test('html: images', (t) => {
   const html = wtf('[[File:Cat.jpg|thumb|A cat]] text').html()
-  has(t, html, '<img src="https://wikipedia.org/wiki/Special:Redirect/file/Cat.jpg?width=300" alt="Cat"/>', 'img tag')
+  has(t, html, '<img src="https://en.wikipedia.org/wiki/Special:Redirect/file/Cat.jpg?width=300" alt="Cat"/>', 'img tag')
   t.notOk(wtf('[[File:Cat.jpg|thumb|A cat]] text').html({ images: false }).includes('<img'), 'images:false')
   t.end()
 })

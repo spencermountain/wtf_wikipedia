@@ -153,7 +153,7 @@ test('infobox image', (t) => {
   const img = inf.images()[0]
   t.equal(img.file(), 'File:Foo_bar.jpg', 'image filename')
   t.equal(img.caption(), 'neat', 'image caption')
-  t.equal(img.url(), 'https://wikipedia.org/wiki/Special:Redirect/file/Foo_bar.jpg', 'image URL')
+  t.equal(img.url(), 'https://en.wikipedia.org/wiki/Special:Redirect/file/Foo_bar.jpg', 'image URL')
   t.equal(wtf('{{Infobox person|name=NoPic}}').infobox().images()[0], undefined, 'no image is undefined')
   t.end()
 })

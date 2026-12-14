@@ -194,7 +194,7 @@ class Document {
     if (this.#info.pageImage) {
       const data = parseImage(this.#info.pageImage, this.#info)
       if (data) {
-        arr.push(new Image({ ...data, wiki: '' }))
+        arr.push(new Image({ ...data, wiki: '' }, this.#info))
       }
     }
     //grab image from infobox, first

@@ -22,12 +22,10 @@ class List {
   }
 
   json(format = 'lg') {
-    const json = structuredClone(this.#data)
     if (format === 'xl') {
-      return json
+      return structuredClone(this.#data)
     }
-    delete json.wiki
-    return json
+    return { items: this.items().map((b) => b.json(format)) }
   }
 
   text() {

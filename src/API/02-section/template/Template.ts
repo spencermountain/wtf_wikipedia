@@ -1,4 +1,5 @@
 import Links from '../../03-paragraph/link/Links.ts'
+import stripWiki from '../../_lib/stripWiki.ts'
 import type { TemplateData } from '../../../types/index.ts'
 import Link from '../../03-paragraph/link/Link.ts'
 
@@ -29,6 +30,7 @@ class Template {
     json.links?.forEach((link) => {
       delete link.wiki
     })
+    stripWiki(json.data)
     return json
   }
   wikitext() {

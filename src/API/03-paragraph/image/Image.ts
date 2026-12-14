@@ -1,7 +1,19 @@
 import Links from '../link/Links.ts'
 import Link from '../link/Link.ts'
+import Block from '../../Block/Block.ts'
 import type { ImageData, DocInfo } from '../../../types/index.ts'
 const server = 'wikipedia.org'
+// bare project domains that live under a language subdomain, like en.wikipedia.org
+const langProjects = new Set([
+  'wikipedia.org',
+  'wiktionary.org',
+  'wikibooks.org',
+  'wikinews.org',
+  'wikiquote.org',
+  'wikisource.org',
+  'wikiversity.org',
+  'wikivoyage.org',
+])
 
 const encodeTitle = function (file: string) {
   let title = file.replace(/^(image|file?):/i, '')
@@ -22,9 +34,11 @@ const makeSrc = function (file: string) {
 //the class for our image generation functions
 class Image {
   #data: ImageData
+  #lang: string
 
   constructor(data: ImageData, info: DocInfo = {}) {
     this.#data = data
+    this.#lang = info.lang || 'en'
     if (info.domain && info.domain !== data.domain) {
       this.#data = { ...data, domain: info.domain }
     }
@@ -53,10 +67,15 @@ class Image {
     return Links.from(arr.map((l) => new Link(l)))
   }
 
+  // Special:Redirect/file resolves both commons and wiki-local files, and picks the
+  // nearest thumbnail bucket for ?width=. the image response allows any origin,
+  // though the redirect hop does not - so this works in <img>, but not in fetch().
   url() {
-    // let lang = 'en' //this.language() || 'en' //hmm: get actual language?
     let fileName = makeSrc(this.file())
     let domain = this.#data.domain || server
+    if (langProjects.has(domain)) {
+      domain = `${this.#lang}.${domain}`
+    }
     let path = `wiki/Special:Redirect/file`
     return `https://${domain}/${path}/${fileName}`
   }
@@ -83,6 +102,9 @@ class Image {
       return json
     }
     delete json.wiki
+    if (json.caption) {
+      json.caption = new Block(this.#data.caption).json(format)
+    }
     return json
   }
 

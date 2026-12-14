@@ -22,7 +22,7 @@ test('Statoil', (t) => {
   t.equal(doc.images()[0].file(), 'File:Statoil-Estonia.jpg', 'Statoil: file')
   t.equal(
     doc.images()[0].url(),
-    'https://wikipedia.org/wiki/Special:Redirect/file/Statoil-Estonia.jpg',
+    'https://en.wikipedia.org/wiki/Special:Redirect/file/Statoil-Estonia.jpg',
     'Statoil: image-url'
   )
   t.ok(doc.section('historikk'), 'Statoil: Historikk section')

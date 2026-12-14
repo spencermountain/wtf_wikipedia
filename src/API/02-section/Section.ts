@@ -8,6 +8,7 @@ import Lists from '../03-paragraph/list/Lists.ts'
 import Paragraph from '../03-paragraph/Paragraph.ts'
 import Reference from './reference/Reference.ts'
 import References from './reference/References.ts'
+import Block from '../Block/Block.ts'
 import Blocks from '../Block/Blocks.ts'
 import Table from './table/Table.ts'
 import Tables from './table/Tables.ts'
@@ -128,12 +129,21 @@ class Section {
   }
 
   json(format = 'lg') {
-    if (format === 'xl') {
-      return structuredClone(this.#data)
+    // each child strips its own `wiki` key, unless format is 'xl'
+    const data: Record<string, unknown> = {
+      title: this.#data.title ? new Block(this.#data.title).json(format) : undefined,
+      depth: this.depth(),
+      index: this.#data.index,
+      templates: this.templates().map((t) => t.json(format)),
+      tables: this.tables().map((t) => t.json(format)),
+      infoboxes: this.infoboxes().map((i) => i.json(format)),
+      references: this.references().map((r) => r.json(format)),
+      paragraphs: this.paragraphs().map((p) => p.json(format)),
     }
-    // leave the section's wikitext out of the copy, rather than cloning and then deleting it
-    const { wiki: _wiki, ...data } = this.#data
-    return structuredClone(data)
+    if (format === 'xl') {
+      data.wiki = this.wikitext()
+    }
+    return data
   }
 
   // aliases

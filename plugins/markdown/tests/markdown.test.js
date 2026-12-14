@@ -14,7 +14,7 @@ test('basic-markdown', (t) => {
   ).markdown()
   t.equal(
     md,
-    `![1930s Toronto KingStreetWnearYork](https://wikipedia.org/wiki/Special:Redirect/file/1930s_Toronto_KingStreetWnearYork.jpg?width=300)
+    `![1930s Toronto KingStreetWnearYork](https://en.wikipedia.org/wiki/Special:Redirect/file/1930s_Toronto_KingStreetWnearYork.jpg?width=300)
 hello world`,
     'image'
   )

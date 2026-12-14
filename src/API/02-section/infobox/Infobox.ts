@@ -8,6 +8,7 @@ import parseImage from '../../../parse/03-paragraph/02-images/parse.ts'
 import defaults from '../../../_lib/defaults.ts'
 import { defaultWorld } from '../../../world/index.ts'
 import dmsCoordinates from './_lib.ts'
+import { toNumber, toDate, toList } from './_values.ts'
 import { normalizeKey } from '../../../_lib/helpers.ts'
 import type { InfoboxData, DocInfo } from '../../../types/index.ts'
 
@@ -46,17 +47,12 @@ class Infobox {
     return Links.from(this.getAll(Object.keys(this.#data.data)).flatMap((block) => block.links()))
   }
 
-  get(input: string) {
-    return this.getAll([input])[0]
+  // first key that exists, when given several
+  get(input: string | string[]) {
+    return this.getAll([input].flat())[0]
   }
   getFirst(choices: string[]) {
-    for (let i = 0; i < choices.length; i += 1) {
-      const block = this.get(choices[i])
-      if (block) {
-        return block
-      }
-    }
-    return undefined
+    return this.get(choices)
   }
   getAll(choices: string[]) {
     const values = choices.flatMap((key) => {
@@ -67,6 +63,28 @@ class Infobox {
       return value ?? []
     })
     return Blocks.from(values.map((value) => new Block(value)))
+  }
+
+  // typed accessors - plain values instead of a Block, null when missing
+  getText(prop: string | string[]) {
+    return this.get(prop)?.text() ?? null
+  }
+  getNumber(prop: string | string[]) {
+    return toNumber(this.getText(prop) || '')
+  }
+  getDate(prop: string | string[]) {
+    return toDate(this.getText(prop) || '')
+  }
+  getList(prop: string | string[]) {
+    return toList(this.getText(prop) || '')
+  }
+  // first link's page title - or url, for an external link
+  getLink(prop: string | string[]) {
+    const link = this.get(prop)?.links()[0]
+    if (!link) {
+      return null
+    }
+    return link.page() || link.href() || null
   }
 
   images() {
@@ -83,7 +101,7 @@ class Infobox {
         if (caption) {
           image.caption = caption.json('xl')
         }
-        return new Image(image)
+        return new Image(image, this.#info)
       })
       .filter(Boolean)
     return Images.from(images)
@@ -98,11 +116,21 @@ class Infobox {
   }
 
   json(format = 'lg') {
-    const json = structuredClone(this.#data)
+    const json: any = structuredClone(this.#data)
     if (format === 'xl') {
       return json
     }
     delete json.wiki
+    json.links?.forEach((link) => {
+      delete link.wiki
+    })
+    // each value is a block, or a list of blocks
+    const toJson = (b) => new Block(b).json(format)
+    const data = {}
+    Object.entries(this.#data.data).forEach(([k, v]) => {
+      data[k] = Array.isArray(v) ? v.map(toJson) : toJson(v)
+    })
+    json.data = data
     return json
   }
 

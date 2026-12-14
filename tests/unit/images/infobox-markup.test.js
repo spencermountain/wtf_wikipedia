@@ -8,7 +8,7 @@ test('infobox image markup is normalized to a filename', (t) => {
   t.equal(image.file(), 'File:BBDO_Logo.png', 'strips brackets and normalizes the image namespace')
   t.equal(
     image.url(),
-    'https://wikipedia.org/wiki/Special:Redirect/file/BBDO_Logo.png',
+    'https://en.wikipedia.org/wiki/Special:Redirect/file/BBDO_Logo.png',
     'image URL contains only the filename'
   )
   t.end()
@@ -17,6 +17,6 @@ test('infobox image markup is normalized to a filename', (t) => {
 test('infobox image options do not leak into filenames', (t) => {
   const doc = wtf('{{Infobox company|image=[[File:Company logo.png|thumb|200px|A logo]]}}')
   t.equal(doc.images()[0].file(), 'File:Company_logo.png', 'filename excludes options')
-  t.equal(doc.images()[0].url(), 'https://wikipedia.org/wiki/Special:Redirect/file/Company_logo.png', 'URL excludes options')
+  t.equal(doc.images()[0].url(), 'https://en.wikipedia.org/wiki/Special:Redirect/file/Company_logo.png', 'URL excludes options')
   t.end()
 })

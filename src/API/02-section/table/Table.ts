@@ -78,12 +78,18 @@ class Table {
   }
 
   json(format = 'lg') {
-    const json = structuredClone(this.#data)
     if (format === 'xl') {
-      return json
+      return structuredClone(this.#data)
     }
-    delete json.wiki
-    return json
+    const toJson = (b) => new Block(b).json(format)
+    const rows = this.#data.rows.map((row) => {
+      const out = {}
+      Object.entries(row).forEach(([k, cell]) => {
+        out[k] = toJson(cell)
+      })
+      return out
+    })
+    return { rows, headers: this.#data.headers.map(toJson) }
   }
 
   text() {

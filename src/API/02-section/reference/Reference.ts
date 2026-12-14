@@ -1,5 +1,6 @@
 import Links from '../../03-paragraph/link/Links.ts'
 import Link from '../../03-paragraph/link/Link.ts'
+import stripWiki from '../../_lib/stripWiki.ts'
 import type { ReferenceData } from '../../../types/index.ts'
 
 //also called 'citations'
@@ -37,6 +38,10 @@ class Reference {
       return json
     }
     delete json.wiki
+    json.links?.forEach((link) => {
+      delete link.wiki
+    })
+    stripWiki(json.data)
     return json
   }
   static empty() {

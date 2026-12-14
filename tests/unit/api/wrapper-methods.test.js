@@ -22,10 +22,10 @@ test('Images forwards filenames, captions, and thumbnail sizes', (t) => {
   t.deepEqual(images.caption(), ['A city'], 'caption text')
   t.deepEqual(
     images.thumbnail(80),
-    ['https://wikipedia.org/wiki/Special:Redirect/file/Example.jpg?width=80'],
+    ['https://en.wikipedia.org/wiki/Special:Redirect/file/Example.jpg?width=80'],
     'thumbnail argument'
   )
-  t.deepEqual(images.url(), ['https://wikipedia.org/wiki/Special:Redirect/file/Example.jpg'], 'image URLs')
+  t.deepEqual(images.url(), ['https://en.wikipedia.org/wiki/Special:Redirect/file/Example.jpg'], 'image URLs')
   t.deepEqual(images.src(), images.url(), 'src aliases url')
   t.deepEqual(images.links()[0].page(), ['City'], 'caption links remain a nested Links collection')
   t.end()

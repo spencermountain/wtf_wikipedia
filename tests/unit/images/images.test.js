@@ -69,7 +69,7 @@ test('from-infobox', (t) => {
   const doc = readFile('Jodie-Emery')
   t.equal(
     doc.infoboxes()[0].images()[0].thumbnail(),
-    'https://wikipedia.org/wiki/Special:Redirect/file/Marc_Emery_and_Jodie_Emery.JPG?width=300',
+    'https://en.wikipedia.org/wiki/Special:Redirect/file/Marc_Emery_and_Jodie_Emery.JPG?width=300',
     'has correct thumbnail'
   )
   t.end()
@@ -80,8 +80,8 @@ test('img-alt', (t) => {
   const image = wtf(str).images()[0]
   const img = image.json()
   t.equal(img.file, 'File:Wikipedesketch1.png', 'file')
-  t.equal(image.thumbnail(), 'https://wikipedia.org/wiki/Special:Redirect/file/Wikipedesketch1.png?width=300', 'thumb')
-  t.equal(image.url(), 'https://wikipedia.org/wiki/Special:Redirect/file/Wikipedesketch1.png', 'image')
+  t.equal(image.thumbnail(), 'https://en.wikipedia.org/wiki/Special:Redirect/file/Wikipedesketch1.png?width=300', 'thumb')
+  t.equal(image.url(), 'https://en.wikipedia.org/wiki/Special:Redirect/file/Wikipedesketch1.png', 'image')
   t.equal(img.caption.text, 'The Wikipede edits Myriapoda.', 'caption')
   t.equal(img.alt, 'A cartoon centipede detailed description.', 'alt')
   t.end()

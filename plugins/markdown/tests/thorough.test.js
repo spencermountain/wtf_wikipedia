@@ -73,7 +73,7 @@ test('markdown: content order', (t) => {
 test('markdown: images', (t) => {
   const md = wtf('[[File:Big_cat.jpg|thumb|A cat]] text').markdown()
   t.ok(
-    md.startsWith('![Big cat](https://wikipedia.org/wiki/Special:Redirect/file/Big_cat.jpg?width=300)'),
+    md.startsWith('![Big cat](https://en.wikipedia.org/wiki/Special:Redirect/file/Big_cat.jpg?width=300)'),
     'image with alt from filename'
   )
   t.equal(wtf('[[File:Big_cat.jpg|thumb|A cat]] text').markdown({ images: false }), 'text', 'images:false')

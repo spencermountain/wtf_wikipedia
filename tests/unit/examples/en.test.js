@@ -2159,7 +2159,7 @@ test('Raith-Rovers', (t) => {
   t.equal(doc.images()[1].file(), "File:Stark's_Park_-_geograph.org.uk_-_204446.jpg", 'Raith-Rovers: img-file')
   t.equal(
     doc.images()[1].url(),
-    `https://wikipedia.org/wiki/Special:Redirect/file/Stark's_Park_-_geograph.org.uk_-_204446.jpg`,
+    `https://en.wikipedia.org/wiki/Special:Redirect/file/Stark's_Park_-_geograph.org.uk_-_204446.jpg`,
     'Raith-Rovers: image-url'
   )
   t.ok(doc.categories().includes('Raith Rovers F.C.'), 'Raith-Rovers: Raith Rovers F.C. category')

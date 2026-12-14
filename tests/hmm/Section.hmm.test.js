@@ -150,7 +150,7 @@ test('section - images', (t) => {
     [['File:Crest.jpg', 'the crest']],
     'image filenames and captions'
   )
-  t.equal(sec.images()[0].url(), 'https://wikipedia.org/wiki/Special:Redirect/file/Crest.jpg', 'image URL')
+  t.equal(sec.images()[0].url(), 'https://en.wikipedia.org/wiki/Special:Redirect/file/Crest.jpg', 'image URL')
   t.equal(doc.section('career').images()[0], undefined, 'no images is undefined')
   t.ok(doc.sections()[0].images().length === 0, 'infobox-only section has no images')
   t.end()
