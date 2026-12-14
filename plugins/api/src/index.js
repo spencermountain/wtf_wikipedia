@@ -14,6 +14,9 @@ import mainImage from './mainImage.js'
 import commonsURL from './commonsURL.js'
 import imageExists from './imageExists.js'
 import imageLicense from './imageLicense.js'
+import getFile from './getFile.js'
+import getFiles from './getFiles.js'
+import getMetadata from './getMetadata.js'
 
 const addMethod = function (models) {
   // doc methods
@@ -46,6 +49,23 @@ const addMethod = function (models) {
   }
   models.Image.prototype.license = function (options) {
     return imageLicense(this.file(), options, http)
+  }
+  // download the image bytes as a Blob
+  models.Image.prototype.getFile = function (options) {
+    return getFile(this, options)
+  }
+  // size, mime, direct url, license and attribution, from the imageinfo api
+  models.Image.prototype.getMetadata = function (options) {
+    return getMetadata([this], options, http).then((arr) => arr[0])
+  }
+  // batched forms, on the images() collection
+  if (models.Images) {
+    models.Images.prototype.getFiles = function (options) {
+      return getFiles(this, getFile, options)
+    }
+    models.Images.prototype.getMetadata = function (options) {
+      return getMetadata(this, options, http)
+    }
   }
 
   // constructor methods

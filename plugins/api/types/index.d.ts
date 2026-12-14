@@ -1,5 +1,36 @@
 import type { Plugin } from 'wtf_wikipedia'
 
+/** options for the image download + metadata methods */
+type ImageFetchOptions = {
+  /** a thumbnail width - rounded up to the next size the wikimedia servers render */
+  width?: number
+  /** suppress console warnings on failed requests */
+  silent?: boolean
+  userAgent?: string
+  [key: string]: unknown
+}
+
+/** one imageinfo result */
+type ImageMetadata = {
+  /** the normalized file title, like 'File:Foo bar.jpg' */
+  file: string
+  /** direct url of the original file, on upload.wikimedia.org */
+  url: string
+  /** direct url of a thumbnail - only when a width was asked for */
+  thumbnail: string | null
+  /** the file's description page */
+  descriptionUrl: string
+  width: number
+  height: number
+  /** bytes */
+  size: number
+  mime: string
+  license: string
+  artist: string
+  credit: string
+  attributionRequired: string
+}
+
 declare module 'wtf_wikipedia' {
   interface Document {
     /** other pages that redirect to this one */
@@ -29,6 +60,16 @@ declare module 'wtf_wikipedia' {
       credit: string
       attributionRequired: string
     } | null>
+    /** download the image as a Blob - from commons, else the wiki's own file repo. null when not found */
+    getFile(options?: ImageFetchOptions): Promise<Blob | null>
+    /** size, mime, direct url, license and attribution, from the imageinfo api. null when not found */
+    getMetadata(options?: ImageFetchOptions): Promise<ImageMetadata | null>
+  }
+  interface ImageCollectionMethods {
+    /** download every image, a few at a time, in input order - null where one is missing */
+    getFiles(options?: ImageFetchOptions & { concurrency?: number }): Promise<Array<Blob | null>>
+    /** imageinfo for every image, 50 per request, in input order - null where one is missing */
+    getMetadata(options?: ImageFetchOptions): Promise<Array<ImageMetadata | null>>
   }
   interface Wtf {
     getRandomPage(options?: object): Promise<Document | null>
@@ -52,3 +93,4 @@ declare module 'wtf_wikipedia' {
 /** adds api-fetching helpers to documents and to wtf itself - pass to wtf.extend() */
 declare const apiPlugin: Plugin & { version: string }
 export default apiPlugin
+export type { ImageFetchOptions, ImageMetadata }
