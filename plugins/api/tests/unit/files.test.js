@@ -52,7 +52,7 @@ test('getFile tries commons, then the wiki-local repo', async (t) => {
 test('getFile uses a direct api url without guessing', async (t) => {
   const oldFetch = globalThis.fetch
   const direct = 'https://upload.wikimedia.org/wikipedia/en/3/36/Logo.svg'
-  const doc = wtf('[[File:Logo.svg|thumb|logo]]', { pageImage: 'Logo.svg', pageImageUrl: direct })
+  const doc = wtf('[[File:Logo.svg|thumb|logo]]', { pageImage: direct })
   const img = doc.images()[0]
   let calls = mock(() => okBlob('svg', 'image/svg+xml'))
   const blob = await img.getFile()
