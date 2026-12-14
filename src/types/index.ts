@@ -165,6 +165,15 @@ export interface WorldCache {
   stubs: Set<string>
 }
 
+// a partial date - month and day are often missing on wikipedia
+export interface DateData {
+  year: number
+  month?: number
+  date?: number
+}
+export type DateParser = (text: string) => DateData | null
+export type NumberParser = (text: string) => number | null
+
 export interface WorldData {
   templates: object
   meta: {
@@ -184,6 +193,11 @@ export interface WorldData {
     redirects: string[]
     references: string[]
     stubs: string[]
+  }
+  // swappable readers for sorta-typed values, see API/_lib/values.ts
+  parsers: {
+    number: NumberParser
+    date: DateParser
   }
   _cached: WorldCache
   rebuild: () => void

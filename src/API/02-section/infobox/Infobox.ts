@@ -8,7 +8,7 @@ import parseImage from '../../../parse/03-paragraph/02-images/parse.ts'
 import defaults from '../../../_lib/defaults.ts'
 import { defaultWorld } from '../../../world/index.ts'
 import dmsCoordinates from './_lib.ts'
-import { toNumber, toDate, toList } from './_values.ts'
+import { toNumber, toDate, toPage, toPageOrText } from '../../_lib/values.ts'
 import { normalizeKey } from '../../../_lib/helpers.ts'
 import type { InfoboxData, DocInfo } from '../../../types/index.ts'
 
@@ -65,7 +65,7 @@ class Infobox {
     return Blocks.from(values.map((value) => new Block(value)))
   }
 
-  // typed accessors - plain values instead of a Block, null when missing
+  // sorta-typed accessors - plain values instead of a Block, null when missing
   getText(prop: string | string[]) {
     return this.get(prop)?.text() ?? null
   }
@@ -75,16 +75,11 @@ class Infobox {
   getDate(prop: string | string[]) {
     return toDate(this.getText(prop) || '')
   }
-  getList(prop: string | string[]) {
-    return toList(this.getText(prop) || '')
+  getPage(prop: string | string[]) {
+    return toPage(this.get(prop))
   }
-  // first link's page title - or url, for an external link
-  getLink(prop: string | string[]) {
-    const link = this.get(prop)?.links()[0]
-    if (!link) {
-      return null
-    }
-    return link.page() || link.href() || null
+  getPageOrText(prop: string | string[]) {
+    return toPageOrText(this.get(prop))
   }
 
   images() {

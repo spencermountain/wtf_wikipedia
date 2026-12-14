@@ -3,6 +3,7 @@ import defaultParse from '../../../../parse/templates/parse/toJSON/text.ts'
 import { days, timeSince, delta } from './_lib.ts'
 import { toOrdinal } from '../../_lib.ts'
 import { ymd, toText, toTextBritish, fmt } from './_format.ts'
+import parseDate from '../../../parsers/date.ts'
 
 const months = [
   'January',
@@ -65,12 +66,8 @@ export default {
   },
 
   year: (tmpl, parse = defaultParse) => {
-    let date = parse(tmpl, ['date']).date
-    let d = new Date(date)
-    if (date && isNaN(d.getTime()) === false) {
-      return { data: null, replacement: String(d.getFullYear()) }
-    }
-    return { data: null, replacement: '' }
+    const year = parseDate(parse(tmpl, ['date']).date || '')?.year
+    return { data: null, replacement: year ? String(year) : '' }
   },
 
   'time ago': (tmpl, parse = defaultParse) => {

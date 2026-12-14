@@ -52,7 +52,7 @@ test('infobox getNumber', (t) => {
   t.end()
 })
 
-test('infobox getLink', (t) => {
+test('infobox getPage and getPageOrText', (t) => {
   const inf = box({
     city: '[[Greater Boston|Boston]]',
     coach: '[[Darko Rajaković]]',
@@ -60,16 +60,22 @@ test('infobox getLink', (t) => {
     country: '{{flagicon|CAN}} [[Canada]]',
     website: '{{URL|example.com}}',
     homepage: '[https://example.com example]',
-    plain: 'no links here',
+    sister: '[[:fr:Paris|Paris]]',
+    partner: 'Rayya Elias (2016–present)',
   })
-  t.equal(inf.getLink('city'), 'Greater Boston', 'page, not display text')
-  t.equal(inf.getLink('coach'), 'Darko Rajaković', 'simple link')
-  t.equal(inf.getLink('owners'), 'Bill Gates', 'first of several')
-  t.equal(inf.getLink('country'), 'Canada', 'flag template resolves to page')
-  t.equal(inf.getLink('website'), 'https://example.com', 'url template gives href')
-  t.equal(inf.getLink('homepage'), 'https://example.com', 'external link gives href')
-  t.equal(inf.getLink('plain'), null, 'no link is null')
-  t.equal(inf.getLink('nope'), null, 'missing key is null')
+  t.equal(inf.getPage('city'), 'Greater Boston', 'page, not display text')
+  t.equal(inf.getPage('coach'), 'Darko Rajaković', 'simple link')
+  t.equal(inf.getPage('owners'), 'Bill Gates', 'first of several')
+  t.equal(inf.getPage('country'), 'Canada', 'flag template resolves to page')
+  t.equal(inf.getPage('website'), null, 'url template is not a page')
+  t.equal(inf.getPage('homepage'), null, 'external link is not a page')
+  t.equal(inf.getPage('sister'), null, 'interwiki link is not a page')
+  t.equal(inf.getPage('partner'), null, 'no link is null')
+  t.equal(inf.getPage('nope'), null, 'missing key is null')
+  t.equal(inf.getPageOrText('city'), 'Greater Boston', 'linked field gives the page')
+  t.equal(inf.getPageOrText('partner'), 'Rayya Elias (2016–present)', 'unlinked field gives the text')
+  t.equal(inf.getPageOrText('homepage'), 'example', 'external link falls back to text')
+  t.equal(inf.getPageOrText('nope'), null, 'missing key is null')
   t.end()
 })
 
@@ -100,52 +106,48 @@ test('infobox getDate', (t) => {
   t.end()
 })
 
-test('infobox getList', (t) => {
-  const inf = box({
-    plain: '{{plainlist|\n* [[Alpha]]\n* [[Beta]]\n* Gamma\n}}',
-    bulleted: '{{ubl|[[Alpha]]|[[Beta]]|Gamma}}',
-    horizontal: '{{hlist|[[Alpha]]|[[Beta]]|Gamma}}',
-    breaks: '[[Alpha]]<br />[[Beta]]<br />Gamma',
-    single: 'Alpha',
-  })
-  const expected = ['Alpha', 'Beta', 'Gamma']
-  t.deepEqual(inf.getList('plain'), expected, 'plainlist')
-  t.deepEqual(inf.getList('bulleted'), expected, 'ubl')
-  t.deepEqual(inf.getList('horizontal'), expected, 'hlist')
-  t.deepEqual(inf.getList('breaks'), expected, 'br tags')
-  t.deepEqual(inf.getList('single'), ['Alpha'], 'single item')
-  t.deepEqual(inf.getList('nope'), [], 'missing key is empty')
-  t.end()
-})
-
 test('infobox getters accept several keys', (t) => {
   const inf = box({ birth_date: '{{birth date and age|1980|5|15}}', hometown: '[[Kamloops]]', pop: '1,000' })
   t.equal(inf.get(['dob', 'birth_date']).text(), 'May 15, 1980 (age 46)', 'get takes an array')
   t.deepEqual(inf.getDate(['dob', 'birth_date']), { year: 1980, month: 5, date: 15 }, 'first key that exists')
-  t.equal(inf.getLink(['birth_place', 'hometown']), 'Kamloops', 'link from fallback key')
+  t.equal(inf.getPage(['birth_place', 'hometown']), 'Kamloops', 'page from fallback key')
   t.equal(inf.getNumber(['population', 'pop']), 1000, 'number from fallback key')
   t.equal(inf.getText(['a', 'b']), null, 'none exist is null')
-  t.deepEqual(inf.getList(['a', 'b']), [], 'none exist is empty list')
   t.end()
 })
 
 test('infobox getters on real pages', (t) => {
   const bodmin = wtf(readPage('Bodmin')).infobox()
   t.equal(bodmin.getNumber('population'), 14736, 'Bodmin population')
-  t.equal(bodmin.getLink('constituency_westminster'), 'North Cornwall (UK Parliament constituency)', 'Bodmin link')
+  t.equal(bodmin.getPage('constituency_westminster'), 'North Cornwall (UK Parliament constituency)', 'Bodmin page')
+  t.equal(bodmin.getPageOrText('civil_parish'), 'Bodmin', 'Bodmin unlinked field')
 
   const gilbert = wtf(readPage('Elizabeth-Gilbert')).infobox()
   t.deepEqual(gilbert.getDate('birth_date'), { year: 1969, month: 7, date: 18 }, 'Gilbert birth date')
-  t.equal(gilbert.getLink('birth_place'), 'Waterbury, Connecticut', 'Gilbert birth place')
+  t.equal(gilbert.getPage('birth_place'), 'Waterbury, Connecticut', 'Gilbert birth place')
   t.equal(gilbert.getText('nationality'), 'American', 'Gilbert nationality')
 
   const radiohead = wtf(readPage('Radiohead')).infobox()
-  t.deepEqual(
-    radiohead.getList('current_members'),
-    ["Ed O'Brien", 'Thom Yorke', 'Colin Greenwood', 'Philip Selway', 'Jonny Greenwood'],
-    'Radiohead members'
-  )
-  t.equal(radiohead.getList('genre')[0], 'Art rock', 'Radiohead first genre')
-  t.equal(radiohead.getLink('website'), 'https://radiohead.com', 'Radiohead website')
+  t.equal(radiohead.getPage('website'), null, 'Radiohead website is not a page')
+  t.equal(radiohead.getPage('origin'), 'Abingdon-on-Thames', 'Radiohead origin')
+  t.end()
+})
+
+test('date and number parsers can be swapped by a plugin', (t) => {
+  const inf = box({ founded: 'le 4 août 1995', population: '8.804.190' })
+  t.equal(inf.getDate('founded').month, undefined, 'french month is not understood by default')
+  t.equal(inf.getNumber('population'), 8.804, 'european separators are not understood by default')
+  let was = null
+  wtf.extend((models, templates, infoboxes, i18n, world) => {
+    was = { ...world.parsers }
+    world.parsers.date = (text) => (/août/.test(text) ? { year: 1995, month: 11, date: 4 } : null)
+    world.parsers.number = (text) => Number(text.replace(/\./g, ''))
+  })
+  t.deepEqual(inf.getDate('founded'), { year: 1995, month: 11, date: 4 }, 'swapped date parser is used')
+  t.equal(inf.getNumber('population'), 8804190, 'swapped number parser is used')
+  wtf.extend((models, templates, infoboxes, i18n, world) => {
+    Object.assign(world.parsers, was)
+  })
+  t.equal(inf.getNumber('population'), 8.804, 'default parser restored')
   t.end()
 })

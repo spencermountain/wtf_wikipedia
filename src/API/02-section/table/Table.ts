@@ -3,6 +3,9 @@ import type { TableData } from '../../../types/index.ts'
 import Block from '../../Block/Block.ts'
 import Blocks from '../../Block/Blocks.ts'
 import { normalizeKey } from '../../../_lib/helpers.ts'
+import { toNumber, toDate, toPage, toPageOrText } from '../../_lib/values.ts'
+
+const emptyCell = { text: '', wiki: '' }
 
 class Table {
   #data: TableData
@@ -50,6 +53,32 @@ class Table {
       return result
     })
   }
+  // one block per row, for the first column that exists
+  get(input: string | string[]) {
+    const cols = this.cols()
+    const col = [input].flat().map(normalizeKey).find((c) => cols.includes(c))
+    if (!col) {
+      return Blocks.from([])
+    }
+    return Blocks.from(this.#data.rows.map((row) => new Block(row[col] || emptyCell)))
+  }
+  // sorta-typed accessors - one plain value per row, null where a cell has none
+  getText(col: string | string[]) {
+    return this.get(col).map((b) => b.text())
+  }
+  getNumber(col: string | string[]) {
+    return this.get(col).map((b) => toNumber(b.text()))
+  }
+  getDate(col: string | string[]) {
+    return this.get(col).map((b) => toDate(b.text()))
+  }
+  getPage(col: string | string[]) {
+    return this.get(col).map((b) => toPage(b))
+  }
+  getPageOrText(col: string | string[]) {
+    return this.get(col).map((b) => toPageOrText(b))
+  }
+
   // return only the requested cols
   getRows(requested: string[] | string | object) {
     const rows = this.rows()

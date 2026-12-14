@@ -13,6 +13,7 @@ type JsonFormat = 'sm' | 'md' | 'lg' | 'xl'
 interface ImageCollectionMethods {}
 type ImageCollection = Collection<Image> & ImageCollectionMethods
 
+/** a partial date - month and day are often missing on wikipedia */
 type DateJson = { year: number; month?: number; date?: number }
 
 type FormattingJson = { text: string; wiki?: string; start: number; end: number }
@@ -123,10 +124,10 @@ declare class Infobox {
   getNumber(key: string | string[]): number | null
   /** Year, month and day found in the field's text */
   getDate(key: string | string[]): DateJson | null
-  /** One entry per line or hlist item */
-  getList(key: string | string[]): string[]
-  /** Page title of the field's first link, or the url of an external one */
-  getLink(key: string | string[]): string | null
+  /** Title of the first link to a page on this wiki, or null */
+  getPage(key: string | string[]): string | null
+  /** The linked page title if there is one, otherwise the field's text */
+  getPageOrText(key: string | string[]): string | null
   /** Selects the preferred image, or undefined when none exist. */
   image(): Image | undefined
   images(): ImageCollection
@@ -144,6 +145,13 @@ declare class Template {
   readonly type: string
   json(format?: JsonFormat): TemplateJson
   links(): LinkCollection
+  /** A string param, or null when missing */
+  getText(key: string | string[]): string | null
+  getNumber(key: string | string[]): number | null
+  getDate(key: string | string[]): DateJson | null
+  /** Page title of the template link whose text matches this param */
+  getPage(key: string | string[]): string | null
+  getPageOrText(key: string | string[]): string | null
   text(): string
   wikitext(): string
 }
@@ -157,6 +165,14 @@ declare class Table {
   ): Record<string, string>[] | (string | undefined)[] | (string | undefined)[][]
   cells(): Collection<Block>
   headers(): Collection<Block>
+  /** One Block per row for the first column that exists; empty when none do */
+  get(col: string | string[]): Collection<Block>
+  /** One value per row */
+  getText(col: string | string[]): string[]
+  getNumber(col: string | string[]): (number | null)[]
+  getDate(col: string | string[]): (DateJson | null)[]
+  getPage(col: string | string[]): (string | null)[]
+  getPageOrText(col: string | string[]): (string | null)[]
   json(format?: JsonFormat): Record<string, unknown>
   links(): LinkCollection
   text(): string
@@ -201,6 +217,12 @@ declare class List {
   lines(): Collection<Block>
   items(): Collection<Block>
   links(): LinkCollection
+  /** One value per item */
+  getText(): string[]
+  getNumber(): (number | null)[]
+  getDate(): (DateJson | null)[]
+  getPage(): (string | null)[]
+  getPageOrText(): (string | null)[]
   text(): string
   wikitext(): string
 }
@@ -358,7 +380,17 @@ type Models = {
  *     models.Doc.prototype.shout = function () { return this.text().toUpperCase() }
  *   }
  */
-type Plugin = (models: Models, templates: Record<string, unknown>, infoboxes: Record<string, boolean>) => void
+type DateParser = (text: string) => DateJson | null
+type NumberParser = (text: string) => number | null
+/** the shared world - plugins may swap .parsers for other languages */
+type World = { parsers: { number: NumberParser; date: DateParser }; [key: string]: unknown }
+type Plugin = (
+  models: Models,
+  templates: Record<string, unknown>,
+  infoboxes: Record<string, boolean>,
+  i18n: Record<string, unknown>,
+  world: World
+) => void
 
 /**
  * the shape of the default export - the parser function, carrying

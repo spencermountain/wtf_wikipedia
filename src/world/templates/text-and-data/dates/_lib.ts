@@ -1,3 +1,5 @@
+import parseDate from '../../../parsers/date.ts'
+
 const toDate = (obj) => new Date(Date.UTC(obj.year || 0, (obj.month || 1) - 1, obj.date || 1))
 
 // calendar-accurate difference between two y/m/d objects
@@ -42,10 +44,11 @@ const delta = function (from, to) {
 // https://en.wikipedia.org/wiki/Template:Time_ago
 // shows the largest whole unit, like '26 years ago' or '3 months from now'
 const timeSince = function (str) {
-  let d = new Date(str)
-  if (isNaN(d.getTime())) {
+  const parsed = parseDate(str || '')
+  if (!parsed) {
     return ''
   }
+  let d = toDate(parsed)
   let now = new Date()
   let delt = now.getTime() - d.getTime()
   let predicate = 'ago'

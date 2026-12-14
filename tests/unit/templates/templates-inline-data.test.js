@@ -56,7 +56,7 @@ test('inline-with-data', (t) => {
       '1967 (age 50)',
       { age: '50', year: '2017', month: '12', day: '18' },
     ],
-    ['birth-date and age', '{{Birth-date and age|December 1941}}', 'December 1941', { year: 1941, month: 12, date: 1 }],
+    ['birth-date and age', '{{Birth-date and age|December 1941}}', 'December 1941', { year: 1941, month: 12 }],
     [
       'birth date and age2',
       '{{birth date and age2 |1988|6|10 |1961|7|4 |df=y}}',

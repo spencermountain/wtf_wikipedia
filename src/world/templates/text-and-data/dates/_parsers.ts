@@ -2,6 +2,7 @@ import strip from '../../../../parse/templates/parse/toJSON/_strip.ts'
 import defaultParse from '../../../../parse/templates/parse/toJSON/text.ts'
 import { delta } from './_lib.ts'
 import { ymd, toText, fmt } from './_format.ts'
+import parseDate from '../../../parsers/date.ts'
 
 // The outer parser owns the envelope; keep date fields in the payload.
 const template = (date) => {
@@ -58,21 +59,8 @@ const parsers = {
   natural_date: (tmpl, parse = defaultParse) => {
     let obj = parse(tmpl, ['text'])
     let str = obj.text || ''
-    // - just a year
-    let date: any = {}
-    if (/^[0-9]{4}$/.test(str)) {
-      date.year = parseInt(str, 10)
-    } else {
-      //parse the date, using the js date object (for now?)
-      let txt = str.replace(/(?<![a-z])[a-z]+\/[a-z]+/i, '')
-      txt = txt.replace(/(?<![0-9])[0-9]+:[0-9]+(am|pm)?/i, '')
-      let d = new Date(txt)
-      if (isNaN(d.getTime()) === false) {
-        date.year = d.getFullYear()
-        date.month = d.getMonth() + 1
-        date.date = d.getDate()
-      }
-    }
+    // the shared date reader - partial dates like 'March 1995' are kept partial
+    const date = parseDate(str) || {}
     const payload = template(date)
     return { data: payload, replacement: str.trim() }
   },

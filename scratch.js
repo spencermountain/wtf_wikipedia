@@ -4,14 +4,14 @@ let str = ''
 
 str = `
 {{Infobox settlement
-| spouse = {{marriage|[[Michael Cooper (editor)|Michael Cooper]]|1994|2002}}
+| spouse = {{marriage|[[Michael Cooper (editor)]]}}
 | links = {{ubl|[[Parlophone]]|[[XL Recordings|XL]]}}
 }}
 `
 const doc = wtf(str)
-console.log(doc.links().json())
+// console.log(doc.links().json())
 
-// console.log(doc.infobox().get('foo').json('xl'))
+console.log(doc.infobox().get('spouse').json())
 // wtf.fetch('Toronto_Raptors').then((doc) => {
 // console.log(doc.infobox().getDate('founded').json())
 // })
