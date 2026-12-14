@@ -31,6 +31,16 @@
   - **[change]** - honor a short `Retry-After` on 429/503/maxlag responses, retrying once
   - **[change]** - default user-agent now identifies the library, with version + repo url
 
+* images
+  - **[fix]** - image urls use the language subdomain, like `en.wikipedia.org`
+  - **[change]** - `doc.pageImage` is now a url, not a file name - direct from the api's pageimages module when fetched. `doc.images()[0]` is that file, with `.file()` for the name
+  - **[new]** - direct `.thumbnail()` urls round up to the widths the wikimedia servers render
+
+* output
+  - **[new]** - `doc.intro()` - the first sentence of the lead section, or null for redirects, disambiguation pages and non-article namespaces. in `.json()` as `intro`
+  - **[fix]** - `.json()` no longer leaks nested `wiki` keys from sentences, links, cells and infobox values - only `.json('xl')` includes them
+  - **[fix]** - abbreviations like `Jr.` before closing bold or italic markup no longer end a sentence
+
 * coordinates
   - **[fix]** - preserve coordinates on the equator and prime meridian
   - **[fix]** - choose coordinate name 'lon' vs 'lng'
@@ -57,7 +67,8 @@
   - **[fix]** - link .json() no longer includes an undefined text key
   - **[fix]** - API fetchList handles an empty batch result without reducing an empty array
 
-- **[change]** -
+- **[change]** - default image URL improvements for in-browser CORS
+- **[fix]** - better pass-through for links in templates
 
 ---
 

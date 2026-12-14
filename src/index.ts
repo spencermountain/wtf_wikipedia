@@ -20,6 +20,7 @@ import {
   Template,
   Block,
 } from './API/index.ts'
+import Images from './API/03-paragraph/image/Images.ts'
 
 //the main 'factory' exported method
 const wtf = function (wiki: string, info: DocInfo = {}) {
@@ -33,6 +34,7 @@ const models = {
   Section,
   Paragraph,
   Image,
+  Images,
   Infobox,
   Link,
   List,

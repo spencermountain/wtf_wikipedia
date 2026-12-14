@@ -1,6 +1,7 @@
 /* global Blob */
 import test from 'tape'
 import wtf from '../_lib.js'
+import { directUrls } from '../../src/_imageUrl.js'
 
 // a fake fetch: answers by url, records every request
 const mock = (answer) => {
@@ -24,7 +25,7 @@ test('getFile tries commons, then the wiki-local repo', async (t) => {
   const oldFetch = globalThis.fetch
   const doc = wtf('[[File:Foo bar.jpg|thumb|cap]]')
   const img = doc.images()[0]
-  const path = img.commonsURL().replace(commons, '')
+  const path = directUrls(img)[0].replace(commons, '')
   let calls = mock((url) => (url.startsWith(local) ? okBlob('bytes') : notFound))
   let blob = await img.getFile({ silent: true })
   t.equal(calls[0].url, commons + path, 'commons md5 path first')

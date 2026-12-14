@@ -1,6 +1,7 @@
 import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
 import flags from './data/flags.ts'
 import codeAliases from './data/flag-aliases.ts'
+import { asLink } from '../_lib.ts'
 const order = ['flag', 'variant']
 // 'united states' → 'United States'
 const titleCase = (str = '') => str.replace(/(^|[\s\-(])(\p{L})/gu, (m, pre, ch) => pre + ch.toUpperCase())
@@ -95,9 +96,9 @@ let templates = {
     let obj = parse(tmpl, ['name', 'flag', 'variant'])
     let found = findFlag(obj.flag)
     if (!found) {
-      return { data: null, replacement: `[[${obj.name || ''}]]` }
+      return { data: null, replacement: asLink(obj.name) }
     }
-    return { data: null, replacement: `${found[0]} [[${obj.name || ''}]] (${found[1].toUpperCase()})` }
+    return { data: null, replacement: `${found[0]} ${asLink(obj.name)} (${found[1].toUpperCase()})` }
   },
 }
 //support {{can}} - these are spread first in ./index.ts, so any real template with the same name wins

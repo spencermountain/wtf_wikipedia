@@ -1,4 +1,6 @@
-// Simplify argument blocks only, before handlers build their own structured data.
+// Flatten argument blocks to strings for handlers. They get the wikitext, not the text,
+// so a [[link]] in an argument survives into the handler's output. Template data is
+// reduced to plain text afterwards, at the parse boundary.
 const simplifyArguments = (args) => {
   const result: Record<string, any> = {}
   const keys = Object.keys(args)
@@ -7,9 +9,9 @@ const simplifyArguments = (args) => {
     if (key === 'template') {
       result[key] = args[key]
     } else if (key === 'list') {
-      result[key] = args[key].map((block) => block.text)
+      result[key] = args[key].map((block) => block.wiki)
     } else {
-      result[key] = args[key].text
+      result[key] = args[key].wiki
     }
   }
   return result

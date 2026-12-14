@@ -1,4 +1,5 @@
 import inline from './_inline.ts'
+import parseBlocks from '../../../parse/templates/parse/toJSON/index.ts'
 
 //grab the first, second or third pipe..
 let templates = {
@@ -178,11 +179,17 @@ zeros.forEach((k) => {
   templates[k] = 0
 })
 
-// These wrappers intentionally simplify or escape their contents.
+// These wrappers intentionally simplify or escape their contents, so they return
+// the argument's text rather than its wikitext
 const plain = new Set(['nowiki', 'nowiki2', 'unstrip', 'unstripnowiki', 'plain text', 'make code', 'killmarkers'])
+const positions = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+const plainText = (position) => (tmpl, _parse, opts) => {
+  const args = parseBlocks(tmpl, positions, opts)
+  return { data: null, replacement: args[String(position)]?.text || '' }
+}
 const handlers = Object.fromEntries(Object.entries(templates).map(([name, position]) => {
   if (plain.has(name)) {
-    return [name, position]
+    return [name, plainText(position)]
   }
   return [name, inline.bind(null, position)]
 }))

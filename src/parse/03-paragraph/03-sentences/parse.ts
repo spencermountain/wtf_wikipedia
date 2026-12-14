@@ -8,7 +8,8 @@ import defaults from '../../../_lib/defaults.ts'
 // @spencermountain 2015 MIT
 import literalAbbreviations from './_abbreviations.ts'
 const abbreviations = literalAbbreviations.concat('[^]][^]]')
-const abbrev_reg = new RegExp("(^| |')(" + abbreviations.join('|') + `)[.!?] ?$`, 'i')
+// an abbreviation may close bold/italic markup, like '''John Smith Jr.'''
+const abbrev_reg = new RegExp("(^| |')(" + abbreviations.join('|') + `)[.!?]'* ?$`, 'i')
 const acronym_reg = /[ .'][A-Z].? *$/i
 const elipses_reg = /(?:^|[^.])\.{3,} +$/
 const circa_reg = / c\.\s$/

@@ -72,8 +72,9 @@ const getResult = function (data, options: any = {}) {
       domain,
       revisionId: revisionID,
       timestamp,
-      // prefer the free-licensed page-image, fall back to the non-free one
-      pageImage: props['page_image_free'] || props['page_image'],
+      // the pageimages module gives a direct url (without its tracking params) for the free-licensed
+      // page-image. fall back to the pageprops file names, free first, then non-free
+      pageImage: page.original?.source?.split('?')[0] || props['page_image_free'] || props['page_image'],
       wikidata: props.wikibase_item,
       // prop=description works in any language - the shortdesc pageprop is enwiki-only
       description: page.description || props['wikibase-shortdesc'],

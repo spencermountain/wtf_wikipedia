@@ -59,12 +59,26 @@ wtf.getWikiscript(title, opts?)        // the current raw wikitext
 wtf.getExtract(title, opts?)           // official plaintext - { sections: 'wiki'|'plain'|'raw' }
 ```
 
-Image methods (formerly the `image` plugin):
+Image methods (formerly the `image` plugin). All but `mainImage()` return promises,
+and accept `{ userAgent, silent }` like the other methods:
 
 - `doc.mainImage()` → `Image | null` — the representative image (no request made)
-- `img.commonsURL()` → `string` — a direct url on the wikimedia-commons server (no request made)
-- `img.exists(options?)` → `Promise<boolean | null>` — does the file url resolve
-- `img.license(options?)` → `Promise<object | null>` — license + attribution info, from the commons API
+- `img.getFile({ width? })` → `Blob | null` — download the image. Tries the commons
+  file server, then the wiki's own; both allow any origin, so this works in browsers
+- `doc.images().getFiles({ width?, concurrency? })` → `Array<Blob | null>` — the same for
+  every image, a few at a time, in order
+- `img.getMetadata({ width? })` → `object | null` — `{ file, url, thumbnail, descriptionUrl,
+  width, height, size, mime, license, artist, credit, attributionRequired }` from the imageinfo api
+- `doc.images().getMetadata()` → `Array<object | null>` — batched, 50 files per request
+- `img.exists()` → `boolean | null` — HEAD-requests the direct file urls; no api call
+- `img.commonsURL()` → `string | null` — the direct url, from `getMetadata()`
+- `img.license()` → `object | null` — the license fields of `getMetadata()`
+
+```js
+const blob = await doc.images()[0].getFile({ width: 500 })
+// browser:  img.src = URL.createObjectURL(blob)
+// node:     fs.writeFileSync('pic.jpg', Buffer.from(await blob.arrayBuffer()))
+```
 
 ## html / markdown / latex
 

@@ -122,7 +122,7 @@ export interface DocInfo {
   version?: string
   timestamp?: string
   description?: string
-  pageImage?: string
+  pageImage?: string // a file name, or a direct url
   displayTitle?: string
   defaultSort?: string
   isDisambig?: boolean

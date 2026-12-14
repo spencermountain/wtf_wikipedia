@@ -14,6 +14,13 @@ export const fileName = function (file = '') {
 
 export const isDirect = (url) => url.startsWith(upload + '/')
 
+// browsers drop the user-agent header themselves; node needs one, or wikimedia returns 403
+export const makeHeaders = function (options = {}, method = 'GET') {
+  const agent =
+    options.userAgent || options['User-Agent'] || options['Api-User-Agent'] || 'User of the wtf_wikipedia library'
+  return { method, headers: { 'User-Agent': agent, 'Api-User-Agent': agent }, redirect: 'follow' }
+}
+
 // which wiki an image belongs to, read from its url
 export const siteOf = function (image) {
   const url = new URL(image.url())

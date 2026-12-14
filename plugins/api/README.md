@@ -196,28 +196,45 @@ let doc = await wtf.fetch('Toronto')
 // choose a good, representative image for this page (no request made)
 let img = doc.mainImage()
 console.log(img.src())
-// https://wikipedia.org/wiki/Special:Redirect/file/Montage_of_Toronto_7.jpg
+// https://upload.wikimedia.org/wikipedia/commons/4/4e/Montage_of_Toronto_7.jpg
 
-// instead of using the redirect api, generate a direct img url (no request made)
-let url = img.commonsURL()
-// https://upload.wikimedia.org/wikipedia/commons/4/4e/RybnoeDistrict_06-13_Konstantinovo_village_05.jpg
+// download the image as a Blob - tries the commons file-server, then the wiki's own.
+// both allow any origin, so this works in a browser too
+let blob = await img.getFile({ width: 500 })
+// browser:  el.src = URL.createObjectURL(blob)
+// node:     fs.writeFileSync('toronto.jpg', Buffer.from(await blob.arrayBuffer()))
 
-// make a {method: 'HEAD'} request to test the image is there
-let bool = await img.exists()
+// every image on the page, a few at a time, in order (null where one is missing)
+let blobs = await doc.images().getFiles({ width: 330, concurrency: 3 })
 
-// make a request to get the license and attribution information (results are HTML formatted)
-let license = await img.license()
+// size, mime, direct url, license and attribution, from the imageinfo api
+let meta = await img.getMetadata()
 /*
 {
+  file: 'File:Montage of Toronto 7.jpg',
+  url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Montage_of_Toronto_7.jpg',
+  thumbnail: null, // set when { width } is given
+  descriptionUrl: 'https://commons.wikimedia.org/wiki/File:Montage_of_Toronto_7.jpg',
+  width: 3000, height: 2000, size: 1234567, mime: 'image/jpeg',
   license: 'CC BY-SA 3.0',
   artist: '<b><span class="plainlinks"> ... (more HTML)',
   credit: '<span class="int-own-work" lang="en">Own work</span>',
   attributionRequired: 'true'
 }
 */
+// batched - 50 files per request, results in input order
+let metas = await doc.images().getMetadata()
+
+// HEAD-request the direct file urls - no api call, and fine from a browser
+let bool = await img.exists()
+
+// the direct url, and the license fields, from getMetadata()
+let url = await img.commonsURL()
+let license = await img.license()
 ```
 
-`exists()` and `license()` accept an options object, for setting a `userAgent`, like the other methods.
+Thumbnail widths are rounded up to the sizes the wikimedia servers render: 20, 40, 60, 120, 250, 330, 500, 960, 1280 and 1920.
+All of these accept an options object, for setting a `userAgent` or `silent: true`, like the other methods.
 
 ---
 
@@ -231,8 +248,12 @@ let license = await img.license()
 - **doc.getWikiscript()** - fetch the current raw wikitext for this page
 - **doc.getExtract({sections:'wiki'})** - fetch wikipedia's official plaintext for this page
 
-- **image.exists()** - double-check that the image is on the server
-- **image.commonsURL()** - instead of the wikimedia redirect server, generate a url for the commons server
+- **image.getFile({width})** - download the image as a Blob
+- **images.getFiles({width, concurrency})** - download every image on the page, in order
+- **image.getMetadata({width})** - size, mime, direct url, license and attribution, from the imageinfo api
+- **images.getMetadata()** - the same for every image, 50 per request
+- **image.exists()** - HEAD-request the direct file urls, to check the image is on the server
+- **image.commonsURL()** - the direct url of the file, from the imageinfo api
 - **image.license()** - get license and attribution information for the image
 
 - **wtf.getRandomCategory()** - get the name of a random wikipedia category

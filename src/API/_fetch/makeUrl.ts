@@ -7,8 +7,11 @@ const defaults = {
   action: 'query',
   // we use the 'revisions' api here, instead of the Raw api, for its CORS-rules..
   // 'description' is the central wikidata one - wikis without that extension warn, and skip it
-  prop: 'revisions|pageprops|description',
+  // 'pageimages' adds a direct url for the page's lead image - wikis without the extension skip it
+  prop: 'revisions|pageprops|description|pageimages',
   rvprop: 'content|ids|timestamp',
+  piprop: 'original',
+  pilimit: 'max',
   maxlag: 5, //timeout in seconds
   rvslots: 'main',
   origin: '*',

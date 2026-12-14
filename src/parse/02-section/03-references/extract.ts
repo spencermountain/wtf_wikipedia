@@ -1,6 +1,7 @@
 import type { DocInfo, ReferenceData } from '../../../types/index.ts'
 import defaults from '../../../_lib/defaults.ts'
 import parseTextArguments from '../../templates/parse/toJSON/text.ts'
+import toText from '../../templates/parse/toJSON/toText.ts'
 import parseBlock from '../../block/index.ts'
 import parseLinks from '../../block/links/parse.ts'
 import makeResult from '../../templates/result.ts'
@@ -49,7 +50,8 @@ const parseBody = (text, wiki, opts: DocInfo = defaults) => {
       const payload =
         found && found.handler ? runParser(found.handler, template, opts).data : parseTextArguments(template, [], opts)
       // unregistered 'cite xyz' names still get their param synonyms folded in
-      const { template: _template, ...data } = normalizeCite(payload) || {}
+      // citation data is plain text, like any template's
+      const { template: _template, ...data } = toText(normalizeCite(payload) || {}, opts)
       const result = makeResult(template, 'citation', data, '', opts)
       result.wiki = wiki
       return result

@@ -1,6 +1,7 @@
 import defaultParse from '../../../../parse/templates/parse/toJSON/text.ts'
 import { findFlag } from '../../text-only/flags.ts'
 import playoffBracket from './_lib.ts'
+import { asLink } from '../../_lib.ts'
 
 let sports = {
   //playoff brackets
@@ -50,7 +51,7 @@ let sports = {
 
   player: (tmpl, parse = defaultParse) => {
     let res = parse(tmpl, ['number', 'country', 'name', 'dl'])
-    let str = `[[${res.name}]]`
+    let str = asLink(res.name)
     if (res.country) {
       let flag = findFlag(res.country) || []
       if (flag && flag[0]) {

@@ -9,6 +9,10 @@ import type {
 
 type JsonFormat = 'sm' | 'md' | 'lg' | 'xl'
 
+/** plugins augment this interface to add methods to doc.images() - wtf-plugin-api adds getFiles() and getMetadata() */
+interface ImageCollectionMethods {}
+type ImageCollection = Collection<Image> & ImageCollectionMethods
+
 type DateJson = { year: number; month?: number; date?: number }
 
 type FormattingJson = { text: string; wiki?: string; start: number; end: number }
@@ -35,7 +39,7 @@ declare class Document {
   coordinates(): Coordinate[]
   debug(): Document
   domain: string | null
-  images(): Collection<Image>
+  images(): ImageCollection
   infoboxes(): InfoboxCollection
   /** Selects the most important infobox, or null when none exist. */
   infobox(): Infobox | null
@@ -43,6 +47,8 @@ declare class Document {
   isDisambiguation(): boolean
   isRedirect(): boolean
   isStub(): boolean
+  /** The first sentence of the lead section as plaintext; null for redirects, disambiguation pages, non-article namespaces, or a lead without prose. */
+  intro(): string | null
   json(format?: JsonFormat): Record<string, unknown>
   language: string | null
   links(): LinkCollection
@@ -73,6 +79,7 @@ declare class Document {
   revisionID: number | null
   description: string | null
   timestamp: string | null
+  /** Url of the page's representative image: the api's direct upload.wikimedia.org url when fetched, else built from the file name. Set a file name or a url. */
   pageImage: string | null
   /** the title as rendered on the page, set by DISPLAYTITLE */
   displayTitle: string | null
@@ -85,7 +92,7 @@ declare class Section {
   citations(): Collection<Reference>
   coordinates(): Coordinate[]
   depth(): number
-  images(): Collection<Image>
+  images(): ImageCollection
   index(): number | null
   infoboxes(): InfoboxCollection
   json(format?: JsonFormat): Record<string, unknown>
@@ -119,7 +126,7 @@ declare class Infobox {
   getLink(key: string | string[]): string | null
   /** Selects the preferred image, or undefined when none exist. */
   image(): Image | undefined
-  images(): Collection<Image>
+  images(): ImageCollection
   json(format?: JsonFormat): InfoboxJson
   links(): LinkCollection
   text(): string
@@ -162,7 +169,7 @@ declare class Reference {
 }
 
 declare class Paragraph {
-  images(): Collection<Image>
+  images(): ImageCollection
   json(format?: JsonFormat): Record<string, unknown>
   links(): LinkCollection
   lists(): Collection<List>
@@ -248,6 +255,7 @@ type DocumentOptions = {
   description?: string
   timestamp?: string
   revisionID?: number | string
+  /** the page's representative image - a file name, or a direct url */
   pageImage?: string
   displayTitle?: string
   defaultSort?: string
@@ -323,6 +331,8 @@ type Models = {
   Paragraph: typeof Paragraph
   Sentence: typeof Sentence
   Image: typeof Image
+  /** the images() collection class - add batched methods to its prototype */
+  Images: { prototype: ImageCollection }
   Infobox: typeof Infobox
   Link: typeof Link
   List: typeof List
@@ -364,6 +374,7 @@ type LinkCollection_ = LinkCollection
 type SectionCollection_ = SectionCollection
 type TemplateCollection_ = TemplateCollection
 type InfoboxCollection_ = InfoboxCollection
+type ImageCollection_ = ImageCollection
 type Document_ = Document
 type Section_ = Section
 type Infobox_ = Infobox
@@ -398,6 +409,7 @@ declare namespace wtf {
   export type SectionCollection = SectionCollection_
   export type TemplateCollection = TemplateCollection_
   export type InfoboxCollection = InfoboxCollection_
+  export type ImageCollection = ImageCollection_
 
   export type Document = Document_
   export type Section = Section_
@@ -441,6 +453,8 @@ export type {
   SectionCollection,
   TemplateCollection,
   InfoboxCollection,
+  ImageCollection,
+  ImageCollectionMethods,
   Document,
   Section,
   Infobox,

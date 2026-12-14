@@ -54,7 +54,7 @@ Metadata — plain get/set properties:
 | `.description`  | `string \| null`           | the short description — set in any language, when fetched |
 | `.timestamp`    | `string \| null`           | last-edit time, when fetched                          |
 | `.revisionID`   | `number \| null`           |                                                       |
-| `.pageImage`    | `string \| null`           | file name, when fetched; may be a non-free image      |
+| `.pageImage`    | `string \| null`           | url of the representative image, when fetched - direct `upload.wikimedia.org` form when the api gives one. Set a file name or a url |
 | `.displayTitle` | `string \| null`           | rendered title (`{{DISPLAYTITLE}}`), falls back to `.title` |
 | `.defaultSort`  | `string \| null`           | category sort-key, like `'de Beauvoir, Simone'`       |
 
@@ -73,6 +73,7 @@ Methods:
 | `.redirectTo()` (aliases `.redirect()`, `.redirectsTo()`) | `LinkJson \| null` | `{ type, page, text, wiki, anchor? }`     |
 | `.isDisambiguation()` / `.isDisambig()`                   | `boolean`          | authoritative when fetched, else heuristic |
 | `.isStub()`                                               | `boolean`          |                                           |
+| `.intro()`                                                | `string \| null`   | first sentence of the lead; null for redirects, disambiguation pages, non-article namespaces, or no lead prose |
 | `.debug()`                                                | `Document`         | prints the section outline to the console |
 
 ```js
@@ -107,7 +108,7 @@ Output:
 | method           | returns  | notes                                                                                                                                                       |
 | ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.text()`        | `string` | readable prose. Infoboxes, templates, references and tables are omitted; lists are kept                                                                     |
-| `.json(format?)` | `object` | `{ title, pageID, categories, wikidata, description, isStub, isDisambiguation, isRedirect, sections }` (+ `redirectTo` when redirect, + `wiki` with `'xl'`) |
+| `.json(format?)` | `object` | `{ title, pageID, categories, wikidata, description, intro, isStub, isDisambiguation, isRedirect, sections }` (+ `redirectTo` when redirect, + `wiki` with `'xl'`) |
 | `.wikitext()`    | `string` | the original markup                                                                                                                                         |
 
 ## Section
@@ -196,7 +197,7 @@ renders it. `[[:fr:Paris|Paris]]` (leading colon) is an inline link.
 ```js
 let img = wtf('[[File:Duveneck Whistling Boy.jpg|thumb|a caption]]').images()[0]
 img.file() // 'File:Duveneck_Whistling_Boy.jpg'  (prefix added, spaces → underscores)
-img.url() // 'https://wikipedia.org/wiki/Special:Redirect/file/Duveneck_Whistling_Boy.jpg'
+img.url() // 'https://en.wikipedia.org/wiki/Special:Redirect/file/Duveneck_Whistling_Boy.jpg'
 img.src() // same as .url()
 img.thumbnail() // same + '?width=300'  — .thumbnail(500) to size
 img.caption() // 'a caption'
@@ -207,6 +208,16 @@ img.json() // { file, domain, caption?: { text, links? }, alt? }
 ```
 
 `.text()` returns `''`.
+
+Urls use the document's language and domain, so a `{ lang: 'de' }` document
+yields `de.wikipedia.org` urls. The redirect endpoint resolves files hosted on
+commons or on the wiki itself, and rounds `?width=` up to the sizes the servers
+render (20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920). It works in `<img>`
+tags and from node, but a browser's `fetch()` of it is blocked by CORS. On a
+fetched page, every instance of the page-image carries the api's direct
+`upload.wikimedia.org` url instead, and `.thumbnail()` derives the direct
+thumbnail at the same buckets. For downloading or verifying any image, see
+the [api plugin](./plugins.md#api).
 
 ## Template
 

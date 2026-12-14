@@ -9,7 +9,7 @@ wtf.extend(myPlugin)
 
 | argument | what it is |
 | --- | --- |
-| `models` | the classes: `{ Doc, Section, Paragraph, Sentence, Image, Infobox, Link, List, Reference, Table, Template, wtf }` — note the Document class is named **`Doc`** here |
+| `models` | the classes: `{ Doc, Section, Paragraph, Sentence, Image, Images, Infobox, Link, List, Reference, Table, Template, wtf }` — note the Document class is named **`Doc`** here. `Images` is the `doc.images()` collection class |
 | `templates` | the template-parser registry — assign to add custom `{{...}}` parsers |
 | `infoboxes` | registry of which template names count as infoboxes |
 | `i18n` | template names for other wikis: `{ byLang: { fr: {...} }, byProject: { wikinews: {...} } }` |
@@ -29,6 +29,10 @@ doc.isPerson()
 Any class works the same way: `models.Sentence.prototype.shout = ...`.
 `models.wtf` is the library itself, for adding statics: `models.wtf.myHelper = ...`.
 A plugin that fetches data should use the native `fetch` directly.
+
+A method added to `Image` is mapped across `doc.images()` automatically, returning an
+array. For a method that should run once over the whole collection (a batched request,
+say), add it to the collection class instead: `models.Images.prototype.getFiles = ...`.
 
 ## Custom template parsers
 
@@ -106,6 +110,10 @@ declare module 'wtf_wikipedia' {
   // statics on wtf itself merge through the Wtf interface:
   interface Wtf {
     myHelper(title: string): Promise<string | null>
+  }
+  // methods on the doc.images() collection merge through ImageCollectionMethods:
+  interface ImageCollectionMethods {
+    getFiles(options?: object): Promise<Array<Blob | null>>
   }
 }
 

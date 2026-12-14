@@ -11,9 +11,7 @@ import fetchList from './fetchList.js'
 import getParse from './getParse.js'
 import getExtract from './getExtract.js'
 import mainImage from './mainImage.js'
-import commonsURL from './commonsURL.js'
-import imageExists from './imageExists.js'
-import imageLicense from './imageLicense.js'
+import exists from './exists.js'
 import getFile from './getFile.js'
 import getFiles from './getFiles.js'
 import getMetadata from './getMetadata.js'
@@ -41,14 +39,24 @@ const addMethod = function (models) {
   }
 
   // image methods
-  models.Image.prototype.commonsURL = function () {
-    return commonsURL(this.file())
+  // the direct url of the file, from the imageinfo api - on commons, or the wiki's own file repo
+  models.Image.prototype.commonsURL = function (options) {
+    return getMetadata([this], options, http).then((arr) => arr[0]?.url ?? null)
   }
+  // HEAD the direct urls - no api call, and fine from a browser
   models.Image.prototype.exists = function (options) {
-    return imageExists(this.url(), options)
+    return exists(this, options)
   }
+  // the license fields of getMetadata()
   models.Image.prototype.license = function (options) {
-    return imageLicense(this.file(), options, http)
+    return getMetadata([this], options, http).then((arr) => {
+      const meta = arr[0]
+      if (!meta) {
+        return null
+      }
+      const { license, artist, credit, attributionRequired } = meta
+      return { license, artist, credit, attributionRequired }
+    })
   }
   // download the image bytes as a Blob
   models.Image.prototype.getFile = function (options) {

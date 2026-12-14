@@ -71,9 +71,11 @@ Failures also print a console warning explaining what happened — pass
 ## Metadata from fetch
 
 Fetched documents carry extra properties parsed from the API response:
-`doc.description` (set in any language), `doc.pageImage` (preferring the
-free-licensed image), `doc.displayTitle`, `doc.defaultSort`, `doc.wikidata`,
-`doc.timestamp` and `doc.revisionID` — see [api.md](./api.md#document).
+`doc.description` (set in any language), `doc.pageImage` (a url for the
+free-licensed page image - direct from the api's `pageimages` module when
+available, and `doc.images()[0]` is that file), `doc.displayTitle`, `doc.defaultSort`,
+`doc.wikidata`, `doc.timestamp` and `doc.revisionID` — see
+[api.md](./api.md#document).
 `doc.isDisambiguation()` also uses the wiki's own authoritative flag, instead
 of a heuristic.
 

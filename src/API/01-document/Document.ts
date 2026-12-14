@@ -13,8 +13,10 @@ import { withDefaults } from '../../_lib/defaults.ts'
 import isDisambig from './disambiguation/isDisambig.ts'
 import parseDisambig from './disambiguation/index.ts'
 import isStub from './isStub.ts'
+import getIntro from './intro.ts'
 import sectionMap from './_sectionMap.ts'
 import parseImage from '../../parse/03-paragraph/02-images/parse.ts'
+import { isUrl, fileOf } from '../_lib/pageImage.ts'
 import type { PageData, DocInfo, WorldData } from '../../types/index.ts'
 
 class Document {
@@ -93,9 +95,19 @@ class Document {
   set description(str) {
     this.#info.description = str
   }
+  // a url for the page's representative image - the api's direct url when fetched, else built from the file name
   get pageImage() {
-    return this.#info.pageImage || null
+    const str = this.#info.pageImage
+    if (!str) {
+      return null
+    }
+    if (isUrl(str)) {
+      return str
+    }
+    const data = parseImage(str, this.#info)
+    return data ? new Image({ ...data, wiki: '' }, this.#info).url() : null
   }
+  // accepts a file name, or a url
   set pageImage(str) {
     this.#info.pageImage = str
   }
@@ -141,6 +153,10 @@ class Document {
   }
   isStub() {
     return isStub(this)
+  }
+  // first sentence of the lead section, or null
+  intro() {
+    return getIntro(this)
   }
   redirectTo() {
     const link = this.#data.redirectTo
@@ -192,7 +208,7 @@ class Document {
     let arr = []
     // grab image from fetch/dumpster metadata
     if (this.#info.pageImage) {
-      const data = parseImage(this.#info.pageImage, this.#info)
+      const data = parseImage(fileOf(this.#info.pageImage), this.#info)
       if (data) {
         arr.push(new Image({ ...data, wiki: '' }, this.#info))
       }
@@ -291,6 +307,7 @@ class Document {
     data.categories = this.categories().slice()
     data.wikidata = this.wikidata
     data.description = this.description
+    data.intro = this.intro()
     data.isStub = this.isStub()
     data.isDisambiguation = this.isDisambiguation()
     data.isRedirect = this.isRedirect()

@@ -71,7 +71,17 @@ const sisterProjects = {
   mw: 'mediawiki',
 }
 
+// wrap a name in a link, unless the argument was already written as one
+const asLink = (name = '') => {
+  const str = name.trim()
+  if (str.startsWith('[[') && str.endsWith(']]')) {
+    return str
+  }
+  return str ? `[[${str}]]` : ''
+}
+
 export {
+  asLink,
   titlecase,
   sisterProjects,
   getLang,

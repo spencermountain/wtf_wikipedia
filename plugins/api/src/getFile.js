@@ -1,12 +1,5 @@
 /* eslint-disable no-console */
-import { directUrls, toThumb } from './_imageUrl.js'
-
-// browsers drop the user-agent header themselves; node needs one, or wikimedia returns 403
-const makeHeaders = function (options) {
-  const agent =
-    options.userAgent || options['User-Agent'] || options['Api-User-Agent'] || 'User of the wtf_wikipedia library'
-  return { method: 'GET', headers: { 'User-Agent': agent, 'Api-User-Agent': agent }, redirect: 'follow' }
-}
+import { directUrls, toThumb, makeHeaders } from './_imageUrl.js'
 
 // download an image as a Blob - trying commons, then the wiki's own file repo.
 // direct upload.wikimedia.org urls allow any origin, so this works in browsers too.

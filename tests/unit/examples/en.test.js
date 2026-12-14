@@ -1049,14 +1049,14 @@ test('Clint-Murchison-Sr', (t) => {
     'Clint-Murchison-Sr: American businesspeople in the oil industry category'
   )
   t.equal(
-    doc.sentences()[7].links()[2].page(),
+    doc.sentences()[6].links()[2].page(),
     'Wallis Simpson',
-    "Clint-Murchison-Sr: 8th sentence links to 'Wallis Simpson'"
+    "Clint-Murchison-Sr: 7th sentence links to 'Wallis Simpson'"
   )
   t.equal(
-    doc.sentences()[5].links()[1].text(),
+    doc.sentences()[4].links()[1].text(),
     'first lieutenant',
-    "Clint-Murchison-Sr: 6th sentence shows 'first lieutenant' for First lieutenant"
+    "Clint-Murchison-Sr: 5th sentence shows 'first lieutenant' for First lieutenant"
   )
   t.equal(
     doc.section('Personal').sentences()[1].text(),
@@ -1065,9 +1065,9 @@ test('Clint-Murchison-Sr', (t) => {
   )
   t.equal(doc.sections()[3].title(), 'Death', 'Clint-Murchison-Sr: section [3] title')
   t.equal(
-    doc.sentences()[14].links()[2].page(),
+    doc.sentences()[13].links()[2].page(),
     'Assassination of John F. Kennedy',
-    "Clint-Murchison-Sr: 15th sentence links to 'Assassination of John F. Kennedy'"
+    "Clint-Murchison-Sr: 14th sentence links to 'Assassination of John F. Kennedy'"
   )
   t.equal(
     doc.references()[3].title(),
@@ -1075,8 +1075,8 @@ test('Clint-Murchison-Sr', (t) => {
     'Clint-Murchison-Sr: 4th reference title'
   )
   t.ok(
-    doc.sentences()[8].text().startsWith('In 1920, Murchison married Anne Morris from'),
-    "Clint-Murchison-Sr: 8th sentence starts 'In 1920, Murchison married Ann…'"
+    doc.sentences()[7].text().startsWith('In 1920, Murchison married Anne Morris from'),
+    "Clint-Murchison-Sr: 7th sentence starts 'In 1920, Murchison married Ann…'"
   )
   t.equal(
     doc.sentences()[0].bolds()[0].text,
@@ -1492,9 +1492,9 @@ test('Harry-McPherson', (t) => {
     "Harry-McPherson: 'Private law practice in Washington, D.C.' section, 8th sentence links to 'Bill Clinton'"
   )
   t.equal(
-    doc.sentences()[37].text(),
+    doc.sentences()[36].text(),
     'Our apprehension of the danger to us in the unification of Vietnam under Hanoi’s rule was the same in 1963 as it had been in 1954.',
-    'Harry-McPherson: 38th sentence text'
+    'Harry-McPherson: 37th sentence text'
   )
   t.equal(doc.sections()[7].title(), 'External links', 'Harry-McPherson: section [7] title')
   t.equal(doc.infobox().get('birth_place').text(), 'Tyler, Texas, U.S.', 'Harry-McPherson: infobox birth_place')

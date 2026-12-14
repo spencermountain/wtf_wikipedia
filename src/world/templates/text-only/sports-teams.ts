@@ -1,5 +1,6 @@
 import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
 import { findFlag, titleCase } from './flags.ts'
+import { asLink } from '../_lib.ts'
 
 // National-team shorthands - https://en.wikipedia.org/wiki/Category:Sports_country_templates
 // {{fb|USA}} → 🇺🇸 United States (linking to the national football team)
@@ -97,7 +98,7 @@ const flagIOCathlete = (tmpl, parse = defaultParse) => {
   let obj = parse(tmpl, ['name', 'flag', 'games'])
   let found = findFlag(obj.flag)
   // the athlete is linked, like {{flagathlete}}
-  let name = obj.name ? `[[${obj.name}]]` : ''
+  let name = asLink(obj.name)
   if (!found) {
     return { data: null, replacement: name }
   }

@@ -49,12 +49,12 @@ declare module 'wtf_wikipedia' {
     getExtract(options?: { sections?: 'wiki' | 'plain' | 'raw'; [key: string]: unknown }): Promise<string | null>
   }
   interface Image {
-    /** a direct url to the file on the wikimedia-commons server */
-    commonsURL(): string
-    /** HEAD-request the image url, to check that it resolves */
-    exists(options?: object): Promise<boolean | null>
-    /** license + attribution info for the image, from the commons API */
-    license(options?: object): Promise<{
+    /** the direct url of the file, from the imageinfo api - on commons, or the wiki's own repo. null when not found */
+    commonsURL(options?: ImageFetchOptions): Promise<string | null>
+    /** HEAD-request the direct file urls, to check the image resolves. null when a request failed */
+    exists(options?: ImageFetchOptions): Promise<boolean | null>
+    /** the license + attribution fields of getMetadata(). null when not found */
+    license(options?: ImageFetchOptions): Promise<{
       license: string
       artist: string
       credit: string

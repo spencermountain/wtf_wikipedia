@@ -30,42 +30,55 @@ test('mainImage', function (t) {
   t.end()
 })
 
-test('commonsURL', function (t) {
+const infoPage = (title, info = {}) => ({
+  title,
+  imageinfo: [
+    {
+      url: 'https://upload.wikimedia.org/wikipedia/commons/4/4e/' + title.replace('File:', '').replace(/ /g, '_'),
+      width: 10,
+      height: 10,
+      size: 100,
+      mime: 'image/jpeg',
+      extmetadata: {
+        LicenseShortName: { value: 'CC BY-SA 3.0' },
+        Artist: { value: 'Somebody' },
+        Credit: { value: 'Own work' },
+        AttributionRequired: { value: 'true' },
+      },
+      ...info,
+    },
+  ],
+})
+const missing = { query: { pages: [{ title: 'File:Foo bar.jpg', missing: true }] } }
+
+test('commonsURL', async function (t) {
+  const oldFetch = globalThis.fetch
+  const calls = []
+  globalThis.fetch = async (url) => {
+    calls.push(url)
+    return { ok: true, json: async () => ({ query: { pages: [infoPage('File:RybnoeDistrict 06-13 Konstantinovo village 05.jpg')] } }) }
+  }
   const doc = wtf('[[File:RybnoeDistrict 06-13 Konstantinovo village 05.jpg|thumb|cap]]')
-  const url = doc.images()[0].commonsURL()
+  const url = await doc.images()[0].commonsURL()
   t.equal(
     url,
     'https://upload.wikimedia.org/wikipedia/commons/4/4e/RybnoeDistrict_06-13_Konstantinovo_village_05.jpg',
-    'md5-hashed commons path'
+    'direct url from the imageinfo api'
   )
+  t.equal(new URL(calls[0]).searchParams.get('prop'), 'imageinfo', 'asks imageinfo')
+  globalThis.fetch = async () => ({ ok: true, json: async () => missing })
+  t.equal(await wtf('[[File:Foo bar.jpg|thumb|cap]]').images()[0].commonsURL(), null, 'missing file → null')
+  globalThis.fetch = oldFetch
   t.end()
 })
 
 test('image license', async function (t) {
-  const calls = []
-  const http = async (url, headers) => {
-    calls.push({ url, headers })
-    return {
-      query: {
-        pages: {
-          123: {
-            imageinfo: [
-              {
-                extmetadata: {
-                  LicenseShortName: { value: 'CC BY-SA 3.0' },
-                  Artist: { value: 'Somebody' },
-                  Credit: { value: 'Own work' },
-                  AttributionRequired: { value: 'true' },
-                },
-              },
-            ],
-          },
-        },
-      },
-    }
-  }
   const oldFetch = globalThis.fetch
-  globalThis.fetch = async (url, headers) => ({ ok: true, json: () => http(url, headers) })
+  const calls = []
+  globalThis.fetch = async (url, headers) => {
+    calls.push({ url, headers })
+    return { ok: true, json: async () => ({ query: { pages: [infoPage('File:Foo bar.jpg')] } }) }
+  }
   const doc = wtf('[[File:Foo bar.jpg|thumb|cap]]')
   const res = await doc.images()[0].license()
   t.deepEqual(
@@ -74,13 +87,12 @@ test('image license', async function (t) {
     'license fields parsed'
   )
   const url = new URL(calls[0].url)
-  t.equal(url.host, 'commons.wikimedia.org', 'queries the commons api')
+  t.equal(url.host, 'en.wikipedia.org', "queries the page's own wiki, which also resolves commons files")
   t.equal(url.searchParams.get('prop'), 'imageinfo', 'imageinfo prop')
-  t.equal(url.searchParams.get('iiprop'), 'extmetadata', 'extmetadata iiprop')
+  t.ok(url.searchParams.get('iiprop').includes('extmetadata'), 'extmetadata iiprop')
   t.equal(url.searchParams.get('titles'), 'File:Foo_bar.jpg', 'file title passed')
 
-  const missing = async () => ({ query: { pages: { '-1': { missing: '' } } } })
-  globalThis.fetch = async () => ({ ok: true, json: missing })
+  globalThis.fetch = async () => ({ ok: true, json: async () => missing })
   t.equal(await doc.images()[0].license(), null, 'missing file → null')
   globalThis.fetch = oldFetch
   t.end()
@@ -89,17 +101,22 @@ test('image license', async function (t) {
 test('image exists', async function (t) {
   const oldFetch = globalThis.fetch
   const calls = []
+  const commons = 'https://upload.wikimedia.org/wikipedia/commons/'
+  const local = 'https://upload.wikimedia.org/wikipedia/en/'
   globalThis.fetch = async (url, opts) => {
     calls.push({ url, opts })
-    return { status: 200 }
+    return { ok: url.startsWith(local), status: url.startsWith(local) ? 200 : 404 }
   }
   const doc = wtf('[[File:Foo bar.jpg|thumb|cap]]')
   const img = doc.images()[0]
-  t.equal(await img.exists(), true, 'true on 200')
+  t.equal(await img.exists(), true, 'true when a candidate answers 200')
   t.equal(calls[0].opts.method, 'HEAD', 'HEAD request')
-  t.equal(calls[0].url, img.url(), 'checks the image url')
-  globalThis.fetch = async () => ({ status: 404 })
-  t.equal(await img.exists(), false, 'false on 404')
+  t.ok(calls[0].url.startsWith(commons), 'tries the commons path first')
+  t.ok(calls[1].url.startsWith(local), 'then the local repo')
+  globalThis.fetch = async () => ({ ok: false, status: 404 })
+  t.equal(await img.exists(), false, 'false when every candidate is a 404')
+  globalThis.fetch = async () => ({ ok: false, status: 429 })
+  t.equal(await img.exists(), null, 'null when a request is refused')
   globalThis.fetch = async () => {
     throw new Error('network down')
   }
