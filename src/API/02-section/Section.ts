@@ -1,4 +1,5 @@
 import matchesClue from '../_lib/templateClue.ts'
+import { atLeast } from '../_lib/tiers.ts'
 import topInfoboxes from '../_lib/infoboxes.ts'
 import Images from '../03-paragraph/image/Images.ts'
 import Infobox from './infobox/Infobox.ts'
@@ -10,7 +11,6 @@ import Image from '../03-paragraph/image/Image.ts'
 import Paragraph from '../03-paragraph/Paragraph.ts'
 import Reference from './reference/Reference.ts'
 import References from './reference/References.ts'
-import Block from '../Block/Block.ts'
 import Blocks from '../Block/Blocks.ts'
 import Table from './table/Table.ts'
 import Tables from './table/Tables.ts'
@@ -174,19 +174,24 @@ class Section {
     return out
   }
 
+  // sm: title and parts as text. md: parts gain data, plus templates and references. xl: wikitext
   json(format = 'lg') {
-    // each child strips its own `wiki` key, unless format is 'xl'
     const data: Record<string, unknown> = {
-      title: this.#data.title ? new Block(this.#data.title).json(format) : undefined,
+      title: this.title(),
       depth: this.depth(),
       index: this.#data.index,
-      templates: this.templates().map((t) => t.json(format)),
-      tables: this.tables().map((t) => t.json(format)),
-      references: this.references().map((r) => r.json(format)),
-      paragraphs: this.paragraphs().map((p) => p.json(format)),
-      lists: this.lists().map((l) => l.json(format)),
-      images: ofKind(this.#data.parts || [], 'image').map((i) => new Image(i.data, this.#info).json(format)),
     }
+    if (atLeast(format, 'md')) {
+      data.templates = this.templates().map((t) => t.json(format))
+      data.references = this.references().map((r) => r.json(format))
+    }
+    data.parts = this.parts().map((part) => {
+      const json: Record<string, unknown> = { kind: part.kind, text: part.text() }
+      if (atLeast(format, 'md')) {
+        json.data = part.json(format)
+      }
+      return json
+    })
     if (format === 'xl') {
       data.wiki = this.wikitext()
     }

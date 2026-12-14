@@ -7,7 +7,15 @@ import type {
   InfoboxCollection,
 } from './plural-wrapper.js'
 
-type JsonFormat = 'sm' | 'md' | 'lg' | 'xl'
+/**
+ * json() output tiers, smallest first. each tier only adds keys to the one before it.
+ * - xs: page metadata, categories, intro, image url
+ * - sm: the main infobox as plain strings, and sections with their parts as text
+ * - md: parts gain data; sections gain templates and references; the document gains every link
+ * - lg: sentences, links and formatting on every block (the default)
+ * - xl: the wikitext of every piece
+ */
+type JsonFormat = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 /** plugins augment this interface to add methods to doc.images() - wtf-plugin-api adds getFiles() and getMetadata() */
 interface ImageCollectionMethods {}
@@ -52,7 +60,7 @@ declare class Document {
   isStub(): boolean
   /** The first sentence of the lead section as plaintext; null for redirects, disambiguation pages, non-article namespaces, or a lead without prose. */
   intro(): string | null
-  json(format?: JsonFormat): Record<string, unknown>
+  json(format?: JsonFormat): DocumentJson
   language: string | null
   links(): LinkCollection
   /** The first link, or the first link to the given page name; null when none. */
@@ -98,7 +106,7 @@ declare class Section {
   depth(): number
   images(): ImageCollection
   index(): number | null
-  json(format?: JsonFormat): Record<string, unknown>
+  json(format?: JsonFormat): SectionJson
   links(): LinkCollection
   lists(): Collection<List>
   paragraphs(): Paragraph[]
@@ -335,6 +343,8 @@ type ImageJson = {
   file: string
   wiki?: string
   domain?: string
+  /** a Special:Redirect/file url for the full-size image */
+  url?: string
   caption?: {
     text: string
     wiki?: string
@@ -344,6 +354,49 @@ type ImageJson = {
   }
   alt?: string
   [key: string]: unknown
+}
+
+/** one block-level piece of a section, in page order. `data` arrives at md and is shaped by `kind` */
+type PartJson = {
+  kind: 'paragraph' | 'list' | 'image' | 'table'
+  text: string
+  data?: Record<string, unknown>
+}
+
+/** the json() shape of a Section: title and parts at sm, templates and references from md */
+type SectionJson = {
+  title: string
+  depth: number
+  index: number | null
+  parts: PartJson[]
+  templates?: TemplateJson[]
+  references?: TemplateJson[]
+  wiki?: string
+}
+
+/** the main infobox, as plain strings */
+type FlatInfoboxJson = {
+  template: string
+  data: Record<string, string | string[]>
+}
+
+/** the json() shape of a Document: page metadata at xs, infobox and sections from sm, links from md */
+type DocumentJson = {
+  title: string | null
+  pageID: number | null
+  wikidata: string | null
+  description: string | null
+  intro: string | null
+  image: string | null
+  categories: string[]
+  isRedirect: boolean
+  redirectTo: LinkJson | null
+  isDisambiguation: boolean
+  isStub: boolean
+  infobox?: FlatInfoboxJson | null
+  sections?: SectionJson[]
+  links?: LinkJson[]
+  wiki?: string
 }
 
 /** a parsed coordinate, from a coord-template or an infobox */
@@ -435,6 +488,9 @@ type InfoboxJson_ = InfoboxJson
 type TemplateJson_ = TemplateJson
 type LinkJson_ = LinkJson
 type ImageJson_ = ImageJson
+type PartJson_ = PartJson
+type SectionJson_ = SectionJson
+type DocumentJson_ = DocumentJson
 type Coordinate_ = Coordinate
 type Models_ = Models
 type Plugin_ = Plugin
@@ -471,6 +527,9 @@ declare namespace wtf {
   export type TemplateJson = TemplateJson_
   export type LinkJson = LinkJson_
   export type ImageJson = ImageJson_
+  export type PartJson = PartJson_
+  export type SectionJson = SectionJson_
+  export type DocumentJson = DocumentJson_
   export type Coordinate = Coordinate_
   export type Models = Models_
   export type Plugin = Plugin_
@@ -514,6 +573,9 @@ export type {
   TemplateJson,
   LinkJson,
   ImageJson,
+  PartJson,
+  SectionJson,
+  DocumentJson,
   Coordinate,
   Models,
   Plugin,

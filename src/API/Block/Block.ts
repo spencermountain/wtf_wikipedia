@@ -1,4 +1,5 @@
 import type { BlockData } from '../../types/index.ts'
+import { atLeast } from '../_lib/tiers.ts'
 import Link from '../03-paragraph/link/Link.ts'
 import Links from '../03-paragraph/link/Links.ts'
 
@@ -20,10 +21,14 @@ class Block {
   text() {
     return this.#data.text || ''
   }
-  json(format = 'lg') {
+  json(format = 'lg'): any {
     const json = structuredClone(this.#data)
     if (format === 'xl') {
       return json
+    }
+    // links and formatting arrive at lg
+    if (!atLeast(format, 'lg')) {
+      return { text: json.text }
     }
     delete json.wiki
     json.links?.forEach((link) => {

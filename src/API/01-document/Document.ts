@@ -1,5 +1,6 @@
 import matchesClue from '../_lib/templateClue.ts'
 import topInfoboxes from '../_lib/infoboxes.ts'
+import { atLeast, normalize } from '../_lib/tiers.ts'
 import Image from '../03-paragraph/image/Image.ts'
 import Images from '../03-paragraph/image/Images.ts'
 import Infobox from '../02-section/infobox/Infobox.ts'
@@ -308,31 +309,34 @@ class Document {
     return arr.join('\n\n')
   }
 
-  json(format = 'lg') {
-    let data: any = {}
-    data.title = this.title
-    data.pageID = this.pageID
-    data.categories = this.categories().slice()
-    data.wikidata = this.wikidata
-    data.description = this.description
-    data.intro = this.intro()
-    data.infobox = flatInfobox(this.infobox())
-    data.isStub = this.isStub()
-    data.isDisambiguation = this.isDisambiguation()
-    data.isRedirect = this.isRedirect()
-
-    // present only if true
-    if (data.isRedirect === true) {
-      data.redirectTo = this.redirectTo()
+  // xs: page metadata. sm: the main infobox and sections. md: every link on the page. xl: wikitext
+  json(format: any = 'lg') {
+    format = normalize(format)
+    const data: any = {
+      title: this.title,
+      pageID: this.pageID,
+      wikidata: this.wikidata,
+      description: this.description,
+      intro: this.intro(),
+      image: this.pageImage || this.images()[0]?.url() || null,
+      categories: this.categories().slice(),
+      isRedirect: this.isRedirect(),
+      redirectTo: this.redirectTo(),
+      isDisambiguation: this.isDisambiguation(),
+      isStub: this.isStub(),
     }
-    // page sections
-    // Each section.json() already returns a fresh deep copy, so no further clone is needed.
-    data.sections = this.sections().map((i) => i.json(format))
-    const json = data
+    if (atLeast(format, 'sm')) {
+      data.infobox = flatInfobox(this.infobox())
+      // each section.json() is already a fresh copy
+      data.sections = this.sections().map((i) => i.json(format))
+    }
+    if (atLeast(format, 'md')) {
+      data.links = this.links().map((l) => l.json(format))
+    }
     if (format === 'xl') {
-      json.wiki = this.wikitext()
+      data.wiki = this.wikitext()
     }
-    return json
+    return data
   }
 
   debug() {

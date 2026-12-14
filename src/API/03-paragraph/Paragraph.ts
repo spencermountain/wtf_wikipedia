@@ -1,4 +1,5 @@
 import Blocks from '../Block/Blocks.ts'
+import { atLeast } from '../_lib/tiers.ts'
 import Images from './image/Images.ts'
 import Image from './image/Image.ts'
 import Links from './link/Links.ts'
@@ -48,6 +49,10 @@ class Paragraph {
   }
 
   json(format = 'lg') {
+    // a paragraph has no structure below lg - its text sits on the section part
+    if (!atLeast(format, 'lg')) {
+      return {}
+    }
     const json = structuredClone({
       wiki: this.wikitext(),
       images: this.images().map((image) => image.json(format)),

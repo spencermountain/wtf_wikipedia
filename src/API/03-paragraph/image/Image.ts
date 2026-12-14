@@ -131,19 +131,21 @@ class Image {
   }
 
   json(format = 'lg') {
-    const json = structuredClone(this.#data)
+    const json: any = structuredClone(this.#data)
     if (format === 'xl') {
       return json
     }
     delete json.wiki
+    json.url = this.url()
     if (json.caption) {
       json.caption = new Block(this.#data.caption).json(format)
     }
     return json
   }
 
+  // an image reads as its caption
   text() {
-    return ''
+    return this.caption()
   }
 
   wikitext() {

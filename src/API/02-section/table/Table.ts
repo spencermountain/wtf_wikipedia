@@ -125,8 +125,14 @@ class Table {
     return { rows, headers: this.#data.headers.map(toJson) }
   }
 
+  // header row, then one tab-separated line per row
   text() {
-    return ''
+    const rows = this.#data.rows.map((row) => Object.values(row).map((cell: any) => cell.text).join('\t'))
+    const headers = (this.#data.headers || []).map((h) => h.text).join('\t')
+    if (headers !== '') {
+      rows.unshift(headers)
+    }
+    return rows.join('\n')
   }
   wikitext() {
     return this.#data.wiki || ''
