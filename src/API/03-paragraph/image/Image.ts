@@ -66,6 +66,10 @@ class Image {
     }
   }
 
+  get kind() {
+    return 'image' as const
+  }
+
   file() {
     return this.#data.file || ''
   }

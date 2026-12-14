@@ -27,16 +27,19 @@ test('paragraphs - splitting', (t) => {
 })
 
 test('paragraphs - contents', (t) => {
-  const img = wtf('First.\n\n[[File:A.jpg|thumb|cap]]\n\nSecond.').paragraphs()
-  t.equal(img.length, 3, 'image-only paragraph kept')
-  t.equal(img[1].images().length, 1, 'image belongs to middle paragraph')
-  t.equal(img[1].sentences().length, 0, 'image paragraph has no sentences')
-  t.equal(img[0].images().length, 0, 'first paragraph has no image')
+  const imgDoc = wtf('First.\n\n[[File:A.jpg|thumb|cap]]\n\nSecond.')
+  t.equal(imgDoc.paragraphs().length, 2, 'a standalone image is not a paragraph')
+  t.equal(imgDoc.images().length, 1, 'image is found')
+  t.equal(imgDoc.paragraphs()[0].images().length, 0, 'first paragraph has no inline image')
+  t.deepEqual(imgDoc.sections()[0].parts().map((p) => p.kind), ['paragraph', 'image', 'paragraph'], 'image sits between the paragraphs')
 
-  const list = wtf('First.\n\n* a\n* b\n\nSecond.').paragraphs()
-  t.equal(list.length, 3, 'list paragraph kept')
-  t.equal(list[1].lists().length, 1, 'list belongs to middle paragraph')
-  t.equal(list[2].text(), 'Second.', 'paragraph after list')
+  const inline = wtf('First [[File:A.jpg|20px]] here.').paragraphs()
+  t.equal(inline[0].images().length, 1, 'an inline image belongs to its paragraph')
+
+  const listDoc = wtf('First.\n\n* a\n* b\n\nSecond.')
+  t.equal(listDoc.paragraphs().length, 2, 'a list is not a paragraph')
+  t.equal(listDoc.lists().length, 1, 'list is found')
+  t.equal(listDoc.paragraphs()[1].text(), 'Second.', 'paragraph after list')
 
   const two = wtf('One sentence. Two sentence.\n\nThree.').paragraphs()
   t.equal(two[0].sentences().length, 2, 'first paragraph has two sentences')

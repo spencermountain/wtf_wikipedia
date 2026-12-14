@@ -10,6 +10,19 @@ const defaults = {
   paragraphs: true,
 }
 
+const doParagraph = (p, options) => {
+  let html = ''
+  if (options.images === true) {
+    html += p.images().map((image) => image.html(options)).join('\n')
+  }
+  if (p.sentences().length > 0) {
+    html += '    <p class="paragraph">\n'
+    html += '      ' + joinSentences(p.sentences(), (s) => s.html(options))
+    html += '\n    </p>\n'
+  }
+  return html
+}
+
 const doSection = function (options) {
   options = { ...defaults, ...options }
   let html = ''
@@ -20,44 +33,24 @@ const doSection = function (options) {
     html += '  <h' + num + '>' + escape(this.title()) + '</h' + num + '>'
     html += '\n'
   }
-  //put any images under the header
-  if (options.images === true) {
-    const imgs = this.images()
-    if (imgs.length > 0) {
-      html += imgs.map((image) => image.html(options)).join('\n')
+  // then every part, in page order
+  html += '  <div class="text">\n'
+  this.parts().forEach((part) => {
+    if (part.kind === 'image' && options.images === true) {
+      html += part.html(options) + '\n'
+    } else if (part.kind === 'table' && options.tables === true) {
+      html += part.html(options) + '\n'
+    } else if (part.kind === 'list' && options.lists === true) {
+      html += part.html(options) + '\n'
+    } else if (part.kind === 'paragraph' && options.paragraphs === true) {
+      html += doParagraph(part, options)
     }
+  })
+  // flat mode - sentences without paragraph wrappers
+  if (options.paragraphs !== true && options.sentences === true) {
+    html += '      ' + joinSentences(this.sentences(), (s) => s.html(options)) + '\n'
   }
-  //make a html table
-  if (options.tables === true) {
-    html += this.tables()
-      .map((t) => t.html(options))
-      .join('\n')
-  }
-  const doLists = (lists) => {
-    if (options.lists !== true) {
-      return ''
-    }
-    return lists.map((list) => list.html(options)).join('\n')
-  }
-
-  //write the sentence text, with each paragraph's lists after its text
-  if (options.paragraphs === true && this.paragraphs().length > 0) {
-    html += '  <div class="text">\n'
-    this.paragraphs().forEach((p) => {
-      if (p.sentences().length > 0) {
-        html += '    <p class="paragraph">\n'
-        html += '      ' + joinSentences(p.sentences(), (s) => s.html(options))
-        html += '\n    </p>\n'
-      }
-      html += doLists(p.lists())
-    })
-    html += '  </div>\n'
-  } else {
-    html += doLists(this.lists())
-    if (options.sentences === true) {
-      html += '      ' + joinSentences(this.sentences(), (s) => s.html(options))
-    }
-  }
+  html += '  </div>\n'
   return '<div class="section">\n' + html + '</div>\n'
 }
 

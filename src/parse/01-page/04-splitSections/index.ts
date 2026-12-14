@@ -30,10 +30,9 @@ const parseSections = function (pageWiki: string, opts: DocInfo = defaults) {
       index,
       remaining: wiki,
       templates: [],
-      tables: [],
       infoboxes: [],
       references,
-      paragraphs: [],
+      parts: [],
     }
     sections.push(section)
     index += 1

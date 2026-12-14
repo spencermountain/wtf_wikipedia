@@ -18,6 +18,7 @@ type DateJson = { year: number; month?: number; date?: number }
 type FormattingJson = { text: string; wiki?: string; start: number; end: number }
 
 declare class Image {
+  readonly kind: 'image'
   alt(): string
   caption(): string
   file(): string
@@ -99,6 +100,8 @@ declare class Section {
   links(): LinkCollection
   lists(): Collection<List>
   paragraphs(): Paragraph[]
+  /** every block-level piece of the section, in page order: switch on `.kind` */
+  parts(): Array<Paragraph | List | Image | Table>
   references(): Collection<Reference>
   sentences(): Collection<Sentence>
   tables(): Collection<Table>
@@ -146,6 +149,7 @@ declare class Template {
 }
 
 declare class Table {
+  readonly kind: 'table'
   cols(): string[]
   rows(): Record<string, string>[]
   getRows(
@@ -169,10 +173,12 @@ declare class Reference {
 }
 
 declare class Paragraph {
+  /** 'paragraph' - the kind of section part this is */
+  readonly kind: 'paragraph'
+  /** inline images only; a standalone image is its own section part */
   images(): ImageCollection
   json(format?: JsonFormat): Record<string, unknown>
   links(): LinkCollection
-  lists(): Collection<List>
   sentences(): Collection<Sentence>
   text(): string
   wikitext(): string
@@ -190,6 +196,7 @@ declare class Link {
 }
 
 declare class List {
+  readonly kind: 'list'
   json(format?: JsonFormat): Record<string, unknown>
   lines(): Collection<Block>
   items(): Collection<Block>

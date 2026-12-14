@@ -65,7 +65,7 @@ test('markdown: lists', (t) => {
 })
 
 test('markdown: content order', (t) => {
-  // lists (and tables/images) are emitted before the section's paragraphs, regardless of source order
+  // parts are emitted in source order, and a list sits one line under its paragraph
   t.equal(wtf('intro text.\n* one\n* two\n').markdown(), 'intro text.\n * one\n * two', 'list stays after the intro')
   t.end()
 })

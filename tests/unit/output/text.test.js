@@ -53,8 +53,7 @@ test('inline text', (t) => {
 * 2011: "Temple of Love"
 * 2012: "Kannst du mich seh'n" (Remix)
 {{div-col-end}}`,
-      to: `
- * 2011: "Temple of Love"
+      to: ` * 2011: "Temple of Love"
  * 2012: "Kannst du mich seh'n" (Remix)`,
     },
     // {

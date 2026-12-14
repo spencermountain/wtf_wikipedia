@@ -117,11 +117,11 @@ test('images are removed in place', (t) => {
 test('tables are removed', (t) => {
   // [wikitext, text, tables, paragraphs]
   const arr = [
-    ['a\n{|\n|b\n|}\nc', 'a c', 1, 1],
+    ['a\n{|\n|b\n|}\nc', 'a\n\nc', 1, 2],
     ['a\n{|\n|b\n|}', 'a', 1, 1],
     ['{|\n|b\n|}\nc', 'c', 1, 1],
-    ['a\n{|\n|b\n|}\n{|\n|d\n|}\nc', 'a c', 2, 1],
-    ['a\n{|\n|b\n{|\n|c\n|}\n|d\n|}\ne', 'a e', 2, 1],
+    ['a\n{|\n|b\n|}\n{|\n|d\n|}\nc', 'a\n\nc', 2, 2],
+    ['a\n{|\n|b\n{|\n|c\n|}\n|d\n|}\ne', 'a\n\ne', 2, 2],
     // unclosed or unopened tables stay in the text
     ['a\n{|\n|b\n{|\n|c\n|}\ne', 'a {|\n * b\n\ne', 1, 2],
     ['a\n|}\nb', 'a\n * }\n\nb', 0, 2],

@@ -65,7 +65,6 @@ export interface ParagraphData {
   remaining?: string
   sentences: BlockData[]
   images: ImageData[]
-  lists: ListData[]
 }
 
 export interface TableData {
@@ -73,6 +72,13 @@ export interface TableData {
   rows: object[]
   headers: BlockData[]
 }
+
+// a block-level piece of a section, in page order
+export type PartData =
+  | { kind: 'paragraph'; data: ParagraphData }
+  | { kind: 'list'; data: ListData }
+  | { kind: 'image'; data: ImageData }
+  | { kind: 'table'; data: TableData }
 
 export interface SectionData {
   title: BlockData
@@ -83,8 +89,7 @@ export interface SectionData {
   templates: TemplateData[]
   infoboxes: InfoboxData[]
   references: ReferenceData[]
-  tables: TableData[]
-  paragraphs: ParagraphData[]
+  parts: PartData[]
 }
 
 export interface PageData {

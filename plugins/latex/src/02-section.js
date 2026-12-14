@@ -39,35 +39,22 @@ const doSection = function (options) {
     out += '\n'
   }
 
-  //put any images under the header
-  if (options.images === true && this.images()) {
-    out += this.images()
-      .map((img) => img.latex(options))
-      .join('\n')
-    //out += '\n';
-  }
-
-  //make a out table
-  if (options.tables === true && this.tables()) {
-    out += this.tables()
-      .map((t) => t.latex(options))
-      .join('\n')
-  }
-
-  //make a out bullet-list
-  if (options.lists === true && this.lists()) {
-    out += this.lists()
-      .map((list) => list.latex(options))
-      .join('\n')
-  }
-
-  //finally, write the sentence text.
-  if (options.paragraphs === true || options.sentences === true) {
-    out += this.paragraphs()
-      .map((s) => s.latex(options))
-      .join(' ')
-    out += '\n'
-  }
+  // then every part, in page order
+  this.parts().forEach((part) => {
+    if (part.kind === 'image' && options.images === true) {
+      out += part.latex(options)
+    } else if (part.kind === 'table' && options.tables === true) {
+      out += part.latex(options)
+    } else if (part.kind === 'list' && options.lists === true) {
+      out += part.latex(options)
+    } else if (part.kind === 'paragraph' && options.paragraphs === true) {
+      if (options.images === true) {
+        out += part.images().map((img) => img.latex(options)).join('\n')
+      }
+      out += part.latex(options)
+    }
+  })
+  out += '\n'
 
   //let title_tag = ' SECTION depth=' + num + ' - TITLE: ' + section.title + '\n';
   //wrap a section comment

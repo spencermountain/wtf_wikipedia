@@ -11,6 +11,10 @@ class Table {
     this.#data = data
   }
 
+  get kind() {
+    return 'table' as const
+  }
+
   cells() {
     let arr = [...this.#data.headers]
     this.#data.rows.forEach((row) => {

@@ -10,6 +10,10 @@ class List {
     this.#data = data
   }
 
+  get kind() {
+    return 'list' as const
+  }
+
   lines() {
     return this.items()
   }

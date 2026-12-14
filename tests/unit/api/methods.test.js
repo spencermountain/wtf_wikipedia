@@ -101,6 +101,7 @@ const contracts = {
     infoboxes: 'array',
     coordinates: 'array',
     lists: 'array',
+    parts: 'array',
     // interwiki: 'array',
     images: 'array',
     // references: 'array',
@@ -131,7 +132,6 @@ const contracts = {
   },
   Paragraph: {
     sentences: 'array',
-    lists: 'array',
     images: 'array',
     // links: 'array',
     // interwiki: 'array',

@@ -7,6 +7,15 @@ const defaults = {
   paragraphs: true,
 }
 
+const doParagraph = (p, options) => {
+  const parts = []
+  if (options.images === true) {
+    parts.push(p.images().map((img) => img.markdown()).join('\n'))
+  }
+  parts.push(joinSentences(p.sentences(), (s) => s.markdown(options)))
+  return parts.filter((str) => str).join('\n')
+}
+
 const doSection = function (options) {
   options = { ...defaults, ...options }
   let md = ''
@@ -19,46 +28,29 @@ const doSection = function (options) {
     }
     md += header + ' ' + this.title() + '\n'
   }
-
-  //put any images under the header
-  if (options.images === true) {
-    const images = this.images()
-    if (images.length > 0) {
-      md += images.map((img) => img.markdown()).join('\n')
-      md += '\n'
+  // then every part, in page order
+  let prev = null
+  this.parts().forEach((part) => {
+    let str = ''
+    if (part.kind === 'image' && options.images === true) {
+      str = part.markdown()
+    } else if (part.kind === 'table' && options.tables === true) {
+      str = part.markdown(options)
+    } else if (part.kind === 'list' && options.lists === true) {
+      str = part.markdown(options)
+    } else if (part.kind === 'paragraph' && options.paragraphs === true) {
+      str = doParagraph(part, options)
     }
-  }
-
-  //make a markdown table
-  if (options.tables === true) {
-    const tables = this.tables()
-    if (tables.length > 0) {
-      md += '\n'
-      md += tables.map((table) => table.markdown(options)).join('\n')
-      md += '\n'
+    if (!str) {
+      return
     }
-  }
-
-  const doLists = (lists) => {
-    if (options.lists !== true || lists.length === 0) {
-      return ''
+    if (prev !== null) {
+      // a list straight after its paragraph sits one line below it
+      md += prev === 'paragraph' && part.kind === 'list' ? '\n' : '\n\n'
     }
-    return lists.map((list) => list.markdown(options)).join('\n')
-  }
-
-  //write the sentence text, with each paragraph's lists after its text
-  if (options.paragraphs === true || options.sentences === true) {
-    md += this.paragraphs()
-      .map((p) => {
-        const parts = [joinSentences(p.sentences(), (s) => s.markdown(options)), doLists(p.lists())]
-        return parts.filter((str) => str).join('\n')
-      })
-      .filter((str) => str)
-      .join('\n\n')
-  } else {
-    md += doLists(this.lists())
-  }
-
+    md += str
+    prev = part.kind
+  })
   return md
 }
 export default doSection

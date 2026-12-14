@@ -112,25 +112,19 @@ Text [[Sentence]].<ref>See [[Reference]].</ref>
   t.end()
 })
 
-test('paragraph link groups have a stable order', (t) => {
+test('section link groups follow page order', (t) => {
   const doc = wtf('Text [[Sentence]].\n* [[List]]\n[[File:Cool.jpg|thumb|[[Caption]]]]')
-  // the image line ends the list, so it starts a new paragraph
-  t.equal(doc.paragraphs().length, 2, 'a non-list line after a list starts a new paragraph')
+  const section = doc.sections()[0]
   t.deepEqual(
-    doc
-      .paragraphs()[0]
-      .links()
-      .map((link) => link.page()),
-    ['List', 'Sentence'],
-    'lists precede sentences within a paragraph'
+    section.parts().map((part) => part.kind),
+    ['paragraph', 'list', 'image'],
+    'the list and the image are their own parts'
   )
+  t.equal(doc.paragraphs().length, 1, 'only the prose is a paragraph')
   t.deepEqual(
-    doc
-      .paragraphs()[1]
-      .links()
-      .map((link) => link.page()),
-    ['Caption'],
-    'image paragraph'
+    section.links().map((link) => link.page()),
+    ['Sentence', 'List', 'Caption'],
+    'links follow the parts, in page order'
   )
   t.end()
 })
