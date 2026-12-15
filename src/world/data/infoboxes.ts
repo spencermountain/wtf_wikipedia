@@ -3,7 +3,7 @@
 export default {
   'gnf protein box': true,
   'automatic taxobox': true,
-  'chembox ': true,
+  chembox: true,
   editnotice: true,
   geobox: true,
   hybridbox: true,
