@@ -40,9 +40,13 @@ const doColSpan = function (rows, room) {
   return rows
 }
 
-//colspans stretch up/down
+// Apply inherited cells left to right. A later row can start a span to the left of an older one.
 const doRowSpan = function (rows, room) {
+  const pending: string[][] = []
   rows.forEach((row, r) => {
+    pending[r]?.forEach((value, column) => {
+      row.splice(column, 0, value)
+    })
     row.forEach((str, c) => {
       let m = str.match(getRowSpan)
       if (m !== null) {
@@ -55,7 +59,8 @@ const doRowSpan = function (rows, room) {
           if (!rows[i] || room.left < 0) {
             break
           }
-          rows[i].splice(c, 0, str)
+          pending[i] ??= []
+          pending[i][c] = str
         }
       }
     })
