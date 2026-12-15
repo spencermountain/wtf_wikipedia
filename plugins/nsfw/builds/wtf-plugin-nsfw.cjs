@@ -753,7 +753,7 @@
 
   var patterns = {
     // 'foo (sex position)', but not 'Colchester (Essex)'
-    Sexuality: [/ \(.*?\bsex.*?\)$/i]
+    Sexuality: [/ \((?:(?! \().)*?\bsex(?:(?!\bsex).)*\)$/i]
   };
 
   const paren = /\(([^()]*)\)$/;
@@ -814,7 +814,7 @@
       let file = img.file();
       file = normalize(file.replace(/^[^:]*:/, ''));
       if (bad.has(hash(file))) {
-        found.push({ reason: 'Obscenity', name: file, data: img.json() });
+        found.push({ reason: 'Obscenity', name: file, data: img.json().data });
       }
     }
     return found

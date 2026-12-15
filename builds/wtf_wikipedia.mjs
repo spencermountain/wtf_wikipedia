@@ -1775,6 +1775,7 @@ let aliases$3 = {
   localdayname: "currentdayname",
   localyear: "currentyear",
   "date table sorting": "dts",
+  quotebox: "quote box",
   "end date and age": "start date and age",
   "in language": "in lang",
   zhi: "zh",
@@ -2465,6 +2466,7 @@ function postprocess(line) {
   line = line.replace(/\(['\s,;:]*\)|（[，、；： ]*）|\[ *\]/g, "");
   line = line.replace(/\( *;[; ]*/g, "(");
   line = line.replace(/([,;]) *,/g, "$1");
+  line = line.replace(/^\s*[,;]\s+/, "");
   line = trim_whitespace(line);
   line = line.replace(/ ([)）\]])/g, "$1");
   line = line.replace(/ \.$/, ".");
@@ -7096,7 +7098,7 @@ const chem = (tmpl, parse = parseTextArguments) => {
   }).join("");
   return { data: { formula: str }, replacement: str };
 };
-const token = /\[\[[^\]|]*\]\]|\[\[[^\]|]*\||&#\w+;|\s*<->\s*|\s*->\s*|[A-Z][a-z]*|\d+\(\d*[+-]\)|\(\d*[+-]\)|\d*[+-]|[\d.]+|\*[\d.]*(?:H2O)?|\\[hm]\{\d+\}|\\.|_\{[^}]*\}|\^\{[^}]*\}|[\s\S]/g;
+const token = /\[\[[^\][|]*\]\]|\[\[[^\][|]*\||&#\w+;|\s+(?:(?:<->|->)\s*)?|<->\s*|->\s*|[A-Z][a-z]*|\d+(?:\(\d*[+-]\)|[+-]|(?:\.[\d.]*)?)|\(\d*[+-]\)|[+-]|\.[\d.]*|\*[\d.]*(?:H2O)?|\\[hm]\{\d+\}|\\.|_\{[^}]*\}|\^\{[^}]*\}|\S/g;
 const bonds = { s: "\u2212", d: "=", t: "\u2261", q: "\u2263", h: "\u03B7" };
 const formatChem2 = (str = "") => str.replace(/[–−]/g, "-").replace(token, (tok, offset, input) => {
   const startsTerm = offset === 0 || /\s$/.test(input.slice(0, offset));
@@ -7189,8 +7191,14 @@ var textTmpl = {
   ...templates$7
 };
 
+let world = {};
+const setDefaultWorld = (w) => {
+  world = w;
+};
+const getDefaultWorld = () => world;
+
 const normalizeFile = (file) => {
-  const namespace = defaultWorld._cached.fileNamespaceReg;
+  const namespace = getDefaultWorld()._cached.fileNamespaceReg;
   file = file.trim();
   if (file.startsWith("[[")) {
     file = file.slice(2).replace(/^:/, "").split(/[|\]]/, 1)[0].trim();
@@ -7241,7 +7249,7 @@ const parseImgString = function(wiki, opts = defaults$2) {
     }
     wiki = `[[${file2}]]`;
   }
-  let m = wiki.slice(0, 500).match(defaultWorld._cached.imageFileReg);
+  let m = wiki.slice(0, 500).match(getDefaultWorld()._cached.imageFileReg);
   if (m === null || !m[2]) {
     return null;
   }
@@ -8215,6 +8223,13 @@ let templates$4 = {
     }
     let result = txt.replace(/"/g, "'");
     result = '"' + result + '"';
+    return { data: obj, replacement: result };
+  },
+  // https://en.wikipedia.org/wiki/Template:Quote_box - {{quote box|quote=Words.|author=Huxley}} → "Words.", like blockquote
+  "quote box": (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl, ["text", "author", "source"]);
+    obj.text = obj.quote || obj.quotetext || obj.content || obj.text || "";
+    let result = '"' + obj.text.replace(/"/g, "'") + '"';
     return { data: obj, replacement: result };
   },
   // https://de.m.wikipedia.org/wiki/Vorlage:ReptileDatabase
@@ -11314,6 +11329,7 @@ const makeWorld = function() {
   return world;
 };
 const defaultWorld = makeWorld();
+setDefaultWorld(defaultWorld);
 
 const startReg = /^infobox /i;
 const endReg = / infobox$/i;
@@ -12962,7 +12978,7 @@ const process$1 = (wiki, opts = defaults$2) => {
   };
 };
 
-const referencePattern = / ?<ref>(.{0,4000}?)<\/ref> ?| ?<ref\b[^>]{0,200}?\/> ?| ?<ref [^>]{0,200}>(.{0,1800}?)<\/ref> ?/gis;
+const referencePattern = / ?<ref\b(?:>((?:[^<]|<(?!\/?ref\b)){0,4000})<\/ref>|[^<>]{0,200}?\/>|[^<>]{0,200}>((?:[^<]|<(?!\/?ref\b)){0,1800})<\/ref>) ?/gi;
 const namePattern = /\bname\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))/i;
 const groupPattern = /\bgroup\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))/i;
 const attribute = (tag, pattern) => {

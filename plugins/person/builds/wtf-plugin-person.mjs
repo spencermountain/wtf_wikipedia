@@ -167,7 +167,7 @@ const parseSentence = function (doc) {
   if (split[0]) {
     let str = split[0];
     // 'born' may follow a pronunciation or alias, like '/ˈɡrɛtski/; born January 26, 1961'
-    const born = str.match(/\bborn\s+(?:c\.\s*)?(\S.*)$/i);
+    const born = str.match(/\bborn\s+(?:c\.\s*)?(\S[\s\S]*)/i);
     if (born) {
       str = born[1];
     } else {
@@ -212,6 +212,10 @@ const findAverage = function (arr) {
 
 const parseDate = function (str) {
   if (!str) {
+    return null
+  }
+  // no real date is this long, and these regexes retry from every number
+  if (str.length > 200) {
     return null
   }
   // remove parentheses
@@ -563,12 +567,12 @@ const parsePredicate = function (doc) {
   // cut trailing clauses
   const phrase = m[1].split(/ (?:who|that|known|best|famous|from|based) /)[0];
   const words = phrase.trim().split(/ +/);
-  const demonym = [];
   // leading capitalized adjectives are usually a nationality
-  while (words.length > 1 && /^[A-Z]/.test(words[0])) {
-    demonym.push(words.shift());
+  let i = 0;
+  while (i < words.length - 1 && /^[A-Z]/.test(words[i])) {
+    i += 1;
   }
-  return { demonym: demonym.join(' '), words: words }
+  return { demonym: words.slice(0, i).join(' '), words: words.slice(i) }
 };
 
 // 'was an American professional golfer' → 'American'

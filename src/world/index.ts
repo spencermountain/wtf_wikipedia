@@ -6,6 +6,7 @@ import interwiki from './data/interwiki.ts'
 import infoboxes from './data/infoboxes.ts'
 import * as i18n from './data/i18n/index.ts'
 import compile from './compile.ts'
+import { setDefaultWorld } from './_default.ts'
 import parseNumber from './parsers/number.ts'
 import parseDate from './parsers/date.ts'
 import type { WorldData, WorldCache } from '../types/index.ts'
@@ -49,6 +50,7 @@ const makeWorld = function (): WorldData {
 
 // the shared world used when none is given
 const defaultWorld = makeWorld()
+setDefaultWorld(defaultWorld)
 
 export { defaultWorld }
 export default makeWorld

@@ -1,7 +1,7 @@
-import { defaultWorld } from '../../../world/index.ts'
+import { getDefaultWorld } from '../../../world/_default.ts'
 
 const normalizeFile = (file) => {
-  const namespace = defaultWorld._cached.fileNamespaceReg
+  const namespace = getDefaultWorld()._cached.fileNamespaceReg
   file = file.trim()
   // Infobox fields may contain full image markup, including layout and caption.
   if (file.startsWith('[[')) {

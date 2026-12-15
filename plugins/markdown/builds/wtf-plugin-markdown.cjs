@@ -12,6 +12,9 @@ const defaults$4 = {
 //we should try to make this look like the wikipedia does, i guess.
 const softRedirect = function (doc) {
   const link = doc.redirectTo();
+  if (!link) {
+    return ''
+  }
   let href = link.page;
   href = './' + href.replace(/ /g, '_');
   if (link.anchor) {
@@ -80,6 +83,15 @@ const defaults$3 = {
   paragraphs: true,
 };
 
+const doParagraph = (p, options) => {
+  const parts = [];
+  if (options.images === true) {
+    parts.push(p.images().map((img) => img.markdown()).join('\n'));
+  }
+  parts.push(joinSentences(p.sentences(), (s) => s.markdown(options)));
+  return parts.filter((str) => str).join('\n')
+};
+
 const doSection = function (options) {
   options = { ...defaults$3, ...options };
   let md = '';
@@ -92,46 +104,29 @@ const doSection = function (options) {
     }
     md += header + ' ' + this.title() + '\n';
   }
-
-  //put any images under the header
-  if (options.images === true) {
-    const images = this.images();
-    if (images.length > 0) {
-      md += images.map((img) => img.markdown()).join('\n');
-      md += '\n';
+  // then every part, in page order
+  let prev = null;
+  this.parts().forEach((part) => {
+    let str = '';
+    if (part.kind === 'image' && options.images === true) {
+      str = part.markdown();
+    } else if (part.kind === 'table' && options.tables === true) {
+      str = part.markdown(options);
+    } else if (part.kind === 'list' && options.lists === true) {
+      str = part.markdown(options);
+    } else if (part.kind === 'paragraph' && options.paragraphs === true) {
+      str = doParagraph(part, options);
     }
-  }
-
-  //make a markdown table
-  if (options.tables === true) {
-    const tables = this.tables();
-    if (tables.length > 0) {
-      md += '\n';
-      md += tables.map((table) => table.markdown(options)).join('\n');
-      md += '\n';
+    if (!str) {
+      return
     }
-  }
-
-  const doLists = (lists) => {
-    if (options.lists !== true || lists.length === 0) {
-      return ''
+    if (prev !== null) {
+      // a list straight after its paragraph sits one line below it
+      md += prev === 'paragraph' && part.kind === 'list' ? '\n' : '\n\n';
     }
-    return lists.map((list) => list.markdown(options)).join('\n')
-  };
-
-  //write the sentence text, with each paragraph's lists after its text
-  if (options.paragraphs === true || options.sentences === true) {
-    md += this.paragraphs()
-      .map((p) => {
-        const parts = [joinSentences(p.sentences(), (s) => s.markdown(options)), doLists(p.lists())];
-        return parts.filter((str) => str).join('\n')
-      })
-      .filter((str) => str)
-      .join('\n\n');
-  } else {
-    md += doLists(this.lists());
-  }
-
+    md += str;
+    prev = part.kind;
+  });
   return md
 };
 
@@ -159,12 +154,12 @@ function escapeRegExp(str) {
 // rough plaintext of some wikitext, enough to count words
 const stripWiki = (str) =>
   str
-    .replace(/<ref[^>]*\/>/g, '')
-    .replace(/<ref[\s\S]*?<\/ref>/g, '')
+    .replace(/<ref[^<>]*\/>/g, '')
+    .replace(/<ref(?:(?!<ref)[\s\S])*?<\/ref>/g, '')
     .replace(/\{\{[^{}]*\}\}/g, '')
     .replace(/\{\{[^{}]*\}\}/g, '') // once more, for one level of nesting
     .replace(/\[\[(?:[^\][|]*\|)?([^\][]*)\]\]/g, '$1')
-    .replace(/\[https?:\/\/\S+ ([^\]]*)\]/g, '$1')
+    .replace(/\[https?:\/\/(?:(?!\[https?:)\S)+ ((?:(?!\[https?:)[^\]])*)\]/g, '$1')
     .replace(/'{2,}/g, '');
 
 // count how many times `text` appears in `str`
@@ -207,9 +202,14 @@ const smartReplace = function (all, text, result, nth = 0) {
   const fn = typeof result === 'function' ? result : () => result;
   //try a word-boundary replace
   const reg = new RegExp('\\b' + escapeRegExp(text) + '\\b', 'g');
-  const matches = [...all.matchAll(reg)];
-  if (matches.length > 0) {
-    const m = matches[nth] || matches[0];
+  // stop at the nth match, instead of finding every one
+  const first = reg.exec(all);
+  let m = first;
+  for (let i = 0; i < nth && m; i += 1) {
+    m = reg.exec(all);
+  }
+  m = m || first;
+  if (m) {
     return all.slice(0, m.index) + fn(m[0]) + all.slice(m.index + m[0].length)
   }
   //otherwise, fall-back to a much messier, dangerous replacement
@@ -226,6 +226,9 @@ const smartReplace = function (all, text, result, nth = 0) {
   }
   return all.slice(0, at) + fn(text) + all.slice(at + text.length)
 };
+
+// past this many links in a sentence, take the first repeat of a word
+const maxExact = 500;
 
 const defaults$1 = {
   links: true,
@@ -250,9 +253,10 @@ const toMarkdown$4 = function (options) {
   //turn links back into links
   if (options.links === true) {
     const cursor = { at: 0 };
-    this.links().forEach((link) => {
+    const found = this.links();
+    found.forEach((link) => {
       const str = escape(link.text() || link.page());
-      const nth = linkOccurrence(this, link, cursor);
+      const nth = found.length > maxExact ? 0 : linkOccurrence(this, link, cursor);
       const href = (link.href() || '').replace(/ /g, '_');
       const token = linkToken(links.length);
       links.push({ text: str, href });
@@ -412,7 +416,7 @@ const doTable = function (Sentence, options) {
   if (!this || this.length === 0) {
     return md
   }
-  const rows = this.json().rows;
+  const rows = this.json().data.rows;
   if (rows.length === 0) {
     return ''
   }

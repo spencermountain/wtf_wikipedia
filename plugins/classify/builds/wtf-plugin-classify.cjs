@@ -900,7 +900,7 @@ var Person = {
     patterns: [
       /[0-9]{4} births/,
       /[0-9]{4} deaths/,
-      /people of .* descent/,
+      /people of .{0,178}? descent/,
       /^deaths from /,
       /^(people|philanthropists|writers) from ./,
       / (players|alumni)$/,
@@ -2906,7 +2906,7 @@ var CreativeWork = {
       'babylon 5',
       'madonna song',
     ],
-    patterns: [/ \((.*? )song\)$/],
+    patterns: [/ \(((?:(?! \().)*? )song\)$/],
   },
 };
 
@@ -3495,12 +3495,10 @@ const byTitle = function (doc) {
   return []
 };
 
+// the page's short description - from the {{short description}} template, or the api when fetched
 const byDescription = function (doc) {
-  const tmpl = doc.templates('short description')[0]?.json().data;
-  if (tmpl && tmpl.description) {
-    let desc = tmpl.description || '';
-    desc = desc.toLowerCase();
-    // loop through our patterns
+  const desc = (doc.description || '').toLowerCase();
+  if (desc) {
     const match = byPattern(desc, patterns.descriptions);
     if (match) {
       return [{ type: match, reason: desc }]

@@ -1151,6 +1151,7 @@ const aliases$x = {
   'мфа': 'ipa',
   'основна': 'main',
   'портал': 'portal',
+  'кратко описание': 'short description',
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -1272,6 +1273,7 @@ const aliases$w = {
   'সূত্রতালিকা': 'reflist',
   'স্থানাংক': 'coord',
   'স্থানাঙ্ক': 'coord',
+  'সংক্ষিপ্ত বিবরণ': 'short description',
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -2690,6 +2692,7 @@ const aliases$p = {
   'یادکرد': 'cite book',
   '서적 인용': 'cite book',
   '웹 인용': 'cite web',
+  'توصیف کوتاه': 'short description',
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -2767,6 +2770,7 @@ const aliases$o = {
   'syntymäaika ja ikä': 'birth date and age',
   'teemasivu': 'portal',
   'viitteet': 'reflist',
+  'lyhyt kuvaus': 'short description',
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -2895,11 +2899,13 @@ const aliases$n = {
   'détails': 'main',
   'japonais': 'nihongo',
   'loupe': 'main',
+  'msapi': 'ipa',
   'pays': 'flag',
   'petit': 'small',
   'phon': 'ipa',
   'phonétique': 'ipa',
   'portail': 'portal',
+  'prononciation': 'audio',
   'references': 'reflist',
   'références': 'reflist',
   'voir': 'main',
@@ -3102,6 +3108,91 @@ const citations$l = {
   'site web': citeWeb$l,
 };
 
+// french inline templates for numbers, dates and units - the text they print, and nothing else.
+// these names are too generic to claim globally, so fr/index.js registers them as gated.
+const sups = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '-': '⁻', '−': '⁻' };
+const superscript = (str = '') => String(str).split('').map((c) => sups[c] || c).join('');
+
+// {{unité|105|km|2}} → 105 km², {{unité|3|m|s|-1}} → 3 m s⁻¹ - after the number, a numeric part is the exponent of the unit before it
+const unit = (tmpl, parse) => {
+  const obj = parse(tmpl);
+  const [num = '', ...rest] = (obj.list || []).map((s) => String(s).trim());
+  let str = num;
+  if (obj.e) {
+    str += `×10${superscript(obj.e)}`;
+  }
+  rest.forEach((part) => {
+    if (/^[-−]?\d+$/.test(part)) {
+      str += superscript(part);
+    } else if (part) {
+      str += ` ${part}`;
+    }
+  });
+  return { data: null, replacement: str }
+};
+
+// {{tmp|15.1|°C}} → 15.1 °C
+const tmp = (tmpl, parse) => {
+  const obj = parse(tmpl, ['num', 'unit']);
+  return { data: null, replacement: [obj.num, obj.unit].filter((s) => s).join(' ') }
+};
+
+// {{heure|22}} → 22 h, {{heure|22|30}} → 22 h 30
+const heure = (tmpl, parse) => {
+  const obj = parse(tmpl, ['hour', 'minute']);
+  if (!obj.hour) {
+    return { data: null, replacement: '' }
+  }
+  return { data: null, replacement: obj.minute ? `${obj.hour} h ${obj.minute}` : `${obj.hour} h` }
+};
+
+const months$1 = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre';
+const monthReg = new RegExp(`^(${months$1})$`, 'i');
+// {{date|1|janvier|2023}} → 1er janvier 2023, {{date|25 août}} → 25 août - a fourth part is a link qualifier
+const date$1 = (tmpl, parse) => {
+  const list = (parse(tmpl).list || []).map((s) => String(s).trim()).filter((s) => s);
+  if (list.length >= 2 && monthReg.test(list[1])) {
+    const day = list[0] === '1' ? '1er' : list[0];
+    return { data: null, replacement: [day, list[1], list[2]].filter((s) => s).join(' ') }
+  }
+  return { data: null, replacement: list[0] || '' }
+};
+
+// {{s-|XVI}} → XVIe siècle, {{s-|I}} → Ier siècle, {{-s|III}} → IIIe siècle av. J.-C.
+const ordinal = (roman = '') => (roman.toUpperCase() === 'I' ? 'Ier' : `${roman.toUpperCase()}e`);
+const century = (tmpl, parse) => {
+  const obj = parse(tmpl, ['num', 'era']);
+  if (!obj.num) {
+    return { data: null, replacement: '' }
+  }
+  const bc = obj.era || (/^\{\{\s*-s/i.test(tmpl) ? 'av. J.-C.' : '');
+  return { data: null, replacement: `${ordinal(obj.num)} siècle${bc ? ' ' + bc : ''}` }
+};
+// {{s2|XVI|XVII}} → XVIe et XVIIe siècles
+const centuries = (tmpl, parse) => {
+  const obj = parse(tmpl, ['a', 'b', 'era']);
+  if (!obj.a || !obj.b) {
+    return century(tmpl, parse)
+  }
+  const str = `${ordinal(obj.a)} et ${ordinal(obj.b)} siècles`;
+  return { data: null, replacement: obj.era ? `${str} ${obj.era}` : str }
+};
+
+var templates$1 = {
+  'unité': unit,
+  'tmp': tmp,
+  'heure': heure,
+  'date': date$1,
+  'date-': date$1,
+  's': century,
+  's-': century,
+  '-s': century,
+  '-s-': century,
+  'siècle': century,
+  's2': centuries,
+  's2-': centuries,
+};
+
 const infoboxes$n = [];
 
 var fr = {
@@ -3117,15 +3208,17 @@ var fr = {
   disambigTitle: ['homonymie'],
   aliases: aliases$n,
   infoboxes: infoboxes$n,
-  templates: citations$l,
+  templates: { ...citations$l, 'av jc': 'av. J.-C.' },
   // too generic to claim globally — applied only when a document's lang is 'fr'
-  gated: {
-    'monnaie': { template: 'currency' },
-    'unité': { template: 'currency' },
-    'nombre': { template: 'currency' },
-    'nb': { template: 'currency' },
-    'iso4217': { template: 'currency' },
-  },
+  gated: Object.assign(
+    {
+      'monnaie': { template: 'currency' },
+      'nombre': { template: 'currency' },
+      'nb': { template: 'currency' },
+      'iso4217': { template: 'currency' },
+    },
+    templates$1
+  ),
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -4017,6 +4110,89 @@ const citations$f = {
   'lien web': citeWeb$f,
 };
 
+// https://it.wikipedia.org/wiki/Template:Bio — writes the whole first sentence of every biography on it.wikipedia:
+//   {{Bio|Nome=Albert|Cognome=Einstein|Sesso=M|LuogoNascita=Ulma|GiornoMeseNascita=14 marzo|AnnoNascita=1879
+//        |LuogoMorte=Princeton|GiornoMeseMorte=18 aprile|AnnoMorte=1955|Attività=fisico|Nazionalità=tedesco}}
+//   → Albert Einstein (Ulma, 14 marzo 1879 – Princeton, 18 aprile 1955) è stato un fisico tedesco.
+
+// 'un fisico', 'uno scrittore', 'una fisica', "un'attrice"
+const article = (word = '', female = false) => {
+  if (female) {
+    return /^[aeiouàèéìòù]/i.test(word) ? `un'${word}` : `una ${word}`
+  }
+  if (/^(?:s[^aeiou]|gn|pn|ps|i[aeiou]|[xyz])/i.test(word)) {
+    return `uno ${word}`
+  }
+  return `un ${word}`
+};
+
+// 'fisico', 'fisico e filosofo', 'fisico, matematico e filosofo'
+const joinList = (arr) => {
+  if (arr.length <= 1) {
+    return arr.join('')
+  }
+  return arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1]
+};
+
+// 'Ulma, 14 marzo 1879'
+const place = (city, dayMonth, year, alt) => {
+  const when = [dayMonth, year].filter((s) => s).join(' ');
+  const where = [city, alt].filter((s) => s).join(' ');
+  return [where, when].filter((s) => s).join(', ')
+};
+
+const bio = (tmpl, parse) => {
+  const obj = parse(tmpl);
+  const female = (obj.sesso || '').toUpperCase() === 'F';
+  // name
+  let name = [obj.nome, obj.cognome];
+  if (obj.cognomeprima) {
+    name.reverse();
+  }
+  name = [obj.titolo, ...name, obj.postcognome].filter((s) => s).join(' ');
+  if (obj.postcognomevirgola) {
+    name += `, ${obj.postcognomevirgola},`;
+  }
+  // (born – died)
+  const born = place(obj.luogonascita, obj.giornomesenascita, (obj.annonascita || '') + (obj.notenascita || ''), obj.luogonascitaalt);
+  const died = place(obj.luogomorte, obj.giornomesemorte, (obj.annomorte || '') + (obj.notemorte || ''), obj.luogomortealt);
+  let dates = [born, died].filter((s) => s).join(' – ');
+  if (obj.floruit) {
+    dates = `fl. ${obj.floruit}`;
+  }
+  dates = [obj.predata, dates].filter((s) => s).join(' ');
+  let str = name;
+  if (dates) {
+    str += ` (${dates})`;
+  }
+  // è stato un fisico tedesco
+  if (obj.fineincipit) {
+    str += ` ${obj.fineincipit}`;
+  } else {
+    const dead = died !== '';
+    let verb = dead ? 'è stato' : 'è';
+    if (dead && female) {
+      verb = 'è stata';
+    }
+    let jobs = [obj.attività, obj.attività2, obj.attività3].filter((s) => s);
+    let doing = joinList(jobs);
+    if (obj.attivitàaltre) {
+      doing += ` ${obj.attivitàaltre}`;
+    }
+    let nation = obj.nazionalità || '';
+    if (obj.nazionalitànaturalizzato) {
+      nation += ` naturalizzato ${obj.nazionalitànaturalizzato}`;
+    }
+    const who = obj.preattività ? `${obj.preattività} ${doing}` : `${verb} ${article(doing, female)}`;
+    str += ' ' + [who, nation, obj.postnazionalità].filter((s) => s).join(' ');
+  }
+  if (obj.punto !== 'no') {
+    str += '.';
+  }
+  return { data: obj, replacement: str }
+};
+bio.kind = 'bio';
+
 const infoboxes$h = ['tassobox'];
 
 var it = {
@@ -4032,7 +4208,7 @@ var it = {
   disambigTitle: ['disambigua'],
   aliases: aliases$h,
   infoboxes: infoboxes$h,
-  templates: citations$f,
+  templates: { ...citations$f, bio },
   gated: {
     'citazione necessaria': { template: 'citation needed' },
   },
@@ -4187,6 +4363,49 @@ const citations$e = {
   'web cite': citeWeb$e,
 };
 
+// lead-sentence templates on ja.wikipedia
+
+// {{読み仮名|'''東京都'''|とうきょうと|Tokyo Metropolis}} → 東京都（とうきょうと、Tokyo Metropolis）
+const reading = (tmpl, parse) => {
+  const obj = parse(tmpl, ['text', 'reading', 'extra']);
+  const inside = [obj.reading, obj.extra].filter((s) => s).join('、');
+  let str = obj.text || '';
+  if (inside) {
+    str += `（${inside}）`;
+  }
+  return { data: obj, replacement: str }
+};
+
+// {{lang-en-short|links=no|Tokyo Metropolis}} → Tokyo Metropolis ; the label is a tiny link, dropped
+const short = (tmpl, parse) => {
+  const obj = parse(tmpl, ['text']);
+  return { data: null, replacement: obj.text || '' }
+};
+// {{lang-grc-Latn|grc|Athēnai}} → Athēnai — the romanized text is the last positional
+const latn = (tmpl, parse) => {
+  const list = parse(tmpl).list || [];
+  return { data: null, replacement: list[list.length - 1] || '' }
+};
+
+// {{Snamei|Salix}} → Salix, {{Snamei||Salix rorida}} → Salix rorida - a scientific name; the first param is only the link target
+const sname = (tmpl, parse) => {
+  const obj = parse(tmpl, ['link', 'text']);
+  return { data: null, replacement: obj.text || obj.link || '' }
+};
+
+const templates = {
+  '読み仮名': reading,
+  '読み': reading,
+  'sname': sname,
+  'snamei': sname,
+}
+;['en', 'en-gb', 'en-us', 'en-jp', 'ang', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'ru', 'zh', 'ko', 'la', 'el', 'grc', 'ar', 'he', 'sa', 'hi', 'tr', 'pl', 'sv'].forEach((code) => {
+  templates[`lang-${code}-short`] = short;
+})
+;['grc', 'el', 'ru', 'uk', 'bg', 'sr', 'zh', 'ja', 'ko', 'ar', 'fa', 'he', 'hi', 'sa', 'th', 'ka', 'hy'].forEach((code) => {
+  templates[`lang-${code}-latn`] = latn;
+});
+
 const infoboxes$g = ['生物分類表'];
 
 var ja = {
@@ -4202,7 +4421,7 @@ var ja = {
   disambigTitle: ['曖昧さ回避'],
   aliases: aliases$g,
   infoboxes: infoboxes$g,
-  templates: citations$e,
+  templates: { ...citations$e, ...templates },
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -4256,6 +4475,7 @@ const aliases$f = {
   '출생일과 만나이': 'birth date and age',
   '포털': 'portal',
   '형식 숫자': 'formatnum',
+  '짧은 설명': 'short description',
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -4440,6 +4660,66 @@ const citations$d = {
   '학술지 인용': citeJournal$a,
 };
 
+// https://ko.wikipedia.org/wiki/틀:Llang — a foreign-language term with its korean label
+//   {{llang|de|Albert Einstein}} → 독일어: Albert Einstein
+const names = {
+  en: '영어',
+  de: '독일어',
+  fr: '프랑스어',
+  es: '스페인어',
+  it: '이탈리아어',
+  pt: '포르투갈어',
+  nl: '네덜란드어',
+  ru: '러시아어',
+  uk: '우크라이나어',
+  pl: '폴란드어',
+  cs: '체코어',
+  sv: '스웨덴어',
+  da: '덴마크어',
+  no: '노르웨이어',
+  fi: '핀란드어',
+  hu: '헝가리어',
+  ro: '루마니아어',
+  el: '그리스어',
+  grc: '고대 그리스어',
+  la: '라틴어',
+  tr: '튀르키예어',
+  ar: '아랍어',
+  fa: '페르시아어',
+  he: '히브리어',
+  hi: '힌디어',
+  sa: '산스크리트어',
+  th: '태국어',
+  vi: '베트남어',
+  id: '인도네시아어',
+  ms: '말레이어',
+  ja: '일본어',
+  zh: '중국어',
+  'zh-hans': '중국어 간체',
+  'zh-hant': '중국어 정체',
+  ko: '한국어',
+  mn: '몽골어',
+};
+
+const llang = (tmpl, parse) => {
+  const obj = parse(tmpl, ['code', 'text', 'translit']);
+  const code = (obj.code || '').toLowerCase();
+  const label = names[code] || names[code.split('-')[0]];
+  let str = obj.text || '';
+  if (label) {
+    str = `${label}: ${str}`;
+  }
+  if (obj.translit) {
+    str += `, ${obj.translit}`;
+  }
+  const data = { lang: obj.code, text: obj.text || '' };
+  if (obj.translit) {
+    data.translit = obj.translit;
+  }
+  return { data, replacement: str }
+};
+llang.kind = 'langx';
+
 const infoboxes$f = ['새 정보', '생물 분류'];
 
 var ko = {
@@ -4455,7 +4735,7 @@ var ko = {
   disambigTitle: ['동음이의'],
   aliases: aliases$f,
   infoboxes: infoboxes$f,
-  templates: citations$d,
+  templates: { ...citations$d, llang },
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -4497,6 +4777,7 @@ const aliases$e = {
   'tarikh lahir dan umur': 'birth date and age',
   'tarikh mula': 'start',
   'utama': 'main',
+  'huraian pendek': 'short description',
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -5083,6 +5364,7 @@ const aliases$a = {
   'ver também artigo principal': 'main',
   'ícone bandeira': 'flagicon',
   'íconebandeira': 'flagicon',
+  'descrição curta': 'short description',
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -5450,6 +5732,7 @@ var pt = {
   templates: citations$8,
   gated: {
     'pbpe': 0, // português brasileiro/europeu — keeps the first form
+    'pepb': 0, // português europeu/brasileiro — same
   },
 };
 
@@ -5767,6 +6050,7 @@ const aliases$8 = {
   'координаты': 'coord',
   'координаты объекта': 'coord',
   'мфа': 'ipa',
+  '←': 'redirect',
   'нихонго': 'nihongo',
   'общая тема категории': 'main',
   'основная': 'main',
@@ -5863,6 +6147,72 @@ const citations$6 = {
   'веб-сайт': citeWeb$6,
 };
 
+// https://ru.wikipedia.org/wiki/Шаблон:ДатаРождения — a day, a numeric month and a year
+//   {{ДатаРождения|7|10|1952}} → 7 октября 1952
+//   {{ДатаСмерти|||1950}}      → 1950
+// ({{дата рождения}} with a space is a different template: it is an alias of {{birth date and age}})
+// old-style (julian) params 4-6 are kept as data but not rendered
+const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+const date = (tmpl, parse) => {
+  const obj = parse(tmpl, ['day', 'month', 'year', 'oldDay', 'oldMonth', 'oldYear']);
+  let year = obj.year || '';
+  if (/^-\d+$/.test(year)) {
+    year = `${year.slice(1)} до н. э.`;
+  }
+  const month = months[Number(obj.month) - 1] || '';
+  const str = [obj.day, month, year].filter((s) => s).join(' ');
+  return { data: obj, replacement: str }
+};
+date.kind = 'date';
+
+var dates = {
+  'датарождения': date,
+  'датасмерти': date,
+};
+
+// botanical-name templates on ru.wikipedia - the names they print, in plaintext
+// https://ru.wikipedia.org/wiki/Шаблон:Bt-latrus
+
+// ({{!}} is already a pipe by the time a handler runs, so 'Бредина{{!}}бредины' arrives as two names)
+const positionals = (parse, tmpl) => (parse(tmpl).list || []).map((s) => String(s).trim()).filter((s) => s);
+
+// {{bt-latrus|Salix caprea|Бредина|Ива козья}} → Salix caprea — Бредина, или Ива козья
+const latrus = (tmpl, parse) => {
+  const obj = parse(tmpl);
+  const [latin, ...russian] = positionals(parse, tmpl);
+  if (!latin) {
+    return { data: null, replacement: '' }
+  }
+  let str = obj.aut ? `${latin} ${obj.aut}` : latin;
+  if (russian.length > 0) {
+    str += ` — ${russian.join(', или ')}`;
+  }
+  return { data: null, replacement: str }
+};
+
+// {{bt-ruslat|ива ушастая|Salix aurita|L.}} → ива ушастая (Salix aurita L.)
+const ruslat = (tmpl, parse) => {
+  const [russian, latin, author] = positionals(parse, tmpl);
+  if (!latin) {
+    return { data: null, replacement: russian || '' }
+  }
+  const inside = author ? `${latin} ${author}` : latin;
+  return { data: null, replacement: `${russian} (${inside})` }
+};
+
+// {{bt|Vimen|Raf.}} → Vimen Raf., {{btname|Salix viminalis}} → Salix viminalis
+const name = (tmpl, parse) => {
+  return { data: null, replacement: positionals(parse, tmpl).join(' ') }
+};
+
+var taxon = {
+  'bt-latrus': latrus,
+  'bt-ruslat': ruslat,
+  'bt': name,
+  'btname': name,
+};
+
 const infoboxes$8 = ['таксон'];
 
 var ru = {
@@ -5878,7 +6228,7 @@ var ru = {
   disambigTitle: ['значения'],
   aliases: aliases$8,
   infoboxes: infoboxes$8,
-  templates: citations$6,
+  templates: { ...citations$6, ...dates, ...taxon },
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -6240,6 +6590,7 @@ const aliases$4 = {
   'หลัก': 'main',
   'เล็ก': 'small',
   '生年月日と年齢': 'birth date and age',
+  'คำอธิบายย่อ': 'short description',
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -6418,6 +6769,7 @@ const aliases$3 = {
   'references': 'reflist',
   'refs': 'reflist',
   'snf': 'sfn',
+  'kısa açıklama': 'short description',
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -7346,6 +7698,7 @@ const aliases$1 = {
   'toạ độ': 'coord',
   'tọa độ': 'coord',
   'флаг канады': 'flag',
+  'mô tả ngắn': 'short description',
 };
 
 // hand-maintained i18n data — edit freely; 'pnpm run data' diffs it against live wikipedia
@@ -7761,6 +8114,17 @@ const citations = {
   '引網': citeWeb,
 };
 
+// https://zh.wikipedia.org/wiki/Template:Bd — birth and death dates in a biography's lead
+//   {{bd|1893年|12月26日|1976年|9月9日}} → 1893年12月26日—1976年9月9日
+//   {{bd|1953年|6月15日}}               → 1953年6月15日—   (still living)
+const bd = (tmpl, parse) => {
+  const obj = parse(tmpl, ['birthYear', 'birthDay', 'deathYear', 'deathDay']);
+  const born = (obj.birthYear || '') + (obj.birthDay || '');
+  const died = (obj.deathYear || '') + (obj.deathDay || '');
+  return { data: obj, replacement: `${born}—${died}` }
+};
+bd.kind = 'date';
+
 const infoboxes = ['分类框'];
 
 var zh = {
@@ -7777,6 +8141,10 @@ var zh = {
   aliases,
   infoboxes,
   templates: citations,
+  // too short to claim globally — applied only when a document's lang is 'zh'
+  gated: {
+    bd,
+  },
 };
 
 // registers every language pack, applied one by one.

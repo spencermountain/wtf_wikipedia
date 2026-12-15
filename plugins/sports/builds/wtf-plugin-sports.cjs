@@ -3,9 +3,11 @@
 
 var _version = '0.0.2';
 
+// more than any real page has, and each one means walking the sections
+const maxCandidates = 50;
+
 // a section plus every subsection nested under it
-const withChildren = function (doc, section) {
-  const all = doc.sections();
+const withChildren = function (doc, section, all = doc.sections()) {
   const start = section.index();
   const depth = section.depth();
   const res = [section];
@@ -80,7 +82,7 @@ const dashSplit = /[–\-−—]|&[nm]dash;/;
 
 // one normalized row: {cells: {key: text}, links: {key: page}, attrs: 'style=..'}
 const fromTable = function (table) {
-  const jsonRows = table.json().rows || []; //keeps per-cell links
+  const jsonRows = table.json().data.rows || []; //keeps per-cell links
   const simpleRows = table.rows(); //keeps row _attrs
   return jsonRows.map((row, i) => {
     const cells = {};
@@ -297,7 +299,7 @@ const fromTeamPage = function (page = '') {
   if (!page || / season$/.test(page)) {
     return null
   }
-  return page.replace(/ \(.*?\)$/, '')
+  return page.replace(/^(?=.*\)$)(.*?) \(.*/, '$1')
 };
 
 // '4–2', 'W 31–7', '2–1 (11)' → [4, 2]
@@ -374,8 +376,8 @@ const opponentCol = function (game, row, ctx, score) {
   }
   game.home = /^ *(@|at )/i.test(opp) === false;
   opp = opp.replace(/^ *(@|at |vs\.? ) */i, '').trim();
-  opp = opp.replace(/ ?\(\d{4}[^)]*\)$/, ''); //a '(2002–03)' season-link suffix
-  opp = opp.replace(/ \d{1,2}:\d{2} ?[ap]\.?m.*$/i, ''); //a '6:05pm (ESPN)' suffix
+  opp = opp.replace(/ ?\(\d{4}[^()]*\)$/, ''); //a '(2002–03)' season-link suffix
+  opp = opp.replace(/ \d{1,2}:\d{2} ?[ap]\.?m[\s\S]*$/i, ''); //a '6:05pm (ESPN)' suffix
   const oppLink = row.links[key];
   game.opponent = fromSeasonPage(oppLink) || fromTeamPage(oppLink) || ctx.fullName(opp);
   // scores here may be ours-first or winner-first - the outcome settles both
@@ -527,6 +529,9 @@ const findSections = function (doc, titles, exclude) {
   const seen = new Set();
   const addMatches = function (want, loose) {
     all.forEach((s, i) => {
+      if (found.length >= maxCandidates) {
+        return
+      }
       const title = s.title().trim().toLowerCase();
       const hit = loose ? title.includes(want) : title === want;
       if (hit && seen.has(s.index()) === false) {
@@ -786,12 +791,13 @@ const addYear = function (res, ctx) {
 const findTransactions = function (doc, ctx) {
   const out = [];
   const seen = new Set();
-  doc.sections().forEach((sec) => {
+  const all = doc.sections();
+  all.forEach((sec) => {
     if (seen.has(sec.index()) || anchor.test(sec.title().trim()) === false) {
       return
     }
     const stack = []; //nearest ancestor kind, by depth
-    withChildren(doc, sec).forEach((s) => {
+    withChildren(doc, sec, all).forEach((s) => {
       seen.add(s.index());
       while (stack.length > 0 && stack[stack.length - 1].depth >= s.depth()) {
         stack.pop();
@@ -813,7 +819,7 @@ const findTransactions = function (doc, ctx) {
         });
       });
       s.lists().forEach((l) => {
-        const items = l.json().items || [];
+        const items = l.json().data.items || [];
         items.forEach((item) => {
           const res = buildBullet(item.text, kind);
           if (res) {
@@ -998,7 +1004,7 @@ const parseDraftPicks = function (doc) {
   if (!table) {
     return []
   }
-  return table.json()
+  return table.json().data
 };
 
 // batting + pitching tables, split by their columns
@@ -1869,7 +1875,7 @@ const findMatches = function (doc, ctx, titles, skip) {
         }
         return loose ? t.includes(want) : t === want
       });
-      for (const section of sections) {
+      for (const section of sections.slice(0, maxCandidates)) {
         const games = build(collectBoxes(doc, section, skip), ctx);
         if (games.length > 0) {
           return games
@@ -1887,6 +1893,7 @@ const findMatches = function (doc, ctx, titles, skip) {
 const findCompetitions = function (doc, ctx, include, skip) {
   const res = {};
   let below = null;
+  let tried = 0;
   doc.sections().forEach((s) => {
     // a 'Final' inside an already-collected cup is not its own competition
     if (below !== null && s.depth() > below) {
@@ -1894,9 +1901,10 @@ const findCompetitions = function (doc, ctx, include, skip) {
     }
     below = null;
     const title = s.title().trim();
-    if (include.test(title) === false || (skip && skip.test(title))) {
+    if (tried >= maxCandidates || include.test(title) === false || (skip && skip.test(title))) {
       return
     }
+    tried += 1;
     below = s.depth();
     let games = build(collectBoxes(doc, s, skip), ctx);
     if (games.length === 0) {

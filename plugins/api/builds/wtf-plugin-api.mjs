@@ -9,21 +9,25 @@ const hints = {
   429: 'wikimedia wants you to slow down - run requests serially, and set an Api-User-Agent option',
 };
 
-const http = function (url, headers) {
+const http = function (url, headers, silent) {
   return fetch(url, headers)
     .then((res) => {
       if (res.ok !== true) {
-        let msg = `wtf-plugin-api: http-${res.status} error from the wikimedia api`;
-        if (hints[res.status]) {
-          msg += `\n  → ${hints[res.status]}`;
+        if (!silent) {
+          let msg = `wtf-plugin-api: http-${res.status} error from the wikimedia api`;
+          if (hints[res.status]) {
+            msg += `\n  → ${hints[res.status]}`;
+          }
+          console.warn(msg);
         }
-        console.warn(msg);
         return {}
       }
       return res.json()
     })
     .catch((e) => {
-      console.warn(`wtf-plugin-api: request failed - ${e.message}`);
+      if (!silent) {
+        console.warn(`wtf-plugin-api: request failed - ${e.message}`);
+      }
       return {}
     })
 };
@@ -35,7 +39,7 @@ const http = function (url, headers) {
  * @param {object} options
  * @returns {object} the generated options
  */
-const makeHeaders = function (options) {
+const makeHeaders$1 = function (options) {
   const agent =
     options.userAgent || options['User-Agent'] || options['Api-User-Agent'] || 'User of the wtf_wikipedia library';
 
@@ -72,13 +76,13 @@ const defaults = {
 };
 
 const isWikimedia = /(wikibooks|wikidata|wikimedia|wikinews|wikipedia|wikiquote|wikisource|wikispecies|wikiversity|wikivoyage|wiktionary)\.org$/;
-const isBare = /^(wikibooks|wikidata|wikimedia|wikinews|wikipedia|wikiquote|wikisource|wikispecies|wikiversity|wikivoyage|wiktionary)\.org$/;
+const isBare$1 = /^(wikibooks|wikidata|wikimedia|wikinews|wikipedia|wikiquote|wikisource|wikispecies|wikiversity|wikivoyage|wiktionary)\.org$/;
 
 // the api's base-url. a fetched doc's options() store a bare project
 // domain like 'wikipedia.org' + path 'api.php' - neither is usable alone
 function apiBase(options) {
   let { lang, domain, path } = options;
-  if (domain && isBare.test(domain) && lang) {
+  if (domain && isBare$1.test(domain) && lang) {
     domain = `${lang}.${domain}`;
   }
   if (domain && isWikimedia.test(domain)) {
@@ -98,8 +102,8 @@ function toUrlParams(obj) {
 }
 
 function fetchOne(url, options, http, prop) {
-  const headers = makeHeaders(options);
-  return http(url, headers).then((res) => {
+  const headers = makeHeaders$1(options);
+  return http(url, headers, options.silent).then((res) => {
     const pages = Object.keys(res.query.pages || {});
     if (pages.length === 0) {
       return { pages: [], cursor: null }
@@ -111,7 +115,7 @@ function fetchOne(url, options, http, prop) {
   })
 }
 
-const params$9 = {
+const params$a = {
   action: 'query',
   rdnamespace: 0,
   prop: 'redirects',
@@ -121,12 +125,9 @@ const params$9 = {
   redirects: true,
 };
 
-const makeUrl$8 = function (title, options, append) {
-  let url = `https://${options.lang}.wikipedia.org/${options.path}?`;
-  if (options.domain) {
-    url = `https://${options.domain}/${options.path}?`;
-  }
-  url += toUrlParams(params$9);
+const makeUrl$9 = function (title, options, append) {
+  let url = apiBase(options);
+  url += toUrlParams(params$a);
   url += `&titles=${normalize(title)}`;
   if (append) {
     url += append;
@@ -140,7 +141,7 @@ const getRedirects = async function (title, options, http) {
   let getMore = true;
   let append = '';
   while (getMore) {
-    const url = makeUrl$8(title, options, append);
+    const url = makeUrl$9(title, options, append);
     const { pages, cursor } = await fetchOne(url, options, http, 'redirects');
     list = list.concat(pages);
     if (cursor && cursor.rdcontinue) {
@@ -152,7 +153,7 @@ const getRedirects = async function (title, options, http) {
   return list
 };
 
-const params$8 = {
+const params$9 = {
   action: 'query',
   lhnamespace: 0,
   prop: 'linkshere',
@@ -163,12 +164,9 @@ const params$8 = {
   redirects: true
 };
 
-const makeUrl$7 = function (title, options, append) {
-  let url = `https://${options.lang}.wikipedia.org/${options.path}?`;
-  if (options.domain) {
-    url = `https://${options.domain}/${options.path}?`;
-  }
-  url += toUrlParams(params$8);
+const makeUrl$8 = function (title, options, append) {
+  let url = apiBase(options);
+  url += toUrlParams(params$9);
   url += `&titles=${normalize(title)}`;
   if (append) {
     url += append;
@@ -182,7 +180,7 @@ const getIncoming = async function (title, options, http) {
   let keepGoing = true;
   let append = '';
   while (keepGoing) {
-    const url = makeUrl$7(title, options, append);
+    const url = makeUrl$8(title, options, append);
     const { pages, cursor } = await fetchOne(url, options, http, 'linkshere');
     list = list.concat(pages);
     if (cursor && cursor.lhcontinue) {
@@ -194,7 +192,7 @@ const getIncoming = async function (title, options, http) {
   return list
 };
 
-const params$7 = {
+const params$8 = {
   action: 'query',
   prop: 'pageviews',
   format: 'json',
@@ -202,21 +200,18 @@ const params$7 = {
   redirects: true,
 };
 
-const makeUrl$6 = function (title, options, append) {
-  let url = `https://${options.lang}.wikipedia.org/${options.path}?`;
-  if (options.domain) {
-    url = `https://${options.domain}/${options.path}?`;
-  }
-  url += toUrlParams(params$7);
+const makeUrl$7 = function (title, options, append) {
+  let url = apiBase(options);
+  url += toUrlParams(params$8);
   url += `&titles=${normalize(title)}`;
   return url
 };
 
 const getPageViews = function (doc, options, http) {
   options = { ...defaults, ...options };
-  const url = makeUrl$6(doc.title, options);
-  const headers = makeHeaders(options);
-  return http(url, headers).then((res) => {
+  const url = makeUrl$7(doc.title, options);
+  const headers = makeHeaders$1(options);
+  return http(url, headers, options.silent).then((res) => {
     const pages = Object.keys(res.query.pages || {});
     if (pages.length === 0) {
       return []
@@ -225,7 +220,7 @@ const getPageViews = function (doc, options, http) {
   })
 };
 
-const params$6 = {
+const params$7 = {
   action: 'query',
   tinamespace: 0,
   prop: 'transcludedin',
@@ -235,12 +230,9 @@ const params$6 = {
   redirects: true
 };
 
-const makeUrl$5 = function (title, options, append) {
-  let url = `https://${options.lang}.wikipedia.org/${options.path}?`;
-  if (options.domain) {
-    url = `https://${options.domain}/${options.path}?`;
-  }
-  url += toUrlParams(params$6);
+const makeUrl$6 = function (title, options, append) {
+  let url = apiBase(options);
+  url += toUrlParams(params$7);
   url += `&titles=${normalize(title)}`;
   // support custom cursor params
   if (append) {
@@ -250,13 +242,13 @@ const makeUrl$5 = function (title, options, append) {
 };
 
 // fetch all the pages that use a specific template
-const getTransclusions = async function (template, _options, http) {
+const getTemplatePages = async function (template, _options, http) {
   const options = { ...defaults, ..._options };
   let list = [];
   let getMore = true;
   let append = '';
   while (getMore) {
-    const url = makeUrl$5(template, options, append);
+    const url = makeUrl$6(template, options, append);
     const { pages, cursor } = await fetchOne(url, options, http, 'transcludedin');
     list = list.concat(pages);
     if (cursor && cursor.ticontinue) {
@@ -270,7 +262,7 @@ const getTransclusions = async function (template, _options, http) {
 
 const isCategory = /^(category|catégorie|kategorie|categoría|categoria|categorie|kategoria)/i;
 
-const params$5 = {
+const params$6 = {
   action: 'query',
   list: 'categorymembers',
   cmlimit: 500,
@@ -282,8 +274,8 @@ const params$5 = {
 };
 
 const fetchIt$1 = function (url, options, http, prop) {
-  const headers = makeHeaders(options);
-  return http(url, headers).then((res) => {
+  const headers = makeHeaders$1(options);
+  return http(url, headers, options.silent).then((res) => {
     const pages = Object.keys(res.query[prop] || {});
     if (pages.length === 0) {
       return { pages: [], cursor: null }
@@ -296,12 +288,9 @@ const fetchIt$1 = function (url, options, http, prop) {
   })
 };
 
-const makeUrl$4 = function (title, options, append) {
-  let url = `https://${options.lang}.wikipedia.org/${options.path}?`;
-  if (options.domain) {
-    url = `https://${options.domain}/${options.path}?`;
-  }
-  url += toUrlParams(params$5);
+const makeUrl$5 = function (title, options, append) {
+  let url = apiBase(options);
+  url += toUrlParams(params$6);
   if (isCategory.test(title) === false) {
     title = 'Category:' + title;
   }
@@ -318,7 +307,7 @@ const getOneCategory = async function (title, options, http) {
   let getMore = true;
   let append = '';
   while (getMore) {
-    const url = makeUrl$4(title, options, append);
+    const url = makeUrl$5(title, options, append);
     const { pages, cursor } = await fetchIt$1(url, options, http, 'categorymembers');
     list = list.concat(pages);
     if (cursor && cursor.cmcontinue) {
@@ -383,7 +372,7 @@ async function getCategory(title, options, http) {
 
 /* eslint-disable no-console */
 
-const params$4 = {
+const params$5 = {
   action: 'query',
   generator: 'random',
   grnnamespace: '0',
@@ -397,8 +386,8 @@ const params$4 = {
 };
 
 const fetchIt = function (url, options, http) {
-  const headers = makeHeaders(options);
-  return http(url, headers).then((res) => {
+  const headers = makeHeaders$1(options);
+  return http(url, headers, options.silent).then((res) => {
     const pages = Object.keys(res.query.pages || {});
     if (pages.length === 0) {
       return { pages: [], cursor: null }
@@ -407,18 +396,15 @@ const fetchIt = function (url, options, http) {
   })
 };
 
-const makeUrl$3 = function (options) {
-  let url = `https://${options.lang}.wikipedia.org/${options.path}?`;
-  if (options.domain) {
-    url = `https://${options.domain}/${options.path}?`;
-  }
-  url += toUrlParams(params$4);
+const makeUrl$4 = function (options) {
+  let url = apiBase(options);
+  url += toUrlParams(params$5);
   return url
 };
 
 const getRandom = async function (_options, http, wtf) {
   const options = { ...defaults, ..._options };
-  const url = makeUrl$3(options);
+  const url = makeUrl$4(options);
   let page = {};
   try {
     page = await fetchIt(url, options, http) || {};
@@ -436,7 +422,7 @@ const getRandom = async function (_options, http, wtf) {
 
 /* eslint-disable no-console */
 
-const params$3 = {
+const params$4 = {
   format: 'json',
   action: 'query',
   generator: 'random',
@@ -448,13 +434,10 @@ const params$3 = {
 
 const randomCategory = function (options = {}, http) {
   options = { ...defaults, ...options };
-  let url = `https://${options.lang}.wikipedia.org/${options.path}?`;
-  if (options.domain) {
-    url = `https://${options.domain}/${options.path}?`;
-  }
-  url += toUrlParams(params$3);
-  const headers = makeHeaders(options);
-  return http(url, headers)
+  let url = apiBase(options);
+  url += toUrlParams(params$4);
+  const headers = makeHeaders$1(options);
+  return http(url, headers, options.silent)
     .then((res) => {
       try {
         const o = res.query.pages;
@@ -592,7 +575,7 @@ const fetchList = function (pages, options, wtf) {
 };
 
 // the api's parse endpoint renders one page server-side
-const params$2 = {
+const params$3 = {
   action: 'parse',
   redirects: '1',
   format: 'json',
@@ -600,9 +583,9 @@ const params$2 = {
   origin: '*',
 };
 
-const makeUrl$2 = function (title, options, prop) {
+const makeUrl$3 = function (title, options, prop) {
   let url = apiBase(options);
-  url += toUrlParams({ ...params$2, prop });
+  url += toUrlParams({ ...params$3, prop });
   url += `&page=${normalize(title)}`;
   return url
 };
@@ -610,16 +593,16 @@ const makeUrl$2 = function (title, options, prop) {
 // prop is 'text' for rendered html, or 'wikitext' for the raw markup
 const getParse = function (title, options, http, prop) {
   options = { ...defaults, ...options };
-  const url = makeUrl$2(title, options, prop);
-  const headers = makeHeaders(options);
-  return http(url, headers).then((res) => {
+  const url = makeUrl$3(title, options, prop);
+  const headers = makeHeaders$1(options);
+  return http(url, headers, options.silent).then((res) => {
     return res?.parse?.[prop] ?? null
   })
 };
 
 // the TextExtracts api renders a page as plaintext (prose only - tables,
 // infoboxes and references are dropped by the server)
-const params$1 = {
+const params$2 = {
   action: 'query',
   prop: 'extracts',
   explaintext: '1',
@@ -629,9 +612,9 @@ const params$1 = {
   origin: '*',
 };
 
-const makeUrl$1 = function (title, options, sections) {
+const makeUrl$2 = function (title, options, sections) {
   let url = apiBase(options);
-  url += toUrlParams({ ...params$1, exsectionformat: sections });
+  url += toUrlParams({ ...params$2, exsectionformat: sections });
   url += `&titles=${normalize(title)}`;
   return url
 };
@@ -643,9 +626,9 @@ const getExtract = function (title, options, http) {
   if (sections !== 'plain' && sections !== 'raw') {
     sections = 'wiki';
   }
-  const url = makeUrl$1(title, options, sections);
-  const headers = makeHeaders(options);
-  return http(url, headers).then((res) => {
+  const url = makeUrl$2(title, options, sections);
+  const headers = makeHeaders$1(options);
+  return http(url, headers, options.silent).then((res) => {
     return res?.query?.pages?.[0]?.extract ?? null
   })
 };
@@ -873,63 +856,182 @@ function md5(string, key, raw) {
   }
 }
 
-const server = 'https://upload.wikimedia.org/wikipedia/commons/';
+const upload = 'https://upload.wikimedia.org';
+// the only thumbnail widths the wikimedia servers render - a request is rounded up to the next one
+const buckets = [20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920];
+const langProjects = /^([a-z-]+)\.(wikipedia|wiktionary|wikibooks|wikinews|wikiquote|wikisource|wikiversity|wikivoyage)\.org$/;
 
-const encodeTitle = function (file) {
-  let title = file.replace(/^(image|file?):/i, '');
-  title = title.trim();
-  //titlecase it
+// 'File:Foo bar.jpg' → 'Foo_bar.jpg' - the form used in urls and md5 paths
+const fileName = function (file = '') {
+  let title = file.replace(/^(image|file?):/i, '').trim();
   title = title.charAt(0).toUpperCase() + title.substring(1);
-  //spaces to underscores
-  title = title.replace(/ /g, '_');
-  return title
+  return title.replace(/ /g, '_')
 };
 
-//instead of the wikimedia redirect server, generate a direct url.
-//the commons image path is a little silly:
-//https://commons.wikimedia.org/wiki/Commons:FAQ#What_are_the_strangely_named_components_in_file_paths.3F
-const commonsURL = function (file) {
-  let title = encodeTitle(file);
-  const hash = md5(title);
-  const path = hash.substring(0, 1) + '/' + hash.substring(0, 2) + '/';
-  title = encodeURIComponent(title);
-  return server + path + title
+const isDirect = (url) => url.startsWith(upload + '/');
+
+// browsers drop the user-agent header themselves; node needs one, or wikimedia returns 403
+const makeHeaders = function (options = {}, method = 'GET') {
+  const agent =
+    options.userAgent || options['User-Agent'] || options['Api-User-Agent'] || 'User of the wtf_wikipedia library';
+  return { method, headers: { 'User-Agent': agent, 'Api-User-Agent': agent }, redirect: 'follow' }
 };
 
-// make a HEAD request, to double-check the image url actually resolves
-// returns true/false, or null when the request itself failed
-const imageExists = function (url, options = {}) {
+// which wiki an image belongs to, read from its url
+const siteOf = function (image) {
+  const url = new URL(image.url());
+  if (isDirect(url.href)) {
+    // direct urls look like /wikipedia/en/3/36/Foo.svg, or /wikipedia/commons/a/a9/Foo.jpg
+    const [, project, repo] = url.pathname.split('/');
+    if (repo === 'commons') {
+      return { domain: 'commons.wikimedia.org' }
+    }
+    return { lang: repo, project, domain: `${repo}.${project}.org` }
+  }
+  const m = url.host.match(langProjects);
+  if (m) {
+    return { lang: m[1], project: m[2], domain: url.host }
+  }
+  return { domain: url.host }
+};
+
+// candidate direct urls for the original file - commons first, then the wiki's own file repo
+const directUrls = function (image) {
+  const url = image.url();
+  if (isDirect(url)) {
+    return [url]
+  }
+  const name = fileName(image.file());
+  const hash = md5(name);
+  const path = `${hash.charAt(0)}/${hash.substring(0, 2)}/${encodeURIComponent(name)}`;
+  const urls = [`${upload}/wikipedia/commons/${path}`];
+  const site = siteOf(image);
+  if (site.lang && site.project) {
+    urls.push(`${upload}/${site.project}/${site.lang}/${path}`);
+  }
+  return urls
+};
+
+// a direct original url to its thumbnail form, at the next server bucket
+const toThumb = function (src, size) {
+  const width = buckets.find((b) => b >= size);
+  const m = src.match(/^(https:\/\/upload\.wikimedia\.org\/[^/]+\/[^/]+)\/(.+\/([^/]+))$/);
+  if (!width || !m) {
+    return src // wider than any thumbnail, or not a known path - use the original
+  }
+  const suffix = /\.svg$/i.test(m[3]) ? '.png' : ''; // svgs are rendered to png
+  return `${m[1]}/thumb/${m[2]}/${width}px-${m[3]}${suffix}`
+};
+
+// does the file resolve? HEAD requests to the direct upload urls, which allow any origin -
+// so this works from a browser too. the redirect url is a last resort, for other wikis.
+// true when found, false when every candidate is a 404, null when a request failed
+const exists = async function (image, options = {}) {
+  const urls = directUrls(image);
+  if (!urls.includes(image.url())) {
+    urls.push(image.url());
+  }
+  const headers = makeHeaders(options, 'HEAD');
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, headers);
+      if (res.ok) {
+        return true
+      }
+      if (res.status !== 404) {
+        return null // a 403 or 429 doesn't answer the question
+      }
+    } catch {
+      return null
+    }
+  }
+  return false
+};
+
+/* eslint-disable no-console */
+
+// download an image as a Blob - trying commons, then the wiki's own file repo.
+// direct upload.wikimedia.org urls allow any origin, so this works in browsers too.
+const getFile = async function (image, options = {}) {
+  const width = options.width;
+  const urls = directUrls(image).map((url) => (width ? toThumb(url, width) : url));
+  // last resort: the redirect url. fine from node, but blocked by cors in a browser's fetch()
+  const fallback = width ? image.thumbnail(width) : image.url();
+  if (!urls.includes(fallback)) {
+    urls.push(fallback);
+  }
   const headers = makeHeaders(options);
-  headers.method = 'HEAD';
-  return fetch(url, headers)
-    .then((res) => /^[23]/.test(String(res.status)))
-    .catch(() => null)
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, headers);
+      if (res.ok) {
+        return await res.blob()
+      }
+      if (res.status !== 404 && !options.silent) {
+        console.warn(`wtf-plugin-api: http-${res.status} error fetching ${url}`);
+      }
+    } catch (e) {
+      if (!options.silent) {
+        console.warn(`wtf-plugin-api: image request failed - ${e.message}`);
+      }
+      return null
+    }
+  }
+  return null
 };
 
-const params = {
+// run getFile over a list of images with limited concurrency, keeping input order
+const getFiles = async function (images, getFile, options = {}) {
+  const limit = Math.max(1, options.concurrency || 3);
+  const results = new Array(images.length).fill(null);
+  let next = 0;
+  const worker = async () => {
+    while (next < images.length) {
+      const i = next;
+      next += 1;
+      results[i] = await getFile(images[i], options);
+    }
+  };
+  const workers = Array.from({ length: Math.min(limit, images.length) }, worker);
+  await Promise.all(workers);
+  return results
+};
+
+const params$1 = {
   action: 'query',
   prop: 'imageinfo',
-  iiprop: 'extmetadata',
+  iiprop: 'url|size|mime|extmetadata',
   format: 'json',
+  formatversion: '2',
   origin: '*',
 };
+// the api's limit on titles per request
+const batchSize = 50;
 
-const makeUrl = function (file, options) {
-  const domain = options.domain || 'commons.wikimedia.org';
-  let url = `https://${domain}/${options.path}?`;
-  url += toUrlParams(params);
-  url += `&titles=${normalize(file)}`;
+const makeUrl$1 = function (names, options) {
+  let url = apiBase(options);
+  const extra = options.width ? { iiurlwidth: options.width } : {};
+  url += toUrlParams({ ...params$1, ...extra });
+  url += '&titles=' + names.map((n) => encodeURIComponent('File:' + n)).join('%7C');
   return url
 };
 
-// pull the license fields out of an imageinfo response
-const parseLicense = function (res) {
-  const pages = Object.values(res.query?.pages || {});
-  if (pages.length === 0 || !pages[0].imageinfo || !pages[0].imageinfo[0]) {
+// the useful parts of one imageinfo result
+const parsePage = function (page) {
+  const info = page.imageinfo?.[0];
+  if (!info) {
     return null
   }
-  const meta = pages[0].imageinfo[0].extmetadata || {};
+  const meta = info.extmetadata || {};
   return {
+    file: page.title,
+    url: info.url,
+    thumbnail: info.thumburl || null,
+    descriptionUrl: info.descriptionurl,
+    width: info.width,
+    height: info.height,
+    size: info.size,
+    mime: info.mime,
     license: meta.LicenseShortName?.value || '',
     artist: meta.Artist?.value || '',
     credit: meta.Credit?.value || '',
@@ -937,15 +1039,177 @@ const parseLicense = function (res) {
   }
 };
 
-// fetch license + attribution info for an image file, from the commons API
-const imageLicense = function (file, options, http) {
-  options = { ...defaults, ...options };
-  const url = makeUrl(file, options);
-  const headers = makeHeaders(options);
-  return http(url, headers).then(parseLicense)
+// imageinfo for a list of images - 50 per request, results in input order, null when missing.
+// asks the images' own wiki, which also resolves files hosted on commons
+const getMetadata = async function (images, options, http) {
+  if (images.length === 0) {
+    return []
+  }
+  options = { ...defaults, ...siteOf(images[0]), ...options };
+  const headers = makeHeaders$1(options);
+  const names = images.map((img) => fileName(img.file()));
+  const found = new Map();
+  for (let i = 0; i < names.length; i += batchSize) {
+    const chunk = names.slice(i, i + batchSize);
+    const res = await http(makeUrl$1(chunk, options), headers, options.silent);
+    const query = res?.query || {};
+    // the api may normalize a title we sent - key results by the name we asked for
+    const asked = new Map((query.normalized || []).map((n) => [fileName(n.to), fileName(n.from)]));
+    Object.values(query.pages || {}).forEach((page) => {
+      const meta = parsePage(page);
+      if (meta) {
+        const name = fileName(page.title);
+        found.set(asked.get(name) || name, meta);
+      }
+    });
+  }
+  return names.map((n) => found.get(n) || null)
 };
 
-const addMethod = function (models) {
+// find the templates on a page whose content lives on the template page itself,
+// like {{2025–26 Bundesliga table}} - and judge what the api expands them into
+
+// sections whose templates are citations and navigation, not article content
+const endMatter = new Set([
+  'notes',
+  'footnotes',
+  'citations',
+  'sources',
+  'bibliography',
+  'further reading',
+  'external links',
+  'see also',
+]);
+
+// a bare template: no params, not a parser-function or magic word
+const isBare = /^\{\{[^{}|:#]+\}\}$/;
+
+const isCandidate = function (tmpl) {
+  const json = tmpl.json();
+  if (json.kind !== null || Object.keys(json.data || {}).length > 0) {
+    return false
+  }
+  if (!isBare.test(tmpl.wikitext().trim())) {
+    return false
+  }
+  return !/-stub$/i.test(json.template)
+};
+
+// the bare, unknown templates in a doc's body sections
+const findTransclusions = function (doc, references = []) {
+  const skip = new Set([...endMatter, ...references]);
+  return doc.sections().flatMap((sec) => {
+    const title = sec.title().trim().toLowerCase();
+    if (skip.has(title)) {
+      return []
+    }
+    return sec.templates().filter(isCandidate)
+  })
+};
+
+// navigation, hatnotes and maintenance boxes announce themselves by class
+const isNavigation = /class="[^"<>]*\b(navbox|sidebar|vertical-navbox|hatnote|ambox|metadata)\b/;
+
+// is this expanded wikitext article content worth keeping?
+const isContent = function (wiki) {
+  if (isNavigation.test(wiki)) {
+    return false
+  }
+  if (/^\{\|/m.test(wiki) || /^[*#]/m.test(wiki)) {
+    return true
+  }
+  // a paragraph of prose - formatting helpers expand to a tag or two
+  const prose = wiki.replace(/<[^<>]*>/g, '').trim();
+  return prose.length > 200
+};
+
+// cut every `<div class="navbar ...">...</div>` - the view/talk/edit links the server adds
+const stripNavbar = function (wiki) {
+  let at = wiki.indexOf('<div class="navbar');
+  while (at !== -1) {
+    const end = wiki.indexOf('</div>', at);
+    if (end === -1) {
+      break
+    }
+    wiki = wiki.slice(0, at) + wiki.slice(end + 6);
+    at = wiki.indexOf('<div class="navbar');
+  }
+  return wiki
+};
+
+// strip the styling and edit-links the server adds, which wtf would otherwise read as text
+const cleanExpansion = function (wiki) {
+  wiki = wiki.replace(/<templatestyles[^<>]*>(?:<\/templatestyles>)?/g, '');
+  wiki = stripNavbar(wiki);
+  return wiki.trim()
+};
+
+// the api renders templates server-side, as it would on the page itself
+const params = {
+  action: 'expandtemplates',
+  prop: 'wikitext',
+  format: 'json',
+  formatversion: '2',
+  origin: '*',
+};
+
+// html comments are dropped by the preprocessor - a plain line survives
+const marker = '\nWTFWIKIPEDIASPLIT\n';
+
+const makeUrl = function (templates, options) {
+  let url = apiBase(options);
+  url += toUrlParams(params);
+  if (options.title) {
+    url += `&title=${encodeURIComponent(options.title)}`;
+  }
+  url += `&text=${encodeURIComponent(templates.map((t) => t.wikitext()).join(marker))}`;
+  return url
+};
+
+// swap each kept template for its expansion, walking forward so repeats stay in order
+const splice = function (wiki, templates, expansions) {
+  let out = '';
+  let cursor = 0;
+  templates.forEach((tmpl, i) => {
+    const raw = tmpl.wikitext();
+    const at = wiki.indexOf(raw, cursor);
+    if (at === -1) {
+      return
+    }
+    const next = expansions[i] === null ? raw : expansions[i];
+    out += wiki.slice(cursor, at) + next;
+    cursor = at + raw.length;
+  });
+  return out + wiki.slice(cursor)
+};
+
+// expand this page's content transclusions, and re-parse into a new document
+const expandTransclusions = async function (doc, _options, http, wtf, references) {
+  const options = { ...defaults, ...doc.options(), ..._options };
+  const templates = findTransclusions(doc, references);
+  if (templates.length === 0) {
+    return doc
+  }
+  const res = await http(makeUrl(templates, options), makeHeaders$1(options), options.silent);
+  const text = res?.expandtemplates?.wikitext;
+  if (typeof text !== 'string') {
+    return doc
+  }
+  const parts = text.split(marker.trim());
+  if (parts.length !== templates.length) {
+    return doc
+  }
+  const expansions = parts.map(cleanExpansion).map((part) => (isContent(part) ? part : null));
+  if (expansions.every((e) => e === null)) {
+    return doc
+  }
+  const wiki = splice(doc.wikitext(), templates, expansions);
+  return wtf(wiki, doc.options())
+};
+
+// world carries the other-language names of the 'References' section
+const addMethod = function (models, _templates, _infoboxes, _i18n, world) {
+  const references = world?.i18n?.references || [];
   // doc methods
   models.Doc.prototype.getRedirects = function () {
     return getRedirects(this.title, this.options(), http)
@@ -966,17 +1230,55 @@ const addMethod = function (models) {
   models.Doc.prototype.getExtract = function (options) {
     return getExtract(this.title, { ...this.options(), ...options }, http)
   };
+  // bare, unknown templates in body sections - content that lives on the template page
+  models.Doc.prototype.transclusions = function () {
+    return findTransclusions(this, references)
+  };
+  models.Doc.prototype.hasTransclusions = function () {
+    return findTransclusions(this, references).length > 0
+  };
+  // expand them server-side and re-parse - returns a new document
+  models.Doc.prototype.expandTransclusions = function (options) {
+    return expandTransclusions(this, options, http, models.wtf, references)
+  };
 
   // image methods
-  models.Image.prototype.commonsURL = function () {
-    return commonsURL(this.file())
+  // the direct url of the file, from the imageinfo api - on commons, or the wiki's own file repo
+  models.Image.prototype.commonsURL = function (options) {
+    return getMetadata([this], options, http).then((arr) => arr[0]?.url ?? null)
   };
+  // HEAD the direct urls - no api call, and fine from a browser
   models.Image.prototype.exists = function (options) {
-    return imageExists(this.url(), options)
+    return exists(this, options)
   };
+  // the license fields of getMetadata()
   models.Image.prototype.license = function (options) {
-    return imageLicense(this.file(), options, http)
+    return getMetadata([this], options, http).then((arr) => {
+      const meta = arr[0];
+      if (!meta) {
+        return null
+      }
+      const { license, artist, credit, attributionRequired } = meta;
+      return { license, artist, credit, attributionRequired }
+    })
   };
+  // download the image bytes as a Blob
+  models.Image.prototype.getFile = function (options) {
+    return getFile(this, options)
+  };
+  // size, mime, direct url, license and attribution, from the imageinfo api
+  models.Image.prototype.getMetadata = function (options) {
+    return getMetadata([this], options, http).then((arr) => arr[0])
+  };
+  // batched forms, on the images() collection
+  if (models.Images) {
+    models.Images.prototype.getFiles = function (options) {
+      return getFiles(this, getFile, options)
+    };
+    models.Images.prototype.getMetadata = function (options) {
+      return getMetadata(this, options, http)
+    };
+  }
 
   // constructor methods
   models.wtf.getRandomPage = function (options) {
@@ -986,7 +1288,7 @@ const addMethod = function (models) {
     return randomCategory(options, http)
   };
   models.wtf.getTemplatePages = function (template, options) {
-    return getTransclusions(template, options, http)
+    return getTemplatePages(template, options, http)
   };
   models.wtf.getCategoryPages = function (category, options) {
     return getCategory(category, options, http)

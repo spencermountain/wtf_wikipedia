@@ -26,7 +26,7 @@ export default {
       plugins: [
         terser(),
         sizeCheck({
-          expect: 216,
+          expect: 235,
           warn: 10, // acceptable (+/-)
           throw: 25, // unacceptable (+/-)
         }),

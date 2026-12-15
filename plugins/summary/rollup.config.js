@@ -7,8 +7,17 @@ import sizeCheck from 'rollup-plugin-filesize-check'
 const { name, version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 const banner = `/*! ${name} ${version} MIT */`
 
+// compromise's suffix-thumb has an internal import cycle - harmless, and not ours to fix
+const onwarn = (warning, warn) => {
+  if (warning.code === 'CIRCULAR_DEPENDENCY' && warning.ids?.every((id) => id.includes('node_modules'))) {
+    return
+  }
+  warn(warning)
+}
+
 export default {
   input: 'src/index.js',
+  onwarn,
   plugins: [nodeResolve(), commonjs()],
   output: [
     {

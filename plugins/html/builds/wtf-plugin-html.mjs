@@ -14,6 +14,9 @@ const defaults$4 = {
 //we should try to make this look like the wikipedia does, i guess.
 const softRedirect = function (doc) {
   const link = doc.redirectTo();
+  if (!link) {
+    return ''
+  }
   let href = link.page;
   href = './' + href.replace(/ /g, '_');
   if (link.anchor) {
@@ -90,6 +93,19 @@ const defaults$3 = {
   paragraphs: true,
 };
 
+const doParagraph = (p, options) => {
+  let html = '';
+  if (options.images === true) {
+    html += p.images().map((image) => image.html(options)).join('\n');
+  }
+  if (p.sentences().length > 0) {
+    html += '    <p class="paragraph">\n';
+    html += '      ' + joinSentences(p.sentences(), (s) => s.html(options));
+    html += '\n    </p>\n';
+  }
+  return html
+};
+
 const doSection = function (options) {
   options = { ...defaults$3, ...options };
   let html = '';
@@ -100,44 +116,24 @@ const doSection = function (options) {
     html += '  <h' + num + '>' + escape$5(this.title()) + '</h' + num + '>';
     html += '\n';
   }
-  //put any images under the header
-  if (options.images === true) {
-    const imgs = this.images();
-    if (imgs.length > 0) {
-      html += imgs.map((image) => image.html(options)).join('\n');
+  // then every part, in page order
+  html += '  <div class="text">\n';
+  this.parts().forEach((part) => {
+    if (part.kind === 'image' && options.images === true) {
+      html += part.html(options) + '\n';
+    } else if (part.kind === 'table' && options.tables === true) {
+      html += part.html(options) + '\n';
+    } else if (part.kind === 'list' && options.lists === true) {
+      html += part.html(options) + '\n';
+    } else if (part.kind === 'paragraph' && options.paragraphs === true) {
+      html += doParagraph(part, options);
     }
+  });
+  // flat mode - sentences without paragraph wrappers
+  if (options.paragraphs !== true && options.sentences === true) {
+    html += '      ' + joinSentences(this.sentences(), (s) => s.html(options)) + '\n';
   }
-  //make a html table
-  if (options.tables === true) {
-    html += this.tables()
-      .map((t) => t.html(options))
-      .join('\n');
-  }
-  const doLists = (lists) => {
-    if (options.lists !== true) {
-      return ''
-    }
-    return lists.map((list) => list.html(options)).join('\n')
-  };
-
-  //write the sentence text, with each paragraph's lists after its text
-  if (options.paragraphs === true && this.paragraphs().length > 0) {
-    html += '  <div class="text">\n';
-    this.paragraphs().forEach((p) => {
-      if (p.sentences().length > 0) {
-        html += '    <p class="paragraph">\n';
-        html += '      ' + joinSentences(p.sentences(), (s) => s.html(options));
-        html += '\n    </p>\n';
-      }
-      html += doLists(p.lists());
-    });
-    html += '  </div>\n';
-  } else {
-    html += doLists(this.lists());
-    if (options.sentences === true) {
-      html += '      ' + joinSentences(this.sentences(), (s) => s.html(options));
-    }
-  }
+  html += '  </div>\n';
   return '<div class="section">\n' + html + '</div>\n'
 };
 
@@ -164,12 +160,12 @@ function escapeRegExp(str) {
 // rough plaintext of some wikitext, enough to count words
 const stripWiki = (str) =>
   str
-    .replace(/<ref[^>]*\/>/g, '')
-    .replace(/<ref[\s\S]*?<\/ref>/g, '')
+    .replace(/<ref[^<>]*\/>/g, '')
+    .replace(/<ref(?:(?!<ref)[\s\S])*?<\/ref>/g, '')
     .replace(/\{\{[^{}]*\}\}/g, '')
     .replace(/\{\{[^{}]*\}\}/g, '') // once more, for one level of nesting
     .replace(/\[\[(?:[^\][|]*\|)?([^\][]*)\]\]/g, '$1')
-    .replace(/\[https?:\/\/\S+ ([^\]]*)\]/g, '$1')
+    .replace(/\[https?:\/\/(?:(?!\[https?:)\S)+ ((?:(?!\[https?:)[^\]])*)\]/g, '$1')
     .replace(/'{2,}/g, '');
 
 // count how many times `text` appears in `str`
@@ -212,9 +208,14 @@ const smartReplace = function (all, text, result, nth = 0) {
   const fn = typeof result === 'function' ? result : () => result;
   //try a word-boundary replace
   const reg = new RegExp('\\b' + escapeRegExp(text) + '\\b', 'g');
-  const matches = [...all.matchAll(reg)];
-  if (matches.length > 0) {
-    const m = matches[nth] || matches[0];
+  // stop at the nth match, instead of finding every one
+  const first = reg.exec(all);
+  let m = first;
+  for (let i = 0; i < nth && m; i += 1) {
+    m = reg.exec(all);
+  }
+  m = m || first;
+  if (m) {
     return all.slice(0, m.index) + fn(m[0]) + all.slice(m.index + m[0].length)
   }
   //otherwise, fall-back to a much messier, dangerous replacement
@@ -231,6 +232,9 @@ const smartReplace = function (all, text, result, nth = 0) {
   }
   return all.slice(0, at) + fn(text) + all.slice(at + text.length)
 };
+
+// past this many links in a sentence, take the first repeat of a word
+const maxExact = 500;
 
 const defaults$1 = {
   links: true,
@@ -264,16 +268,17 @@ const doSentence = function (options) {
   const tags = [];
   if (options.links === true) {
     const cursor = { at: 0 };
-    this.links().forEach((link) => {
+    const found = this.links();
+    found.forEach((link) => {
       const str = escape$4(link.text() || link.page());
-      const nth = linkOccurrence(this, link, cursor);
+      const nth = found.length > maxExact ? 0 : linkOccurrence(this, link, cursor);
       const token = linkToken(tags.length);
       tags.push(link.html());
       text = smartReplace(text, str, () => token, nth);
     });
   }
   text = text
-    .replace(/[\uE010-\uE0FF]/g, (c) => tags[c.charCodeAt(0) - 0xe010] ?? '')
+    .replace(/[\uE010-\uF8FF]/g, (c) => tags[c.charCodeAt(0) - 0xe010] ?? '')
     .replace(/\uE000/g, '<b>')
     .replace(/\uE001/g, '</b>')
     .replace(/\uE002/g, '<i>')
@@ -315,7 +320,7 @@ const infobox = function (Block, options) {
   html += '  </thead>\n';
   html += '  <tbody>\n';
   //put image and caption on the top
-  if (options.images === true && data.image) {
+  if (options.images === true && data.image && this.image()) {
     html += '    <tr>\n';
     html += '       <td colspan="2" style="text-align:center">\n';
     html += '       ' + this.image().html() + '\n';
@@ -402,7 +407,7 @@ const escape = (str) =>
 
 //turn a json table into a html table
 const toHtml = function (Block, options) {
-  const rows = this.json().rows;
+  const rows = this.json().data.rows;
   if (rows.length === 0) {
     return ''
   }

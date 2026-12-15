@@ -11,6 +11,9 @@ const defaults$4 = {
 // we should try to make this look like the wikipedia does, i guess.
 const softRedirect = function (doc) {
   const link = doc.redirectTo();
+  if (!link) {
+    return ''
+  }
   let href = link.page;
   href = './' + href.replace(/ /g, '_');
   //add anchor
@@ -91,35 +94,22 @@ const doSection = function (options) {
     out += '\n';
   }
 
-  //put any images under the header
-  if (options.images === true && this.images()) {
-    out += this.images()
-      .map((img) => img.latex(options))
-      .join('\n');
-    //out += '\n';
-  }
-
-  //make a out table
-  if (options.tables === true && this.tables()) {
-    out += this.tables()
-      .map((t) => t.latex(options))
-      .join('\n');
-  }
-
-  //make a out bullet-list
-  if (options.lists === true && this.lists()) {
-    out += this.lists()
-      .map((list) => list.latex(options))
-      .join('\n');
-  }
-
-  //finally, write the sentence text.
-  if (options.paragraphs === true || options.sentences === true) {
-    out += this.paragraphs()
-      .map((s) => s.latex(options))
-      .join(' ');
-    out += '\n';
-  }
+  // then every part, in page order
+  this.parts().forEach((part) => {
+    if (part.kind === 'image' && options.images === true) {
+      out += part.latex(options);
+    } else if (part.kind === 'table' && options.tables === true) {
+      out += part.latex(options);
+    } else if (part.kind === 'list' && options.lists === true) {
+      out += part.latex(options);
+    } else if (part.kind === 'paragraph' && options.paragraphs === true) {
+      if (options.images === true) {
+        out += part.images().map((img) => img.latex(options)).join('\n');
+      }
+      out += part.latex(options);
+    }
+  });
+  out += '\n';
 
   //let title_tag = ' SECTION depth=' + num + ' - TITLE: ' + section.title + '\n';
   //wrap a section comment
@@ -163,11 +153,11 @@ const smartReplace = function (all, text, result) {
   //try a word-boundary replace
   const reg = new RegExp('\\b' + text + '\\b');
   if (reg.test(all) === true) {
-    all = all.replace(reg, result);
+    all = all.replace(reg, () => result);
   } else {
     //otherwise, fall-back to a much messier, dangerous replacement
     // console.warn('missing \'' + text + '\'');
-    all = all.replace(text, result);
+    all = all.replace(text, () => result);
   }
   return all
 };
@@ -277,7 +267,7 @@ const toLatex = function () {
 
 //create a formal LATEX table
 const doTable = function (Sentence, options) {
-  const rows = this.json().rows;
+  const rows = this.json().data.rows;
   if (rows.length === 0) {
     return ''
   }

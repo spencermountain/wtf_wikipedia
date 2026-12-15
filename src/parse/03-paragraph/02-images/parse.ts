@@ -1,5 +1,5 @@
 import defaults from '../../../_lib/defaults.ts'
-import { defaultWorld } from '../../../world/index.ts'
+import { getDefaultWorld } from '../../../world/_default.ts'
 import parseArguments from '../../templates/parse/toJSON/index.ts'
 import normalizeFile from './normalize.ts'
 import type { DocInfo, ImageData } from '../../../types/index.ts'
@@ -39,7 +39,7 @@ const parseImgString = function (wiki: string, opts: DocInfo = defaults) {
     wiki = `[[${file}]]`
   }
   // the file name is near the start, so don't retry from every 'file:' in a long caption
-  let m = wiki.slice(0, 500).match(defaultWorld._cached.imageFileReg)
+  let m = wiki.slice(0, 500).match(getDefaultWorld()._cached.imageFileReg)
   if (m === null || !m[2]) {
     return null
   }
