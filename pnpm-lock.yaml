@@ -205,9 +205,6 @@ importers:
       rollup-plugin-filesize-check:
         specifier: 2.0.1
         version: 2.0.1(rollup@4.64.6)
-      splitscreen-diff:
-        specifier: ^0.0.1
-        version: 0.0.1
       tap-dancer:
         specifier: 0.4.4
         version: 0.4.4
@@ -1801,11 +1798,6 @@ packages:
 
   spacetime@7.12.1:
     resolution: {integrity: sha512-lX2rBX39xevG6Yh+6TDWjjC5DTTt4+QuIqhUyWVxHAOGLFDtsnUJt1gF7BMNTZOLudlTdu/iut+1m33pDnsDLA==}
-
-  splitscreen-diff@0.0.1:
-    resolution: {integrity: sha512-T2hSePSTawLuE+L0CC27fcWDxh8duZjCABLZ8haU46Uf02rlGVzlkCRKPy/YP2SF+3TS3v0Kb3ySAvRic7Ftpw==}
-    engines: {node: '>=22'}
-    hasBin: true
 
   stop-iteration-iterator@1.1.0:
     resolution: {integrity: sha512-eLoXW/DHyl62zxY4SCaIgnRhuMr6ri4juEYARS8E6sCEqzKpOiE521Ucofdx+KnDZl5xmvGYaaKCk5FEOxJCoQ==}
@@ -3609,8 +3601,6 @@ snapshots:
   source-map@0.6.1: {}
 
   spacetime@7.12.1: {}
-
-  splitscreen-diff@0.0.1: {}
 
   stop-iteration-iterator@1.1.0:
     dependencies:

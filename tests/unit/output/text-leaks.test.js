@@ -23,3 +23,10 @@ test('a raw div is a block', (t) => {
   t.equal(wtf('<center>mid</center> <big>large</big>').text(), 'mid large', 'center and big are stripped')
   t.end()
 })
+
+test('a removed citation leaves no leading separator', (t) => {
+  t.equal(wtf('* {{cite book|title=A|author=B}}, a major biography.\n* second').text(), ' * a major biography.\n * second', 'list item')
+  t.equal(wtf('{{cite web|url=http://x|title=T}}; see also this.').text(), 'see also this.', 'paragraph')
+  t.equal(wtf('He wrote{{cite book|title=A}}, and left.').text(), 'He wrote, and left.', 'mid-sentence comma stays')
+  t.end()
+})

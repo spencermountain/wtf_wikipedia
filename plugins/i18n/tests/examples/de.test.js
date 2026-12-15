@@ -382,9 +382,9 @@ test('Mozilla-Firefox', (t) => {
     "Mozilla-Firefox: 'Technische Merkmale' section, 9th sentence starts 'Darüber hinaus sind für versch…'"
   )
   t.equal(
-    doc.lists()[2].lines()[1].text(),
+    doc.lists()[1].lines()[1].text(),
     'Firefox-Erweiterungen – offizielle Programm-Erweiterungen für den Mozilla Firefox',
-    'Mozilla-Firefox: list 3, item 2'
+    'Mozilla-Firefox: list 2, item 2'
   )
   t.equal(
     doc.sentences()[0].bolds()[0].text,

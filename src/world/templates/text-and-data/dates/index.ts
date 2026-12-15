@@ -297,6 +297,12 @@ export default {
   },
   //date/age/time templates
   start: parsers.date,
+  // https://en.wikipedia.org/wiki/Template:Start_date_and_age - {{start date and age|1929|5|16}} → May 16, 1929; 97 years ago
+  'start date and age': (tmpl, parse = defaultParse) => {
+    let res = parsers.date(tmpl, parse)
+    let since = timeSince(res.replacement)
+    return { data: res.data, replacement: since ? `${res.replacement}; ${since}` : res.replacement }
+  },
   'start-date': parsers.natural_date,
   birthdeathage: parsers.two_dates,
   age: parsers.age,

@@ -85,9 +85,9 @@ test('Willow-Ja', (t) => {
   )
   t.equal(doc.references()[34].title(), '世界の樹木をめぐる80の物語', 'Willow-Ja: 35th reference title')
   t.equal(
-    doc.lists()[5].lines()[0].text(),
+    doc.lists()[4].lines()[0].text(),
     'セイヨウシロヤナギ／柳、川柳 - 聖書植物園 Biblical Botanical Garden 西南学院大学',
-    'Willow-Ja: list 6, item 1'
+    'Willow-Ja: list 5, item 1'
   )
   t.equal(doc.images()[0].file(), 'File:Yanagi.jpg', 'Willow-Ja: 1st image file')
   t.equal(doc.categories()[0], 'ヤナギ属', 'Willow-Ja: 1st category')

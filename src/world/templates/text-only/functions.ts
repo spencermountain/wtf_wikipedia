@@ -93,8 +93,18 @@ const fmtNumber = (n: number, sig: number) => {
   str = str.replace(/\.$/, '')
   return withCommas(str)
 }
+// 'miles' → 'mi', so {{cvt|80|miles}} converts like {{cvt|80|mi}}
+const unitCode = (str = '') => {
+  if (!str || units[str] || units[str.toLowerCase()]) {
+    return str
+  }
+  const lower = str.toLowerCase()
+  return Object.keys(unitNames).find((code) => unitNames[code].includes(lower)) || str
+}
 // {{convert|37|ft|m}} → 11 m, or null when we don't know the units
 const convertUnits = (value: string, from: string, to?: string, opts: any = {}) => {
+  from = unitCode(from)
+  to = unitCode(to)
   const outUnit = (unit: string, out: string) => (spellOutput(opts) ? unitName(unit, out, opts) : unitSymbol(unit))
   let n = Number(value.replace(/,/g, ''))
   if (!Number.isFinite(n)) {

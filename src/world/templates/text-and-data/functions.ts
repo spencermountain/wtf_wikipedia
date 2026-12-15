@@ -106,6 +106,13 @@ let templates = {
     return { data: null, replacement: obj.nomatch || '' } //use default response
   },
 
+  // https://en.wikipedia.org/wiki/Template:Audio
+  // {{Audio|en-us-Alabama.ogg|pronunciation of "Alabama"|help=no}} → pronunciation of "Alabama"
+  audio: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['file', 'text', 'type'])
+    return { data: obj, replacement: obj.text || '' }
+  },
+
   //https://en.wikipedia.org/wiki/Template:Nihongo
   nihongo: (tmpl, parse = defaultParse) => {
     let obj = parse(tmpl, ['english', 'kanji', 'romaji', 'extra', 'extra2'])
@@ -146,6 +153,7 @@ let templates = {
         // {{marriage|Jane|2001|2010|end=died}} → Jane (m. 2001; died 2010)
         const reasons = {
           died: 'died',
+          d: 'died',
           'd.': 'died',
           dead: 'died',
           widowed: 'died',
@@ -159,7 +167,7 @@ let templates = {
           'sep.': 'sep.',
           separated: 'sep.',
         }
-        let reason = reasons[(data.end || '').toLowerCase()]
+        let reason = reasons[(data.end || data.reason || '').toLowerCase()]
         if (reason) {
           str += ` (m. ${year(data.from)}; ${reason} ${year(data.to)})`
         } else {
@@ -213,6 +221,13 @@ let templates = {
     }
     obj.list = splitItems(obj.list)
     str += '\n' + obj.list.join('\n\n') + '\n'
+    return { data: obj, replacement: str }
+  },
+
+  // https://en.wikipedia.org/wiki/Template:Hidden - {{hidden|See battles|{{tree list}}\n* [[a]]}} → the header, then its content
+  hidden: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['header', 'content'])
+    let str = [obj.header, obj.content].filter((s) => s).join('\n')
     return { data: obj, replacement: str }
   },
 
@@ -399,6 +414,13 @@ let templates = {
     // replace double quotes with singles and put the text inside double quotes
     let result = txt.replace(/"/g, "'")
     result = '"' + result + '"'
+    return { data: obj, replacement: result }
+  },
+  // https://en.wikipedia.org/wiki/Template:Quote_box - {{quote box|quote=Words.|author=Huxley}} → "Words.", like blockquote
+  'quote box': (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['text', 'author', 'source'])
+    obj.text = obj.quote || obj.quotetext || obj.content || obj.text || ''
+    let result = '"' + obj.text.replace(/"/g, "'") + '"'
     return { data: obj, replacement: result }
   },
 

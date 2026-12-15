@@ -5,7 +5,6 @@ let templates = {
   //https://en.wikipedia.org/wiki/Category:External_link_templates
   'hollywood walk of fame': ['name'],
   'wide image': ['file', 'width', 'caption'],
-  audio: ['file', 'text', 'type'],
   rp: ['page'],
   'short description': ['description', 'noreplace'],
   'coord missing': ['region'],

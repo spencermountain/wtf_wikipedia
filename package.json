@@ -97,7 +97,6 @@
     "rollup": "4.64.6",
     "rollup-plugin-esbuild": "6.2.1",
     "rollup-plugin-filesize-check": "2.0.1",
-    "splitscreen-diff": "^0.0.1",
     "tap-dancer": "0.4.4",
     "tape": "5.10.2",
     "typescript": "~6.0.3",

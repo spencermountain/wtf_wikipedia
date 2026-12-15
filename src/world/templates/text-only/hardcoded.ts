@@ -36,6 +36,8 @@ export default {
   'double-dagger': '‡',
   snds: ' – ',
   snd: ' – ',
+  tick: '✅',
+  edit: 'edit',
   '^': ' ',
   '!': '|',
   "'": `'`,

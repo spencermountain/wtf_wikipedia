@@ -22,9 +22,17 @@ const latn = (tmpl, parse) => {
   return { data: null, replacement: list[list.length - 1] || '' }
 }
 
+// {{Snamei|Salix}} → Salix, {{Snamei||Salix rorida}} → Salix rorida - a scientific name; the first param is only the link target
+const sname = (tmpl, parse) => {
+  const obj = parse(tmpl, ['link', 'text'])
+  return { data: null, replacement: obj.text || obj.link || '' }
+}
+
 const templates = {
   '読み仮名': reading,
   '読み': reading,
+  'sname': sname,
+  'snamei': sname,
 }
 ;['en', 'en-gb', 'en-us', 'en-jp', 'ang', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'ru', 'zh', 'ko', 'la', 'el', 'grc', 'ar', 'he', 'sa', 'hi', 'tr', 'pl', 'sv'].forEach((code) => {
   templates[`lang-${code}-short`] = short

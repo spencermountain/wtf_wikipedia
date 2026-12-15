@@ -93,3 +93,39 @@ test('author external links', (t) => {
   t.deepEqual(links, ['https://www.rcsb.org/structure/1abc', 'https://www.rcsb.org/structure/2def'], 'pdb links')
   t.end()
 })
+
+test('coverage round two', (t) => {
+  t.equal(
+    wtf(`{{box|inline=yes|1=<var style="font-style: inherit;">pattern</var>}}`).text(),
+    'pattern',
+    'inline tag with attributes inside a template'
+  )
+  t.equal(wtf(`<font color="red">red</font>`).text(), 'red', 'font tag with attributes')
+  t.equal(wtf(`{{marriage|Frank|1929|1979|end=d}}`).text(), 'Frank (m. 1929; died 1979)', 'marriage end=d')
+  t.equal(wtf(`{{marriage|Jane|2001|2010|reason=div}}`).text(), 'Jane (m. 2001; div. 2010)', 'marriage reason=')
+  t.ok(/^May 16, 1929; \d+ years ago$/.test(wtf(`{{start date and age|1929|5|16}}`).text()), 'start date and age')
+  t.ok(/^2 January 2020; \d+ years ago$/.test(wtf(`{{end date and age|2020|1|2|df=y}}`).text()), 'end date and age')
+  t.equal(wtf(`{{tick|15|colour=blue}}`).text(), '✅', 'tick takes a size, not text')
+  t.equal(wtf(`{{edit|:List of foo}}`).text(), 'edit', 'edit link label')
+  t.equal(wtf(`{{cvt|80|miles}}`).text(), '80 miles (130 km)', 'spelled-out unit name')
+  t.equal(wtf(`{{convert|10|kilometres|miles}}`).text(), '10 kilometres (6.2 mi)', 'spelled-out target unit')
+  t.equal(
+    wtf(
+      `{{hidden|''See battles''|{{tree list}}\n* [[French Revolutionary Wars]]\n**[[Siege of Mainz (1793)]]\n{{tree list/end}}}}`
+    ).text(),
+    'See battles\n * French Revolutionary Wars\n * Siege of Mainz (1793)',
+    'hidden shows its content'
+  )
+  t.end()
+})
+
+test('quote box renders like blockquote', (t) => {
+  let str = `{{Quote box|salign=right|width=23em|quote=[The agnostic] principle may be "stated" in various ways.|author=Thomas Henry Huxley<ref>x</ref>}}`
+  t.equal(wtf(str).text(), `"[The agnostic] principle may be 'stated' in various ways."`, 'named quote=')
+  t.equal(wtf(`{{quotebox|Some words.|Huxley}}`).text(), '"Some words."', 'positional text')
+  let data = wtf(`{{Quote box|quote=Words.|source=A Book|author=Huxley}}`).templates()[0].json().data
+  t.equal(data.text, 'Words.', 'text in data')
+  t.equal(data.author, 'Huxley', 'author in data')
+  t.equal(data.source, 'A Book', 'source in data')
+  t.end()
+})

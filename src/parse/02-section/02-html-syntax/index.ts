@@ -50,7 +50,10 @@ const parseHtml = function (section: SectionData, _opts?: DocInfo) {
   // a div at the start or end of a line is a block, like a raw <div class="thumbcaption"> - break the paragraph there
   wiki = wiki.replace(/^(?: ?<div\b[^>]{0,100}>)+ ?/gm, (m) => toTemplate(m, '\n\n'))
   wiki = wiki.replace(/ ?(?:<\/div>){1,10} *$/gm, (m) => toTemplate(m, '\n\n'))
-  wiki = wiki.replace(/ ?< ?(span|div|table|data) [a-zA-Z0-9=%.\-#:;'" ]{2,100}\/? ?> ?/g, (m) => toTemplate(m, ' ')) //<ref name="asd">
+  wiki = wiki.replace(
+    / ?< ?(span|div|table|data|var|abbr|small|big|font|code|em|s) [a-zA-Z0-9=%.\-#:;'" ]{2,100}\/? ?> ?/g,
+    (m) => toTemplate(m, ' ')
+  ) //<span class="asd">
 
   // convert these html tags to known formatting
   wiki = wiki.replace(/<i>((?:(?!<i>).)*?)<\/i>/g, (m, inner) => toTemplate(m, `''${inner}''`))

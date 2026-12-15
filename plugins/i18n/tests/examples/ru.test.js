@@ -158,9 +158,9 @@ test('Wimbledon-Championships-Ru', (t) => {
     "Wimbledon-Championships-Ru: 'Призовые суммы' section, 7th sentence starts 'На первом открытом Уимблдоне о…'"
   )
   t.equal(
-    doc.lists()[5].lines()[1].text(),
+    doc.lists()[4].lines()[1].text(),
     'Профиль турнира на сайте WTA',
-    'Wimbledon-Championships-Ru: list 6, item 2'
+    'Wimbledon-Championships-Ru: list 5, item 2'
   )
   t.equal(
     doc.sentences()[0].bolds()[0].text,

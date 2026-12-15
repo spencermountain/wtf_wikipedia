@@ -20,7 +20,7 @@ test('pronunciation residue: english', (t) => {
     [`'''Baklava''' ({{IPAc-en|b|ɑː|audio=GT Baklava.ogg}},<ref>a</ref> or {{IPA-cen|b|ə}}<ref>b</ref>) is a pastry.`, 'Baklava is a pastry.'],
     [
       `'''Huawei''' (sometimes stylized as '''HUAWEI'''; {{IPAc-en|'|hw|ɑː}} {{respell|HWAH|way}}; {{lang-zh|c=华为|p={{Audio|Huawei pronunciation.ogg|Huáwéi|help=no}}}}) is a company.`,
-      'Huawei (sometimes stylized as HUAWEI; Chinese: 华为) is a company.',
+      'Huawei (sometimes stylized as HUAWEI; Chinese: 华为; pinyin: Huáwéi) is a company.',
     ],
     [
       `'''Laozi''' ([[Laozi#Name|variously spelled]]; {{IPAc-en|ˌ|l|au}}, {{respell|low|TSUH}}; {{lang-zh|c=老子|p=Lǎozǐ}}) was a philosopher.`,
@@ -60,7 +60,7 @@ test('pronunciation residue: other languages', (t) => {
     [`'''Lionel Messi''' [{{IPA|ljoˈnel anˈdɾes ˈmesi}}] (* [[24. Juni]] [[1987]] in Rosario) ist ein Fußballspieler.`, 'Lionel Messi (* 24. Juni 1987 in Rosario) ist ein Fußballspieler.'],
     [`'''Zúrich''' ({{Lang-de|Zürich}}, {{IPA2|ˈtsyːʁɪç}}; {{Lang-fr|Zurich}}, {{IPA2|zyʁik}}) es la mayor ciudad.`, 'Zúrich (German: Zürich; French: Zurich) es la mayor ciudad.'],
     [`'''Napoleon''' (fr. '''Napoléon Bonaparte''', {{IPA-fr|napɔleɔ̃|lang|}}), född som '''Napoleone''', ({{IPA-it|napoleˈoːne|lang|}}), men tog namnet.`, 'Napoleon (fr. Napoléon Bonaparte), född som Napoleone, men tog namnet.'],
-    [`'''Москва́''' ([[МФА]]: {{IPA|m|ɐ}} {{audio|Москва.ogg|произношение}}) — столица России.`, 'Москва́ — столица России.'],
+    [`'''Москва́''' ([[МФА]]: {{IPA|m|ɐ}} {{audio|Москва.ogg}}) — столица России.`, 'Москва́ — столица России.'],
     [`'''巴黎'''（{{langx|fr|Paris}}，{{IPA|fr|paʁi|pron|Paris1.ogg}}）是[[法國]]的首都。`, '巴黎（French: Paris）是法國的首都。'],
     [`'''アリストテレス'''（アリストテレース、{{IPA|a}}、{{IPA|b}}、{{IPA|c}}、前384年 - 前322年<ref>x</ref>）は、哲学者である。`, 'アリストテレス（アリストテレース、前384年 - 前322年）は、哲学者である。'],
     [`'''习近平'''（{{IPA|x}}），中國政治人物。`, '习近平，中國政治人物。'],
@@ -69,6 +69,16 @@ test('pronunciation residue: other languages', (t) => {
   cases.forEach(([wiki, want]) => {
     t.equal(wtf(wiki).text(), want, want)
   })
+  t.end()
+})
+
+test('audio template renders its text', (t) => {
+  t.equal(wtf(`{{Audio|en-us-Alabama.ogg|pronunciation of "Alabama"|help=no}}`).text(), 'pronunciation of "Alabama"', 'text is kept')
+  t.equal(wtf(`'''Москва́''' ([[МФА]]: {{IPA|m|ɐ}} {{audio|Москва.ogg|произношение}}) — столица.`).text(), 'Москва́ (МФА: произношение) — столица.', 'text keeps its label')
+  t.equal(wtf(`{{Audio|Huawei pronunciation.ogg}}`).text(), '', 'no text, nothing rendered')
+  const tmpl = wtf(`{{Audio|en-us-Alabama.ogg|pronunciation of "Alabama"|help=no}}`).templates()[0].json()
+  t.equal(tmpl.data.file, 'en-us-Alabama.ogg', 'file is kept as data')
+  t.equal(tmpl.template, 'Audio', 'still a template')
   t.end()
 })
 

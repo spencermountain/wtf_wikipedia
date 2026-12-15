@@ -15,6 +15,8 @@ function postprocess(line) {
   line = line.replace(/\( *;[; ]*/g, '(')
   // two separators in a row, when the text between them was removed
   line = line.replace(/([,;]) *,/g, '$1')
+  // a template removed from the start of the line leaves its separator behind: ', a major biography.'
+  line = line.replace(/^\s*[,;]\s+/, '')
   //dangling punctuation
   line = trim_whitespace(line)
   // a removed reference leaves its space behind: 'born 1813 )' → 'born 1813)'

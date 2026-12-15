@@ -1,6 +1,7 @@
 import aliases from './aliases.js'
 import citations from './citations.js'
 import dates from './dates.js'
+import taxon from './taxon.js'
 
 const infoboxes = ['таксон']
 
@@ -17,5 +18,5 @@ export default {
   disambigTitle: ['значения'],
   aliases,
   infoboxes,
-  templates: { ...citations, ...dates },
+  templates: { ...citations, ...dates, ...taxon },
 }

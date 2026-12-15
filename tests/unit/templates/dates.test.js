@@ -2,7 +2,8 @@ import test from 'tape'
 import wtf from '../../lib/index.js'
 
 // {{birth date and age}} appends today's age, which these cases don't pin
-const noAge = (str) => str.replace(/ \(age \d+\)$/, '')
+// strip the time-dependent parts: '(age 30)' and '; 30 years ago'
+const noAge = (str) => str.replace(/ \(age \d+\)$/, '').replace(/; \d+ \w+ ago$/, '')
 
 test('structured date templates', (t) => {
   const arr = [
