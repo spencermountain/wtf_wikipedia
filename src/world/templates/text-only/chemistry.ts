@@ -20,9 +20,10 @@ const chem = (tmpl, parse = defaultParse) => {
 }
 
 // https://en.wikipedia.org/wiki/Module:Chem2 - {{chem2|SO4(2-)}} → SO₄²⁻
-// one token per alternative, in the same order as the module's tokenizer
+// one token per alternative, in the same order as the module's tokenizer.
+// a run of whitespace or digits is one token, with its arrow or charge folded in, so no run is rescanned (redos)
 const token =
-  /\[\[[^\]|]*\]\]|\[\[[^\]|]*\||&#\w+;|\s*<->\s*|\s*->\s*|[A-Z][a-z]*|\d+\(\d*[+-]\)|\(\d*[+-]\)|\d*[+-]|[\d.]+|\*[\d.]*(?:H2O)?|\\[hm]\{\d+\}|\\.|_\{[^}]*\}|\^\{[^}]*\}|[\s\S]/g
+  /\[\[[^\][|]*\]\]|\[\[[^\][|]*\||&#\w+;|\s+(?:(?:<->|->)\s*)?|<->\s*|->\s*|[A-Z][a-z]*|\d+(?:\(\d*[+-]\)|[+-]|(?:\.[\d.]*)?)|\(\d*[+-]\)|[+-]|\.[\d.]*|\*[\d.]*(?:H2O)?|\\[hm]\{\d+\}|\\.|_\{[^}]*\}|\^\{[^}]*\}|\S/g
 const bonds = { s: '−', d: '=', t: '≡', q: '≣', h: 'η' }
 
 const formatChem2 = (str = '') =>

@@ -11,8 +11,9 @@ import runParser from '../../templates/parse/run-parser.ts'
 import normalizeCite from '../../../world/templates/text-and-data/_cite-params.ts'
 
 // Keep the existing limits for plain, self-closing, and attributed references.
+// a body may not contain another <ref tag, so one <ref is never rescanned from a later start (redos)
 const referencePattern =
-  / ?<ref>(.{0,4000}?)<\/ref> ?| ?<ref\b[^>]{0,200}?\/> ?| ?<ref [^>]{0,200}>(.{0,1800}?)<\/ref> ?/gis
+  / ?<ref\b(?:>((?:[^<]|<(?!\/?ref\b)){0,4000})<\/ref>|[^<>]{0,200}?\/>|[^<>]{0,200}>((?:[^<]|<(?!\/?ref\b)){0,1800})<\/ref>) ?/gi
 const namePattern = /\bname\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))/i
 const groupPattern = /\bgroup\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))/i
 

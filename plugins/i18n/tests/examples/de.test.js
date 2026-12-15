@@ -335,7 +335,7 @@ test('Mozilla-Firefox', (t) => {
   const doc = wtf(readPage('Mozilla-Firefox'))
   t.match(doc.text(), /Firefox/, 'Mozilla-Firefox: browser name')
   t.ok(
-    doc.images().some((image) => /Firefox.*logo/i.test(image.file())),
+    doc.images().some((image) => /Firefox[ _]logo/i.test(image.file())),
     'Mozilla-Firefox: browser logo'
   )
   t.equal(doc.infobox().type(), 'software', 'Mozilla-Firefox: software infobox')
