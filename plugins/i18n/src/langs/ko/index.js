@@ -1,5 +1,6 @@
 import aliases from './aliases.js'
 import citations from './citations.js'
+import llang from './llang.js'
 
 const infoboxes = ['새 정보', '생물 분류']
 
@@ -16,5 +17,5 @@ export default {
   disambigTitle: ['동음이의'],
   aliases,
   infoboxes,
-  templates: citations,
+  templates: { ...citations, llang },
 }

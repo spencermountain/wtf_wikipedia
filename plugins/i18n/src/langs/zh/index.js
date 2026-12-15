@@ -1,5 +1,6 @@
 import aliases from './aliases.js'
 import citations from './citations.js'
+import bd from './bd.js'
 
 const infoboxes = ['分类框']
 
@@ -17,4 +18,8 @@ export default {
   aliases,
   infoboxes,
   templates: citations,
+  // too short to claim globally — applied only when a document's lang is 'zh'
+  gated: {
+    bd,
+  },
 }

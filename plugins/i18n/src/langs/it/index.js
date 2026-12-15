@@ -1,5 +1,6 @@
 import aliases from './aliases.js'
 import citations from './citations.js'
+import bio from './bio.js'
 
 const infoboxes = ['tassobox']
 
@@ -16,7 +17,7 @@ export default {
   disambigTitle: ['disambigua'],
   aliases,
   infoboxes,
-  templates: citations,
+  templates: { ...citations, bio },
   gated: {
     'citazione necessaria': { template: 'citation needed' },
   },

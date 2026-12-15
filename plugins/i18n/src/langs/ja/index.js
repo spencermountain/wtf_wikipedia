@@ -1,5 +1,6 @@
 import aliases from './aliases.js'
 import citations from './citations.js'
+import templates from './templates.js'
 
 const infoboxes = ['生物分類表']
 
@@ -16,5 +17,5 @@ export default {
   disambigTitle: ['曖昧さ回避'],
   aliases,
   infoboxes,
-  templates: citations,
+  templates: { ...citations, ...templates },
 }

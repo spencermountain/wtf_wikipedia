@@ -16,7 +16,7 @@ export default {
   disambigTitle: ['homonymie'],
   aliases,
   infoboxes,
-  templates: citations,
+  templates: { ...citations, 'av jc': 'av. J.-C.' },
   // too generic to claim globally — applied only when a document's lang is 'fr'
   gated: {
     'monnaie': { template: 'currency' },

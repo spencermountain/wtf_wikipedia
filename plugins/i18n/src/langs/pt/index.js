@@ -19,5 +19,6 @@ export default {
   templates: citations,
   gated: {
     'pbpe': 0, // português brasileiro/europeu — keeps the first form
+    'pepb': 0, // português europeu/brasileiro — same
   },
 }
