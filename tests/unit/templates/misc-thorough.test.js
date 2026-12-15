@@ -41,8 +41,8 @@ test('flag templates', (t) => {
     ['{{flagicon|BRA}}', '🇧🇷', ['Brazil']],
     ['{{flagdeco|CAN}}', '🇨🇦', []],
     ['{{flag|Brazil}}', '🇧🇷 Brazil', ['Brazil']],
-    ['{{can}}', '🇨🇦', []],
-    ['{{usa}}', '🇺🇸', []],
+    ['{{can}}', '🇨🇦 Canada', ['Canada']],
+    ['{{usa}}', '🇺🇸 United States', ['United States']],
     ['{{flagathlete|[[Michael Phelps]]|USA}}', '🇺🇸 Michael Phelps (USA)', ['Michael Phelps']],
     ['{{flagathlete|Usain Bolt|JAM}}', '🇯🇲 Usain Bolt (JAM)', ['Usain Bolt']],
   ]

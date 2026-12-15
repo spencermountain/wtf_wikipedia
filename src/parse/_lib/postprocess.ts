@@ -9,12 +9,16 @@ const fromEntity = (entity: string, code: number) => {
 }
 
 function postprocess(line) {
-  //remove empty parentheses (sometimes caused by removing templates)
-  line = line.replace(/\([,;: ]*\)/g, '')
+  //remove empty parentheses (sometimes caused by removing templates) - latin and fullwidth
+  line = line.replace(/\(['\s,;:]*\)|（[，、；： ]*）|\[ *\]/g, '')
   //these semi-colons in parentheses are particularly troublesome
   line = line.replace(/\( *;[; ]*/g, '(')
+  // two separators in a row, when the text between them was removed
+  line = line.replace(/([,;]) *,/g, '$1')
   //dangling punctuation
   line = trim_whitespace(line)
+  // a removed reference leaves its space behind: 'born 1813 )' → 'born 1813)'
+  line = line.replace(/ ([)）\]])/g, '$1')
   line = line.replace(/ \.$/, '.')
 
   // Most text has no entities at all; skip the decoding passes entirely.
@@ -23,6 +27,7 @@ function postprocess(line) {
   }
   // handle HTML entities
   line = line.replace(/&nbsp;/g, '\xa0')
+  line = line.replace(/&(?:thinsp|ensp|emsp|hairsp);/g, ' ')
   line = line.replace(/&ndash;/g, '–')
   line = line.replace(/&mdash;/g, '—')
   line = line.replace(/&amp;/g, '&')
@@ -33,6 +38,11 @@ function postprocess(line) {
   line = line.replace(/&trade;/g, '™')
   line = line.replace(/&lt;/g, '<')
   line = line.replace(/&gt;/g, '>')
+  line = line.replace(/&(?:shy|zwj|zwnj);/g, '')
+  line = line.replace(/&hellip;/g, '…')
+  line = line.replace(/&minus;/g, '−')
+  line = line.replace(/&times;/g, '×')
+  line = line.replace(/&deg;/g, '°')
 
   // numeric (decimal/hex) entities
   line = line.replace(/&#(\d+);/g, (m, n) => fromEntity(m, parseInt(n, 10)))

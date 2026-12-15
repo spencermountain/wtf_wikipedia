@@ -13,16 +13,12 @@ const parseMath = function (section: SectionData, opts: DocInfo = defaults) {
   section.remaining = section.remaining.replace(mathReg, (wiki, attrs, inside) => {
     //clean it up a little?
     let formula = parseBlock(inside, opts).text
-    const replacement = formula && formula.length < 12 ? formula : ''
+    // a short formula with no latex commands reads fine as plaintext - 'y^3', but not '\\mathbb{Z}'
+    const plain = formula.replace(/\\[,;!: ]/g, '').trim()
+    const replacement = plain && plain.length < 12 && !plain.includes('\\') ? plain : ''
     section.templates.push(makeResult(wiki, 'math', { formula }, replacement, opts))
-
-    //should we at least try to render it in plaintext? :/
-    if (formula && formula.length < 12) {
-      return formula
-    }
-
-    //return empty string to remove the template from the wiki text
-    return ''
+    //an empty string removes the formula from the wiki text
+    return replacement
   })
 
   //try chemistry version too

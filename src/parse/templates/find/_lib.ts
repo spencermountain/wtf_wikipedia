@@ -1,4 +1,5 @@
 import parseTemplate from '../parse/index.ts'
+import trimResidue from './_residue.ts'
 import type { DocInfo } from '../../../types/index.ts'
 import type { NestedNode } from '../types.ts'
 
@@ -10,8 +11,16 @@ const evaluateNode = (node: NestedNode, state, opts: DocInfo) => {
   node.children.forEach((child) => {
     const at = node.body.indexOf(child.wiki, cursor)
     // Expanded equals signs are value text, not outer parameter assignments.
-    body += node.body.slice(cursor, at) + evaluateNode(child, state, opts).replace(/=/g, '&#61;')
+    const replacement = evaluateNode(child, state, opts).replace(/=/g, '&#61;')
+    let before = body + node.body.slice(cursor, at)
     cursor = at + child.wiki.length
+    // a child that renders as nothing takes its glue punctuation with it
+    if (replacement === '') {
+      const trimmed = trimResidue(before, node.body.slice(cursor, cursor + 100))
+      before = trimmed.before
+      cursor += trimmed.skip
+    }
+    body = before + replacement
   })
   node.body = body + node.body.slice(cursor)
 

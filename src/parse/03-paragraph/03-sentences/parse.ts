@@ -8,9 +8,9 @@ import defaults from '../../../_lib/defaults.ts'
 // @spencermountain 2015 MIT
 import literalAbbreviations from './_abbreviations.ts'
 const abbreviations = literalAbbreviations.concat('[^]][^]]')
-// an abbreviation may close bold/italic markup, like '''John Smith Jr.'''
-const abbrev_reg = new RegExp("(^| |')(" + abbreviations.join('|') + `)[.!?]'* ?$`, 'i')
-const acronym_reg = /[ .'][A-Z].? *$/i
+// an abbreviation may close bold/italic markup or a bracket, like '''John Smith Jr.''' or (Bob Smith Jr.)
+const abbrev_reg = new RegExp("(^| |'|\\()(" + abbreviations.join('|') + `)[.!?][')]* ?$`, 'i')
+const acronym_reg = /[ .'(][A-Z].?[')]* *$/i
 const elipses_reg = /(?:^|[^.])\.{3,} +$/
 const circa_reg = / c\.\s$/
 const dash_reg = /\p{Letter}\.-\p{Letter}+\.'* ?$/u
@@ -93,6 +93,11 @@ const isBalanced = function (str) {
   return true
 }
 
+// '(Bob Smith Jr.) is a person' stays together, but '(See a. b. c.) Then more' starts a new sentence
+const closesBracket = function (str: string, next: string) {
+  return /[.!?]'*\) ?$/.test(str) && /^\s*\p{Lu}/u.test(next)
+}
+
 const sentence_parser = function (text: string, _opts: DocInfo = defaults) {
   let sentences = []
   //first do a greedy-split..
@@ -155,7 +160,12 @@ const sentence_parser = function (text: string, _opts: DocInfo = defaults) {
   //loop through these chunks, and join the non-sentence chunks back together..
   for (let i = 0; i < chunks.length; i++) {
     //should this chunk be combined with the next one?
-    if (chunks[i + 1] && chunks[i].length < maxSentence && !isSentence(chunks[i])) {
+    if (
+      chunks[i + 1] &&
+      chunks[i].length < maxSentence &&
+      !isSentence(chunks[i]) &&
+      !closesBracket(chunks[i], chunks[i + 1])
+    ) {
       // need a space to connect these?
       if (!/^\s/.test(chunks[i + 1]) && !/\s$/.test(chunks[i])) {
         chunks[i + 1] = chunks[i] + ' ' + chunks[i + 1]

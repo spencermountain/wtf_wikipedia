@@ -66,13 +66,18 @@ const zhOrder = [
 ]
 const zh = (tmpl, parse = defaultParse) => {
   let obj = parse(tmpl)
+  // {{lang-zh|华为}} - a bare first parameter is the Chinese text
+  if (obj.list?.[0] && !obj.c && !obj.t && !obj.s) {
+    obj.c = obj.list[0]
+  }
   let order = zhOrder
   // first=t puts traditional before simplified (the default); first=s swaps them
   if (obj.first === 's') {
     order = zhOrder.filter((a) => a[0] !== 't' && a[0] !== 's')
     order.splice(1, 0, ['s', 'simplified Chinese'], ['t', 'traditional Chinese'])
   }
-  const noLabels = obj.labels === 'no'
+  // {{zhi}} is the inline form, without labels
+  const noLabels = obj.labels === 'no' || obj.template === 'zhi'
   let parts = []
   order.forEach(([key, label]) => {
     if (!obj[key]) {
@@ -146,6 +151,7 @@ export { langDash }
 export default {
   langx,
   zh,
+  'lang-zh': zh, // redirects to {{zh}} on wikipedia; wins over the generic lang-xx handler
   korean,
   ruby,
   respell,

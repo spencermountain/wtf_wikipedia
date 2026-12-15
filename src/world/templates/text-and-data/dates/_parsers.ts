@@ -34,7 +34,12 @@ const parsers = {
     let payload = null
     let order = ['year', 'month', 'date', 'hour', 'minute', 'second', 'timezone']
     let obj = parse(tmpl, order)
-    let data = ymd([obj.year, obj.month, obj.date || obj.day])
+    // {{birth date|year=1993|month=2|day=24}} - the named form says 'day', our data always says 'date'
+    if (obj.day !== undefined) {
+      obj.date = obj.day
+      delete obj.day
+    }
+    let data = ymd([obj.year, obj.month, obj.date])
     obj.text = fmt(data, obj) //make the replacement string
     if (obj.timezone) {
       if (obj.timezone === 'Z') {

@@ -17,6 +17,10 @@ const cleanList = function (lines: string[], opts: DocInfo = defaults) {
   let numbers: number[] = []
   const list: BlockData[] = []
   lines = lines.filter((l) => l)
+  // {{s-start}} succession boxes leave their '|-' row separators behind - that's not a list
+  if (lines.every((l) => /^\|-+\s*$/.test(l))) {
+    return list
+  }
   for (let i = 0; i < lines.length; i++) {
     let line = lines[i]
     //add # numberings formatting

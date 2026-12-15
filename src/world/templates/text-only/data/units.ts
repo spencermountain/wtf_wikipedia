@@ -53,6 +53,10 @@ const symbols: Record<string, string> = {
   K: 'K',
   'C-change': '°C',
   'F-change': '°F',
+  degC: '°C',
+  degF: '°F',
+  '°C': '°C',
+  '°F': '°F',
 }
 // spelled-out names: [singular, plural, us-singular?, us-plural?]
 const names: Record<string, string[]> = {

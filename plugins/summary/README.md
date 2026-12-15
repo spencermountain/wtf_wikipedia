@@ -28,7 +28,8 @@ Tries to generate a small fragment of text (or 'clause') that describes a wikipe
 
 The process:
 
-- look for a [{{short description}](https://en.wikipedia.org/wiki/Template:Short_description)` template
+- use the page's own `doc.description` - its [{{short description}}](https://en.wikipedia.org/wiki/Template:Short_description) template, or the api's description when fetched
+- build what wikipedia's infobox would generate - `'1997 studio album by Radiohead'`, `'American novelist (born 1969)'`, `'City in Ontario, Canada'`
 - grab and process the first-sentence of a wikipedia article
 - build a summary from a good category
 
@@ -68,7 +69,8 @@ wtf.extend(require('wtf-plugin-summary'))
 ```js
 let opts = {
   article: true, //remove leading 'a', 'the', etc
-  template: true, // look for summary in {{short description}}
+  template: true, // use the page's short description
+  infobox: true, // try to generate summary from the infobox
   sentence: true, //try to generate summary from first sentence
   category: true, //try to convert a category into a summary
 }

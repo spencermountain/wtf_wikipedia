@@ -12,7 +12,7 @@ test('the default registry is english wikipedia; other wikis are overlays', (t) 
 test('explicit handlers win over aliases, and flag codes lose to real templates', (t) => {
   t.equal(wtf('{{abs|x}}').text(), '|x|', 'abs is absolute value, not {{pipe}}')
   t.equal(wtf('{{bra|a}}').text(), '⟨a|', 'bra is bra-ket, not the Brazil flag')
-  t.equal(wtf('{{can}}').text(), '🇨🇦', 'bare flag codes still work')
+  t.equal(wtf('{{can}}').text(), '🇨🇦 Canada', 'bare flag codes still work')
   t.equal(wtf('{{cancelled}}').text(), 'Cancelled', 'article-space table cell, not the talk-page mark')
   t.end()
 })

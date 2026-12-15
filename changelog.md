@@ -43,6 +43,7 @@
   - **[change]** - infoboxes are templates: `.templates()` includes them with `kind: 'infobox'`, a clue matches a kind, `section.infoboxes()` is removed
   - **[change]** - `doc.infobox()` is the first infobox in the lead section, not the largest; `doc.infoboxes()` is in page order and skips nested boxes
   - **[change]** - `image.text()` is the caption; `table.text()` is a header line and tab-separated rows
+  - **[new]** - `.text(options)` on Document, Section and List: `headings: 'none' | 'bare' | 'markdown' | 'wikitext'` and `lists: 'none' | 'bare' | 'full'`. `false` hides a subject, `true` is its fullest form
 
 * json
   - **[new]** - `.json(size)` sizes: `xs` metadata, `sm` infobox strings and parts as text, `md` part data, templates, references and links, `lg` sentences and formatting (default), `xl` wikitext. each only adds keys

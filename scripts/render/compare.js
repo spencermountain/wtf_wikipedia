@@ -1,7 +1,8 @@
 /* eslint-disable no-console */
-// compare wtf's .text() against two wikipedia plaintext baselines:
+// compare our .text() output against two wikipedia plaintext baselines:
 //   text-api  - TextExtracts (action=query&prop=extracts&explaintext)
 //   html-api  - action=parse html, stripped to text by ./_htmlToText.js
+// red is a paragraph the baseline has and we are missing; green is one we have that it does not
 // usage: node scripts/render/compare.js "Toronto Raptors" [lang] [--all] [--headings=bare] [--lists=bare]
 import fs from 'fs'
 import path from 'path'
@@ -10,7 +11,7 @@ import fetchHtml from './fetch-html.js'
 import fetchText from './fetch-text.js'
 import toText from './_htmlToText.js'
 import { onlyIn, wordCount } from './_lib/paragraphs.js'
-import { bold, dim, green, yellow, cyan, magenta } from './_lib/colors.js'
+import { bold, dim, red, green, cyan, magenta } from './_lib/colors.js'
 import wtf from '../../src/index.ts'
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '_output')
@@ -27,8 +28,7 @@ const lang = args[1] || 'en'
 const slug = title.replace(/\s+/g, '_')
 const limit = showAll ? Infinity : 12
 
-// one colour per form, used everywhere that form is named
-const tint = { 'text-api': cyan, 'html-api': magenta, wtf: green }
+const tint = { 'text-api': cyan, 'html-api': magenta, ours: bold }
 
 const write = (kind, text) => {
   const file = path.join(dir, `${slug}.${kind}.txt`)
@@ -36,22 +36,27 @@ const write = (kind, text) => {
   return file
 }
 
-// paragraphs found in form a but not in form b
-const report = (a, b, forms, ignore) => {
-  const lines = onlyIn(forms[a], forms[b], ignore)
-  const count = lines.length === 0 ? green('0') : yellow(String(lines.length))
-  console.log(`\n${bold('only in')} ${tint[a](a)} ${dim('vs ' + b)}  ${count} ${dim('paragraphs')}`)
-  lines.slice(0, limit).forEach((l) => console.log('  ' + tint[a]('│ ') + l.slice(0, 200)))
+const listLines = (lines, paint) => {
+  lines.slice(0, limit).forEach((l) => console.log('  ' + paint('│ ' + l.slice(0, 200))))
   if (lines.length > limit) {
     console.log(dim(`  … ${lines.length - limit} more (pass --all)`))
   }
+}
+
+// what a baseline has that we lack (red), and what we have that it lacks (green)
+const report = (api, forms, ignore) => {
+  const missing = onlyIn(forms[api], forms.ours, ignore)
+  const extra = onlyIn(forms.ours, forms[api], ignore)
+  console.log(`\n${bold('vs ' + api)}  ${red(missing.length + ' missing')}  ${green(extra.length + ' extra')}`)
+  listLines(missing, red)
+  listLines(extra, green)
 }
 
 const [html, textApi, doc] = await Promise.all([fetchHtml(title, lang), fetchText(title, lang), wtf.fetch(title, lang)])
 const forms = {
   'text-api': textApi,
   'html-api': toText(html),
-  wtf: doc.text(textOpts),
+  ours: doc.text(textOpts),
 }
 
 fs.mkdirSync(dir, { recursive: true })
@@ -67,7 +72,5 @@ Object.entries(forms).forEach(([kind, text]) => {
 
 // bare headings read as 'Title:' lines - not paragraphs
 const headings = new Set(doc.sections().map((s) => s.title() + ':'))
-report('wtf', 'text-api', forms, headings)
-report('text-api', 'wtf', forms, headings)
-report('wtf', 'html-api', forms, headings)
-report('html-api', 'wtf', forms, headings)
+report('text-api', forms, headings)
+report('html-api', forms, headings)

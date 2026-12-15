@@ -254,9 +254,15 @@ const linktext = (tmpl, parse = defaultParse) => {
 }
 
 // https://en.wikipedia.org/wiki/Template:Tlx - {{tlx|cite web|url}} → cite web (like {{tl}})
-const tlx = (tmpl, parse = defaultParse) => {
-  let obj = parse(tmpl, ['name'])
-  return { data: null, replacement: obj.name || '' }
+// {{done}} → ✅, {{done|Won}} → ✅ Won
+const done = (tmpl, parse = defaultParse) => {
+  let obj = parse(tmpl, ['text'])
+  return { data: null, replacement: obj.text ? `✅ ${obj.text}` : '✅' }
+}
+// https://en.wikipedia.org/wiki/Template:Link_note - {{link note|note=Also available here}} → (Also available here)
+const linkNote = (tmpl, parse = defaultParse) => {
+  let obj = parse(tmpl)
+  return { data: null, replacement: obj.note ? `(${obj.note})` : '' }
 }
 
 // https://en.wikipedia.org/wiki/Template:In_lang - {{in lang|fr|de}} → (in French and German)
@@ -295,10 +301,11 @@ const categoryLink = (tmpl, parse = defaultParse) => {
 
 export default {
   'in lang': inLang,
+  done,
+  'link note': linkNote,
   'clickable button': clickableButton,
   box,
   cl: categoryLink,
-  tlx,
   harv,
   harvtxt,
   'harvard citation no brackets': harvnb,

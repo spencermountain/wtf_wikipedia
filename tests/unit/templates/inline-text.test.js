@@ -103,7 +103,7 @@ test('formatting wrappers keep their text', (t) => {
     ['{{trim|  x  }}', 'x'],
     ['{{no wiki|x}} {{strip|y}}', 'x y'],
     ['{{tqq|text}} {{tq2|text}} {{poem|text}}', 'text text text'],
-    ['{{tlx|cite web|url}}', 'cite web'],
+    ['{{tlx|cite web|url}}', '{{cite web|url}}'],
   ])
   t.end()
 })

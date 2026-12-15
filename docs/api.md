@@ -14,8 +14,9 @@ Conventions:
   `doc.infobox()`, `doc.link(clue?)` and `doc.template(clue?)`. For everything
   else, index the collection: `doc.links()[2]`.
 - `.json(size?)` returns plain serializable data, in one of five sizes (see
-  [json sizes](#json-sizes)). The default is `'lg'`. `.text()` returns
-  plaintext and `.wikitext()` the original markup. Every class has all three.
+  [json sizes](#json-sizes)). The default is `'lg'`. `.text(options?)` returns
+  plaintext (see [text options](#text-options)) and `.wikitext()` the original
+  markup. Every class has all three.
 - Metadata on a Document (`title`, `pageID`, …) are **properties**, not methods.
 
 ## json sizes
@@ -132,7 +133,7 @@ Output:
 
 | method           | returns  | notes                                                                                                                                                       |
 | ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.text()`        | `string` | readable prose. Infoboxes, templates, references and tables are omitted; lists are kept                                                                     |
+| `.text(options?)` | `string` | readable prose. Infoboxes, templates, references and tables are omitted; lists are kept. See [text options](#text-options)                                   |
 | `.json(size?)`   | `object` | `{ title, pageID, wikidata, description, intro, image, categories, redirect, isDisambiguation, isStub, infobox, sections }` — see [json sizes](#json-sizes) |
 | `.wikitext()`    | `string` | the original markup                                                                                                                                         |
 
@@ -149,7 +150,7 @@ Output:
   `.coordinates()`, `.lists()`, `.images()`,
   `.references()`/`.citations()` — same as on Document, scoped to this section
   (not its subsections)
-- `.text()`, `.json()`, `.wikitext()`
+- `.text(options?)`, `.json()`, `.wikitext()` — `.text()` takes the same [text options](#text-options) as Document
 
 `.json()` → `{ title, depth, index, parts, templates, references }`. `title` is a
 string. Each part is `{ kind, text, data }`, where `data` is that part's own
@@ -325,7 +326,39 @@ Tables without headers get `col1`, `col2`, … keys.
 - `.lines()` / `.items()` → `Collection<Block>` — one per bullet, nested items flattened
 - `.links()`
 - `.json()` → `{ kind: 'list', text, data: { items: [{ text, links? }] } }`
-- `.text()` → one ` * item` per line
+- `.text(options?)` → one ` * item` per line, numbered items as ` 1) item`. `{ lists: 'bare' }` drops the markers
+
+## Text options
+
+`doc.text()`, `section.text()` and `list.text()` take an options object. Each
+subject is `'none'` (hidden), `'bare'` (the words only) or its fullest form.
+`false` means `'none'` and `true` the fullest form. Defaults match a bare
+`.text()` call.
+
+| option     | values                                                | default  |
+| ---------- | ----------------------------------------------------- | -------- |
+| `headings` | `'none'`, `'bare'`, `'markdown'` (alias `'full'`), `'wikitext'` | `'none'` |
+| `lists`    | `'none'`, `'bare'`, `'full'`                             | `'full'` |
+
+- `headings: 'bare'` prints a section title on its own line as `History:`;
+  `'markdown'` as `## History`, nesting by depth; `'wikitext'` as
+  `== History ==`. The lead has no title. A section with no prose still prints
+  its heading, so the outline is complete.
+- `lists: 'bare'` prints one item per line with no bullet or number.
+  `'none'` drops lists.
+- Sections are joined by a blank line; a section that renders to nothing is
+  skipped.
+- An unknown value warns once and uses the default.
+
+```js
+let doc = wtf('Intro.\n==History==\nSome history.\n* a\n# one\n==Notes==\n{{reflist}}')
+doc.text()
+// 'Intro.\n\nSome history.\n * a\n 1) one'
+doc.text({ headings: 'markdown', lists: 'bare' })
+// 'Intro.\n\n## History\nSome history.\na\none\n\n## Notes'
+doc.section('History').text({ headings: 'bare', lists: false })
+// 'History:\nSome history.'
+```
 
 ## Reference
 

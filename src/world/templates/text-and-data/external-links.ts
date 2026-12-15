@@ -1,5 +1,6 @@
 import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
 import entries, { type Entry, type Args } from './_external-links.ts'
+import { isYes } from './dates/_format.ts'
 
 // External-link templates - https://en.wikipedia.org/wiki/Category:External_link_templates
 // Each entry renders as '[url label]' (optionally '... at Site'), so the link is collected by
@@ -38,6 +39,16 @@ const bibleverse = (tmpl, parse = defaultParse) => {
   return { data: { book: `${num} ${book}`.trim(), verse, version, ref }, replacement: `[${url} ${ref}]` }
 }
 
+// {{PDB|1abc|2def}} → PDB: [1abc], [2def]
+const pdb = (tmpl, parse = defaultParse) => {
+  let ids = (parse(tmpl).list || []).map((s) => s.trim()).filter((s) => s)
+  if (ids.length === 0) {
+    return { data: null, replacement: '' }
+  }
+  let links = ids.map((id) => `[https://www.rcsb.org/structure/${encodeURIComponent(id)} ${id}]`)
+  return { data: { ids }, replacement: `PDB: ${links.join(', ')}` }
+}
+
 const makeHandler = (name: string, entry: Entry) => {
   return (tmpl, parse = defaultParse, opts: any = {}) => {
     let obj = parse(tmpl, entry.order)
@@ -58,6 +69,10 @@ const makeHandler = (name: string, entry: Entry) => {
     } catch {
       url = null
     }
+    // {{AllMusic|id=...|pure_url=yes}} → just the url
+    if (url && isYes(d.pure_url)) {
+      return { data: d, replacement: url }
+    }
     let str = label
     if (url && label) {
       str = `[${url} ${label}]`
@@ -69,6 +84,11 @@ const makeHandler = (name: string, entry: Entry) => {
       if (d.title && name === 'webarchive') {
         str = `${d.title} ${str}`
       }
+      // {{webarchive|url=..|date=..|url2=..|date2=..}} → 'Additional archives: 6 August 2011.'
+      let more = [2, 3, 4, 5].map((i) => fmtDate(d[`date${i}`] || '')).filter((s) => s)
+      if (more.length > 0) {
+        str += `. Additional archives: ${more.join(', ')}.`
+      }
     } else if (entry.site && label) {
       str += ` ${entry.joiner || 'at'} ${entry.site}`
     }
@@ -76,11 +96,16 @@ const makeHandler = (name: string, entry: Entry) => {
     if (entry.prefix && label) {
       str = `${entry.prefix} ${str}`
     }
+    // {{Soccerway|id|accessdate=25 January 2022}} → '... at Soccerway. Retrieved 25 January 2022.'
+    let accessed = d.accessdate || d['access-date']
+    if (accessed && str) {
+      str += `. Retrieved ${accessed}.`
+    }
     return { data: obj, replacement: str }
   }
 }
 
-let templates: Record<string, any> = { bibleverse }
+let templates: Record<string, any> = { bibleverse, pdb }
 Object.keys(entries).forEach((name) => {
   templates[name] = makeHandler(name, entries[name])
 })

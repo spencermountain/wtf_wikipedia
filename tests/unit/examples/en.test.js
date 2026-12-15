@@ -1831,14 +1831,14 @@ test('K-Nicole-Mitchell', (t) => {
     'K-Nicole-Mitchell: U.S. Magistrate Judge link'
   )
   t.equal(
-    doc.sentences()[8].links()[0].page(),
+    doc.sentences()[7].links()[0].page(),
     'Houston, Texas',
-    "K-Nicole-Mitchell: 9th sentence links to 'Houston, Texas'"
+    "K-Nicole-Mitchell: 8th sentence links to 'Houston, Texas'"
   )
   t.equal(
-    doc.sentences()[9].links()[0].text(),
+    doc.sentences()[8].links()[0].text(),
     'Leonard Davis',
-    "K-Nicole-Mitchell: 10th sentence shows 'Leonard Davis' for Leonard Davis (judge)"
+    "K-Nicole-Mitchell: 9th sentence shows 'Leonard Davis' for Leonard Davis (judge)"
   )
   t.equal(
     doc.section('Career').sentences()[2].text(),

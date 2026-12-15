@@ -3,7 +3,7 @@ import parseArguments from '../../../parse/templates/parse/toJSON/index.ts'
 import strip from '../../../parse/templates/parse/toJSON/_strip.ts'
 import roundNumber from './_lib.ts'
 import { superscript } from './_subsup.ts'
-import { titlecase, percentage, toOrdinal } from '../_lib.ts'
+import { splitItems, titlecase, percentage, toOrdinal } from '../_lib.ts'
 import { units, symbols as unitSymbols, names as unitNames } from './data/units.ts'
 
 // 2001, 2002 → '02'  (1999, 2000 → '2000')
@@ -36,17 +36,6 @@ const unitName = (unit = '', value = '', opts: any = {}) => {
 const spellInput = (opts: any = {}) => opts.abbr !== 'on' && opts.abbr !== 'in' && opts.abbr !== 'values'
 const spellOutput = (opts: any = {}) => opts.abbr === 'off' || opts.abbr === 'in'
 
-// significant figures of '37', '1.5', '0.80' - the converted value keeps the same (at least 2)
-const sigFigs = (str = '') => {
-  let digits = str.replace(/[^0-9.]/g, '').replace(/^0+/, '')
-  // trailing zeros of a whole number are not significant: '1000' → 1 figure
-  if (!digits.includes('.')) {
-    while (digits.endsWith('0')) {
-      digits = digits.slice(0, -1)
-    }
-  }
-  return Math.max(2, digits.replace('.', '').length)
-}
 // '4049' → '4,049', keeping any decimals
 const withCommas = (str: string) => {
   let [int, dec] = str.split('.')
@@ -54,6 +43,43 @@ const withCommas = (str: string) => {
     int = Number(int).toLocaleString('en-US')
   }
   return dec !== undefined ? `${int}.${dec}` : int
+}
+// Module:Convert's default rounding: keep the input's precision (decimal places, or negative for trailing
+// zeros), shifted by the conversion ratio, and always at least two significant figures
+const moreExact: Record<string, number> = { ft: 0.3048, lb: 0.45359237 }
+const defaultPlaces = (value: string, n: number, out: number, to: string, kelvin?: number) => {
+  const [int = '', dec = ''] = value.replace(/[^0-9.]/g, '').split('.')
+  let prec = dec.length
+  if (!dec) {
+    while (prec > -int.length && int[int.length + prec - 1] === '0') {
+      prec -= 1
+    }
+  }
+  // tolerance for float noise and our six-digit unit factors
+  const fudge = 1e-6
+  if (kelvin !== undefined) {
+    // temperatures keep three significant figures of the kelvin value
+    return Math.max(prec, kelvin < 1e-8 ? 2 : 2 - Math.floor(Math.log10(kelvin) + fudge))
+  }
+  out = Math.abs(out)
+  if (n === 0 || out === 0) {
+    return 0
+  }
+  let adjust = Math.log10(Math.abs(n) / out) + Math.log10(2)
+  // integers converted to feet or pounds keep their full precision - 12345 m → 40,502 ft, 75 kg → 165 lb
+  if (moreExact[to] && Number.isInteger(n)) {
+    adjust = -Math.log10((out / Math.abs(n)) * moreExact[to])
+  }
+  const minprec = 1 - Math.floor(Math.log10(out) + fudge)
+  return Math.max(Math.floor(prec + adjust + fudge), minprec)
+}
+// 735.48 → '735', 1.7983 → '1.80', 135764 → '135,760'
+const roundTo = (out: number, places: number) => {
+  if (places > 0) {
+    return withCommas(out.toFixed(places))
+  }
+  const unit = Math.pow(10, -places)
+  return withCommas(String(Math.round(out / unit) * unit))
 }
 const fmtNumber = (n: number, sig: number) => {
   if (!Number.isFinite(n)) {
@@ -74,17 +100,18 @@ const convertUnits = (value: string, from: string, to?: string, opts: any = {}) 
   if (!Number.isFinite(n)) {
     return null
   }
-  let sig = sigFigs(value)
-  // {{convert|630|km2|sqmi|0}} - decimal places, or sigfig=
-  let format = (out: number) => fmtNumber(out, Number(opts.sigfig) || sig)
-  if (opts.precision !== undefined && /^-?\d+$/.test(opts.precision)) {
-    let places = Number(opts.precision)
-    format = (out: number) => {
-      let rounded = Math.round(out / Math.pow(10, -places)) * Math.pow(10, -places)
-      return places > 0 ? rounded.toFixed(places) : rounded.toLocaleString('en-US')
-    }
+  // {{convert|630|km2|sqmi|0}} - decimal places, or sigfig=, else the default rounding
+  let format = (out: number, kelvin?: number) => roundTo(out, defaultPlaces(value, n, out, to, kelvin))
+  if (opts.sigfig) {
+    format = (out: number) => fmtNumber(out, Number(opts.sigfig))
   }
-  // temperature
+  if (opts.precision !== undefined && /^-?\d+$/.test(opts.precision)) {
+    format = (out: number) => roundTo(out, Number(opts.precision))
+  }
+  // temperature - {{convert|32|degF|degC}} and {{convert|32|°F|°C}} are the same as F and C
+  const tempNames = { degC: 'C', degF: 'F', degK: 'K', '°C': 'C', '°F': 'F' }
+  from = tempNames[from] || from
+  to = tempNames[to] || to
   const temps = { C: ['F', (x) => (x * 9) / 5 + 32], F: ['C', (x) => ((x - 32) * 5) / 9], K: ['C', (x) => x - 273.15] }
   if (Object.hasOwn(temps, from)) {
     let [def, fn] = temps[from]
@@ -98,7 +125,8 @@ const convertUnits = (value: string, from: string, to?: string, opts: any = {}) 
     } else if (to !== def) {
       return null
     }
-    return `${format(out)} ${unitSymbol(to)}`
+    const kelvin = { C: n + 273.15, F: ((n - 32) * 5) / 9 + 273.15, K: n }[from]
+    return `${format(out, kelvin)} ${unitSymbol(to)}`
   }
   let unit = units[from] || units[from.toLowerCase()]
   if (!unit) {
@@ -388,9 +416,7 @@ export default {
   },
 
   'bulleted list': (tmpl, parse = defaultParse) => {
-    let arr = parse(tmpl).list || []
-    arr = arr.filter((f) => f)
-    arr = arr.map((str) => '• ' + str)
+    let arr = splitItems(parse(tmpl).list).map((str) => '• ' + str)
     return { data: null, replacement: arr.join('\n\n') }
   },
 
@@ -537,7 +563,7 @@ export default {
   //https://en.wikipedia.org/wiki/Template:Convert#Ranges_of_values
   // {{convert|37|ft|m}} → 37 feet (11 m) - the input unit is spelled out, the output abbreviated
   convert: (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['num', 'two', 'three', 'four'])
+    let obj = parse(tmpl, ['num', 'two', 'three', 'four', 'five'])
     // {{cvt}} is {{convert}} with abbr=on
     if (obj.template === 'cvt' && obj.abbr === undefined) {
       obj.abbr = 'on'
@@ -547,10 +573,14 @@ export default {
     // {{convert|7|to|8|km}}
     if (obj.two === '-' || obj.two === 'to' || obj.two === 'and') {
       if (obj.four) {
-        return {
-          data: null,
-          replacement: `${fmtNum(obj.num)} ${obj.two} ${fmtNum(obj.three)} ${input(obj.four, obj.three)}`,
+        let str = `${fmtNum(obj.num)} ${obj.two} ${fmtNum(obj.three)} ${input(obj.four, obj.three)}`
+        // {{cvt|68|and|70|cm|in}} → 68 and 70 cm (27 and 28 in)
+        const a = obj.five ? convertUnits(obj.num, obj.four, obj.five, { abbr: obj.abbr }) : null
+        const b = obj.five ? convertUnits(obj.three, obj.four, obj.five, { abbr: obj.abbr }) : null
+        if (a && b) {
+          str += ` (${a.replace(/ [^ ]+$/, '')} ${obj.two} ${b})`
         }
+        return { data: null, replacement: str }
       }
       return { data: null, replacement: `${fmtNum(obj.num)} ${obj.two} ${input(obj.three, obj.num)}` }
     }
@@ -579,10 +609,51 @@ export default {
     return { data: null, replacement: str }
   },
 
-  // Large number of aliases - https://en.wikipedia.org/wiki/Template:Tl
+  // https://en.wikipedia.org/wiki/Template:Tl - {{tl|foo}} → {{foo}}, {{tlx|foo|bar}} → {{foo|bar}}
   tl: (tmpl, parse = defaultParse) => {
+    let arr = (parse(tmpl).list || []).filter((s) => s)
+    return { data: null, replacement: arr.length ? `{{${arr.join('|')}}}` : '' }
+  },
+  // https://en.wikipedia.org/wiki/Template:Annotated_link - {{annotated link|Foo|Bar}} → [[Foo|Bar]]
+  // (wikipedia appends the page's short description, which we don't have)
+  'annotated link': (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['page', 'text'])
+    if (!obj.page) {
+      return { data: null, replacement: '' }
+    }
+    return { data: null, replacement: `[[${obj.page}|${obj.text || obj.page}]]` }
+  },
+  // https://en.wikipedia.org/wiki/Template:Gloss - {{gloss|something learned}} → 'something learned'
+  gloss: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['text'])
+    return { data: null, replacement: obj.text ? `'${obj.text}'` : '' }
+  },
+  // {{elc|ammonia|NH3}} → NH3 - the second argument is the text, if given
+  elc: (tmpl, parse = defaultParse) => {
     let obj = parse(tmpl, ['first', 'second'])
-    return { data: null, replacement: obj.second || obj.first }
+    return { data: null, replacement: obj.second || obj.first || '' }
+  },
+  // https://en.wikipedia.org/wiki/Template:Para - {{para|url|value}} → url=value
+  // (wikipedia shows a leading pipe, but a line starting with '|' would parse as a list)
+  para: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['name', 'value'])
+    return { data: null, replacement: `${obj.name || ''}=${obj.value || ''}` }
+  },
+  // --- talk-page templates - https://en.wikipedia.org/wiki/Template:No_ping
+  noping: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl)
+    let names = (obj.list || []).map((name, i) => obj[`label${i + 1}`] || obj.label || name)
+    return { data: null, replacement: names.join(', ') }
+  },
+  // {{user|JayWalsh}} → JayWalsh (talk · contribs)
+  user: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['name'])
+    return { data: null, replacement: obj.name ? `${obj.name} (talk · contribs)` : '' }
+  },
+  // {{querylink|Special:Search|qs=search=Foo|Foo}} → Foo
+  querylink: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['page', 'text'])
+    return { data: null, replacement: obj.text || obj.page || '' }
   },
 
   //this one's a little different
@@ -673,7 +744,7 @@ export default {
     }
     //add units, too
     if (obj.u || obj.ul || obj.upl) {
-      str = str + ' ' + (obj.u || obj.ul || obj.upl)
+      str = str + ' ' + unitSymbol(obj.u || obj.ul || obj.upl)
     }
     return { data: null, replacement: str }
   },

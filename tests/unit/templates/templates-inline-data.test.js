@@ -13,7 +13,7 @@ test('inline-with-data', (t) => {
       'death date and age',
       '{{death date and age |1993|2|24 |1921|4|12 |df=yes}}',
       '24 February 1993 (aged 71)',
-      { year: '1993', month: '2', day: '24' },
+      { year: '1993', month: '2', date: '24' },
     ],
     ['sentoff', '{{sent off|cards|min1|min2}}', "sent off: min1', min2'", { cards: 'cards' }],
     [
@@ -54,14 +54,14 @@ test('inline-with-data', (t) => {
       'birth based on age as of date',
       '{{birth based on age as of date|50 |2017|12|18|mos=1}}',
       '1967 (age 50)',
-      { age: '50', year: '2017', month: '12', day: '18' },
+      { age: '50', year: '2017', month: '12', date: '18' },
     ],
     ['birth-date and age', '{{Birth-date and age|December 1941}}', 'December 1941', { year: 1941, month: 12 }],
     [
       'birth date and age2',
       '{{birth date and age2 |1988|6|10 |1961|7|4 |df=y}}',
       '4 July 1961',
-      { birth_year: '1961', birth_month: '7', birth_day: '4' },
+      { birth_year: '1961', birth_month: '7', birth_date: '4' },
     ],
     [
       'start-date',
@@ -73,7 +73,7 @@ test('inline-with-data', (t) => {
       'birth date',
       '{{Birth date|year=1993|month=2|day=24}}',
       'February 24, 1993',
-      { year: '1993', month: '2', day: '24', text: 'February 24, 1993' },
+      { year: '1993', month: '2', date: '24', text: 'February 24, 1993' },
     ],
     ['birthdeathage', '{{BirthDeathAge| |1976| | |1990| |}}', '1990', { year: 1990 }],
     [
@@ -86,7 +86,7 @@ test('inline-with-data', (t) => {
       'death date and age',
       '{{death date and age |1993|2|24 |1921|4|12 |mf=yes}}',
       'February 24, 1993 (aged 71)',
-      { year: '1993', month: '2', day: '24' },
+      { year: '1993', month: '2', date: '24' },
     ],
     [
       'death-date and age',
@@ -98,7 +98,7 @@ test('inline-with-data', (t) => {
       'death date and given age',
       '{{Death date and given age |1992|03|29 |30}}',
       'March 29, 1992 (aged 30)',
-      { year: '1992', month: '03', day: '29' },
+      { year: '1992', month: '03', date: '29' },
     ],
     ['death year and age', '{{Death year and age|2017|1967}} ', '2017', { death_year: '2017', birth_year: '1967' }],
     [

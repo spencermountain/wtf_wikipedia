@@ -18,10 +18,6 @@ const sup = {
   props: ['text'],
   out: 'text',
 }
-const ill = {
-  props: ['text', 'lan1', 'text1', 'lan2', 'text2'],
-  out: 'text',
-}
 const abbr = {
   props: ['abbr', 'meaning', 'ipa'],
   out: 'abbr',
@@ -33,6 +29,5 @@ export default {
   samp,
   sub,
   sup,
-  ill,
   abbr,
 }

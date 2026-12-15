@@ -98,3 +98,19 @@ test('birth year and age counts the month', (t) => {
   t.match(wtf('{{birth year and age|1970|1}}').text(), new RegExp(`\\(age ${year - 1970}\\)$`), 'birthday has passed')
   t.end()
 })
+
+test('date templates always use the date key', (t) => {
+  let doc = wtf(
+    `{{Birth date and age|1947|04|01}} {{death date and age|2020|1|2|1947|4|1}} {{start date|2001|9|11}} {{as of|2020|7|16}}`
+  )
+  let data = doc.templates().map((tmpl) => tmpl.json().data || {})
+  t.equal(data[0].date, '01', 'birth date and age')
+  t.equal(data[1].date, '2', 'death date and age')
+  t.equal(data[1].birth_date, '1', 'death date and age - birth')
+  t.equal(data[2].date, '11', 'start date')
+  t.ok(
+    doc.templates().every((tmpl) => !('day' in (tmpl.json().data || {}))),
+    'no day keys'
+  )
+  t.end()
+})

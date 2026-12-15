@@ -12,9 +12,13 @@ export default {
     return { data: payload, replacement: '' }
   },
   // https://en.wikipedia.org/wiki/Template:IPA
+  // {{IPA|/ˈlɔːrəm/}} is the transcription alone; with two or more positionals the language code comes first
   ipa: (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['transcription', 'lang', 'audio'])
-    obj.lang = getLang(obj.template)
+    let obj = parse(tmpl, ['transcription'])
+    if (obj.list && obj.list.length > 0) {
+      obj = parse(tmpl, ['lang', 'transcription', 'label', 'audio'])
+    }
+    obj.lang = getLang(obj.template) || obj.lang || null
     obj.template = 'ipa'
     return { data: obj, replacement: '' } //obj.transcription
   },

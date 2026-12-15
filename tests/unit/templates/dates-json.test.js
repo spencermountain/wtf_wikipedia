@@ -22,7 +22,7 @@ test('date template json', (t) => {
         template: 'birth date and age',
         kind: 'birth date and age',
         text: 'April 12, 1941',
-        data: { year: '1941', month: '4', day: '12' },
+        data: { year: '1941', month: '4', date: '12' },
       },
     ],
     [
@@ -31,7 +31,7 @@ test('date template json', (t) => {
         template: 'death date and age',
         kind: 'birth date and age',
         text: 'February 24, 1993',
-        data: { year: '1993', month: '2', day: '24', birth_year: '1941', birth_month: '4', birth_day: '12' },
+        data: { year: '1993', month: '2', date: '24', birth_year: '1941', birth_month: '4', birth_date: '12' },
       },
     ],
   ]

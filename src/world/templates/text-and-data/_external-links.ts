@@ -51,7 +51,6 @@ const entries: Record<string, Entry> = {
   },
   oeis: { order: ['id'], url: (d) => `https://oeis.org/${enc(d.id)}`, label: idLabel('OEIS ') },
   'oeis link': { order: ['id'], url: (d) => `https://oeis.org/${enc(d.id)}`, label: (d) => d.id },
-  gnis: { order: idName, url: (d) => `https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/${enc(d.id)}`, site: 'GNIS' },
   'wikidata entity link': { order: ['id'], url: (d) => `https://www.wikidata.org/wiki/${enc(d.id)}`, label: (d) => d.id },
 
   // --- film & tv ---
@@ -62,12 +61,6 @@ const entries: Record<string, Entry> = {
     label: (d, title) => [d.title || title, d.description].filter((s) => s).join(' '),
     site: 'IMDb',
   },
-  'imdb name': { order: idTitle, url: (d) => `https://www.imdb.com/name/nm${enc(d.id)}/`, site: 'IMDb' },
-  'imdb episode': { order: idTitle, url: (d) => `https://www.imdb.com/title/tt${enc(d.id)}/`, site: 'IMDb' },
-  'imdb event': { order: idTitle, url: (d) => `https://www.imdb.com/event/ev${enc(d.id)}/`, site: 'IMDb' },
-  'afi film': { order: idTitle, url: (d) => `https://catalog.afi.com/Catalog/moviedetails/${enc(d.id)}`, site: 'the AFI Catalog of Feature Films' },
-  'allmovie title': { order: idTitle, url: (d) => `https://www.allmovie.com/movie/v${enc(d.id)}`, site: 'AllMovie' },
-  'tcmdb title': { order: idTitle, url: (d) => `https://www.tcm.com/tcmdb/title/${enc(d.id)}/`, site: 'the TCM Movie Database' },
   'rotten tomatoes': {
     order: ['id', 'title'],
     url: (d) => `https://www.rottentomatoes.com/${d.type === 'tv' ? 'tv' : 'm'}/${enc(d.id)}`,
@@ -78,10 +71,6 @@ const entries: Record<string, Entry> = {
   allgame: { order: idTitle, url: () => null, site: 'AllGame' },
 
   // --- music ---
-  'discogs artist': { order: idTitle, url: (d) => `https://www.discogs.com/artist/${enc(d.id)}`, site: 'Discogs' },
-  'discogs label': { order: idTitle, url: (d) => `https://www.discogs.com/label/${enc(d.id)}`, site: 'Discogs' },
-  'discogs release': { order: idTitle, url: (d) => `https://www.discogs.com/release/${enc(d.id)}`, site: 'Discogs' },
-  'discogs master': { order: idTitle, url: (d) => `https://www.discogs.com/master/${enc(d.id)}`, site: 'Discogs' },
   'musicbrainz artist': { order: idTitle, url: (d) => `https://musicbrainz.org/artist/${enc(d.id || d.mbid)}`, site: 'MusicBrainz' },
   'musicbrainz label': { order: idTitle, url: (d) => `https://musicbrainz.org/label/${enc(d.id || d.mbid)}`, site: 'MusicBrainz' },
   'musicbrainz recording': { order: idTitle, url: (d) => `https://musicbrainz.org/recording/${enc(d.id || d.mbid)}`, site: 'MusicBrainz' },
@@ -95,8 +84,6 @@ const entries: Record<string, Entry> = {
   },
 
   // --- books & reference ---
-  'goodreads book': { order: idTitle, url: (d) => `https://www.goodreads.com/book/show/${enc(d.id)}`, site: 'Goodreads' },
-  'goodreads author': { order: idName, url: (d) => `https://www.goodreads.com/author/show/${enc(d.id)}`, site: 'Goodreads' },
   'librivox author': { order: ['id', 'title'], url: (d) => `https://librivox.org/author/${enc(d.id)}`, label: worksBy, site: 'LibriVox' },
   gutenberg: {
     order: ['no', 'name'],
@@ -118,6 +105,16 @@ const entries: Record<string, Entry> = {
     label: worksBy,
     site: 'the Biodiversity Heritage Library',
   },
+  // {{FadedPage|id|name|author=yes}} - Project Gutenberg Canada
+  fadedpage: {
+    order: idName,
+    url: (d) => (/^y/i.test(d.author || '') ? `https://fadedpage.com/csearch.php?author=${enc(d.id)}` : `https://fadedpage.com/showbook.php?pid=${enc(d.id)}`),
+    label: (d, title) => (/^y/i.test(d.author || '') ? worksBy(d, title) : d.name || title || ''),
+    site: 'Faded Page (Canada)',
+  },
+  'npg name': { order: idName, url: (d) => `https://www.npg.org.uk/collections/search/person.php?LinkID=mp${enc(d.id)}`, prefix: 'Portraits of', site: 'the National Portrait Gallery, London' },
+  'art uk bio': { order: idName, url: (d) => `https://artuk.org/discover/artworks/search/actor:${enc(d.id)}`, prefix: 'Artworks by or after', site: 'the Art UK site' },
+  proteopedia: { order: ['id'], url: (d) => `https://www.proteopedia.org/wiki/index.php/${enc(d.id)}`, label: (d) => d.id || '', prefix: 'Proteopedia' },
   // {{Internet Archive author}} searches by the page title; |id= is a direct item
   'internet archive author': {
     order: [],
@@ -161,8 +158,6 @@ const entries: Record<string, Entry> = {
     label: (d, title) => d.name || title,
     site: 'the Indiana Philosophy Ontology Project',
   },
-  worldcat: { order: idName, url: (d) => `https://www.worldcat.org/identities/${enc(d.id)}`, site: 'WorldCat' },
-  'worldcat id': { order: idName, url: (d) => `https://www.worldcat.org/identities/${enc(d.id)}`, site: 'WorldCat' },
   britannica: { order: ['id', 'title'], url: (d) => `https://www.britannica.com/${d.id || ''}`, site: 'Encyclopædia Britannica' },
   dmoz: {
     order: idTitle,
@@ -191,16 +186,9 @@ const entries: Record<string, Entry> = {
     url: (d) => `https://bioguide.congress.gov/search/bio/${enc(d.id)}`,
     site: 'the Biographical Directory of the United States Congress',
   },
-  'c-span': { order: idName, url: (d) => `https://www.c-span.org/person/?${enc(d.id)}`, site: 'C-SPAN' },
-  'ted speaker': { order: idName, url: (d) => `https://www.ted.com/speakers/${enc(d.id)}`, site: 'TED' },
   playmate: { order: idName, url: () => null },
 
   // --- social ---
-  twitter: { order: idName, url: (d) => `https://twitter.com/${enc(d.id)}`, site: 'Twitter', joiner: 'on' },
-  facebook: { order: idName, url: (d) => `https://www.facebook.com/${enc(d.id)}`, site: 'Facebook', joiner: 'on' },
-  instagram: { order: idName, url: (d) => `https://www.instagram.com/${enc(d.id)}/`, site: 'Instagram', joiner: 'on' },
-  tumblr: { order: idName, url: (d) => `https://${enc(d.id)}.tumblr.com`, site: 'Tumblr', joiner: 'on' },
-  pinterest: { order: idName, url: (d) => `https://www.pinterest.com/${enc(d.id)}/`, site: 'Pinterest', joiner: 'on' },
   youtube: {
     order: idTitle,
     url: (d) => {
@@ -227,11 +215,6 @@ const entries: Record<string, Entry> = {
   },
 
   // --- sports ---
-  'espn nfl': { order: idName, url: (d) => `https://www.espn.com/nfl/player/_/id/${enc(d.id)}`, site: 'ESPN' },
-  'espn nhl': { order: idName, url: (d) => `https://www.espn.com/nhl/player/_/id/${enc(d.id)}`, site: 'ESPN' },
-  'espn fc': { order: idName, url: (d) => `https://www.espn.com/soccer/player/_/id/${enc(d.id)}`, site: 'ESPN' },
-  hockeydb: { order: idName, url: (d) => `https://www.hockeydb.com/ihdb/stats/pdisplay.php?pid=${enc(d.id)}`, site: 'the Internet Hockey Database' },
-  'nfl player': { order: idName, url: (d) => `https://www.nfl.com/players/${enc(d.id)}/`, site: 'NFL.com' },
   'fifa player': { order: idName, url: () => null, site: 'FIFA' },
   'baseball-reference': {
     order: idName,
@@ -253,9 +236,6 @@ const entries: Record<string, Entry> = {
     url: (d) => `https://www.hockey-reference.com/players/${first(d.id)}/${enc(d.id)}.html`,
     site: 'Hockey-Reference.com',
   },
-  soccerbase: { order: idName, url: (d) => `https://www.soccerbase.com/players/player.sd?player_id=${enc(d.id)}`, site: 'Soccerbase' },
-  soccerway: { order: idName, url: (d) => `https://int.soccerway.com/players/${enc(d.id)}/`, site: 'Soccerway' },
-  olympedia: { order: idName, url: (d) => `https://www.olympedia.org/athletes/${enc(d.id)}`, site: 'Olympedia' },
 
   // --- link wrappers ---
   // {{URL|http://www.example.com|Example}} - https://en.wikipedia.org/wiki/Template:URL
@@ -311,4 +291,50 @@ const entries: Record<string, Entry> = {
     site: 'Wikiquote',
   },
 }
+// the common shape, as a string table: {{name|id|label}} → '[url label] at Site', with {id} in the url
+// a third value is the joiner, as in 'name on Twitter'
+const byIdName: Record<string, [string, string, string?]> = {
+  nobelprize: ['https://www.nobelprize.org/laureate/{id}', 'NobelPrize.org', 'on'],
+  gnis: ['https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/{id}', 'GNIS'],
+  'goodreads author': ['https://www.goodreads.com/author/show/{id}', 'Goodreads'],
+  worldcat: ['https://www.worldcat.org/identities/{id}', 'WorldCat'],
+  'worldcat id': ['https://www.worldcat.org/identities/{id}', 'WorldCat'],
+  'c-span': ['https://www.c-span.org/person/?{id}', 'C-SPAN'],
+  'ted speaker': ['https://www.ted.com/speakers/{id}', 'TED'],
+  twitter: ['https://twitter.com/{id}', 'Twitter', 'on'],
+  facebook: ['https://www.facebook.com/{id}', 'Facebook', 'on'],
+  instagram: ['https://www.instagram.com/{id}/', 'Instagram', 'on'],
+  tumblr: ['https://{id}.tumblr.com', 'Tumblr', 'on'],
+  pinterest: ['https://www.pinterest.com/{id}/', 'Pinterest', 'on'],
+  'espn nfl': ['https://www.espn.com/nfl/player/_/id/{id}', 'ESPN'],
+  'espn nhl': ['https://www.espn.com/nhl/player/_/id/{id}', 'ESPN'],
+  'espn fc': ['https://www.espn.com/soccer/player/_/id/{id}', 'ESPN'],
+  hockeydb: ['https://www.hockeydb.com/ihdb/stats/pdisplay.php?pid={id}', 'the Internet Hockey Database'],
+  'nfl player': ['https://www.nfl.com/players/{id}/', 'NFL.com'],
+  soccerbase: ['https://www.soccerbase.com/players/player.sd?player_id={id}', 'Soccerbase'],
+  soccerway: ['https://int.soccerway.com/players/{id}/', 'Soccerway'],
+  olympedia: ['https://www.olympedia.org/athletes/{id}', 'Olympedia'],
+}
+// {{name|id|title}} - the same, keyed by title
+const byIdTitle: Record<string, [string, string, string?]> = {
+  britannica: ['https://www.britannica.com/EBchecked/topic/{id}', 'the Encyclopædia Britannica'],
+  'imdb name': ['https://www.imdb.com/name/nm{id}/', 'IMDb'],
+  'imdb episode': ['https://www.imdb.com/title/tt{id}/', 'IMDb'],
+  'imdb event': ['https://www.imdb.com/event/ev{id}/', 'IMDb'],
+  'afi film': ['https://catalog.afi.com/Catalog/moviedetails/{id}', 'the AFI Catalog of Feature Films'],
+  'allmovie title': ['https://www.allmovie.com/movie/v{id}', 'AllMovie'],
+  'tcmdb title': ['https://www.tcm.com/tcmdb/title/{id}/', 'the TCM Movie Database'],
+  'discogs artist': ['https://www.discogs.com/artist/{id}', 'Discogs'],
+  'discogs label': ['https://www.discogs.com/label/{id}', 'Discogs'],
+  'discogs release': ['https://www.discogs.com/release/{id}', 'Discogs'],
+  'discogs master': ['https://www.discogs.com/master/{id}', 'Discogs'],
+  'goodreads book': ['https://www.goodreads.com/book/show/{id}', 'Goodreads'],
+}
+const fromTable = (order: string[], tbl: Record<string, [string, string, string?]>) => {
+  Object.entries(tbl).forEach(([name, [url, site, joiner]]) => {
+    entries[name] = { order, url: (d) => url.replace('{id}', enc(d.id)), site, joiner }
+  })
+}
+fromTable(idName, byIdName)
+fromTable(idTitle, byIdTitle)
 export default entries

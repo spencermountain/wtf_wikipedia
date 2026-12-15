@@ -80,12 +80,13 @@ const asLink = (name = '') => {
   return str ? `[[${str}]]` : ''
 }
 
-export {
-  asLink,
-  titlecase,
-  sisterProjects,
-  getLang,
-  toOrdinal,
-  percentage,
-  toNumber,
+// list templates often hold wiki-list lines - {{ubl|{{tree list}}\n* a\n** b|c}} → ['a', 'b', 'c']
+const splitItems = (arr: string[] = []) => {
+  return arr
+    .map((str) => str.split(/\n[ \t]*[*#:]+[ \t]*/))
+    .flat()
+    .map((s) => s.trim().replace(/^[*#:]+[ \t]*/, ''))
+    .filter((s) => s)
 }
+
+export { splitItems, asLink, titlecase, sisterProjects, getLang, toOrdinal, percentage, toNumber }

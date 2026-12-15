@@ -106,8 +106,13 @@ flags.forEach((a) => {
   if (Object.hasOwn(templates, a[1])) {
     return
   }
-  templates[a[1]] = () => {
-    return { data: null, replacement: a[0] }
+  // {{POL}} → 🇵🇱 [[Poland]] - but de {{ruS|Москва}} or zh {{jpn|東京}} are language templates, so keep their text
+  templates[a[1]] = (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, order)
+    if (obj.flag && !/^\d{4}$/.test(obj.flag)) {
+      return { data: null, replacement: obj.flag }
+    }
+    return { data: null, replacement: `${a[0]} [[${titleCase(a[2])}]]` }
   }
 })
 export { findFlag, titleCase }

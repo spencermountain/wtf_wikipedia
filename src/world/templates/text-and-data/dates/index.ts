@@ -78,16 +78,16 @@ export default {
   // {{birth date and age|2001|5|3}} → May 3, 2001 (age 25)
   // {{death date and age|2020|5|3|2001|5|3}} → May 3, 2020 (aged 19)
   'birth date and age': (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['year', 'month', 'day', 'birth_year', 'birth_month', 'birth_day'])
+    let obj = parse(tmpl, ['year', 'month', 'date', 'birth_year', 'birth_month', 'birth_date'])
     //support 'one property' version
     if (obj.year && /[a-z]/i.test(obj.year)) {
       return parsers.natural_date(tmpl, parse)
     }
     const payload = obj
-    let date = ymd([obj.year, obj.month, obj.day])
+    let date = ymd([obj.year, obj.month, obj.date])
     let str = fmt(date, payload)
     const isDeath = /^death/.test(obj.template || '')
-    let from = isDeath ? ymd([obj.birth_year, obj.birth_month, obj.birth_day]) : date
+    let from = isDeath ? ymd([obj.birth_year, obj.birth_month, obj.birth_date]) : date
     let to = date
     if (!isDeath) {
       let now = new Date()
@@ -156,15 +156,15 @@ export default {
   },
   //https://en.wikipedia.org/wiki/Template:Birth_date_and_age2
   'birth date and age2': (tmpl, parse = defaultParse) => {
-    let order = ['at_year', 'at_month', 'at_day', 'birth_year', 'birth_month', 'birth_day']
+    let order = ['at_year', 'at_month', 'at_date', 'birth_year', 'birth_month', 'birth_date']
     let obj = parse(tmpl, order)
     const payload = obj
-    obj = ymd([obj.birth_year, obj.birth_month, obj.birth_day])
+    obj = ymd([obj.birth_year, obj.birth_month, obj.birth_date])
     return { data: payload, replacement: fmt(obj, payload) }
   },
   //https://en.wikipedia.org/wiki/Template:Birth_based_on_age_as_of_date
   'birth based on age as of date': (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['age', 'year', 'month', 'day'])
+    let obj = parse(tmpl, ['age', 'year', 'month', 'date'])
     let age = parseInt(obj.age, 10)
     let year = parseInt(obj.year, 10)
     let born = year - age
@@ -175,9 +175,9 @@ export default {
   },
   //https://en.wikipedia.org/wiki/Template:Death_date_and_given_age
   'death date and given age': (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['year', 'month', 'day', 'age'])
+    let obj = parse(tmpl, ['year', 'month', 'date', 'age'])
     const payload = obj
-    obj = ymd([obj.year, obj.month, obj.day])
+    obj = ymd([obj.year, obj.month, obj.date])
     let str = fmt(obj, payload)
     if (payload.age) {
       str += ` (aged ${payload.age})`
@@ -311,7 +311,7 @@ export default {
   // 'age as of date': true,
   // https://en.wikipedia.org/wiki/Template:As_of
   'as of': (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['year', 'month', 'day'])
+    let obj = parse(tmpl, ['year', 'month', 'date'])
     if (obj.alt) {
       return { data: null, replacement: obj.alt }
     }
@@ -332,7 +332,7 @@ export default {
     if (obj.df == 'US') {
       format = toText
     }
-    let dateObj = ymd([obj.year, obj.month, obj.day])
+    let dateObj = ymd([obj.year, obj.month, obj.date])
     out += format(dateObj)
     if (obj.post) {
       out += obj.post

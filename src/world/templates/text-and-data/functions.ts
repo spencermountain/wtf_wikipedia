@@ -1,4 +1,5 @@
 import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
+import { splitItems } from '../_lib.ts'
 
 let templates = {
   // https://en.wikipedia.org/wiki/Template:Math
@@ -110,7 +111,8 @@ let templates = {
     let obj = parse(tmpl, ['english', 'kanji', 'romaji', 'extra', 'extra2'])
     // {{nihongo foot}} moves the kanji and romaji into a footnote
     if (obj.template === 'nihongo foot') {
-      return { data: obj, replacement: obj.english || obj.romaji || '' }
+      // |post=, is punctuation that follows the footnote
+      return { data: obj, replacement: (obj.english || obj.romaji || '') + (obj.post || '') }
     }
     // {{nihongo3|english|kanji|romaji}} → romaji (kanji, english)
     let str = obj.english || obj.romaji || ''
@@ -209,17 +211,20 @@ let templates = {
         }
       }
     }
-    obj.list = obj.list.filter((s) => s)
+    obj.list = splitItems(obj.list)
     str += '\n' + obj.list.join('\n\n') + '\n'
     return { data: obj, replacement: str }
   },
 
+  // https://en.wikipedia.org/wiki/Template:Interlanguage_link - {{ill|Page|lt=Shown text|de|Seite}}
+  ill: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['text', 'lan1', 'text1', 'lan2', 'text2'])
+    return { data: obj, replacement: obj.lt || obj.text || '' }
+  },
+
   //https://en.wikipedia.org/wiki/Template:Columns-list
   'columns-list': (tmpl, parse = defaultParse) => {
-    let arr = parse(tmpl).list || []
-    let str = arr[0] || ''
-    let lines = str.split(/\n/).filter((f) => f)
-    lines = lines.map((s) => s.replace(/\*/, ''))
+    let lines = splitItems(parse(tmpl).list)
     const payload = {
       template: 'columns-list',
       list: lines,

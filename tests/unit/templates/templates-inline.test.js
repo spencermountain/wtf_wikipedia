@@ -24,7 +24,7 @@ test('inline-no-data', (t) => {
     ['nobold', '{{nobold|text-string}}', 'text-string'],
     ['flag-name', '{{flagicon|canada}}', '🇨🇦'],
     ['flag-iso-3', '{{flagicon|BUL}}', '🇧🇬'],
-    ['flag-faroe island', '{{FRO}}', '🇫🇴'],
+    ['flag-faroe island', '{{FRO}}', '🇫🇴 Faroe Islands'],
     ['rtl-lang', '{{rtl-lang|tg-Arab|تاجیکی}}', 'تاجیکی'],
     ['lbb', ' {{Lbb|Severn}} ', 'Severn'],
     ['yes', ' {{Yes}} ', 'Yes'],
@@ -217,6 +217,6 @@ test('start-date in infobox', (t) => {
 
 test('Template-Link-Labels', (t) => {
   t.equal(wtf(`{{ill|Joke|fr|Blague|hu|Vicc|de|Witz}}`).text(), 'Joke', 'interlanguage link label')
-  t.equal(wtf(`{{tiw|Hatnote}}`).text(), 'Hatnote', 'template link label')
+  t.equal(wtf(`{{tiw|Hatnote}}`).text(), '{{Hatnote}}', 'template link label')
   t.end()
 })

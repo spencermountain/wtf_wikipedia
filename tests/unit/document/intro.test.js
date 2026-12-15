@@ -5,7 +5,7 @@ import readFile from '../../lib/_cachedPage.js'
 test('intro - first sentence of the lead', (t) => {
   t.equal(readFile('Royal-Cinema').intro(), 'The Royal Cinema is an Art Moderne event venue and cinema in Toronto, Canada.', 'cached page')
   t.equal(readFile('Radiohead').intro(), 'Radiohead are an English rock band formed in Abingdon, Oxfordshire, in 1985.', 'skips hatnote templates')
-  t.equal(readFile('Bodmin').intro(), 'Bodmin (Cornish: Bosvena ) is a civil parish and historic town in Cornwall, England, United Kingdom.', 'skips infobox and coord')
+  t.equal(readFile('Bodmin').intro(), 'Bodmin (Cornish: Bosvena) is a civil parish and historic town in Cornwall, England, United Kingdom.', 'skips infobox and coord')
   const doc = wtf(`{{Infobox person|name=Foo}}\n[[File:Foo.jpg|thumb|a caption.]]\n'''Foo''' is a bar. Foo was born in 1900.\n\n==History==\nIt began.`)
   t.equal(doc.intro(), 'Foo is a bar.', 'ignores infobox and image caption, stops at one sentence')
   t.end()
