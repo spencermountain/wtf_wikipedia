@@ -13,10 +13,33 @@ Conventions:
 - Singular accessors exist only where a "first" is useful: `doc.section(clue)`,
   `doc.infobox()`, `doc.link(clue?)` and `doc.template(clue?)`. For everything
   else, index the collection: `doc.links()[2]`.
-- `.json(format?)` returns plain serializable data. The default (`'lg'`) leaves
-  out the raw wikitext; `'xl'` includes it as `wiki` keys. `.text()` returns
+- `.json(size?)` returns plain serializable data, in one of five sizes (see
+  [json sizes](#json-sizes)). The default is `'lg'`. `.text()` returns
   plaintext and `.wikitext()` the original markup. Every class has all three.
 - Metadata on a Document (`title`, `pageID`, …) are **properties**, not methods.
+
+## json sizes
+
+`.json(size)` takes `'xs'`, `'sm'`, `'md'`, `'lg'` (the default) or `'xl'`.
+Each size only adds keys to the one before it, so a consumer written against
+`sm` keeps working on `lg`. Anything else, including the old options object,
+means `'lg'`.
+
+| size | adds                                                                                                                    |
+| ---- | ----------------------------------------------------------------------------------------------------------------------- |
+| `xs` | page metadata: `title, pageID, wikidata, description, intro, image, categories, isRedirect, redirectTo, isDisambiguation, isStub` |
+| `sm` | `infobox` (the main infobox, as plain strings) and `sections`, each `{ title, depth, index, parts }` with parts as `{ kind, text }` |
+| `md` | `data` on every part, `templates` and `references` on every section, and every `links` on the page at the root          |
+| `lg` | `links`, `bolds` and `italics` on every block; `sentences` and inline `images` on paragraphs                           |
+| `xl` | `wiki` — the original markup of the document, each section, part, template and reference                               |
+
+```js
+doc.json('xs') // one row per page
+doc.json('sm').sections[0].parts // [{ kind: 'paragraph', text: '…' }, { kind: 'image', text: 'a caption' }, …]
+doc.json('md').links // every link on the page, infobox and captions included
+```
+
+Average size per page, across the test corpus: xs 1kb, sm 18kb, md 55kb, lg 81kb, xl 208kb.
 
 ## wtf (the default export)
 
@@ -98,8 +121,8 @@ Content accessors — all search the whole document:
 | `.tables()`                      | `Collection<Table>`     |                                                                                                                      |
 | `.templates(clue?)`              | `TemplateCollection`    | string clue filters by template name                                                                                 |
 | `.template(clue?)`               | `Template \| null`      | the first template, or the first with that name                                                                      |
-| `.infoboxes()`                   | `InfoboxCollection`     | sorted biggest-first                                                                                                 |
-| `.infobox()`                     | `Infobox \| null`       | the biggest infobox                                                                                                  |
+| `.infoboxes()`                   | `InfoboxCollection`     | every top-level infobox, in page order                                                                               |
+| `.infobox()`                     | `Infobox \| null`       | the main infobox: the first in the lead section, else the first on the page                                          |
 | `.references()` / `.citations()` | `Collection<Reference>` |                                                                                                                      |
 | `.coordinates()`                 | `Coordinate[]`          | plain objects, see below                                                                                             |
 
@@ -108,7 +131,7 @@ Output:
 | method           | returns  | notes                                                                                                                                                       |
 | ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.text()`        | `string` | readable prose. Infoboxes, templates, references and tables are omitted; lists are kept                                                                     |
-| `.json(format?)` | `object` | `{ title, pageID, categories, wikidata, description, intro, isStub, isDisambiguation, isRedirect, sections }` (+ `redirectTo` when redirect, + `wiki` with `'xl'`) |
+| `.json(size?)`   | `object` | `{ title, pageID, wikidata, description, intro, image, categories, isRedirect, redirectTo, isDisambiguation, isStub, infobox, sections, links }` — see [json sizes](#json-sizes) |
 | `.wikitext()`    | `string` | the original markup                                                                                                                                         |
 
 ## Section
@@ -118,11 +141,23 @@ Output:
 - `.title()` → `string` (empty for the lead section)
 - `.index()` → `number | null` — position in `doc.sections()`
 - `.depth()` → `number` — `0` for `==`, `1` for `===`, and so on
+- `.parts()` → `Array<Paragraph | List | Image | Table>` — every block-level
+  piece of the section in page order; switch on `.kind`
 - `.sentences()`, `.paragraphs()`, `.links()`, `.tables()`, `.templates(clue?)`,
-  `.infoboxes()`, `.coordinates()`, `.lists()`, `.images()`,
+  `.coordinates()`, `.lists()`, `.images()`,
   `.references()`/`.citations()` — same as on Document, scoped to this section
   (not its subsections)
 - `.text()`, `.json()`, `.wikitext()`
+
+`.json()` → `{ title, depth, index, parts, templates, references }`. `title` is a
+string. Each part is `{ kind, text, data }`, where `data` is that part's own
+`.json()` data. Paragraphs and lists are joined into `.text()`; images and
+tables are not.
+
+```js
+let doc = wtf('hi\n[[File:A.jpg|thumb|cap]]\n* one\n\n{|\n|x\n|}')
+doc.sections()[0].parts().map((p) => p.kind) // ['paragraph', 'image', 'list', 'table']
+```
 
 ```js
 let doc = wtf('==A==\nhi\n===B===\nyo')
@@ -147,10 +182,12 @@ const kids = (doc, title) => {
 
 ## Paragraph
 
-`.sentences()`, `.lists()`, `.images()`, `.links()`, plus `.text()` / `.json()` /
-`.wikitext()`. A list ends its paragraph, so text after a list starts a new one.
+A paragraph is prose only: `.sentences()`, `.images()` (inline images, in the
+running text), `.links()`, plus `.text()` / `.json()` / `.wikitext()`. A list,
+a standalone image or a table ends the paragraph; they are section parts of
+their own, so text after a list starts a new paragraph.
 
-`.json()` → `{ sentences, lists, images }`.
+`.json()` → `{ kind: 'paragraph', text, data: { sentences, images } }`.
 
 ## Sentence
 
@@ -204,10 +241,9 @@ img.caption() // 'a caption'
 img.alt() // '' unless |alt= was given
 img.format() // 'jpg'
 img.links() // links inside the caption
-img.json() // { file, domain, caption?: { text, links? }, alt? }
+img.text() // 'a caption'
+img.json() // { kind: 'image', text: 'a caption', data: { file, url, caption?: { text, links? }, alt? } }
 ```
-
-`.text()` returns `''`.
 
 Urls use the document's language and domain, so a `{ lang: 'de' }` document
 yields `de.wikipedia.org` urls. The redirect endpoint resolves files hosted on
@@ -242,13 +278,17 @@ Which templates appear in `.templates()`:
 - **unknown templates** — kept, with `kind: null` and positional params under `data.list`
 - **known text-only templates** (nowrap, lang, …) — consumed into `.text()`
   output and **not** listed
-- **infoboxes** — not listed here; see `.infoboxes()`
+- **infoboxes** — listed, with `kind: 'infobox'`. `.templates('infobox')`
+  selects them; `.infoboxes()` returns the same data as `Infobox` objects
 - **citations** — not listed here; see `.references()`
+
+A clue matches a template's name (`'coord'`), its type, or its kind (`'infobox'`).
 
 ## Infobox
 
 ```js
 let inf = wtf('{{Infobox person|name=Jane|birth_place=Toronto}}').infobox()
+// .infobox() is the first infobox in the lead section, else the first on the page
 inf.type() // 'person'
 inf.get('Birth Place') // a Block — keys are case/space/underscore-insensitive
 inf.get('nope') // undefined
@@ -271,17 +311,18 @@ t.getRows('name') // ['jane']
 t.getRows(['name', 'age']) // [['jane', '40']]
 t.headers().text() // ['name', 'age']
 t.cells() // every cell as a Block
-t.json() // { rows: [{ name: { text }, … }], headers: [{ text }] }
+t.text() // 'name\tage\njane\t40' — a header line, then one tab-separated line per row
+t.json() // { kind: 'table', text, data: { rows: [{ name: { text }, … }], headers: [{ text }] } }
 t.links()
 ```
 
-Tables without headers get `col1`, `col2`, … keys. `.text()` returns `''`.
+Tables without headers get `col1`, `col2`, … keys.
 
 ## List
 
 - `.lines()` / `.items()` → `Collection<Block>` — one per bullet, nested items flattened
 - `.links()`
-- `.json()` → `{ items: [{ text, links? }] }`
+- `.json()` → `{ kind: 'list', text, data: { items: [{ text, links? }] } }`
 - `.text()` → one ` * item` per line
 
 ## Reference

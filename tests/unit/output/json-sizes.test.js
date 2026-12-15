@@ -2,7 +2,7 @@ import test from 'tape'
 import wtf from '../../lib/index.js'
 import readFile from '../../lib/_cachedPage.js'
 
-const tiers = ['xs', 'sm', 'md', 'lg', 'xl']
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
 const str = `
 {{Infobox person
 | name = Jane Doe
@@ -23,19 +23,19 @@ const str = `
 Second section.
 `
 
-// every key of one tier is also in the next
+// every key of one size is also in the next
 const isSubset = (a, b) => Object.keys(a).every((k) => Object.hasOwn(b, k))
 
-test('json tiers only add keys', (t) => {
+test('json sizes only add keys', (t) => {
   const doc = wtf(str)
-  const outputs = tiers.map((f) => doc.json(f))
+  const outputs = sizes.map((f) => doc.json(f))
   for (let i = 1; i < outputs.length; i += 1) {
     const [prev, next] = [outputs[i - 1], outputs[i]]
-    t.ok(isSubset(prev, next), `document ${tiers[i - 1]} ⊂ ${tiers[i]}`)
+    t.ok(isSubset(prev, next), `document ${sizes[i - 1]} ⊂ ${sizes[i]}`)
     if (prev.sections) {
-      t.ok(isSubset(prev.sections[0], next.sections[0]), `section ${tiers[i - 1]} ⊂ ${tiers[i]}`)
+      t.ok(isSubset(prev.sections[0], next.sections[0]), `section ${sizes[i - 1]} ⊂ ${sizes[i]}`)
       prev.sections[0].parts.forEach((part, n) => {
-        t.ok(isSubset(part, next.sections[0].parts[n]), `${part.kind} part ${tiers[i - 1]} ⊂ ${tiers[i]}`)
+        t.ok(isSubset(part, next.sections[0].parts[n]), `${part.kind} part ${sizes[i - 1]} ⊂ ${sizes[i]}`)
       })
     }
   }
@@ -126,11 +126,11 @@ test('xl - wikitext everywhere', (t) => {
   t.end()
 })
 
-test('tiers on a real page', (t) => {
+test('sizes on a real page', (t) => {
   const doc = readFile('Royal-Cinema')
-  const sizes = tiers.map((f) => JSON.stringify(doc.json(f)).length)
-  for (let i = 1; i < sizes.length; i += 1) {
-    t.ok(sizes[i] > sizes[i - 1], `${tiers[i]} is bigger than ${tiers[i - 1]}`)
+  const lengths = sizes.map((f) => JSON.stringify(doc.json(f)).length)
+  for (let i = 1; i < lengths.length; i += 1) {
+    t.ok(lengths[i] > lengths[i - 1], `${sizes[i]} is bigger than ${sizes[i - 1]}`)
   }
   const sm = doc.json('sm')
   t.equal(sm.infobox.template.toLowerCase().includes('infobox'), true, 'infobox template name')

@@ -1,6 +1,6 @@
 //create a formal LATEX table
 const doTable = function (Sentence, options) {
-  const rows = this.json().rows
+  const rows = this.json().data.rows
   if (rows.length === 0) {
     return ''
   }

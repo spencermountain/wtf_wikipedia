@@ -119,7 +119,7 @@ test('sister-project and bible templates', (t) => {
 
 test('external-link templates keep their data and work in lists and infoboxes', (t) => {
   const doc = wtf('== External links ==\n* {{IMDb name|0000008|Marlon Brando}}\n* {{Twitter|brando}}', { title: 'Marlon Brando' })
-  const items = doc.lists()[0].json().items
+  const items = doc.lists()[0].json().data.items
   t.equal(items[0].text, 'Marlon Brando at IMDb', 'list item text')
   t.equal(items[0].links[0].site, 'https://www.imdb.com/name/nm0000008/', 'list item link')
   t.equal(items[1].text, 'Marlon Brando on Twitter', 'page title fallback')

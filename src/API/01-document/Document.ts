@@ -1,6 +1,6 @@
 import matchesClue from '../_lib/templateClue.ts'
 import topInfoboxes from '../_lib/infoboxes.ts'
-import { atLeast, normalize } from '../_lib/tiers.ts'
+import { atLeast, normalize } from '../_lib/jsonSize.ts'
 import Image from '../03-paragraph/image/Image.ts'
 import Images from '../03-paragraph/image/Images.ts'
 import Infobox from '../02-section/infobox/Infobox.ts'

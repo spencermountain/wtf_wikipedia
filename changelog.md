@@ -36,6 +36,21 @@
   - **[change]** - `doc.pageImage` is now a url, not a file name - direct from the api's pageimages module when fetched. `doc.images()[0]` is that file, with `.file()` for the name
   - **[new]** - direct `.thumbnail()` urls round up to the widths the wikimedia servers render
 
+* sections and parts
+  - **[new]** - `section.parts()` - paragraphs, lists, standalone images and tables in page order, each with a `.kind`
+  - **[change]** - a Paragraph is prose only. `paragraph.lists()` is removed; lists and block images are section parts. inline images stay with their paragraph
+  - **[change]** - `.text()` and the html, markdown and latex plugins follow the page order of parts. a table now ends the paragraph before it
+  - **[change]** - infoboxes are templates: `.templates()` includes them with `kind: 'infobox'`, a clue matches a kind, `section.infoboxes()` is removed
+  - **[change]** - `doc.infobox()` is the first infobox in the lead section, not the largest; `doc.infoboxes()` is in page order and skips nested boxes
+  - **[change]** - `image.text()` is the caption; `table.text()` is a header line and tab-separated rows
+
+* json
+  - **[new]** - `.json(size)` sizes: `xs` metadata, `sm` infobox strings and parts as text, `md` part data, templates, references and links, `lg` sentences and formatting (default), `xl` wikitext. each only adds keys
+  - **[change]** - section json is `{ title, depth, index, parts, templates, references }` - `title` is a string, and `paragraphs`/`tables`/`lists`/`images`/`infoboxes` fold into ordered `parts`
+  - **[change]** - Image, Table, List and Paragraph `.json()` share one shape: `{ kind, text, data }`
+  - **[new]** - document json has `image` (a url), `infobox` (the main infobox as plain strings), `links` (every link on the page), and `redirectTo` is always present
+  - **[change]** - an options object passed to `.json()` means the default size
+
 * output
   - **[new]** - `doc.intro()` - the first sentence of the lead section, or null for redirects, disambiguation pages and non-article namespaces. in `.json()` as `intro`
   - **[fix]** - `.json()` no longer leaks nested `wiki` keys from sentences, links, cells and infobox values - only `.json('xl')` includes them

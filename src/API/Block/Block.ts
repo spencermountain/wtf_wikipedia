@@ -1,5 +1,5 @@
 import type { BlockData } from '../../types/index.ts'
-import { atLeast } from '../_lib/tiers.ts'
+import { atLeast } from '../_lib/jsonSize.ts'
 import Link from '../03-paragraph/link/Link.ts'
 import Links from '../03-paragraph/link/Links.ts'
 

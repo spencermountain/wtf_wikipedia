@@ -18,7 +18,7 @@ const doTable = function (Sentence, options) {
   if (!this || this.length === 0) {
     return md
   }
-  const rows = this.json().rows
+  const rows = this.json().data.rows
   if (rows.length === 0) {
     return ''
   }

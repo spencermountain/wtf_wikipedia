@@ -73,7 +73,7 @@ test('ordinary uses of these still work', (t) => {
 })
 
 test('table spans still fill their columns', (t) => {
-  const cells = (str) => wtf(str).tables()[0].json().rows.map((row) => Object.values(row).map((cell) => cell.text))
+  const cells = (str) => wtf(str).tables()[0].json().data.rows.map((row) => Object.values(row).map((cell) => cell.text))
   t.deepEqual(cells('{|\n! a !! b !! c\n|-\n|colspan=2|x\n|y\n|}'), [['x', '', 'y']], 'colspan')
   t.deepEqual(cells('{|\n! a !! b\n|-\n|rowspan=2|x\n|y\n|-\n|z\n|}'), [['x', 'y'], ['x', 'z']], 'rowspan')
   t.deepEqual(cells('{|\n! a\n|-\n|b\nc\nd\n|}'), [['b c d']], 'a cell over many lines')

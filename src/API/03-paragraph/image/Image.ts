@@ -1,4 +1,5 @@
 import Links from '../link/Links.ts'
+import { partJson } from '../../_lib/jsonSize.ts'
 import Link from '../link/Link.ts'
 import Block from '../../Block/Block.ts'
 import type { ImageData, DocInfo } from '../../../types/index.ts'
@@ -130,17 +131,20 @@ class Image {
     return null
   }
 
+  // { kind, text, data } - like every section part. data arrives at md
   json(format = 'lg') {
-    const json: any = structuredClone(this.#data)
-    if (format === 'xl') {
-      return json
-    }
-    delete json.wiki
-    json.url = this.url()
-    if (json.caption) {
-      json.caption = new Block(this.#data.caption).json(format)
-    }
-    return json
+    return partJson('image', this.text(), format, () => {
+      const data: any = structuredClone(this.#data)
+      data.url = this.url()
+      delete data.domain // already encoded in url
+      if (format !== 'xl') {
+        delete data.wiki
+      }
+      if (data.caption) {
+        data.caption = new Block(this.#data.caption).json(format)
+      }
+      return data
+    })
   }
 
   // an image reads as its caption

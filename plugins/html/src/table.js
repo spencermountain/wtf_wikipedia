@@ -3,7 +3,7 @@ const escape = (str) =>
 
 //turn a json table into a html table
 const toHtml = function (Block, options) {
-  const rows = this.json().rows
+  const rows = this.json().data.rows
   if (rows.length === 0) {
     return ''
   }

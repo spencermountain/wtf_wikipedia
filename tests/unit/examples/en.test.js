@@ -2956,7 +2956,7 @@ test('Toronto-Star', (t) => {
   t.equal(doc.infobox().json().template, 'Infobox newspaper', 'Toronto-Star: newspaper template')
   t.equal(doc.section('history').sentences().length, 21, 'Toronto-Star: history-length')
   t.equal(doc.categories().length, 6, 'Toronto-Star: cat-length')
-  t.equal(doc.section('notable cartoonists').lists()[0].json().items.length, 10, 'Toronto-Star: cartoonist-length')
+  t.equal(doc.section('notable cartoonists').lists()[0].json().data.items.length, 10, 'Toronto-Star: cartoonist-length')
   t.end()
 })
 

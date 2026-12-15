@@ -14,8 +14,8 @@ test('gallery alt text belongs to its numbered image', (t) => {
 
 test('gallery missing alt text does not shift numbering', (t) => {
   const images = wtf('{{Gallery|File:One.png|First|File:Two.png|Second|alt2=Second emblem}}').images()
-  t.equal(images[0].json().alt, undefined, 'first image has no explicit alt')
-  t.equal(images[1].json().alt, 'Second emblem', 'second image keeps alt2')
+  t.equal(images[0].json().data.alt, undefined, 'first image has no explicit alt')
+  t.equal(images[1].json().data.alt, 'Second emblem', 'second image keeps alt2')
   t.end()
 })
 

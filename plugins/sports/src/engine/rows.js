@@ -2,7 +2,7 @@ import { withChildren } from '../_lib.js'
 
 // one normalized row: {cells: {key: text}, links: {key: page}, attrs: 'style=..'}
 const fromTable = function (table) {
-  const jsonRows = table.json().rows || [] //keeps per-cell links
+  const jsonRows = table.json().data.rows || [] //keeps per-cell links
   const simpleRows = table.rows() //keeps row _attrs
   return jsonRows.map((row, i) => {
     const cells = {}

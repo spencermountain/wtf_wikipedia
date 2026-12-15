@@ -69,7 +69,7 @@ after text.
 `)
   const lead = doc.sections()[0]
   t.deepEqual(lead.parts().map((p) => p.kind), ['paragraph', 'image', 'list', 'table', 'paragraph'], 'lead parts in page order')
-  t.equal(lead.tables()[0].json().rows[0].col1.text, 'first', 'first table')
+  t.equal(lead.tables()[0].json().data.rows[0].col1.text, 'first', 'first table')
   t.deepEqual(lead.paragraphs().map((p) => p.text()), ['intro text.', 'middle text, with an inline image.'], 'paragraphs are prose only')
   t.deepEqual(lead.images().map((i) => i.file()), ['File:Lead.jpg', 'File:Icon.png'], 'block and inline images, in order')
   t.equal(lead.paragraphs()[1].images().length, 1, 'inline image stays with its paragraph')

@@ -1,4 +1,5 @@
 import Links from '../link/Links.ts'
+import { partJson } from '../../_lib/jsonSize.ts'
 import type { ListData } from '../../../types/index.ts'
 import Block from '../../Block/Block.ts'
 import Blocks from '../../Block/Blocks.ts'
@@ -43,11 +44,15 @@ class List {
     return this.items().map((b) => toPageOrText(b))
   }
 
+  // { kind, text, data } - like every section part. data arrives at md
   json(format = 'lg') {
-    if (format === 'xl') {
-      return structuredClone(this.#data)
-    }
-    return { items: this.items().map((b) => b.json(format)) }
+    return partJson('list', this.text(), format, () => {
+      const data: Record<string, unknown> = { items: this.items().map((b) => b.json(format)) }
+      if (format === 'xl') {
+        data.wiki = this.#data.wiki
+      }
+      return data
+    })
   }
 
   text() {

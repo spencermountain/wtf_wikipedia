@@ -8,14 +8,16 @@ import type {
 } from './plural-wrapper.js'
 
 /**
- * json() output tiers, smallest first. each tier only adds keys to the one before it.
+ * json() output sizes, smallest first. each size only adds keys to the one before it.
  * - xs: page metadata, categories, intro, image url
  * - sm: the main infobox as plain strings, and sections with their parts as text
  * - md: parts gain data; sections gain templates and references; the document gains every link
  * - lg: sentences, links and formatting on every block (the default)
  * - xl: the wikitext of every piece
  */
-type JsonFormat = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+type JsonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+/** @deprecated use JsonSize */
+type JsonFormat = JsonSize
 
 /** plugins augment this interface to add methods to doc.images() - wtf-plugin-api adds getFiles() and getMetadata() */
 interface ImageCollectionMethods {}
@@ -32,9 +34,10 @@ declare class Image {
   caption(): string
   file(): string
   format(): string | null
-  json(format?: JsonFormat): ImageJson
+  json(size?: JsonSize): ImageJson
   links(): LinkCollection
   src(): string
+  /** the caption */
   text(): string
   thumbnail(size?: number): string
   url(): string
@@ -60,7 +63,7 @@ declare class Document {
   isStub(): boolean
   /** The first sentence of the lead section as plaintext; null for redirects, disambiguation pages, non-article namespaces, or a lead without prose. */
   intro(): string | null
-  json(format?: JsonFormat): DocumentJson
+  json(size?: JsonSize): DocumentJson
   language: string | null
   links(): LinkCollection
   /** The first link, or the first link to the given page name; null when none. */
@@ -106,7 +109,7 @@ declare class Section {
   depth(): number
   images(): ImageCollection
   index(): number | null
-  json(format?: JsonFormat): SectionJson
+  json(size?: JsonSize): SectionJson
   links(): LinkCollection
   lists(): Collection<List>
   paragraphs(): Paragraph[]
@@ -141,7 +144,7 @@ declare class Infobox {
   /** Selects the preferred image, or undefined when none exist. */
   image(): Image | undefined
   images(): ImageCollection
-  json(format?: JsonFormat): InfoboxJson
+  json(size?: JsonSize): InfoboxJson
   links(): LinkCollection
   text(): string
   type(): string
@@ -153,7 +156,7 @@ declare class Template {
   static empty(): Template
   readonly kind: string | null
   readonly type: string
-  json(format?: JsonFormat): TemplateJson
+  json(size?: JsonSize): TemplateJson
   links(): LinkCollection
   /** A string param, or null when missing */
   getText(key: string | string[]): string | null
@@ -183,15 +186,16 @@ declare class Table {
   getDate(col: string | string[]): (DateJson | null)[]
   getPage(col: string | string[]): (string | null)[]
   getPageOrText(col: string | string[]): (string | null)[]
-  json(format?: JsonFormat): Record<string, unknown>
+  json(size?: JsonSize): TableJson
   links(): LinkCollection
+  /** a header line, then one tab-separated line per row */
   text(): string
   wikitext(): string
 }
 
 declare class Reference {
   readonly kind: string | null
-  json(format?: JsonFormat): TemplateJson
+  json(size?: JsonSize): TemplateJson
   links(): LinkCollection
   text(): string
   title(): string
@@ -203,7 +207,7 @@ declare class Paragraph {
   readonly kind: 'paragraph'
   /** inline images only; a standalone image is its own section part */
   images(): ImageCollection
-  json(format?: JsonFormat): Record<string, unknown>
+  json(size?: JsonSize): ParagraphJson
   links(): LinkCollection
   sentences(): Collection<Sentence>
   text(): string
@@ -212,7 +216,7 @@ declare class Paragraph {
 
 declare class Link {
   text(): string
-  json(format?: JsonFormat): LinkJson
+  json(size?: JsonSize): LinkJson
   wikitext(): string
   page(): string
   anchor(): string
@@ -223,7 +227,7 @@ declare class Link {
 
 declare class List {
   readonly kind: 'list'
-  json(format?: JsonFormat): Record<string, unknown>
+  json(size?: JsonSize): ListJson
   lines(): Collection<Block>
   items(): Collection<Block>
   links(): LinkCollection
@@ -242,7 +246,7 @@ declare class Block {
   bolds(): FormattingJson[]
   italics(): FormattingJson[]
   text(): string
-  json(format?: JsonFormat): BlockJson
+  json(size?: JsonSize): BlockJson
   wikitext(): string
 }
 
@@ -250,7 +254,7 @@ declare class Sentence {
   static empty(): Sentence
   bolds(): FormattingJson[]
   italics(): FormattingJson[]
-  json(format?: JsonFormat): Record<string, unknown>
+  json(size?: JsonSize): Record<string, unknown>
   links(): LinkCollection
   text(): string
   wikitext(): string
@@ -339,36 +343,33 @@ type LinkJson = {
 }
 
 /** the json() shape of an Image */
-type ImageJson = {
-  file: string
-  wiki?: string
-  domain?: string
-  /** a Special:Redirect/file url for the full-size image */
-  url?: string
-  caption?: {
-    text: string
-    wiki?: string
-    links?: LinkJson[]
-    bolds?: FormattingJson[]
-    italics?: FormattingJson[]
-  }
-  alt?: string
-  [key: string]: unknown
+/** the json() shape shared by every section part - and by Image, Table, List and Paragraph themselves. `data` arrives at md */
+type PartJson<K extends string, D> = {
+  kind: K
+  text: string
+  data?: D
 }
 
-/** one block-level piece of a section, in page order. `data` arrives at md and is shaped by `kind` */
-type PartJson = {
-  kind: 'paragraph' | 'list' | 'image' | 'table'
-  text: string
-  data?: Record<string, unknown>
+type ImageDataJson = {
+  file: string
+  /** a Special:Redirect/file url for the full-size image */
+  url: string
+  wiki?: string
+  alt?: string
+  caption?: BlockJson
 }
+type ImageJson = PartJson<'image', ImageDataJson>
+type TableJson = PartJson<'table', { rows: Array<Record<string, BlockJson>>; headers: BlockJson[]; wiki?: string }>
+type ListJson = PartJson<'list', { items: BlockJson[]; wiki?: string }>
+/** sentences and inline images arrive at lg */
+type ParagraphJson = PartJson<'paragraph', { sentences?: BlockJson[]; images?: ImageJson[]; wiki?: string }>
 
 /** the json() shape of a Section: title and parts at sm, templates and references from md */
 type SectionJson = {
   title: string
   depth: number
   index: number | null
-  parts: PartJson[]
+  parts: Array<ParagraphJson | ListJson | ImageJson | TableJson>
   templates?: TemplateJson[]
   references?: TemplateJson[]
   wiki?: string
@@ -481,6 +482,7 @@ type Link_ = Link
 type List_ = List
 type Sentence_ = Sentence
 type DocumentOptions_ = DocumentOptions
+type JsonSize_ = JsonSize
 type JsonFormat_ = JsonFormat
 type Block_ = Block
 type BlockJson_ = BlockJson
@@ -488,7 +490,10 @@ type InfoboxJson_ = InfoboxJson
 type TemplateJson_ = TemplateJson
 type LinkJson_ = LinkJson
 type ImageJson_ = ImageJson
-type PartJson_ = PartJson
+type PartJson_<K extends string, D> = PartJson<K, D>
+type TableJson_ = TableJson
+type ListJson_ = ListJson
+type ParagraphJson_ = ParagraphJson
 type SectionJson_ = SectionJson
 type DocumentJson_ = DocumentJson
 type Coordinate_ = Coordinate
@@ -520,6 +525,7 @@ declare namespace wtf {
   export type List = List_
   export type Sentence = Sentence_
   export type DocumentOptions = DocumentOptions_
+  export type JsonSize = JsonSize_
   export type JsonFormat = JsonFormat_
   export type Block = Block_
   export type BlockJson = BlockJson_
@@ -527,7 +533,10 @@ declare namespace wtf {
   export type TemplateJson = TemplateJson_
   export type LinkJson = LinkJson_
   export type ImageJson = ImageJson_
-  export type PartJson = PartJson_
+  export type PartJson<K extends string, D> = PartJson_<K, D>
+  export type TableJson = TableJson_
+  export type ListJson = ListJson_
+  export type ParagraphJson = ParagraphJson_
   export type SectionJson = SectionJson_
   export type DocumentJson = DocumentJson_
   export type Coordinate = Coordinate_
@@ -546,6 +555,7 @@ export default wtf
 // .fetch/.extend/.plugin/.version — the classes are NOT attached to it.
 // Import them as types: `import type { Document } from 'wtf_wikipedia'`.
 export type {
+  JsonSize,
   JsonFormat,
   FormattingJson,
   Collection,
@@ -574,6 +584,9 @@ export type {
   LinkJson,
   ImageJson,
   PartJson,
+  TableJson,
+  ListJson,
+  ParagraphJson,
   SectionJson,
   DocumentJson,
   Coordinate,

@@ -12,7 +12,7 @@ Three singular selectors remain:
 | Retained method | Selection | When missing |
 | --------------- | --------- | ------------ |
 | `Document.section(titleOrIndex)` | Index or trimmed, case-insensitive title; defaults to index 0 | Empty `Section` |
-| `Document.infobox()` | Most important infobox | `null` |
+| `Document.infobox()` | The first infobox in the lead section, else the first on the page | `null` |
 | `Infobox.image()` | Preferred infobox image | `undefined` |
 
 Their plural counterparts, `sections()`, `infoboxes()`, and `images()`, remain
@@ -59,7 +59,8 @@ its empty `Section` fallback when the title or index is missing.
 - `citation()` — use `citations()[0]` (or another array index).
 - `coordinate()` — use `coordinates()[0]` (or another array index).
 - `image()` — use `images()[0]` (or another array index).
-- `infobox()` — use `infoboxes()[0]` (or another array index).
+- `infobox()` — use `doc.infobox()`, or `templates('infobox')[0]`.
+- `infoboxes()` — use `doc.infoboxes()`, or `templates('infobox')`; infoboxes are templates now.
 - `indentation()` — use `depth()`.
 - `isEmpty()` — use `text() === ''` when checking for no readable text.
 - `last()`
@@ -89,7 +90,7 @@ the traversal you need. `remove()` has no direct replacement.
 - `citation()` — use the containing document or section’s `citations()[0]`.
 - `image()` — use `images()[0]` (or another array index).
 - `link()` — use `links()[0]` (or another array index).
-- `list()` — use `lists()[0]` (or another array index).
+- `list()`, `lists()` — a paragraph is prose only; lists are section parts: use the section’s `lists()` or `parts()`.
 - `references()` — use the containing document or section’s `references()`.
 - `reference()` — use the containing document or section’s `references()[0]`.
 - `sentence()` — use `sentences()[0]`.
@@ -120,6 +121,39 @@ the traversal you need. `remove()` has no direct replacement.
 ### Template
 
 - `isEmpty()` — use `json().template === ''` to recognize the empty-template placeholder; use `text() === ''` only to check rendered text.
+
+## Section parts and json sizes
+
+A section is an ordered list of parts: paragraphs, lists, standalone images
+and tables, in page order. `section.parts()` returns them, and every item has
+a `.kind` to switch on. A paragraph holds prose only (sentences and inline
+images); a list, a standalone image or a table is a part of its own.
+`section.text()` joins the paragraphs and lists in order, and the html,
+markdown and latex plugins render parts in order.
+
+```js
+doc.sections()[0].parts().map((p) => p.kind) // ['paragraph', 'image', 'list', 'table']
+```
+
+Image, Table, List and Paragraph share one `.json()` shape, `{ kind, text, data }`,
+and that is also how they appear in `section.json().parts`:
+
+```js
+doc.images()[0].json() // { kind: 'image', text: 'a caption', data: { file, url, caption, … } }
+doc.tables()[0].json() // { kind: 'table', text: 'a\tb', data: { rows, headers } }
+```
+
+`.json(size)` takes `'xs'`, `'sm'`, `'md'`, `'lg'` or `'xl'`. Each adds keys to
+the one before it; `'lg'` is the default and the old options object means
+`'lg'`. See [api.md](./api.md#json-sizes) for what each size adds. The
+document json gains `image` (a url), `infobox` (the main infobox as plain
+strings), `links` (every link on the page) and an always-present `redirectTo`.
+The section json is `{ title, depth, index, parts, templates, references }`,
+with `title` as a string.
+
+Infoboxes are templates: `.templates()` includes them with `kind: 'infobox'`,
+a template clue matches a kind (`doc.templates('infobox')`), and
+`doc.infobox()` is the first top-level infobox in the lead section.
 
 ## Document methods changed to properties
 

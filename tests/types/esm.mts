@@ -91,7 +91,8 @@ declare const s2: Sentence
 const b: FormattingJson[] = s2.bolds()
 declare const img2: Image
 const ij: ImageJson = img2.json()
-const file: string = ij.file
+const _kind: 'image' = ij.kind
+const file: string | undefined = ij.data?.file
 declare const ref: Reference
 const refTitle: string = ref.title()
 declare const tmpl2: Template

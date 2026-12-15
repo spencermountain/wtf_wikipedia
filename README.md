@@ -101,7 +101,11 @@ get all the data from a page:
 let doc = await wtf.fetch('Whistling')
 
 doc.json()
-// { categories: ['Oral communication', 'Vocal skills'], sections: [{ title: 'Techniques' }], ...}
+// { title: 'Whistling', categories: ['Oral communication', 'Vocal skills'], sections: [{ title: 'Techniques', parts: [...] }], ...}
+
+// or pick a size - 'xs', 'sm', 'md', 'lg' (default) or 'xl'. each adds to the last
+doc.json('xs')
+// { title, pageID, wikidata, description, intro, image, categories, isRedirect, redirectTo, isDisambiguation, isStub }
 ```
 
 you can cherry-pick data by poking-around like this:
@@ -113,7 +117,7 @@ doc.links().map((link) => link.json())
 
 // just the images:
 doc.images()[0].json()
-// { file: 'Image:Duveneck Whistling Boy.jpg', url: 'https://commons.wiki...' }
+// { kind: 'image', text: 'a caption', data: { file: 'File:Duveneck_Whistling_Boy.jpg', url: 'https://en.wikipedia.org/wiki/Special:Redirect/file/...' } }
 
 // json for a particular section:
 doc.section('see also').links()[0].json()

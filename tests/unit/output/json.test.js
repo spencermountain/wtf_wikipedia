@@ -14,7 +14,7 @@ test('json-output-default', (t) => {
 
 test('section-output', (t) => {
   const doc = readFile('Royal-Cinema')
-  const data = doc.paragraphs()[0].json()
+  const data = doc.paragraphs()[0].json().data
   t.ok(data.sentences[0].text, 'sentence text')
   t.ok(data.sentences[0].links, 'sentence links')
   t.end()

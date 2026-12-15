@@ -16,6 +16,11 @@ of the library.
 | coordinates: infobox entries have `lng`         | every coordinate is `{ lat, lon }`                                      | v11         |
 | classify empty result `{ detail, type, score }` | always `{ root, type, score, details }`                                 | classify v3 |
 | runs on Node 12/14/16, uses cross-fetch         | native fetch, Node ≥ 18                                                 | v11         |
+| `paragraph.lists()`                             | removed — lists, block images and tables are **section parts**: `section.parts()` / `section.lists()` | v11 |
+| `section.json().paragraphs` / `.tables` / `.lists` | one ordered `section.json().parts` array, each `{ kind, text, data }`; `title` is a string | v11 |
+| `image.json().file`, `table.json().rows`        | `image.json().data.file`, `table.json().data.rows` — every part's json is `{ kind, text, data }` | v11 |
+| `doc.json({ sentences: false })`                | sizes: `doc.json('xs' \| 'sm' \| 'md' \| 'lg' \| 'xl')`; an options object means `'lg'` | v11 |
+| `doc.infoboxes()` sorted biggest-first          | page order; `doc.infobox()` is the first in the lead; infoboxes are also in `.templates()` | v11 |
 
 ## Methods that do not exist (commonly hallucinated)
 
@@ -33,14 +38,15 @@ of the library.
 - `wtf.fetch()` of a missing page resolves **`null`**, it does not throw.
 - Singular getters (`.section()`, `.link()`, `.sentence()`, …) return `null`
   on a miss, on every class.
-- `infobox.get('missing key')` returns an **empty Sentence**, never
-  null/undefined — `.text()` on it gives `''`. Check `.text().length`.
-- `table.text()` and `reference.text()` intentionally return `''` —
+- `infobox.get('missing key')` returns `undefined` — use optional chaining:
+  `infobox.get('key')?.text()`.
+- `reference.text()` and `infobox.text()` intentionally return `''`.
+  `image.text()` is the caption, and `table.text()` is a tab-separated grid —
 
 - `.templates()` content: known **data** templates are parsed rich, unknown
   templates are kept as `{ template: '<name>' }` + raw params, but known
   **text-only** templates (like `{{convert}}`) are folded into `.text()` and
-  do not appear in the list. Infoboxes appear only in `.infoboxes()`.
+  do not appear in the list. Infoboxes **do** appear, with `kind: 'infobox'`.
 - `.text()` deliberately omits infobox, template, table and reference content.
   A page that is mostly tables can have nearly empty text.
 - Nested/edge-case wikitext is lossy. This is by design; wikitext is not a

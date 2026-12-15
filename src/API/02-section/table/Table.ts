@@ -1,4 +1,5 @@
 import Links from '../../03-paragraph/link/Links.ts'
+import { partJson } from '../../_lib/jsonSize.ts'
 import type { TableData } from '../../../types/index.ts'
 import Block from '../../Block/Block.ts'
 import Blocks from '../../Block/Blocks.ts'
@@ -110,19 +111,23 @@ class Table {
     return []
   }
 
+  // { kind, text, data } - like every section part. data arrives at md
   json(format = 'lg') {
-    if (format === 'xl') {
-      return structuredClone(this.#data)
-    }
-    const toJson = (b) => new Block(b).json(format)
-    const rows = this.#data.rows.map((row) => {
-      const out = {}
-      Object.entries(row).forEach(([k, cell]) => {
-        out[k] = toJson(cell)
+    return partJson('table', this.text(), format, () => {
+      const toJson = (b) => new Block(b).json(format)
+      const rows = this.#data.rows.map((row) => {
+        const out = {}
+        Object.entries(row).forEach(([k, cell]) => {
+          out[k] = toJson(cell)
+        })
+        return out
       })
-      return out
+      const data: Record<string, unknown> = { rows, headers: this.#data.headers.map(toJson) }
+      if (format === 'xl') {
+        data.wiki = this.#data.wiki
+      }
+      return data
     })
-    return { rows, headers: this.#data.headers.map(toJson) }
   }
 
   // header row, then one tab-separated line per row

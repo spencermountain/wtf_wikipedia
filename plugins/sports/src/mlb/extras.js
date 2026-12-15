@@ -40,7 +40,7 @@ const parseDraftPicks = function (doc) {
   if (!table) {
     return []
   }
-  return table.json()
+  return table.json().data
 }
 
 // batting + pitching tables, split by their columns

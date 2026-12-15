@@ -1,5 +1,5 @@
 import Blocks from '../Block/Blocks.ts'
-import { atLeast } from '../_lib/tiers.ts'
+import { atLeast, partJson } from '../_lib/jsonSize.ts'
 import Images from './image/Images.ts'
 import Image from './image/Image.ts'
 import Links from './link/Links.ts'
@@ -48,21 +48,21 @@ class Paragraph {
     return joinSentences(this.sentences().map((s) => s.text()))
   }
 
+  // { kind, text, data } - like every section part. sentences and inline images arrive at lg
   json(format = 'lg') {
-    // a paragraph has no structure below lg - its text sits on the section part
-    if (!atLeast(format, 'lg')) {
-      return {}
-    }
-    const json = structuredClone({
-      wiki: this.wikitext(),
-      images: this.images().map((image) => image.json(format)),
-      sentences: this.sentences().map((sentence) => sentence.json(format)),
+    return partJson('paragraph', this.text(), format, () => {
+      if (!atLeast(format, 'lg')) {
+        return {}
+      }
+      const data: Record<string, unknown> = {
+        sentences: this.sentences().map((sentence) => sentence.json(format)),
+        images: this.images().map((image) => image.json(format)),
+      }
+      if (format === 'xl') {
+        data.wiki = this.wikitext()
+      }
+      return data
     })
-    if (format === 'xl') {
-      return json
-    }
-    delete json.wiki
-    return json
   }
 
   wikitext() {

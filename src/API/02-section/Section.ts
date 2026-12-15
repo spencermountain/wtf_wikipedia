@@ -1,5 +1,5 @@
 import matchesClue from '../_lib/templateClue.ts'
-import { atLeast } from '../_lib/tiers.ts'
+import { atLeast } from '../_lib/jsonSize.ts'
 import topInfoboxes from '../_lib/infoboxes.ts'
 import Images from '../03-paragraph/image/Images.ts'
 import Infobox from './infobox/Infobox.ts'
@@ -185,13 +185,7 @@ class Section {
       data.templates = this.templates().map((t) => t.json(format))
       data.references = this.references().map((r) => r.json(format))
     }
-    data.parts = this.parts().map((part) => {
-      const json: Record<string, unknown> = { kind: part.kind, text: part.text() }
-      if (atLeast(format, 'md')) {
-        json.data = part.json(format)
-      }
-      return json
-    })
+    data.parts = this.parts().map((part) => part.json(format))
     if (format === 'xl') {
       data.wiki = this.wikitext()
     }
