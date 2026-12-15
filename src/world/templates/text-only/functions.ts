@@ -2,6 +2,7 @@ import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
 import parseArguments from '../../../parse/templates/parse/toJSON/index.ts'
 import strip from '../../../parse/templates/parse/toJSON/_strip.ts'
 import roundNumber from './_lib.ts'
+import { superscript } from './_subsup.ts'
 import { titlecase, percentage, toOrdinal } from '../_lib.ts'
 import { units, symbols as unitSymbols, names as unitNames } from './data/units.ts'
 
@@ -14,28 +15,6 @@ const shortYear = (year, after) => {
     return String(after).slice(-2)
   }
   return String(after)
-}
-
-// {{val}} exponents render as superscripts
-const superscript = (str = '') => {
-  const sup = {
-    '0': '⁰',
-    '1': '¹',
-    '2': '²',
-    '3': '³',
-    '4': '⁴',
-    '5': '⁵',
-    '6': '⁶',
-    '7': '⁷',
-    '8': '⁸',
-    '9': '⁹',
-    '-': '⁻',
-    '+': '⁺',
-  }
-  return String(str)
-    .split('')
-    .map((c) => sup[c] || c)
-    .join('')
 }
 
 const unitSymbol = (unit = '') => unitSymbols[unit] || unit

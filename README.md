@@ -105,7 +105,7 @@ doc.json()
 
 // or pick a size - 'xs', 'sm', 'md', 'lg' (default) or 'xl'. each adds to the last
 doc.json('xs')
-// { title, pageID, wikidata, description, intro, image, categories, isRedirect, redirectTo, isDisambiguation, isStub }
+// { title, pageID, wikidata, description, intro, image, categories, redirect, isDisambiguation, isStub }
 ```
 
 you can cherry-pick data by poking-around like this:

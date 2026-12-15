@@ -1,9 +1,5 @@
+// the page's short description - core reads the {{short description}} template, or the api's value when fetched
 const fromTemplate = function (doc) {
-  const tmpl = doc.templates('short description')[0]
-  if (tmpl) {
-    const json = tmpl.json().data || {}
-    return json.description || ''
-  }
-  return null
+  return doc.description || ''
 }
 export default fromTemplate

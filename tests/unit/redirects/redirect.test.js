@@ -7,10 +7,9 @@ test('redirect json', (t) => {
   const doc = wtf(str)
   t.equal(doc.isRedirect(), true, 'is-redirect')
   const obj = doc.json()
-  t.equal(obj.isRedirect, true, 'json-has-redirect')
-  t.equal(obj.redirectTo.page, 'Toronto Blue Jays', 'redirect page')
-  t.equal(obj.redirectTo.anchor, 'Stadium', 'redirect anchor')
-  t.equal(obj.redirectTo.text, 'Tranno', 'redirect text')
+  t.equal(obj.redirect, 'Toronto Blue Jays#Stadium', 'json redirect is page#anchor')
+  t.equal(obj.isRedirect, undefined, 'no isRedirect in json')
+  t.equal(wtf('hello').json().redirect, null, 'null for a normal page')
   t.end()
 })
 

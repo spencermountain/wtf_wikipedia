@@ -32,9 +32,9 @@ class Reference {
     return this.#data.wiki || ''
   }
 
-  json(format = 'lg') {
+  json(size = 'lg') {
     const json = structuredClone(this.#data)
-    if (format === 'xl') {
+    if (size === 'xl') {
       return json
     }
     delete json.wiki

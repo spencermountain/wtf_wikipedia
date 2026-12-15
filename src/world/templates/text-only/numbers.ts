@@ -1,33 +1,5 @@
 import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
-
-const superscript = (str = '') => {
-  const sup = {
-    0: '⁰',
-    1: '¹',
-    2: '²',
-    3: '³',
-    4: '⁴',
-    5: '⁵',
-    6: '⁶',
-    7: '⁷',
-    8: '⁸',
-    9: '⁹',
-    '-': '⁻',
-    '+': '⁺',
-    '−': '⁻',
-  }
-  return String(str)
-    .split('')
-    .map((c) => sup[c] || c)
-    .join('')
-}
-const subscript = (str = '') => {
-  const sub = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉', '-': '₋', '+': '₊' }
-  return String(str)
-    .split('')
-    .map((c) => sub[c] || c)
-    .join('')
-}
+import { superscript } from './_subsup.ts'
 
 // https://en.wikipedia.org/wiki/Template:Roman - {{Roman|12}} → XII
 const romanNumerals: [number, string][] = [
@@ -183,24 +155,6 @@ const ago =
     }
     return { data: null, replacement: `${str} ${word} years ago` }
   }
-
-// https://en.wikipedia.org/wiki/Template:Chem - {{chem|H|2|O}} → H₂O
-const chem = (tmpl, parse = defaultParse) => {
-  let arr = parse(tmpl).list || []
-  let str = arr
-    .map((s, i) => {
-      // charges like '2+' are superscripts; otherwise odd positions are subscripts
-      if (/^[0-9]*[+\-−]$/.test(s)) {
-        return superscript(s)
-      }
-      if (i % 2 === 1) {
-        return subscript(s)
-      }
-      return s
-    })
-    .join('')
-  return { data: { formula: str }, replacement: str }
-}
 
 // https://en.wikipedia.org/wiki/Template:Nuclide - {{nuclide|carbon|14}} → ¹⁴C
 const elements = {
@@ -368,7 +322,6 @@ export default {
   ga: ago('billion', 'Ga'),
   kya: ago('thousand', 'ka'),
   ka: ago('thousand', 'ka'),
-  chem,
   nuclide,
   subatomicparticle: subatomicParticle,
   'str right': strRight,

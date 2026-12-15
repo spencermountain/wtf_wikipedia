@@ -175,18 +175,18 @@ class Section {
   }
 
   // sm: title and parts as text. md: parts gain data, plus templates and references. xl: wikitext
-  json(format = 'lg') {
+  json(size = 'lg') {
     const data: Record<string, unknown> = {
       title: this.title(),
       depth: this.depth(),
       index: this.#data.index,
     }
-    if (atLeast(format, 'md')) {
-      data.templates = this.templates().map((t) => t.json(format))
-      data.references = this.references().map((r) => r.json(format))
+    if (atLeast(size, 'md')) {
+      data.templates = this.templates().map((t) => t.json(size))
+      data.references = this.references().map((r) => r.json(size))
     }
-    data.parts = this.parts().map((part) => part.json(format))
-    if (format === 'xl') {
+    data.parts = this.parts().map((part) => part.json(size))
+    if (size === 'xl') {
       data.wiki = this.wikitext()
     }
     return data

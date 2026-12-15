@@ -46,11 +46,11 @@ test('xs - page metadata only', (t) => {
   const json = wtf(str).json('xs')
   t.deepEqual(
     Object.keys(json).sort(),
-    ['categories', 'description', 'image', 'intro', 'isDisambiguation', 'isRedirect', 'isStub', 'pageID', 'redirectTo', 'title', 'wikidata'],
+    ['categories', 'description', 'image', 'intro', 'isDisambiguation', 'isStub', 'pageID', 'redirect', 'title', 'wikidata'],
     'xs keys'
   )
   t.equal(json.pageID, null, 'unknown metadata is null')
-  t.equal(json.redirectTo, null, 'redirectTo is always present')
+  t.equal(json.redirect, null, 'redirect is always present')
   t.equal(json.intro, 'Jane Doe is a writer from Toronto.', 'intro')
   t.equal(json.image, 'https://en.wikipedia.org/wiki/Special:Redirect/file/Jane.jpg', 'image is a full-size url')
   t.equal(json.sections, undefined, 'no sections')
@@ -75,11 +75,10 @@ test('sm - infobox strings and parts as text', (t) => {
     'parts are kind and text'
   )
   t.equal(json.sections[1].title, 'Career', 'second section')
-  t.equal(json.links, undefined, 'no links yet')
   t.end()
 })
 
-test('md - structure, templates, references, links', (t) => {
+test('md - structure, templates, references', (t) => {
   const json = wtf(str).json('md')
   const lead = json.sections[0]
   t.equal(lead.templates.length, 1, 'the infobox is a template; convert was rendered to text')
@@ -91,11 +90,7 @@ test('md - structure, templates, references, links', (t) => {
   t.deepEqual(image.data.caption, { text: 'A portrait of Jane' }, 'caption is text only')
   t.deepEqual(list.data.items, [{ text: 'one Item' }, { text: 'two' }], 'list items are text only')
   t.deepEqual(table.data.rows[0].name, { text: 'Alpha' }, 'cells are text only')
-  t.ok(json.links.length > 5, 'root links')
-  t.ok(json.links.some((l) => l.page === 'Writer'), 'includes infobox links')
-  t.ok(json.links.some((l) => l.page === 'Portrait'), 'includes caption links')
-  t.ok(json.links.some((l) => l.page === 'Alpha'), 'includes table links')
-  t.ok(json.links.some((l) => l.page === 'Item'), 'includes list links')
+  t.equal(json.links, undefined, 'no root links')
   t.end()
 })
 
@@ -120,8 +115,8 @@ test('xl - wikitext everywhere', (t) => {
   const json = wtf(str).json('xl')
   t.ok(json.wiki.includes('Infobox person'), 'document wiki')
   t.ok(json.sections[0].wiki.includes('Jane Doe'), 'section wiki')
-  t.ok(json.sections[0].parts[0].data.wiki.includes('Jane Doe'), 'paragraph wiki')
-  t.ok(json.sections[0].parts[1].data.wiki.includes('File:Jane.jpg'), 'image wiki')
+  t.ok(json.sections[0].parts[0].wiki.includes('Jane Doe'), 'paragraph wiki')
+  t.ok(json.sections[0].parts[1].wiki.includes('File:Jane.jpg'), 'image wiki')
   t.ok(json.sections[0].templates[0].wiki.includes('Infobox person'), 'template wiki')
   t.end()
 })

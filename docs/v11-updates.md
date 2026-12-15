@@ -147,7 +147,8 @@ doc.tables()[0].json() // { kind: 'table', text: 'a\tb', data: { rows, headers }
 the one before it; `'lg'` is the default and the old options object means
 `'lg'`. See [api.md](./api.md#json-sizes) for what each size adds. The
 document json gains `image` (a url), `infobox` (the main infobox as plain
-strings), `links` (every link on the page) and an always-present `redirectTo`.
+strings) and `redirect` (the target as `Page#Anchor`, or null), and loses
+`isRedirect` and `redirectTo`.
 The section json is `{ title, depth, index, parts, templates, references }`,
 with `title` as a string.
 

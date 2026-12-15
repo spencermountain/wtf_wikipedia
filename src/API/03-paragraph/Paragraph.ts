@@ -49,20 +49,17 @@ class Paragraph {
   }
 
   // { kind, text, data } - like every section part. sentences and inline images arrive at lg
-  json(format = 'lg') {
-    return partJson('paragraph', this.text(), format, () => {
-      if (!atLeast(format, 'lg')) {
+  json(size = 'lg') {
+    const data = () => {
+      if (!atLeast(size, 'lg')) {
         return {}
       }
-      const data: Record<string, unknown> = {
-        sentences: this.sentences().map((sentence) => sentence.json(format)),
-        images: this.images().map((image) => image.json(format)),
+      return {
+        sentences: this.sentences().map((sentence) => sentence.json(size)),
+        images: this.images().map((image) => image.json(size)),
       }
-      if (format === 'xl') {
-        data.wiki = this.wikitext()
-      }
-      return data
-    })
+    }
+    return partJson('paragraph', this.text(), size, data, this.wikitext())
   }
 
   wikitext() {

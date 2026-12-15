@@ -39,6 +39,7 @@ off the levels where they occur. Every class has `.text()`, `.json()` and
 - [Gotchas & version differences](docs/gotchas.md): what LLMs most often get wrong
 - [API reference](docs/api.md): every class and method, exact signatures
 - [Fetch](docs/fetch.md): downloading pages, options, etiquette
+- [json format](docs/json-format.md): the `.json()` shape at each size, and the DuckDB table for each
 - [Plugins](docs/plugins.md): classify, summary, person, api, html, and the rest
 - [Plugin authoring](docs/plugin-authoring.md): extend(), custom templates, TypeScript
 - [Contributing](docs/for-coding-agents.md): repo layout, commands, conventions

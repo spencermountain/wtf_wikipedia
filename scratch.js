@@ -11,7 +11,9 @@ str = `
 const doc = wtf(str)
 // console.log(doc.links().json())
 
-console.log(doc.infobox().get('spouse').json())
-// wtf.fetch('Toronto_Raptors').then((doc) => {
-// console.log(doc.infobox().getDate('founded').json())
-// })
+// console.log(doc.infobox().get('spouse').json())
+wtf.fetch('Toronto_Raptors').then((doc) => {
+  // console.log(doc.infobox().getDate('founded').json())
+  // console.dir(doc.json('sm'), { depth: 5 })
+  console.log(doc.text())
+})

@@ -26,8 +26,12 @@ When nothing matches, `root` and `type` are `null` and `score` is 0.
 
 ## summary
 
-- `doc.summary(options?)` → `string` — a short description of the topic
-  (options: `{ article, template, sentence, category, max, min }`)
+- `doc.summary(options?)` → `string` — a short noun-phrase for the topic, like `'an English rock band'`
+  (options: `{ article, template, sentence, category, max, min }`). It returns
+  `doc.description` when the page has one, else cuts one from the first sentence,
+  else builds one from a category. `''` when all three fail. Core already gives
+  `doc.description` (the page's own label) and `doc.intro()` (the first sentence);
+  this plugin is for pages that lack a short description.
 - `doc.article()` → `string` — the topic's article/pronoun: `'she'`, `'it'`, …
 - `doc.tense()` → `'Past' | 'Present' | 'Future'`
 

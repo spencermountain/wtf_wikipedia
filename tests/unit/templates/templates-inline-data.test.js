@@ -37,7 +37,7 @@ test('inline-with-data', (t) => {
       { title: '"Super-Toys Last All Summer Long"', author: 'Brian Aldiss' },
     ],
     ['mpc', '{{MPC|75482|(75482) 1999 XC173}}', '(75482) 1999 XC173', { number: '75482', text: '(75482) 1999 XC173' }],
-    ['chem2', '{{chem2|CH3(CH2)5CH3}}', 'CH3(CH2)5CH3', { equation: 'CH3(CH2)5CH3' }],
+    ['chem2', '{{chem2|CH3(CH2)5CH3}}', 'CH₃(CH₂)₅CH₃', { equation: 'CH₃(CH₂)₅CH₃' }],
     [
       'bbl to t',
       '{{bbl to t| 1 | 2 | 3 | 4 |API=|abbr=|lk=|adj=|per=|t_per=|mlt=}}',

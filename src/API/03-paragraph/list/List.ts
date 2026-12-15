@@ -45,14 +45,9 @@ class List {
   }
 
   // { kind, text, data } - like every section part. data arrives at md
-  json(format = 'lg') {
-    return partJson('list', this.text(), format, () => {
-      const data: Record<string, unknown> = { items: this.items().map((b) => b.json(format)) }
-      if (format === 'xl') {
-        data.wiki = this.#data.wiki
-      }
-      return data
-    })
+  json(size = 'lg') {
+    const data = () => ({ items: this.items().map((b) => b.json(size)) })
+    return partJson('list', this.text(), size, data, this.wikitext())
   }
 
   text() {

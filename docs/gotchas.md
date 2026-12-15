@@ -25,7 +25,9 @@ of the library.
 ## Methods that do not exist (commonly hallucinated)
 
 - `doc.html()`, `doc.markdown()`, `doc.latex()` — **plugins**, not core
-- `doc.summary()`, `doc.classify()`, `doc.birthDate()` — plugins
+- `doc.summary()`, `doc.classify()`, `doc.birthDate()` — plugins. Core has
+  `doc.description` (the page's own short description) and `doc.intro()` (the
+  lead's first sentence) — `summary()` only adds a guess for pages without one
 - `doc.infobox('birth_place')` — the clue selects _which infobox_, not a field.
   Field access is `doc.infobox().get('birth_place')`
 - `doc.category()` does not fetch a category listing — it returns this page's

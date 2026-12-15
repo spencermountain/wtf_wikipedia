@@ -11,7 +11,7 @@ import type {
  * json() output sizes, smallest first. each size only adds keys to the one before it.
  * - xs: page metadata, categories, intro, image url
  * - sm: the main infobox as plain strings, and sections with their parts as text
- * - md: parts gain data; sections gain templates and references; the document gains every link
+ * - md: parts gain data; sections gain templates and references
  * - lg: sentences, links and formatting on every block (the default)
  * - xl: the wikitext of every piece
  */
@@ -92,6 +92,7 @@ declare class Document {
   wikidata: string | null
   wikitext(): string
   revisionID: number | null
+  /** The short description, a noun phrase like 'English rock band': the api's when fetched, else the page's {{short description}} template */
   description: string | null
   timestamp: string | null
   /** Url of the page's representative image: the api's direct upload.wikimedia.org url when fetched, else built from the file name. Set a file name or a url. */
@@ -331,38 +332,48 @@ type InfoboxJson = Omit<TemplateJson, 'data'> & {
   data: Record<string, BlockJson | BlockJson[]>
 }
 
-/** the json() shape of a Link */
+/** the json() shape of a Link. `wiki` arrives at xl */
 type LinkJson = {
-  wiki?: string
-  text?: string
   type: 'internal' | 'interwiki' | 'external'
+  text: string
+  /** internal and interwiki links: the target page */
   page?: string
-  interwiki?: string | { wiki?: string; lang: string }
-  site?: string
+  /** internal links: the #section of the target */
   anchor?: string
+  /** external links: the url */
+  site?: string
+  /** interwiki links: a language code, like 'fr' */
+  lang?: string
+  /** interwiki links: a sister project, like 'wiktionary' */
+  project?: string
+  /** interwiki links: a non-project prefix, like 'doi' */
+  prefix?: string
+  /** interwiki links: rendered inline in the text, not as a sidebar language link */
+  inline?: boolean
+  wiki?: string
 }
 
 /** the json() shape of an Image */
-/** the json() shape shared by every section part - and by Image, Table, List and Paragraph themselves. `data` arrives at md */
+/** the json() shape shared by every section part - and by Image, Table, List and Paragraph themselves. `data` arrives at md, `wiki` at xl */
 type PartJson<K extends string, D> = {
   kind: K
   text: string
   data?: D
+  wiki?: string
 }
 
 type ImageDataJson = {
   file: string
   /** a Special:Redirect/file url for the full-size image */
   url: string
-  wiki?: string
   alt?: string
   caption?: BlockJson
 }
 type ImageJson = PartJson<'image', ImageDataJson>
-type TableJson = PartJson<'table', { rows: Array<Record<string, BlockJson>>; headers: BlockJson[]; wiki?: string }>
-type ListJson = PartJson<'list', { items: BlockJson[]; wiki?: string }>
+type TableJson = PartJson<'table', { rows: Array<Record<string, BlockJson>>; headers: BlockJson[] }>
+type ListJson = PartJson<'list', { items: BlockJson[] }>
 /** sentences and inline images arrive at lg */
-type ParagraphJson = PartJson<'paragraph', { sentences?: BlockJson[]; images?: ImageJson[]; wiki?: string }>
+type ParagraphJson = PartJson<'paragraph', { sentences?: BlockJson[]; images?: ImageJson[] }>
 
 /** the json() shape of a Section: title and parts at sm, templates and references from md */
 type SectionJson = {
@@ -381,7 +392,7 @@ type FlatInfoboxJson = {
   data: Record<string, string | string[]>
 }
 
-/** the json() shape of a Document: page metadata at xs, infobox and sections from sm, links from md */
+/** the json() shape of a Document: page metadata at xs, infobox and sections from sm */
 type DocumentJson = {
   title: string | null
   pageID: number | null
@@ -390,13 +401,12 @@ type DocumentJson = {
   intro: string | null
   image: string | null
   categories: string[]
-  isRedirect: boolean
-  redirectTo: LinkJson | null
+  /** the redirect target as 'Page#Anchor', or null for a normal page */
+  redirect: string | null
   isDisambiguation: boolean
   isStub: boolean
   infobox?: FlatInfoboxJson | null
   sections?: SectionJson[]
-  links?: LinkJson[]
   wiki?: string
 }
 

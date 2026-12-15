@@ -99,6 +99,30 @@ export default {
     }
     return { data: payload, replacement: str }
   },
+  // https://en.wikipedia.org/wiki/Template:Years_ago - {{years ago|1990}} → 36
+  'years ago': (tmpl, parse = defaultParse) => {
+    const obj = parse(tmpl, ['year'])
+    const years = new Date().getFullYear() - parseInt(obj.year, 10)
+    return { data: null, replacement: isNaN(years) ? '' : String(years) }
+  },
+  // https://en.wikipedia.org/wiki/Template:Years_or_months_ago - {{years or months ago|1990|5}} → 36 years ago
+  'years or months ago': (tmpl, parse = defaultParse) => {
+    const obj = parse(tmpl, ['year', 'month', 'year2', 'month2'])
+    const now = new Date()
+    const toMonths = (y, m) => Number(y || now.getFullYear()) * 12 + Number(m || now.getMonth() + 1)
+    const diff = toMonths(obj.year2, obj.month2) - toMonths(obj.year, obj.month)
+    if (isNaN(diff)) {
+      return { data: null, replacement: '' }
+    }
+    // under a year, and only when a month was given, it counts months
+    const inMonths = obj.month && Math.abs(diff) < 12
+    const n = inMonths ? Math.abs(diff) : Math.floor(Math.abs(diff) / 12)
+    const unit = inMonths ? 'month' : 'year'
+    if (diff < 0) {
+      return { data: null, replacement: `${n} ${unit}${n === 1 ? "'s" : "s'"} time` }
+    }
+    return { data: null, replacement: `${n} ${unit}${n === 1 ? '' : 's'} ago` }
+  },
   'birth year and age': (tmpl, parse = defaultParse) => {
     let obj = parse(tmpl, ['birth_year', 'birth_month'])
     //support 'one property' version

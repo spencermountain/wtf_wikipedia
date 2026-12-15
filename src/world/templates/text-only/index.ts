@@ -10,6 +10,7 @@ import inline from './inline.ts'
 import parserFunctions from './parser-functions.ts'
 import numbers from './numbers.ts'
 import sportsTeams from './sports-teams.ts'
+import chemistry from './chemistry.ts'
 
 // generated families (flag codes, lang-xx) go first, so any hand-written handler wins over a generated name
 export default {
@@ -25,4 +26,5 @@ export default {
   ...parserFunctions,
   ...numbers,
   ...sportsTeams,
+  ...chemistry,
 }

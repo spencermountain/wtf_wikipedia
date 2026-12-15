@@ -73,7 +73,8 @@
   "files": [
     "builds",
     "src",
-    "types"
+    "types",
+    "schema"
   ],
   "keywords": [
     "wikipedia",

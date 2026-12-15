@@ -22,6 +22,14 @@ import parseImage from '../../parse/03-paragraph/02-images/parse.ts'
 import { isUrl, fileOf } from '../_lib/pageImage.ts'
 import type { PageData, DocInfo, WorldData } from '../../types/index.ts'
 
+// the redirect target as 'Page#Anchor', or null for a normal page
+const redirectPage = (link: any) => {
+  if (!link) {
+    return null
+  }
+  return link.anchor ? `${link.page}#${link.anchor}` : link.page
+}
+
 // the main infobox, as plain strings
 const flatInfobox = (box: Infobox | null) => {
   if (!box) {
@@ -105,8 +113,18 @@ class Document {
   set timestamp(str) {
     this.#info.timestamp = str
   }
+  // the short description - from the api when fetched, else the page's own {{short description}} template
   get description() {
-    return this.#info.description || null
+    if (this.#info.description) {
+      return this.#info.description
+    }
+    const tmpl = this.templates('short description')[0]
+    const str = tmpl ? tmpl.getText('description') : null
+    // '{{short description|none}}' means the page intentionally has none
+    if (!str || str.toLowerCase() === 'none') {
+      return null
+    }
+    return str
   }
   set description(str) {
     this.#info.description = str
@@ -309,9 +327,9 @@ class Document {
     return arr.join('\n\n')
   }
 
-  // xs: page metadata. sm: the main infobox and sections. md: every link on the page. xl: wikitext
-  json(format: any = 'lg') {
-    format = normalize(format)
+  // xs: page metadata. sm: the main infobox and sections. xl: wikitext
+  json(size: any = 'lg') {
+    size = normalize(size)
     const data: any = {
       title: this.title,
       pageID: this.pageID,
@@ -320,20 +338,16 @@ class Document {
       intro: this.intro(),
       image: this.pageImage || this.images()[0]?.url() || null,
       categories: this.categories().slice(),
-      isRedirect: this.isRedirect(),
-      redirectTo: this.redirectTo(),
+      redirect: redirectPage(this.redirectTo()),
       isDisambiguation: this.isDisambiguation(),
       isStub: this.isStub(),
     }
-    if (atLeast(format, 'sm')) {
+    if (atLeast(size, 'sm')) {
       data.infobox = flatInfobox(this.infobox())
       // each section.json() is already a fresh copy
-      data.sections = this.sections().map((i) => i.json(format))
+      data.sections = this.sections().map((i) => i.json(size))
     }
-    if (atLeast(format, 'md')) {
-      data.links = this.links().map((l) => l.json(format))
-    }
-    if (format === 'xl') {
+    if (size === 'xl') {
       data.wiki = this.wikitext()
     }
     return data

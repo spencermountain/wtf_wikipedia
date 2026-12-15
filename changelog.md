@@ -48,11 +48,14 @@
   - **[new]** - `.json(size)` sizes: `xs` metadata, `sm` infobox strings and parts as text, `md` part data, templates, references and links, `lg` sentences and formatting (default), `xl` wikitext. each only adds keys
   - **[change]** - section json is `{ title, depth, index, parts, templates, references }` - `title` is a string, and `paragraphs`/`tables`/`lists`/`images`/`infoboxes` fold into ordered `parts`
   - **[change]** - Image, Table, List and Paragraph `.json()` share one shape: `{ kind, text, data }`
-  - **[new]** - document json has `image` (a url), `infobox` (the main infobox as plain strings), `links` (every link on the page), and `redirectTo` is always present
+  - **[new]** - document json has `image` (a url), `infobox` (the main infobox as plain strings) and `redirect` (the target as `Page#Anchor`, or null); `isRedirect` and `redirectTo` are gone from it
   - **[change]** - an options object passed to `.json()` means the default size
+  - **[new]** - `schema/duckdb/{xs,sm,md,lg,xl}.sql` - a DuckDB `CREATE TABLE` per json size, in the package
+  - **[change]** - image json `data` no longer has `domain`; it is in `url`
 
 * output
   - **[new]** - `doc.intro()` - the first sentence of the lead section, or null for redirects, disambiguation pages and non-article namespaces. in `.json()` as `intro`
+  - **[change]** - `doc.description` falls back to the page's `{{short description}}` template when not fetched, so `.json('xs')` has it from raw wikitext. `{{short description|none}}` is null
   - **[fix]** - `.json()` no longer leaks nested `wiki` keys from sentences, links, cells and infobox values - only `.json('xl')` includes them
   - **[fix]** - abbreviations like `Jr.` before closing bold or italic markup no longer end a sentence
 

@@ -18,10 +18,6 @@ const sup = {
   props: ['text'],
   out: 'text',
 }
-const chem2 = {
-  props: ['equation'],
-  out: 'equation',
-}
 const ill = {
   props: ['text', 'lan1', 'text1', 'lan2', 'text2'],
   out: 'text',
@@ -37,7 +33,6 @@ export default {
   samp,
   sub,
   sup,
-  chem2,
   ill,
   abbr,
 }

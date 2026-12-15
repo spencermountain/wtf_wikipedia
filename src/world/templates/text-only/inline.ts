@@ -70,6 +70,10 @@ const sectionLink = (tmpl, parse = defaultParse) => {
   let arr = obj.list || []
   let page = (arr[0] || '').trim()
   let sections = arr.slice(1).filter((s) => s)
+  // {{slink|Page#Section}} is the same as {{slink|Page|Section}}
+  if (sections.length === 0 && page.includes('#')) {
+    ;[page, ...sections] = page.split('#')
+  }
   if (sections.length === 0) {
     return { data: null, replacement: page }
   }
@@ -82,6 +86,23 @@ const sectionLink = (tmpl, parse = defaultParse) => {
     return { data: null, replacement: `[[${page}#${sections[0]}|${page} ${str}]]` }
   }
   return { data: null, replacement: str }
+}
+
+// https://en.wikipedia.org/wiki/Template:Updated - {{updated|3 May 2020}} → As of 3 May 2020
+const updated = (tmpl, parse = defaultParse) => {
+  const obj = parse(tmpl, ['date', 'note'])
+  return { data: null, replacement: `As of ${obj.date || ''}${obj.note || ''}` }
+}
+
+// https://en.wikipedia.org/wiki/Template:Century_name_from_decade_or_year - {{century name from decade or year|1850}} → 19th century
+const centuryName = (tmpl, parse = defaultParse) => {
+  const obj = parse(tmpl, ['year'])
+  const year = parseInt(obj.year, 10)
+  if (isNaN(year)) {
+    return { data: null, replacement: '' }
+  }
+  const sep = obj.dash ? '-' : ' '
+  return { data: null, replacement: `${toOrdinal(Math.floor(year / 100) + 1)}${sep}century` }
 }
 
 // https://en.wikipedia.org/wiki/Template:Crossreference - {{crossref|see Foo}} → (see Foo)
@@ -282,6 +303,8 @@ export default {
   harvtxt,
   'harvard citation no brackets': harvnb,
   'section link': sectionLink,
+  updated,
+  'century name from decade or year': centuryName,
   crossreference,
   nee,
   '"': quotes,

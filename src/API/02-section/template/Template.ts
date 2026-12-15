@@ -48,9 +48,9 @@ class Template {
   getPageOrText(key: string | string[]) {
     return this.getPage(key) ?? this.getText(key)
   }
-  json(format = 'lg') {
+  json(size = 'lg') {
     const json = structuredClone(this.#data)
-    if (format === 'xl') {
+    if (size === 'xl') {
       return json
     }
     delete json.wiki

@@ -13,6 +13,7 @@ let templates = {
   script: 1, // {{script|Arab|text}}
   'hover title': 1, // {{hover title|tooltip|text}}
   'dow tooltip': 0, // {{dow tooltip|April 9, 1981}} - a date with a day-of-week tooltip
+  oldid2: 1, // {{oldid2|123456|this edit}}
   l: 2,
   h: 1, //https://en.wikipedia.org/wiki/'Hover_title',
   sort: 1, //https://en.wikipedia.org/wiki/'Sort',
@@ -174,6 +175,39 @@ let zeros = [
   'as written',
   'intentionally',
   'visible anchor',
+  'usurped', // {{usurped|1=[url title]}} - a reference whose domain changed hands
+  // https://en.wikipedia.org/wiki/Category:Text_color_templates - {{red|text}}
+  'aqua',
+  'azure',
+  'black',
+  'blue',
+  'brown',
+  'burgundy',
+  'cyan',
+  'dark red',
+  'fuchsia',
+  'gold',
+  'gray',
+  'grey',
+  'green',
+  'lime',
+  'magenta',
+  'maroon',
+  'navy (color)',
+  'olive',
+  'orange',
+  'pink',
+  'purple',
+  'red',
+  'silver',
+  'teal',
+  'white',
+  'yellow',
+  'red-invert',
+  'blue-invert',
+  'link blue',
+  'default text color',
+  'text color default',
 ]
 zeros.forEach((k) => {
   templates[k] = 0

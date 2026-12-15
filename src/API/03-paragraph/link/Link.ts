@@ -13,9 +13,9 @@ class Link {
     return this.#data.text
   }
 
-  json(format = 'lg') {
+  json(size = 'lg') {
     const json = structuredClone(this.#data)
-    if (format === 'xl') {
+    if (size === 'xl') {
       return json
     }
     delete json.wiki

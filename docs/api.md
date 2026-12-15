@@ -27,19 +27,21 @@ means `'lg'`.
 
 | size | adds                                                                                                                    |
 | ---- | ----------------------------------------------------------------------------------------------------------------------- |
-| `xs` | page metadata: `title, pageID, wikidata, description, intro, image, categories, isRedirect, redirectTo, isDisambiguation, isStub` |
+| `xs` | page metadata: `title, pageID, wikidata, description, intro, image, categories, redirect, isDisambiguation, isStub` |
 | `sm` | `infobox` (the main infobox, as plain strings) and `sections`, each `{ title, depth, index, parts }` with parts as `{ kind, text }` |
-| `md` | `data` on every part, `templates` and `references` on every section, and every `links` on the page at the root          |
+| `md` | `data` on every part, `templates` and `references` on every section                                                        |
 | `lg` | `links`, `bolds` and `italics` on every block; `sentences` and inline `images` on paragraphs                           |
 | `xl` | `wiki` — the original markup of the document, each section, part, template and reference                               |
 
 ```js
 doc.json('xs') // one row per page
 doc.json('sm').sections[0].parts // [{ kind: 'paragraph', text: '…' }, { kind: 'image', text: 'a caption' }, …]
-doc.json('md').links // every link on the page, infobox and captions included
+doc.json('md').sections[0].templates // every template in the lead, the infobox included
 ```
 
-Average size per page, across the test corpus: xs 1kb, sm 18kb, md 55kb, lg 81kb, xl 208kb.
+Average size per page, across the test corpus: xs 1kb, sm 16kb, md 40kb, lg 64kb, xl 177kb.
+
+The shapes are spelled out in [json-format.md](./json-format.md).
 
 ## wtf (the default export)
 
@@ -74,7 +76,7 @@ Metadata — plain get/set properties:
 | `.domain`      | `string \| null`           | default `'wikipedia.org'`                             |
 | `.language`    | `string \| null`           | default `'en'`                                        |
 | `.namespace`   | `string \| number \| null` | numeric IDs preserved, including `0`                  |
-| `.description`  | `string \| null`           | the short description — set in any language, when fetched |
+| `.description`  | `string \| null`           | the [short description](https://en.wikipedia.org/wiki/Wikipedia:Short_description), a noun phrase like `'English rock band'` — from the api when fetched (any language), else the page's `{{short description}}` template |
 | `.timestamp`    | `string \| null`           | last-edit time, when fetched                          |
 | `.revisionID`   | `number \| null`           |                                                       |
 | `.pageImage`    | `string \| null`           | url of the representative image, when fetched - direct `upload.wikimedia.org` form when the api gives one. Set a file name or a url |
@@ -96,7 +98,7 @@ Methods:
 | `.redirectTo()` (aliases `.redirect()`, `.redirectsTo()`) | `LinkJson \| null` | `{ type, page, text, wiki, anchor? }`     |
 | `.isDisambiguation()` / `.isDisambig()`                   | `boolean`          | authoritative when fetched, else heuristic |
 | `.isStub()`                                               | `boolean`          |                                           |
-| `.intro()`                                                | `string \| null`   | first sentence of the lead; null for redirects, disambiguation pages, non-article namespaces, or no lead prose |
+| `.intro()`                                                | `string \| null`   | first sentence of the lead, as a full sentence; null for redirects, disambiguation pages, non-article namespaces, or no lead prose. see `.description` for the page's own one-line label |
 | `.debug()`                                                | `Document`         | prints the section outline to the console |
 
 ```js
@@ -131,7 +133,7 @@ Output:
 | method           | returns  | notes                                                                                                                                                       |
 | ---------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.text()`        | `string` | readable prose. Infoboxes, templates, references and tables are omitted; lists are kept                                                                     |
-| `.json(size?)`   | `object` | `{ title, pageID, wikidata, description, intro, image, categories, isRedirect, redirectTo, isDisambiguation, isStub, infobox, sections, links }` — see [json sizes](#json-sizes) |
+| `.json(size?)`   | `object` | `{ title, pageID, wikidata, description, intro, image, categories, redirect, isDisambiguation, isStub, infobox, sections }` — see [json sizes](#json-sizes) |
 | `.wikitext()`    | `string` | the original markup                                                                                                                                         |
 
 ## Section

@@ -112,9 +112,9 @@ class Table {
   }
 
   // { kind, text, data } - like every section part. data arrives at md
-  json(format = 'lg') {
-    return partJson('table', this.text(), format, () => {
-      const toJson = (b) => new Block(b).json(format)
+  json(size = 'lg') {
+    const data = () => {
+      const toJson = (b) => new Block(b).json(size)
       const rows = this.#data.rows.map((row) => {
         const out = {}
         Object.entries(row).forEach(([k, cell]) => {
@@ -122,12 +122,9 @@ class Table {
         })
         return out
       })
-      const data: Record<string, unknown> = { rows, headers: this.#data.headers.map(toJson) }
-      if (format === 'xl') {
-        data.wiki = this.#data.wiki
-      }
-      return data
-    })
+      return { rows, headers: this.#data.headers.map(toJson) }
+    }
+    return partJson('table', this.text(), size, data, this.wikitext())
   }
 
   // header row, then one tab-separated line per row

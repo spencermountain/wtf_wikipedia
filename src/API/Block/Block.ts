@@ -21,13 +21,13 @@ class Block {
   text() {
     return this.#data.text || ''
   }
-  json(format = 'lg'): any {
+  json(size = 'lg'): any {
     const json = structuredClone(this.#data)
-    if (format === 'xl') {
+    if (size === 'xl') {
       return json
     }
     // links and formatting arrive at lg
-    if (!atLeast(format, 'lg')) {
+    if (!atLeast(size, 'lg')) {
       return { text: json.text }
     }
     delete json.wiki

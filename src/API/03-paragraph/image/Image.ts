@@ -132,19 +132,18 @@ class Image {
   }
 
   // { kind, text, data } - like every section part. data arrives at md
-  json(format = 'lg') {
-    return partJson('image', this.text(), format, () => {
-      const data: any = structuredClone(this.#data)
-      data.url = this.url()
-      delete data.domain // already encoded in url
-      if (format !== 'xl') {
-        delete data.wiki
+  json(size = 'lg') {
+    const data = () => {
+      const json: any = structuredClone(this.#data)
+      json.url = this.url()
+      delete json.domain // already encoded in url
+      delete json.wiki // a part's wiki sits beside data
+      if (json.caption) {
+        json.caption = new Block(this.#data.caption).json(size)
       }
-      if (data.caption) {
-        data.caption = new Block(this.#data.caption).json(format)
-      }
-      return data
-    })
+      return json
+    }
+    return partJson('image', this.text(), size, data, this.wikitext())
   }
 
   // an image reads as its caption

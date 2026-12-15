@@ -110,9 +110,9 @@ class Infobox {
     return ''
   }
 
-  json(format = 'lg') {
+  json(size = 'lg') {
     const json: any = structuredClone(this.#data)
-    if (format === 'xl') {
+    if (size === 'xl') {
       return json
     }
     delete json.wiki
@@ -120,7 +120,7 @@ class Infobox {
       delete link.wiki
     })
     // each value is a block, or a list of blocks
-    const toJson = (b) => new Block(b).json(format)
+    const toJson = (b) => new Block(b).json(size)
     const data = {}
     Object.entries(this.#data.data).forEach(([k, v]) => {
       data[k] = Array.isArray(v) ? v.map(toJson) : toJson(v)
