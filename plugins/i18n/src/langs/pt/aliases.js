@@ -33,6 +33,7 @@ const aliases = {
   'ver também artigo principal': 'main',
   'ícone bandeira': 'flagicon',
   'íconebandeira': 'flagicon',
+  'descrição curta': 'short description',
 }
 
 export default aliases

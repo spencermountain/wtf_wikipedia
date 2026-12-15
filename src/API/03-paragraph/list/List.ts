@@ -1,5 +1,6 @@
 import Links from '../link/Links.ts'
 import { partJson } from '../../_lib/jsonSize.ts'
+import { normalizeText, type TextOptions } from '../../_lib/textOptions.ts'
 import type { ListData } from '../../../types/index.ts'
 import Block from '../../Block/Block.ts'
 import Blocks from '../../Block/Blocks.ts'
@@ -50,8 +51,12 @@ class List {
     return partJson('list', this.text(), size, data, this.wikitext())
   }
 
-  text() {
+  // 'bare' is one item per line, 'full' keeps the bullets and numbering
+  text(options?: TextOptions) {
     const items = this.#data.items
+    if (normalizeText(options).lists === 'bare') {
+      return items.map((s) => s.text.replace(/^\d+\) /, '')).join('\n')
+    }
     return items
       .map((s) => {
         // numbered items already carry their '1) ' marker from the parser

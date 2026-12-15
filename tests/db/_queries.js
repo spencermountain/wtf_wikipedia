@@ -30,7 +30,7 @@ const sm = [
 const md = [
   { name: 'every image part has a file', sql: `SELECT count(*) FROM ${parts} WHERE p.kind = 'image' AND p.data->>'file' NOT SIMILAR TO '(File|Image):.+'`, expect: 0 },
   { name: 'tables have rows', sql: `SELECT min(json_array_length(p.data->'rows')) FROM ${parts} WHERE p.kind = 'table'`, expect: (n) => n > 0 },
-  { name: 'lists with text have items', sql: `SELECT count(*) FROM ${parts} WHERE p.kind = 'list' AND p.text <> '' AND json_array_length(p.data->'items') = 0`, expect: 0 },
+  { name: 'every list has items', sql: `SELECT count(*) FROM ${parts} WHERE p.kind = 'list' AND json_array_length(p.data->'items') = 0`, expect: 0 },
   { name: 'the infobox is a template', sql: `SELECT tm.data->'name'->>'text' FROM ${templates} WHERE title = 'Radiohead' AND tm.kind = 'infobox'`, expect: 'Radiohead' },
   { name: 'citations are references', sql: `SELECT count(*) FROM ${refs} WHERE ref.template ILIKE 'cite%'`, expect: (n) => n > 100 },
   { name: 'template links have pages', sql: `SELECT count(*) FROM ${templates}, unnest(tm.links) AS ll(lk) WHERE lk.type = 'internal' AND lk.page IS NULL`, expect: 0 },

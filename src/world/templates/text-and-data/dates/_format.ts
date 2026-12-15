@@ -131,4 +131,4 @@ const fmt = function (date, obj: any = {}) {
   return toText(date)
 }
 
-export { toText, toTextBritish, ymd, fmt, months }
+export { toText, toTextBritish, ymd, fmt, isYes, months }

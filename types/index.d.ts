@@ -19,6 +19,14 @@ type JsonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 /** @deprecated use JsonSize */
 type JsonFormat = JsonSize
 
+/** options for `.text()` - each subject is 'none' | 'bare' | 'full'. false is 'none', true is the fullest form */
+type TextOptions = {
+  /** section titles: 'none' (default), 'bare' as 'Title:', 'markdown' as '## Title' (alias 'full'), or 'wikitext' as '== Title ==' */
+  headings?: 'none' | 'bare' | 'full' | 'markdown' | 'wikitext' | boolean
+  /** list items: 'none', 'bare' as one item per line, or 'full' (default) with bullets and numbering */
+  lists?: 'none' | 'bare' | 'full' | boolean
+}
+
 /** plugins augment this interface to add methods to doc.images() - wtf-plugin-api adds getFiles() and getMetadata() */
 interface ImageCollectionMethods {}
 type ImageCollection = Collection<Image> & ImageCollectionMethods
@@ -86,7 +94,7 @@ declare class Document {
   templates(clue?: string): TemplateCollection
   /** The first template, or the first with the given name; null when none. */
   template(clue?: string): Template | null
-  text(): string
+  text(options?: TextOptions): string
   title: string | null
   url(): string | null
   wikidata: string | null
@@ -121,7 +129,7 @@ declare class Section {
   tables(): Collection<Table>
   /** all templates, infoboxes included; a clue matches a template's name, type or kind (eg. 'infobox') */
   templates(clue?: string): TemplateCollection
-  text(): string
+  text(options?: TextOptions): string
   title(): string
   wikitext(): string
 }
@@ -238,7 +246,7 @@ declare class List {
   getDate(): (DateJson | null)[]
   getPage(): (string | null)[]
   getPageOrText(): (string | null)[]
-  text(): string
+  text(options?: TextOptions): string
   wikitext(): string
 }
 
@@ -494,6 +502,7 @@ type Sentence_ = Sentence
 type DocumentOptions_ = DocumentOptions
 type JsonSize_ = JsonSize
 type JsonFormat_ = JsonFormat
+type TextOptions_ = TextOptions
 type Block_ = Block
 type BlockJson_ = BlockJson
 type InfoboxJson_ = InfoboxJson
@@ -537,6 +546,7 @@ declare namespace wtf {
   export type DocumentOptions = DocumentOptions_
   export type JsonSize = JsonSize_
   export type JsonFormat = JsonFormat_
+  export type TextOptions = TextOptions_
   export type Block = Block_
   export type BlockJson = BlockJson_
   export type InfoboxJson = InfoboxJson_

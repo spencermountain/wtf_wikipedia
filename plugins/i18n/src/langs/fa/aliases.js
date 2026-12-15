@@ -137,6 +137,7 @@ const aliases = {
   'یادکرد': 'cite book',
   '서적 인용': 'cite book',
   '웹 인용': 'cite web',
+  'توصیف کوتاه': 'short description',
 }
 
 export default aliases

@@ -2,7 +2,7 @@ import parsers from './_parsers.ts'
 import defaultParse from '../../../../parse/templates/parse/toJSON/text.ts'
 import { days, timeSince, delta } from './_lib.ts'
 import { toOrdinal } from '../../_lib.ts'
-import { ymd, toText, toTextBritish, fmt } from './_format.ts'
+import { ymd, toText, toTextBritish, fmt, isYes } from './_format.ts'
 import parseDate from '../../../parsers/date.ts'
 
 const months = [
@@ -130,9 +130,13 @@ export default {
       return parsers.natural_date(tmpl, parse)
     }
     const payload = obj
-    let age = new Date().getFullYear() - parseInt(obj.birth_year, 10)
+    const now = new Date()
+    let age = now.getFullYear() - parseInt(obj.birth_year, 10)
     // without a month we can't tell if the birthday has passed: (age 58–59)
     let range = obj.birth_month ? '' : `${age - 1}–`
+    if (Number(obj.birth_month) > now.getMonth() + 1) {
+      age -= 1
+    }
     obj = ymd([obj.birth_year, obj.birth_month])
     let str = toText(obj)
     if (age) {
@@ -180,15 +184,60 @@ export default {
     }
     return { data: payload, replacement: str }
   },
-  //sortable dates - https://en.wikipedia.org/wiki/Template:Dts
+  // https://en.wikipedia.org/wiki/Template:Film_date - up to five {year|month|day|location} groups, one per line
+  'film date': (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl)
+    let arr = obj.list || []
+    let releases = []
+    for (let i = 0; i < arr.length && releases.length < 5; i += 4) {
+      let date = ymd(arr.slice(i, i + 3))
+      if (date.year) {
+        releases.push({ ...date, location: arr[i + 3] || '' })
+      }
+    }
+    let lines = releases.map((r) => (r.location ? `${fmt(r, obj)} (${r.location})` : fmt(r, obj)))
+    return { data: { ...releases[0], releases }, replacement: lines.join('\n') }
+  },
+  // https://en.wikipedia.org/wiki/Template:Start_and_end_dates - {{start and end dates|2010|7|16|2011|1|2}} → July 16, 2010 – January 2, 2011
+  'start and end dates': (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['year', 'month', 'date', 'year2', 'month2', 'date2'])
+    let from = ymd([obj.year, obj.month, obj.date])
+    let to = ymd([obj.year2, obj.month2, obj.date2])
+    let str = fmt(from, obj)
+    if (obj.year2 === 'present') {
+      str += ' – present'
+    } else if (from.year === to.year && from.month === to.month && from.date && to.date) {
+      // July 16–18, 2010  /  16–18 July 2010
+      str = isYes(obj.df)
+        ? `${from.date}–${fmt(to, obj)}`
+        : `${months[from.month - 1]} ${from.date}–${to.date}, ${to.year}`
+    } else if (from.year === to.year && from.date && to.date) {
+      // July 16 – January 2, 2011
+      str = isYes(obj.df)
+        ? `${from.date} ${months[from.month - 1]} – ${fmt(to, obj)}`
+        : `${months[from.month - 1]} ${from.date} – ${fmt(to, obj)}`
+    } else if (to.year) {
+      str += ` – ${fmt(to, obj)}`
+    }
+    return { data: { from, to }, replacement: str }
+  },
+  //sortable dates - https://en.wikipedia.org/wiki/Template:Date_table_sorting
   dts: (tmpl, parse = defaultParse) => {
-    //remove formatting stuff, ewww
-    tmpl = tmpl.replace(/\|format=[ymd]+/i, '')
-    tmpl = tmpl.replace(/\|abbr=(on|off)/i, '')
     let obj = parse(tmpl, ['year', 'month', 'date', 'bc'])
+    // a single written date - '2010-07-16', '16 July 2010', 'July 1, 1867'
+    if (obj.year && !obj.month && /[a-z-]/i.test(obj.year) && !/^-\d+$/.test(obj.year)) {
+      let date = parseDate(obj.year)
+      if (date) {
+        obj = { ...obj, ...date, df: /^\d{1,2} [a-z]/i.test(obj.year) ? 'y' : obj.df }
+      }
+    }
+    // format=dmy and friends put the day first
+    if (/^d/i.test(obj.format || '')) {
+      obj.df = 'y'
+    }
     if (obj.year && obj.month) {
       let date = ymd([obj.year, obj.month, obj.date])
-      let str = toText(date)
+      let str = fmt(date, obj)
       // keep an abbreviated month-name as written, eg 'Jun 12 2024'
       if (/^[a-z]{3}$/i.test(obj.month) && obj.date) {
         str = [obj.month, obj.date, obj.year].join(' ')

@@ -19,9 +19,10 @@ const parseParts = function (section: SectionData, opts?: DocInfo) {
       return
     }
     if (chunk.kind === 'list') {
-      const items = grabList(chunk.wiki.split('\n'), 0, opts)
+      // a bullet whose template or ref was stripped leaves an empty item. a list of only those is dropped
+      const items = grabList(chunk.wiki.split('\n'), 0, opts).filter((s) => s.text !== '')
       if (items.length > 0) {
-        parts.push({ kind: 'list', data: { items: items.filter((s) => s.text !== ''), wiki: chunk.wiki } })
+        parts.push({ kind: 'list', data: { items, wiki: chunk.wiki } })
       }
       return
     }

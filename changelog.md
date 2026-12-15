@@ -55,10 +55,9 @@
 
 * output
   - **[new]** - `doc.intro()` - the first sentence of the lead section, or null for redirects, disambiguation pages and non-article namespaces. in `.json()` as `intro`
-  - **[change]** - `doc.description` falls back to the page's `{{short description}}` template when not fetched, so `.json('xs')` has it from raw wikitext. `{{short description|none}}` is null, the last template wins unless it says `noreplace`, and the enwiki redirects (`shortdesc`, …) and ~40 localized template names resolve too
+  - **[change]** - `doc.description` falls back to the page's `{{short description}}` template when not fetched, so `.json('xs')` has it from raw wikitext. `{{short description|none}}` is null, the last template wins unless it says `noreplace`, and the enwiki redirects (`shortdesc`, …) resolve too
   - **[fix]** - `.json()` no longer leaks nested `wiki` keys from sentences, links, cells and infobox values - only `.json('xl')` includes them
   - **[fix]** - abbreviations like `Jr.` before closing bold or italic markup no longer end a sentence
-  - **[fix]** - `{{film date}}` renders as a date, like `{{start date}}`, instead of vanishing from film infoboxes
 
 * coordinates
   - **[fix]** - preserve coordinates on the equator and prime meridian

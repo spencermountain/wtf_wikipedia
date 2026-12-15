@@ -62,7 +62,7 @@ off the levels where they occur. Every class has `.text()`, `.json()` and
 | `npm run lint`       | eslint over src, plugins, tests                       | no             |
 | `npm run check`      | loose `tsc --noEmit` over src + plugins               | no             |
 | `npm run test:types` | strict tsc over the type declarations (3 configs)     | no             |
-| `npm run test:fetch` | live-API tests (`tests/fetch/*.fetch.js`)             | **yes**        |
+| `npm run test:fetch` | live-API tests (`tests/fetch/*.test.js`)              | **yes**        |
 | `npm run test:db`    | loads every cached page into the DuckDB schemas, then queries them | no |
 
 ---

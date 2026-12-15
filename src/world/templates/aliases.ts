@@ -7,6 +7,7 @@ let aliases = {
   localday: 'currentday',
   localdayname: 'currentdayname',
   localyear: 'currentyear',
+  'date table sorting': 'dts',
   'in language': 'in lang',
   'link language': 'in lang',
   'clickable button 2': 'clickable button',
@@ -183,49 +184,8 @@ let multi = {
   'nba game': ['nba game br'],
   'win-loss record': ['win–loss record', 'win loss record', 'wlr'],
 
-  // enwiki redirects, then the names other wikis give the same template (wikidata Q52083446)
-  'short description': [
-    'shortdesc',
-    'shortdescription',
-    'short desc',
-    'short descreeption', // sco
-    'kort beskrywing', // af
-    'qısa təsvir', // az
-    'قیسا آچیقلاما', // azb
-    'кароткае апісанне', // be
-    'кароткае апісаньне', // be-tarask
-    'кратко описание', // bg
-    'সংক্ষিপ্ত বিবরণ', // bn
-    'kratak opis', // bs
-    'پێناسەی کورت', // ckb
-    'توصیف کوتاه', // fa
-    'lyhyt kuvaus', // fi
-    'tuairisc ghearr', // ga
-    'მოკლე აღწერა', // ka
-    'qısqasha sıpatlama', // kaa
-    'қысқаша сипаттама', // kk
-    '짧은 설명', // ko
-    'danasîna kurt', // ku
-    'краток опис', // mk
-    'संक्षिप्त विवरण', // mr
-    'सङ्क्षिप्त विवरण', // mag
-    'huraian pendek', // ms
-    'छोटो विवरण', // ne
-    'korte beskryving', // nds-nl
-    'لنډ لاسوند', // ps
-    'descrição curta', // pt
-    'куртый попис', // rue
-    'මූලික විස්තරය', // si (older name)
-    'කෙටි විස්තරය', // si
-    'kratki opis', // sl
-    'คำอธิบายย่อ', // th
-    'kısa açıklama', // tr
-    'مختصر وضاحت', // ur, sd
-    'qisqa tavsif', // uz
-    'mô tả ngắn', // vi
-    'კუნტა ეჭარუა', // xmf
-    'وصف قصير', // ary
-  ],
+  // enwiki redirects. other wikis' names for it live in wtf-plugin-i18n
+  'short description': ['shortdesc', 'shortdescription', 'short desc'],
 
   'collapsible list': [
     'blist',
@@ -313,7 +273,6 @@ let multi = {
     'startdate',
     'start year',
     'release date',
-    'film date',
   ],
 
   // template redirects on simple-english wikipedia (moved in from wtf-plugin-i18n)

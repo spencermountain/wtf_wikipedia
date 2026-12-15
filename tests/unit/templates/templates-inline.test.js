@@ -8,7 +8,7 @@ test('inline-no-data', (t) => {
     ['lang', '{{lang|fr|Je suis française.}}', 'Je suis française.'],
     ['linum', '{{linum|1|The first ordered list item}}', '1. The first ordered list item'],
     ['lino', '{{lino|1}}', '1'],
-    ['oldstyledate', '{{OldStyleDate|2 February|1905|20 January}}', '2 February 1905'],
+    ['oldstyledate', '{{OldStyleDate|2 February|1905|20 January}}', '2 February [O.S. 20 January] 1905'],
     ['reign', '{{reign|27 BCE|14 CE}}', 'r. 27 BCE – 14 CE'],
     ['circa', '{{Circa|1350|cap=yes}}', 'c. 1350'],
     ['date', '{{date|2006-08-04|ISO}}', '2006-08-04'],

@@ -16,8 +16,9 @@ src/                   the parser, in TypeScript (erasable-syntax only — node 
   _fetch/              wtf.fetch implementation
   index.ts             entry: builds `wtf`, wires extend()
 types/                 HAND-WRITTEN declarations: index.d.ts (ESM) + index.d.cts (CJS)
-tests/                 tape tests: unit/<subject>/ dirs + contract/ (see tests/README.md)
-                       live-network tests are tests/fetch/*.fetch.js (opt-in)
+tests/                 tape tests: unit/<subject>/ dirs (see tests/README.md)
+                       live-network tests are tests/fetch/*.test.js (opt-in)
+                       db/ loads every cached page into the DuckDB schemas
 plugins/               13 plugin packages + plugins/wikis/* — each self-contained
                        (own package.json, src/, tests/, types/, node_modules)
 builds/                rollup output — generated, never edit
@@ -38,7 +39,7 @@ console.log(wtf('[[hello]] world').links()[0].json())
 ```
 
 Tests import `../../src/index.ts` the same way. Use cached fixtures
-(`tests/lib/_cachedPage.js`, pages in `tests/cache/`) rather than live fetches.
+(`tests/lib/_cachedPage.js`, pages in `tests/_examples/`) rather than live fetches.
 
 ## Rules that keep the repo healthy
 
@@ -63,7 +64,7 @@ Tests import `../../src/index.ts` the same way. Use cached fixtures
    text), `data-only/` (parsed data, no text), `text-and-data/` (both).
 2. Add the parser keyed by the lower-cased template name. Aliases go in
    `template/custom/aliases.ts`.
-3. Add a test in `tests/unit/template/` with a wikitext snippet.
+3. Add a test in `tests/unit/templates/` with a wikitext snippet.
 4. `npm test` and `npm run lint`.
 
 Non-english template aliases belong in `plugins/i18n`, not core.
@@ -72,6 +73,6 @@ Non-english template aliases belong in `plugins/i18n`, not core.
 
 1. Implement in the class file (e.g. `src/01-document/Document.ts`).
 2. Types: both files in `types/`, plus a line in `tests/types/esm.mts`.
-3. Test in `tests/unit/` or `tests/integration/`.
+3. Test in `tests/unit/`, or `tests/hmm/` for whole-article integration tests.
 4. Document it in `docs/api.md` and the README's Full API list.
 5. Run: `npm test && npm run lint && npm run check && npm run test:types`.

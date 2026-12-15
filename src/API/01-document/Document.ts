@@ -19,6 +19,7 @@ import isStub from './isStub.ts'
 import getIntro from './intro.ts'
 import fromTemplates from './description.ts'
 import sectionMap from './_sectionMap.ts'
+import { normalizeText, type TextOptions } from '../_lib/textOptions.ts'
 import parseImage from '../../parse/03-paragraph/02-images/parse.ts'
 import { isUrl, fileOf } from '../_lib/pageImage.ts'
 import type { PageData, DocInfo, WorldData } from '../../types/index.ts'
@@ -318,12 +319,16 @@ class Document {
     return Infoboxes.from(arr)
   }
 
-  text() {
+  // sections joined by a blank line - an empty section only appears when headings are shown
+  text(options?: TextOptions) {
     //nah, skip these.
     if (this.isRedirect() === true) {
       return ''
     }
-    let arr = this.sections().map((sec) => sec.text())
+    const opts = normalizeText(options)
+    const arr = this.sections()
+      .map((sec) => sec.text(opts))
+      .filter((str) => str !== '')
     return arr.join('\n\n')
   }
 

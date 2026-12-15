@@ -44,6 +44,7 @@ const aliases = {
   'references': 'reflist',
   'refs': 'reflist',
   'snf': 'sfn',
+  'kısa açıklama': 'short description',
 }
 
 export default aliases

@@ -36,6 +36,7 @@ const aliases = {
   'หลัก': 'main',
   'เล็ก': 'small',
   '生年月日と年齢': 'birth date and age',
+  'คำอธิบายย่อ': 'short description',
 }
 
 export default aliases

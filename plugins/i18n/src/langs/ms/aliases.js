@@ -37,6 +37,7 @@ const aliases = {
   'tarikh lahir dan umur': 'birth date and age',
   'tarikh mula': 'start',
   'utama': 'main',
+  'huraian pendek': 'short description',
 }
 
 export default aliases

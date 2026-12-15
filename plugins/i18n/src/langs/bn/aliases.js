@@ -55,6 +55,7 @@ const aliases = {
   'সূত্রতালিকা': 'reflist',
   'স্থানাংক': 'coord',
   'স্থানাঙ্ক': 'coord',
+  'সংক্ষিপ্ত বিবরণ': 'short description',
 }
 
 export default aliases

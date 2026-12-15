@@ -76,6 +76,7 @@ const aliases = {
   'toạ độ': 'coord',
   'tọa độ': 'coord',
   'флаг канады': 'flag',
+  'mô tả ngắn': 'short description',
 }
 
 export default aliases

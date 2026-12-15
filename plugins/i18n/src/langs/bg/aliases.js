@@ -12,6 +12,7 @@ const aliases = {
   'мфа': 'ipa',
   'основна': 'main',
   'портал': 'portal',
+  'кратко описание': 'short description',
 }
 
 export default aliases

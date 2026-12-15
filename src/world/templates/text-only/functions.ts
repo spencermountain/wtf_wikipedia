@@ -286,9 +286,10 @@ export default {
   },
 
   // https://en.wikipedia.org/wiki/Template:Decade_link
+  // [[{{decade link|1960}}]] → [[1960s]], but [[{{decade link|1900}}]] → [[1900s (decade)|1900s]]
   'decade link': (tmpl, parse = defaultParse) => {
     let { year } = parse(tmpl, ['year'])
-    return { data: null, replacement: `${year}|${year}s` }
+    return { data: null, replacement: Number(year) % 100 === 0 ? `${year}s (decade)|${year}s` : `${year}s` }
   },
 
   // https://en.wikipedia.org/wiki/Template:Decade
@@ -318,10 +319,20 @@ export default {
     return { data: null, replacement: tmpl }
   },
 
-  //https://en.wikipedia.org/wiki/Template:OldStyleDate
+  //https://en.wikipedia.org/wiki/Template:OldStyleDate - {{OldStyleDate|2 February|1905|20 January}} → 2 February [O.S. 20 January] 1905
   oldstyledate: (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['date', 'year'])
-    return { data: null, replacement: obj.year ? obj.date + ' ' + obj.year : obj.date }
+    let obj = parse(tmpl, ['date', 'year', 'old'])
+    let old = obj.old ? ` [O.S. ${obj.old}]` : ''
+    return { data: null, replacement: `${obj.date}${old}${obj.year ? ' ' + obj.year : ''}` }
+  },
+  // the year comes before the bracket, or there is none
+  oldstyledatedy: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['date', 'year', 'old'])
+    return { data: null, replacement: `${obj.date} ${obj.year} [O.S. ${obj.old}]` }
+  },
+  oldstyledateny: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['date', 'old'])
+    return { data: null, replacement: `${obj.date} [O.S. ${obj.old}]` }
   },
 
   //formatting things - https://en.wikipedia.org/wiki/Template:Nobold

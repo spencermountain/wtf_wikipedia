@@ -16,6 +16,7 @@ const aliases = {
   'syntymäaika ja ikä': 'birth date and age',
   'teemasivu': 'portal',
   'viitteet': 'reflist',
+  'lyhyt kuvaus': 'short description',
 }
 
 export default aliases

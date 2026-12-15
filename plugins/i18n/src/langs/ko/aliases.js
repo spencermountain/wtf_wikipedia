@@ -49,6 +49,7 @@ const aliases = {
   '출생일과 만나이': 'birth date and age',
   '포털': 'portal',
   '형식 숫자': 'formatnum',
+  '짧은 설명': 'short description',
 }
 
 export default aliases

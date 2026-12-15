@@ -2,7 +2,7 @@
 // compare wtf's .text() against two wikipedia plaintext baselines:
 //   text-api  - TextExtracts (action=query&prop=extracts&explaintext)
 //   html-api  - action=parse html, stripped to text by ./_htmlToText.js
-// usage: node scripts/render/compare.js "Toronto Raptors" [lang] [--all]
+// usage: node scripts/render/compare.js "Toronto Raptors" [lang] [--all] [--headings=bare] [--lists=bare]
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -16,6 +16,12 @@ import wtf from '../../src/index.ts'
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '_output')
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const showAll = process.argv.includes('--all')
+// --headings=bare --lists=none become doc.text() options
+const textOpts = Object.fromEntries(
+  process.argv
+    .filter((a) => /^--(headings|lists)=/.test(a))
+    .map((a) => a.slice(2).split('='))
+)
 const title = args[0] || 'Delta Toronto Hotel'
 const lang = args[1] || 'en'
 const slug = title.replace(/\s+/g, '_')
@@ -31,8 +37,8 @@ const write = (kind, text) => {
 }
 
 // paragraphs found in form a but not in form b
-const report = (a, b, forms) => {
-  const lines = onlyIn(forms[a], forms[b])
+const report = (a, b, forms, ignore) => {
+  const lines = onlyIn(forms[a], forms[b], ignore)
   const count = lines.length === 0 ? green('0') : yellow(String(lines.length))
   console.log(`\n${bold('only in')} ${tint[a](a)} ${dim('vs ' + b)}  ${count} ${dim('paragraphs')}`)
   lines.slice(0, limit).forEach((l) => console.log('  ' + tint[a]('│ ') + l.slice(0, 200)))
@@ -45,7 +51,7 @@ const [html, textApi, doc] = await Promise.all([fetchHtml(title, lang), fetchTex
 const forms = {
   'text-api': textApi,
   'html-api': toText(html),
-  wtf: doc.text(),
+  wtf: doc.text(textOpts),
 }
 
 fs.mkdirSync(dir, { recursive: true })
@@ -59,7 +65,9 @@ Object.entries(forms).forEach(([kind, text]) => {
   console.log(`  ${tint[kind](kind.padEnd(9))} ${words} words  ${dim(file)}`)
 })
 
-report('wtf', 'text-api', forms)
-report('text-api', 'wtf', forms)
-report('wtf', 'html-api', forms)
-report('html-api', 'wtf', forms)
+// bare headings read as 'Title:' lines - not paragraphs
+const headings = new Set(doc.sections().map((s) => s.title() + ':'))
+report('wtf', 'text-api', forms, headings)
+report('text-api', 'wtf', forms, headings)
+report('wtf', 'html-api', forms, headings)
+report('html-api', 'wtf', forms, headings)

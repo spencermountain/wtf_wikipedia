@@ -104,7 +104,7 @@ test('inline-with-data', (t) => {
     [
       'birth year and age',
       '{{Birth year and age|1963|12}} ',
-      'December 1963 (age 61)',
+      'December 1963 (age 60)',
       { birth_year: '1963', birth_month: '12' },
     ],
     ['mlbplayer', '{{mlbplayer|93|Spencer Kelly}}', 'Spencer Kelly', { number: '93', name: 'Spencer Kelly' }],

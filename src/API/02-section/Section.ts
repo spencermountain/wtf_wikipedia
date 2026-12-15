@@ -1,5 +1,6 @@
 import matchesClue from '../_lib/templateClue.ts'
 import { atLeast } from '../_lib/jsonSize.ts'
+import { normalizeText, renderHeading, type TextOptions } from '../_lib/textOptions.ts'
 import topInfoboxes from '../_lib/infoboxes.ts'
 import Images from '../03-paragraph/image/Images.ts'
 import Infobox from './infobox/Infobox.ts'
@@ -154,14 +155,18 @@ class Section {
 
   //outputs
   // paragraphs and lists in page order - a list directly after its paragraph sits one line below it
-  text() {
+  text(options?: TextOptions) {
+    const opts = normalizeText(options)
     let out = ''
     let prev = null
     this.parts().forEach((part) => {
       if (part.kind !== 'paragraph' && part.kind !== 'list') {
         return
       }
-      const str = part.text()
+      if (part.kind === 'list' && opts.lists === 'none') {
+        return
+      }
+      const str = part.kind === 'list' ? part.text(opts) : part.text()
       if (str === '') {
         return
       }
@@ -171,7 +176,11 @@ class Section {
       out += str
       prev = part.kind
     })
-    return out
+    const heading = renderHeading(this.title(), this.depth(), opts.headings)
+    if (heading === '' || out === '') {
+      return heading + out
+    }
+    return heading + '\n' + out
   }
 
   // sm: title and parts as text. md: parts gain data, plus templates and references. xl: wikitext

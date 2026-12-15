@@ -33,14 +33,11 @@ test('description - in json output', (t) => {
   t.end()
 })
 
-test('description - template aliases and localized names', (t) => {
+test('description - template aliases', (t) => {
   t.equal(wtf('{{shortdesc|English rock band}}').description, 'English rock band', 'shortdesc')
   t.equal(wtf('{{Short desc|English rock band}}').description, 'English rock band', 'short desc')
   t.equal(wtf('{{Shortdescription|English rock band}}').description, 'English rock band', 'shortdescription')
-  t.equal(wtf('{{짧은 설명|영국의 록 밴드}}').description, '영국의 록 밴드', 'korean')
-  t.equal(wtf('{{Descrição curta|Banda de rock}}').description, 'Banda de rock', 'portuguese')
-  t.equal(wtf('{{Mô tả ngắn|Ban nhạc rock}}').description, 'Ban nhạc rock', 'vietnamese')
-  t.equal(wtf('{{Кратко описание|Рок група}}').description, 'Рок група', 'bulgarian')
+  t.equal(wtf('{{짧은 설명|영국의 록 밴드}}').description, null, 'localized names need wtf-plugin-i18n')
   t.end()
 })
 
