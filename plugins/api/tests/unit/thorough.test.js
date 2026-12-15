@@ -5,7 +5,7 @@ import makeHeaders from '../../src/_headers.js'
 import getRedirects from '../../src/getRedirects.js'
 import getIncoming from '../../src/getIncoming.js'
 import getPageViews from '../../src/getPageViews.js'
-import getTransclusions from '../../src/getTransclusions.js'
+import getTemplatePages from '../../src/getTemplatePages.js'
 import getCategory from '../../src/getCategory.js'
 import getRandom from '../../src/getRandom.js'
 import getRandomCategory from '../../src/getRandomCategory.js'
@@ -108,12 +108,12 @@ test('getRedirects paging uses the rdcontinue cursor', async (t) => {
   t.end()
 })
 
-test('getTransclusions', async (t) => {
+test('getTemplatePages', async (t) => {
   const http = mockHttp(
     pagesRes('transcludedin', [{ title: 'A' }], { ticontinue: 't1' }),
     pagesRes('transcludedin', [{ title: 'B' }])
   )
-  const res = await getTransclusions('Template:Infobox person', {}, http)
+  const res = await getTemplatePages('Template:Infobox person', {}, http)
   t.deepEqual(
     res.map((p) => p.title),
     ['A', 'B'],

@@ -22,7 +22,7 @@ const makeUrl = function (title, options, append) {
 }
 
 // fetch all the pages that use a specific template
-const getTransclusions = async function (template, _options, http) {
+const getTemplatePages = async function (template, _options, http) {
   const options = { ...defaults, ..._options }
   let list = []
   let getMore = true
@@ -39,4 +39,4 @@ const getTransclusions = async function (template, _options, http) {
   }
   return list
 }
-export default getTransclusions
+export default getTemplatePages

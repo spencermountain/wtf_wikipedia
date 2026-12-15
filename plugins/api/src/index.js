@@ -3,7 +3,7 @@ import http from './_http.js'
 import getRedirects from './getRedirects.js'
 import getIncoming from './getIncoming.js'
 import getPageViews from './getPageViews.js'
-import getTransclusions from './getTransclusions.js'
+import getTemplatePages from './getTemplatePages.js'
 import getCategory from './getCategory.js'
 import getRandomPage from './getRandom.js'
 import getRandomCategory from './getRandomCategory.js'
@@ -15,8 +15,12 @@ import exists from './exists.js'
 import getFile from './getFile.js'
 import getFiles from './getFiles.js'
 import getMetadata from './getMetadata.js'
+import expandTransclusions from './expandTransclusions.js'
+import { findTransclusions } from './transclusions.js'
 
-const addMethod = function (models) {
+// world carries the other-language names of the 'References' section
+const addMethod = function (models, _templates, _infoboxes, _i18n, world) {
+  const references = world?.i18n?.references || []
   // doc methods
   models.Doc.prototype.getRedirects = function () {
     return getRedirects(this.title, this.options(), http)
@@ -36,6 +40,17 @@ const addMethod = function (models) {
   }
   models.Doc.prototype.getExtract = function (options) {
     return getExtract(this.title, { ...this.options(), ...options }, http)
+  }
+  // bare, unknown templates in body sections - content that lives on the template page
+  models.Doc.prototype.transclusions = function () {
+    return findTransclusions(this, references)
+  }
+  models.Doc.prototype.hasTransclusions = function () {
+    return findTransclusions(this, references).length > 0
+  }
+  // expand them server-side and re-parse - returns a new document
+  models.Doc.prototype.expandTransclusions = function (options) {
+    return expandTransclusions(this, options, http, models.wtf, references)
   }
 
   // image methods
@@ -84,7 +99,7 @@ const addMethod = function (models) {
     return getRandomCategory(options, http)
   }
   models.wtf.getTemplatePages = function (template, options) {
-    return getTransclusions(template, options, http)
+    return getTemplatePages(template, options, http)
   }
   models.wtf.getCategoryPages = function (category, options) {
     return getCategory(category, options, http)

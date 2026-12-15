@@ -186,6 +186,28 @@ let docs = await wtf.fetchList(pages)
 // Ayla Huser 1.68 m
 ````
 
+## Transclusions
+
+Some pages import whole sections from a template - a league table, a squad list, a family tree:
+
+```
+==League table==
+{{2025–26 Bundesliga table}}
+```
+
+The content is not in the page's wikitext, so the parsed section is empty. These methods find those templates, ask the api to render them, and re-parse the page with the results spliced in:
+
+```js
+let doc = await wtf.fetch('2025–26 Bundesliga')
+doc.hasTransclusions() // true
+doc.transclusions().map((t) => t.json().template) // ['2025–26 Bundesliga table']
+
+let full = await doc.expandTransclusions()
+full.section('League table').tables()[0].json().data.rows.length // 18
+```
+
+`expandTransclusions()` makes one request, and returns a **new** document - the original is unchanged. A template is a candidate when it is unknown to the parser, has no parameters, and sits in a body section (not References, External links, etc). Only expansions that produce a table, list or paragraph are kept - navboxes, sidebars and formatting helpers are left as they were.
+
 ## Images
 
 Some additional methods for using and rendering a page's images (formerly the `wtf-plugin-image` plugin):

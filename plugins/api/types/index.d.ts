@@ -1,4 +1,4 @@
-import type { Plugin } from 'wtf_wikipedia'
+import type { Plugin, Template } from 'wtf_wikipedia'
 
 /** options for the image download + metadata methods */
 type ImageFetchOptions = {
@@ -47,6 +47,12 @@ declare module 'wtf_wikipedia' {
     getWikiscript(): Promise<string | null>
     /** the page as plaintext, from the wikimedia TextExtracts API */
     getExtract(options?: { sections?: 'wiki' | 'plain' | 'raw'; [key: string]: unknown }): Promise<string | null>
+    /** bare, unknown templates in body sections, like {{2025–26 Bundesliga table}} - content that lives on the template page */
+    transclusions(): Template[]
+    /** does this page import content it does not contain? */
+    hasTransclusions(): boolean
+    /** render those templates server-side, splice them in, and re-parse. Returns a new Document - this one is unchanged */
+    expandTransclusions(options?: { silent?: boolean; userAgent?: string; [key: string]: unknown }): Promise<Document>
   }
   interface Image {
     /** the direct url of the file, from the imageinfo api - on commons, or the wiki's own repo. null when not found */

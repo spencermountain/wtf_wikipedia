@@ -5,6 +5,7 @@
 
 #### [unreleased]
 
+- **[new]** - `doc.transclusions()`, `doc.hasTransclusions()` and `await doc.expandTransclusions()` - find the bare templates that import content, like `{{2025–26 Bundesliga table}}`, and render them in via the expandtemplates api
 - **[new]** - image methods, moved-in from wtf-plugin-image: `doc.mainImage()`, `img.commonsURL()`, `img.exists()`, `img.license()`
 - **[new]** - `img.getFile({width})` and `doc.images().getFiles()` - download images as Blobs, from the direct file-servers (browser-safe)
 - **[new]** - `img.getMetadata()` and `doc.images().getMetadata()` - size, mime, direct url, license and attribution, batched 50 per request
