@@ -54,7 +54,10 @@ of the library.
 - Nested/edge-case wikitext is lossy. This is by design; wikitext is not a
   context-free grammar and full fidelity is impossible.
 - Only the wikitext of the page itself is parsed — **transcluded** content
-  (except the templates the library knows) is not expanded.
+  (except the templates the library knows) is not expanded. A bare unknown
+  template like `{{2025–26 Bundesliga table}}` parses to `{ kind: null, data: {} }`
+  and its section looks empty. `wtf-plugin-api` adds `doc.hasTransclusions()` and
+  `await doc.expandTransclusions()` to render those in (one api request).
 - `.images()` sees `[[File:...]]` links, gallery entries and infobox images;
   images inserted by obscure templates may be missed.
 - Redirect pages parse to a nearly-empty doc — check `.isRedirect()` before

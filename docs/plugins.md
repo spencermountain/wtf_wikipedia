@@ -51,6 +51,21 @@ Document methods (all return promises):
 `doc.getRedirects()`, `doc.getIncoming()`, `doc.getPageViews()`,
 `doc.getHtml()`, `doc.getWikiscript()`, `doc.getExtract(opts?)`.
 
+Transclusions - some pages import whole sections from a template, like
+`{{2025–26 Bundesliga table}}`, so the parsed section is empty. These find those
+templates and render them in, via the expandtemplates api:
+
+```js
+doc.transclusions()                    // Template[] - bare, unknown templates in body sections
+doc.hasTransclusions()                 // boolean
+let full = await doc.expandTransclusions(opts?)  // one request → a NEW Document, this one is unchanged
+full.section('League table').tables()[0]       // the 18-row table
+```
+
+Only expansions that produce a table, list or paragraph are kept - navboxes,
+sidebars and formatting helpers are left as they were. A doc parsed from text
+(no title) still works; the api just has no page to resolve relative magic words against.
+
 Statics on `wtf`:
 
 ```js

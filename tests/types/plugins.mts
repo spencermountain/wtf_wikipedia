@@ -25,6 +25,11 @@ doc.getPageViews().then((views) => console.log(views.length))
 wtf.getRandomPage().then((d) => d && console.log(d.title))
 wtf.fetchList(['a', 'b']).then((docs) => docs.forEach((d) => console.log(d.text())))
 wtf.getCategoryPages('Physics').then((pages) => console.log(pages.length))
+// transclusions: sync finders, and an async expansion that returns a new Document
+const imported: boolean = doc.hasTransclusions()
+const names: string[] = doc.transclusions().map((t) => t.json().template)
+doc.expandTransclusions({ silent: true }).then((full) => console.log(full.section('League table').tables().length))
+console.log(imported, names)
 
 // person augments Document
 const born: PersonDate | null = doc.birthDate()

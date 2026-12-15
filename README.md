@@ -221,7 +221,7 @@ this library supports many **_recursive shenanigans_**, depreciated and **obscur
 
 #### What doesn't do:
 
-- external '[transcluded](https://en.wikipedia.org/wiki/Wikipedia:Transclusion)' page data [[1](https://github.com/spencermountain/wtf_wikipedia/issues/223)]
+- external '[transcluded](https://en.wikipedia.org/wiki/Wikipedia:Transclusion)' page data [[1](https://github.com/spencermountain/wtf_wikipedia/issues/223)] - see `doc.expandTransclusions()` in [wtf-plugin-api](./plugins/api)
 - **AST** output
 - smart (or 'pretty') formatting of html in infoboxes or galleries [[1](https://github.com/spencermountain/wtf_wikipedia/issues/173)]
 - maintain perfect page order [[1]](https://github.com/spencermountain/wtf_wikipedia/issues/88)

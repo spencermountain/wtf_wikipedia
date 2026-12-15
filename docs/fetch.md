@@ -82,7 +82,9 @@ of a heuristic.
 ## More API methods (wtf-plugin-api)
 
 `wtf.extend(apiPlugin)` adds fetch-adjacent statics — random pages, category
-listings, incoming links, page-views. See [plugins.md](./plugins.md#api).
+listings, incoming links, page-views — and `doc.expandTransclusions()`, which
+renders-in content a page imports from a template, like a league table.
+See [plugins.md](./plugins.md#api).
 
 ## Parsing whole dumps
 
