@@ -107,9 +107,9 @@ test('sister-project and bible templates', (t) => {
   check(t, [
     ['{{wikt|word}}', 'word', 'https://en.wiktionary.org/wiki/word'],
     ['{{wikt|word|words}}', 'words', 'https://en.wiktionary.org/wiki/word'],
-    ['{{wikisource-inline|Foo Bar}}', 'Foo Bar at Wikisource', 'https://en.wikisource.org/wiki/Foo_Bar', 'Foo Bar'],
-    ['{{commons category-inline|Foo Bar}}', 'Foo Bar at Wikimedia Commons', 'https://commons.wikimedia.org/wiki/Category:Foo_Bar', 'Foo Bar'],
-    ['{{commons category-inline}}', 'Page Title at Wikimedia Commons', 'https://commons.wikimedia.org/wiki/Category:Page_Title', 'Page Title'],
+    ['{{wikisource-inline|Foo Bar}}', 'Works related to Foo Bar at Wikisource', 'https://en.wikisource.org/wiki/Foo_Bar', 'Foo Bar'],
+    ['{{commons category-inline|Foo Bar}}', 'Media related to Foo Bar at Wikimedia Commons', 'https://commons.wikimedia.org/wiki/Category:Foo_Bar', 'Foo Bar'],
+    ['{{commons category-inline}}', 'Media related to Page Title at Wikimedia Commons', 'https://commons.wikimedia.org/wiki/Category:Page_Title', 'Page Title'],
     ['{{bibleverse||John|3:16|KJV}}', 'John 3:16', 'https://www.biblegateway.com/passage/?search=John%203%3A16&version=KJV'],
     ['{{bibleverse|1|Kings|3:16}}', '1 Kings 3:16', 'https://www.biblegateway.com/passage/?search=1%20Kings%203%3A16'],
     ['{{bibleref|John|3:16}}', 'John 3:16', 'https://www.biblegateway.com/passage/?search=John%203%3A16'],

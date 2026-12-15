@@ -1,12 +1,14 @@
 import version from './_version.js'
 import nlp from 'compromise'
 import fromTemplate from './template/index.js'
+import fromInfobox from './infobox/index.js'
 import fromSentence from './sentence/index.js'
 import fromCategory from './category/index.js'
 
 const defaults = {
   article: true,
   template: true,
+  infobox: true,
   sentence: true,
   category: true,
   max: 80,
@@ -24,10 +26,17 @@ const plugin = function (models) {
     options ||= {}
     options = { ...defaults, ...options }
 
-    // generate from {{short description}} template
+    // the page's own short description - the template, or the api's when fetched
     let txt = ''
     if (options.template) {
       txt = fromTemplate(doc, options)
+      if (seemsGood(txt, options)) {
+        return txt.trim()
+      }
+    }
+    // what enwiki's infobox would generate - '1997 studio album by Radiohead'
+    if (options.infobox) {
+      txt = fromInfobox(doc, options)
       if (seemsGood(txt, options)) {
         return txt.trim()
       }

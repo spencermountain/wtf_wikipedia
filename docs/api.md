@@ -76,7 +76,7 @@ Metadata — plain get/set properties:
 | `.domain`      | `string \| null`           | default `'wikipedia.org'`                             |
 | `.language`    | `string \| null`           | default `'en'`                                        |
 | `.namespace`   | `string \| number \| null` | numeric IDs preserved, including `0`                  |
-| `.description`  | `string \| null`           | the [short description](https://en.wikipedia.org/wiki/Wikipedia:Short_description), a noun phrase like `'English rock band'` — from the api when fetched (any language), else the page's `{{short description}}` template |
+| `.description`  | `string \| null`           | the [short description](https://en.wikipedia.org/wiki/Wikipedia:Short_description), a noun phrase like `'English rock band'` — from the api when fetched (any language), else the page's `{{short description}}` template, under its enwiki redirects or the localized names other wikis use. The fetched value is authoritative: enwiki infoboxes generate descriptions that never appear in the wikitext |
 | `.timestamp`    | `string \| null`           | last-edit time, when fetched                          |
 | `.revisionID`   | `number \| null`           |                                                       |
 | `.pageImage`    | `string \| null`           | url of the representative image, when fetched - direct `upload.wikimedia.org` form when the api gives one. Set a file name or a url |

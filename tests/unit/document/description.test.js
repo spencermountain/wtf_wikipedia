@@ -32,3 +32,30 @@ test('description - in json output', (t) => {
   t.equal(readFile('Anarchism').json('xs').description, null, 'null without the template')
   t.end()
 })
+
+test('description - template aliases and localized names', (t) => {
+  t.equal(wtf('{{shortdesc|English rock band}}').description, 'English rock band', 'shortdesc')
+  t.equal(wtf('{{Short desc|English rock band}}').description, 'English rock band', 'short desc')
+  t.equal(wtf('{{Shortdescription|English rock band}}').description, 'English rock band', 'shortdescription')
+  t.equal(wtf('{{짧은 설명|영국의 록 밴드}}').description, '영국의 록 밴드', 'korean')
+  t.equal(wtf('{{Descrição curta|Banda de rock}}').description, 'Banda de rock', 'portuguese')
+  t.equal(wtf('{{Mô tả ngắn|Ban nhạc rock}}').description, 'Ban nhạc rock', 'vietnamese')
+  t.equal(wtf('{{Кратко описание|Рок група}}').description, 'Рок група', 'bulgarian')
+  t.end()
+})
+
+test('description - the last template wins, unless noreplace', (t) => {
+  t.equal(wtf('{{short description|First}}\n{{short description|Second}}').description, 'Second', 'last wins')
+  t.equal(wtf('{{short description|First}}\n{{short description|Second|noreplace}}').description, 'First', 'noreplace keeps the earlier one')
+  t.equal(wtf('{{short description|Only|noreplace}}').description, 'Only', 'noreplace alone still sets it')
+  t.equal(wtf('{{short description|Only|noreplace}}').templates()[0].json().data.noreplace, 'noreplace', 'noreplace is in the template data')
+  t.end()
+})
+
+test('description - rejects mis-parsed values', (t) => {
+  t.equal(wtf(`{{short description|${'word '.repeat(60)}}}`).description, null, 'far too long')
+  t.equal(wtf('{{short description|Broken\nline}}').description, null, 'has a newline')
+  t.equal(wtf('{{short description|Broken\nline}}\n{{short description|Fine}}').description, 'Fine', 'skips the broken one')
+  t.equal(wtf('{{short description|  Padded  }}').description, 'Padded', 'trimmed')
+  t.end()
+})

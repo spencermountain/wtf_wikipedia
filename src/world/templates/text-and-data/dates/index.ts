@@ -131,10 +131,12 @@ export default {
     }
     const payload = obj
     let age = new Date().getFullYear() - parseInt(obj.birth_year, 10)
+    // without a month we can't tell if the birthday has passed: (age 58–59)
+    let range = obj.birth_month ? '' : `${age - 1}–`
     obj = ymd([obj.birth_year, obj.birth_month])
     let str = toText(obj)
     if (age) {
-      str += ` (age ${age})`
+      str += ` (age ${range}${age})`
     }
     return { data: payload, replacement: str }
   },

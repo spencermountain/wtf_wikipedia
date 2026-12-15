@@ -56,8 +56,9 @@ const splitParts = function (wiki: string) {
   const lines = wiki.split('\n')
   const { opens, closes } = matchTables(lines)
   const imgStart = new RegExp('^\\s*\\[\\[\\s*' + defaultWorld._cached.fileReg.source, 'i')
-  // prose lines being collected into the current paragraph
+  // prose lines being collected into the current paragraph, and its unclosed [[ brackets
   let block: string[] = []
+  let depth = 0
   // open tables - only the innermost collects lines, so an outer table excludes its inner ones
   let tables: string[][] = []
   let found = 0
@@ -68,6 +69,12 @@ const splitParts = function (wiki: string) {
       parts.push({ kind: 'paragraph', wiki: str })
     }
     block = []
+    depth = 0
+  }
+  // a list template inside an image caption can leave blank lines within the [[File:..]]
+  const pushLine = (line: string) => {
+    block.push(line)
+    depth += (line.match(/\[\[/g) || []).length - (line.match(/\]\]/g) || []).length
   }
   const addTable = (tableLines: string[]) => {
     if (found < maxTables) {
@@ -94,6 +101,10 @@ const splitParts = function (wiki: string) {
       continue
     }
     if (blank.test(line)) {
+      if (depth > 0 && block.length < maxImageLines) {
+        pushLine(line)
+        continue
+      }
       flushBlock()
       continue
     }
@@ -116,7 +127,7 @@ const splitParts = function (wiki: string) {
       i += imgLines - 1
       continue
     }
-    block.push(line)
+    pushLine(line)
   }
   flushBlock()
   return parts

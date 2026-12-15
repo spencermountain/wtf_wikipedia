@@ -151,9 +151,9 @@ test('marriage end reasons', (t) => {
 
 test('height has a space before the unit', (t) => {
   check(t, [
-    ['{{height|m=1.80}}', '1.80 m'],
-    ['{{height|ft=5|in=11}}', '5 ft 11 in'],
-    ['{{height|cm=180}}', '180 cm'],
+    ['{{height|m=1.80}}', '1.80 m (5 ft 11 in)'],
+    ['{{height|ft=5|in=11}}', '5 ft 11 in (1.80 m)'],
+    ['{{height|cm=180}}', '180 cm (5 ft 11 in)'],
   ])
   t.end()
 })

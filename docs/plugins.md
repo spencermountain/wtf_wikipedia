@@ -27,9 +27,11 @@ When nothing matches, `root` and `type` are `null` and `score` is 0.
 ## summary
 
 - `doc.summary(options?)` → `string` — a short noun-phrase for the topic, like `'an English rock band'`
-  (options: `{ article, template, sentence, category, max, min }`). It returns
-  `doc.description` when the page has one, else cuts one from the first sentence,
-  else builds one from a category. `''` when all three fail. Core already gives
+  (options: `{ article, template, infobox, sentence, category, max, min }`). It returns
+  `doc.description` when the page has one, else what enwiki's infobox would generate
+  (`'1997 studio album by Radiohead'`, for album, song, film, video game, book and
+  settlement infoboxes), else cuts one from the first sentence, else builds one from
+  a category. `''` when all four fail. Core already gives
   `doc.description` (the page's own label) and `doc.intro()` (the first sentence);
   this plugin is for pages that lack a short description.
 - `doc.article()` → `string` — the topic's article/pronoun: `'she'`, `'it'`, …

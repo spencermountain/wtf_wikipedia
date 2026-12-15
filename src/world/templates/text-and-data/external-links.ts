@@ -72,6 +72,10 @@ const makeHandler = (name: string, entry: Entry) => {
     } else if (entry.site && label) {
       str += ` ${entry.joiner || 'at'} ${entry.site}`
     }
+    // 'Media related to [Alchemy] at Wikimedia Commons'
+    if (entry.prefix && label) {
+      str = `${entry.prefix} ${str}`
+    }
     return { data: obj, replacement: str }
   }
 }

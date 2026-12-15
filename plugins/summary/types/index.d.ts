@@ -3,6 +3,7 @@ import type { Plugin } from 'wtf_wikipedia'
 export type SummaryOptions = {
   article?: boolean
   template?: boolean
+  infobox?: boolean
   sentence?: boolean
   category?: boolean
   max?: number

@@ -135,6 +135,9 @@ export default {
   flat: '♭',
   sharp: '♯',
   lbf: 'lbF',
+  // https://en.wikipedia.org/wiki/Template:C3 - photosynthesis pathways
+  c3: 'C₃',
+  c4: 'C₄',
   lbm: 'lbm',
   // --- symbols - https://en.wikipedia.org/wiki/Category:Character_templates
   bull: '•',

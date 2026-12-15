@@ -17,6 +17,7 @@ import isDisambig from './disambiguation/isDisambig.ts'
 import parseDisambig from './disambiguation/index.ts'
 import isStub from './isStub.ts'
 import getIntro from './intro.ts'
+import fromTemplates from './description.ts'
 import sectionMap from './_sectionMap.ts'
 import parseImage from '../../parse/03-paragraph/02-images/parse.ts'
 import { isUrl, fileOf } from '../_lib/pageImage.ts'
@@ -118,8 +119,7 @@ class Document {
     if (this.#info.description) {
       return this.#info.description
     }
-    const tmpl = this.templates('short description')[0]
-    const str = tmpl ? tmpl.getText('description') : null
+    const str = fromTemplates(this.templates('short description'))
     // '{{short description|none}}' means the page intentionally has none
     if (!str || str.toLowerCase() === 'none') {
       return null

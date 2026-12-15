@@ -54,8 +54,11 @@ class List {
     const items = this.#data.items
     return items
       .map((s) => {
-        let str = s.text
-        return ' * ' + str
+        // numbered items already carry their '1) ' marker from the parser
+        if (/^\d+\) /.test(s.text)) {
+          return ' ' + s.text
+        }
+        return ' * ' + s.text
       })
       .join('\n')
   }

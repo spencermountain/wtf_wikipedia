@@ -5,6 +5,7 @@ export interface Entry {
   url: (d: Args, title?: string) => string | null
   label?: (d: Args, title: string) => string // defaults to name/title, then the page title, then the id
   site?: string // appended as ' at Site'
+  prefix?: string // prepended before the link, like 'Media related to'
   joiner?: string // 'at' or 'on'
 }
 
@@ -18,6 +19,11 @@ const underscore = (str = '') => enc(str.replace(/ /g, '_'))
 const idTitle = ['id', 'title', 'description', 'section']
 const idName = ['id', 'name']
 const idLabel = (prefix: string) => (d: Args) => `${prefix}${d.id}`
+// author pages: 'Works by Aristotle' - an empty name means no link
+const worksBy = (d: Args, title: string) => {
+  const name = d.name || d.cname || d.dname || d.title || title
+  return name ? `Works by ${name}` : ''
+}
 
 const entries: Record<string, Entry> = {
   // --- identifiers ---
@@ -49,7 +55,13 @@ const entries: Record<string, Entry> = {
   'wikidata entity link': { order: ['id'], url: (d) => `https://www.wikidata.org/wiki/${enc(d.id)}`, label: (d) => d.id },
 
   // --- film & tv ---
-  'imdb title': { order: idTitle, url: (d) => `https://www.imdb.com/title/tt${enc(d.id)}/`, site: 'IMDb' },
+  'imdb title': {
+    order: idTitle,
+    url: (d) => `https://www.imdb.com/title/tt${enc(d.id)}/`,
+    // {{IMDb title|0031981|The Story|(1939)}} → The Story (1939)
+    label: (d, title) => [d.title || title, d.description].filter((s) => s).join(' '),
+    site: 'IMDb',
+  },
   'imdb name': { order: idTitle, url: (d) => `https://www.imdb.com/name/nm${enc(d.id)}/`, site: 'IMDb' },
   'imdb episode': { order: idTitle, url: (d) => `https://www.imdb.com/title/tt${enc(d.id)}/`, site: 'IMDb' },
   'imdb event': { order: idTitle, url: (d) => `https://www.imdb.com/event/ev${enc(d.id)}/`, site: 'IMDb' },
@@ -85,14 +97,70 @@ const entries: Record<string, Entry> = {
   // --- books & reference ---
   'goodreads book': { order: idTitle, url: (d) => `https://www.goodreads.com/book/show/${enc(d.id)}`, site: 'Goodreads' },
   'goodreads author': { order: idName, url: (d) => `https://www.goodreads.com/author/show/${enc(d.id)}`, site: 'Goodreads' },
-  'librivox author': { order: idTitle, url: (d) => `https://librivox.org/author/${enc(d.id)}`, site: 'LibriVox' },
+  'librivox author': { order: ['id', 'title'], url: (d) => `https://librivox.org/author/${enc(d.id)}`, label: worksBy, site: 'LibriVox' },
   gutenberg: {
     order: ['no', 'name'],
     url: (d) => (d.no ? `https://www.gutenberg.org/ebooks/${enc(d.no)}` : null),
     label: (d, title) => d.name || title || d.no || '',
     site: 'Project Gutenberg',
   },
-  'gutenberg author': { order: idName, url: (d) => `https://www.gutenberg.org/ebooks/author/${enc(d.id)}`, site: 'Project Gutenberg' },
+  'gutenberg author': {
+    order: idName,
+    // a number is an author id, a name goes to the search page
+    url: (d) => (/^\d+$/.test(d.id) ? `https://www.gutenberg.org/ebooks/author/${enc(d.id)}` : `https://www.gutenberg.org/author/${enc(d.id)}`),
+    label: worksBy,
+    site: 'Project Gutenberg',
+  },
+  'ol author': { order: ['id', 'cname'], url: (d) => `https://openlibrary.org/authors/${enc(d.id)}`, label: worksBy, site: 'Open Library' },
+  'bhl author': {
+    order: ['id', 'cname'],
+    url: (d) => `https://www.biodiversitylibrary.org/creator/${enc(d.id)}`,
+    label: worksBy,
+    site: 'the Biodiversity Heritage Library',
+  },
+  // {{Internet Archive author}} searches by the page title; |id= is a direct item
+  'internet archive author': {
+    order: [],
+    url: (d, title) => {
+      const name = d.sname || d.dname || title
+      if (d.id) {
+        return `https://archive.org/details/${enc(d.id)}`
+      }
+      return name ? `https://archive.org/search.php?query=creator%3A%22${enc(name)}%22` : null
+    },
+    label: (d, title) => (d.dname || title ? `Works by or about ${d.dname || title}` : ''),
+    site: 'the Internet Archive',
+  },
+  // {{StandardEbooks|Standard Ebooks URL=https://standardebooks.org/ebooks/aristotle}} - an author, book or collection url
+  standardebooks: {
+    order: [],
+    url: (d) => d['standard ebooks url'] || d.url || null,
+    label: (d, title) => {
+      const name = d['display name'] || d.name || title
+      const url = d['standard ebooks url'] || d.url || ''
+      if (!name) {
+        return ''
+      }
+      if (/\/collections\//.test(url)) {
+        return `A collection of ${name}`
+      }
+      return /\/ebooks\/[^/]+\/[^/]+/.test(url) ? name : `Works by ${name} in eBook form`
+    },
+    site: 'Standard Ebooks',
+  },
+  // {{PhilPapers|category|aristotle}} / {{InPho|thinker|2553}}
+  philpapers: {
+    order: ['type', 'id', 'name'],
+    url: (d) => `https://philpapers.org/${{ journal: 'pub', category: 'browse', search: 's' }[d.type] || d.type}/${enc(d.id)}`,
+    label: (d, title) => d.name || title,
+    site: 'PhilPapers',
+  },
+  inpho: {
+    order: ['type', 'id', 'name'],
+    url: (d) => `https://www.inphoproject.org/${enc(d.type)}/${enc(d.id)}`,
+    label: (d, title) => d.name || title,
+    site: 'the Indiana Philosophy Ontology Project',
+  },
   worldcat: { order: idName, url: (d) => `https://www.worldcat.org/identities/${enc(d.id)}`, site: 'WorldCat' },
   'worldcat id': { order: idName, url: (d) => `https://www.worldcat.org/identities/${enc(d.id)}`, site: 'WorldCat' },
   britannica: { order: ['id', 'title'], url: (d) => `https://www.britannica.com/${d.id || ''}`, site: 'Encyclopædia Britannica' },
@@ -220,6 +288,7 @@ const entries: Record<string, Entry> = {
     order: ['title', 'text'],
     url: (d, title) => `https://en.wikisource.org/wiki/${underscore(d.title || title)}`,
     label: (d, title) => d.text || d.title || title,
+    prefix: 'Works related to',
     site: 'Wikisource',
   },
   wikt: {
@@ -231,12 +300,14 @@ const entries: Record<string, Entry> = {
     order: ['category', 'text'],
     url: (d, title) => `https://commons.wikimedia.org/wiki/Category:${underscore(d.category || title)}`,
     label: (d, title) => d.text || d.category || title,
+    prefix: 'Media related to',
     site: 'Wikimedia Commons',
   },
   'wikiquote-inline': {
     order: ['title', 'text'],
     url: (d, title) => `https://en.wikiquote.org/wiki/${underscore(d.title || title)}`,
     label: (d, title) => d.text || d.title || title,
+    prefix: 'Quotations related to',
     site: 'Wikiquote',
   },
 }

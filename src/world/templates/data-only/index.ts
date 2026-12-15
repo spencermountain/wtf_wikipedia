@@ -7,7 +7,7 @@ let templates = {
   'wide image': ['file', 'width', 'caption'],
   audio: ['file', 'text', 'type'],
   rp: ['page'],
-  'short description': ['description'],
+  'short description': ['description', 'noreplace'],
   'coord missing': ['region'],
   unreferenced: ['date'],
   'taxon info': ['taxon', 'item'], //https://en.wikipedia.org/wiki/Template:Taxon_info

@@ -137,6 +137,8 @@ let templates = {
   marriage: (tmpl, parse = defaultParse) => {
     let data = parse(tmpl, ['spouse', 'from', 'to', 'end'])
     let str = data.spouse || ''
+    // full dates show only their year: 'November 4, 1842' → 1842
+    const year = (s = '') => (s.match(/\d{4}/) || [s])[0]
     if (data.from) {
       if (data.to) {
         // {{marriage|Jane|2001|2010|end=died}} → Jane (m. 2001; died 2010)
@@ -157,12 +159,12 @@ let templates = {
         }
         let reason = reasons[(data.end || '').toLowerCase()]
         if (reason) {
-          str += ` (m. ${data.from}; ${reason} ${data.to})`
+          str += ` (m. ${year(data.from)}; ${reason} ${year(data.to)})`
         } else {
-          str += ` (m. ${data.from}–${data.to})`
+          str += ` (m. ${year(data.from)}–${year(data.to)})`
         }
       } else {
-        str += ` (m. ${data.from})`
+        str += ` (m. ${year(data.from)})`
       }
     }
     return { data: data, replacement: str }
@@ -236,7 +238,16 @@ let templates = {
         result.push(obj[unit] + ' ' + unit)
       }
     })
-    return { data: obj, replacement: result.join(' ') }
+    // the other system follows in brackets: 5 ft 11 in (1.80 m), 1.80 m (5 ft 11 in)
+    const num = (k) => Number(obj[k]) || 0
+    let str = result.join(' ')
+    if (obj.ft !== undefined || obj.in !== undefined) {
+      str += ` (${((num('ft') * 12 + num('in')) * 0.0254).toFixed(2)} m)`
+    } else if (obj.m !== undefined || obj.cm !== undefined) {
+      const inches = Math.round((num('m') * 100 + num('cm')) / 2.54)
+      str += ` (${Math.floor(inches / 12)} ft ${inches % 12} in)`
+    }
+    return { data: obj, replacement: str }
   },
 
   //https://en.wikipedia.org/wiki/Template:Sic
