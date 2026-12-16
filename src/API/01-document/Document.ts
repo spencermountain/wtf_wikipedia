@@ -338,7 +338,6 @@ class Document {
     const data: any = {
       title: this.title,
       pageID: this.pageID,
-      wikidata: this.wikidata,
       description: this.description,
       intro: this.intro(),
       image: this.pageImage || this.images()[0]?.url() || null,

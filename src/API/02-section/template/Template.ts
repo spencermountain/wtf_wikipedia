@@ -1,5 +1,5 @@
 import Links from '../../03-paragraph/link/Links.ts'
-import stripWiki from '../../_lib/stripWiki.ts'
+import templateJson from '../../_lib/templateJson.ts'
 import type { TemplateData } from '../../../types/index.ts'
 import Link from '../../03-paragraph/link/Link.ts'
 import { normalizeKey } from '../../../_lib/helpers.ts'
@@ -49,16 +49,7 @@ class Template {
     return this.getPage(key) ?? this.getText(key)
   }
   json(size = 'lg') {
-    const json = structuredClone(this.#data)
-    if (size === 'xl') {
-      return json
-    }
-    delete json.wiki
-    json.links?.forEach((link) => {
-      delete link.wiki
-    })
-    stripWiki(json.data)
-    return json
+    return templateJson(this.#data, size)
   }
   wikitext() {
     return this.#data.wiki

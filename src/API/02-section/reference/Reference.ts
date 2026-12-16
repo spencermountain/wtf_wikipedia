@@ -1,6 +1,6 @@
 import Links from '../../03-paragraph/link/Links.ts'
 import Link from '../../03-paragraph/link/Link.ts'
-import stripWiki from '../../_lib/stripWiki.ts'
+import templateJson from '../../_lib/templateJson.ts'
 import type { ReferenceData } from '../../../types/index.ts'
 
 //also called 'citations'
@@ -33,16 +33,7 @@ class Reference {
   }
 
   json(size = 'lg') {
-    const json = structuredClone(this.#data)
-    if (size === 'xl') {
-      return json
-    }
-    delete json.wiki
-    json.links?.forEach((link) => {
-      delete link.wiki
-    })
-    stripWiki(json.data)
-    return json
+    return templateJson(this.#data, size)
   }
   static empty() {
     return new Reference({ template: '', kind: 'reference', wiki: '', text: '', data: {} })
