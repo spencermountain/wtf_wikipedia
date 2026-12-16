@@ -79,6 +79,7 @@
   - **[fix]** - #599 Keep template list values in their table cells
   - **[fix]** - #303 Image caption parsing
   - **[fix]** - #324 Equals signs in nested templates
+  - **[fix]** - `{{val}}` and `{{formatnum}}` keep every digit, and no longer follow the system locale
   - **[fix]** - .interwiki() returned every link, instead of just interwiki links
   - **[fix]** - section .previousSibling() returned the raw previous section, instead of the actual sibling
   - **[fix]** - paragraph .references()/.citations() crashed on reference-less paragraphs

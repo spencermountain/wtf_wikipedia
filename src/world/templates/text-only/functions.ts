@@ -44,6 +44,13 @@ const withCommas = (str: string) => {
   }
   return dec !== undefined ? `${int}.${dec}` : int
 }
+// as written, with every digit - '1234.50' → '1,234.50', but '1e5' → '100,000'
+const groupDigits = (str: string) => {
+  if (/\de/i.test(str) && Number.isFinite(Number(str))) {
+    str = String(Number(str))
+  }
+  return withCommas(str)
+}
 // Module:Convert's default rounding: keep the input's precision (decimal places, or negative for trailing
 // zeros), shifted by the conversion ratio, and always at least two significant figures
 const moreExact: Record<string, number> = { ft: 0.3048, lb: 0.45359237 }
@@ -551,11 +558,14 @@ export default {
   //https://www.mediawiki.org/wiki/Help:Magic_words#Formatting
   formatnum: (tmpl, parse = defaultParse) => {
     tmpl = tmpl.replace(/:/, '|')
-    let obj = parse(tmpl, ['number'])
+    let obj = parse(tmpl, ['number', 'flag'])
     let str = obj.number || ''
     str = str.replace(/,/g, '')
-    let num = Number(str)
-    return { data: null, replacement: num.toLocaleString() || '' }
+    // {{formatnum:1,234|R}} → 1234
+    if (obj.flag === 'R' || obj.flag === 'NOSEP') {
+      return { data: null, replacement: str }
+    }
+    return { data: null, replacement: groupDigits(str) }
   },
 
   //https://en.wikipedia.org/wiki/Template:Frac
@@ -734,12 +744,12 @@ export default {
     let obj = parse(tmpl, ['number', 'uncertainty'])
     let num = obj.number
     if (num && Number(num)) {
-      num = Number(num).toLocaleString()
+      num = groupDigits(num)
     }
     let str = num || ''
-    // {{val|1.234|0.005}} → 1.234±0.005
+    // {{val|1.234|0.005}} → 1.234±0.005, {{val|1.234|(5)}} → 1.234(5)
     if (obj.uncertainty) {
-      str += `±${obj.uncertainty}`
+      str += obj.uncertainty.startsWith('(') ? obj.uncertainty : `±${obj.uncertainty}`
     }
     // {{val|1.234|e=5}} → 1.234×10⁵
     if (obj.e) {
@@ -750,7 +760,7 @@ export default {
       str = obj.p + str
     }
     if (obj.s) {
-      str = obj.s + str
+      str += obj.s
     }
     //add units, too
     if (obj.u || obj.ul || obj.upl) {
@@ -1340,7 +1350,7 @@ export default {
     let n = Number(data.number) / Number(data.total)
     n *= 100
     let dec = Number(data.decimals) || 0
-    return { data: null, replacement: `${n.toFixed(dec)}% (${Number(data.number).toLocaleString()})` }
+    return { data: null, replacement: `${n.toFixed(dec)}% (${groupDigits(String(data.number))})` }
   },
   music: (tmpl, parse = defaultParse) => {
     let data = parse(tmpl, ['glyph'])
