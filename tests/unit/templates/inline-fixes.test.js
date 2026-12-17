@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import test from 'tape'
 import wtf from '../../lib/index.js'
 
@@ -114,6 +115,34 @@ test('val uncertainty and exponent', (t) => {
     ['{{val|6.674|e=-11}}', '6.674×10⁻¹¹'],
     ['{{val|299792458|u=m/s}}', '299,792,458 m/s'],
   ])
+  t.end()
+})
+
+test('val and formatnum keep every digit', (t) => {
+  check(t, [
+    ['{{val|3.14159265}}', '3.14159265'],
+    ['{{val|0.000123|u=m}}', '0.000123 m'],
+    ['{{val|5.40}}', '5.40'],
+    ['{{val|9.1093837139|(28)|e=-31|u=kg}}', '9.1093837139(28)×10⁻³¹ kg'],
+    ['{{val|5|p=~|s=%}}', '~5%'],
+    ['{{formatnum:1234567.891234}}', '1,234,567.891234'],
+    ['{{formatnum:1234.50}}', '1,234.50'],
+    ['{{formatnum:0.0001234}}', '0.0001234'],
+    ['{{formatnum:1,234.5|R}}', '1234.5'],
+    ['{{formatnum:}}', ''],
+    ['{{percent and number|1234.5678|5678}}', '22% (1,234.5678)'],
+  ])
+  t.end()
+})
+
+test('number templates do not depend on the system locale', (t) => {
+  const script = `import wtf from '${new URL('../../lib/index.js', import.meta.url)}'
+    console.log(wtf('{{val|123456.5}} {{formatnum:1234567.5}} {{percent and number|1234|5678}}').text())`
+  const out = execFileSync(process.execPath, ['--input-type=module', '-e', script], {
+    env: { ...process.env, LC_ALL: 'de_DE.UTF-8' },
+    encoding: 'utf8',
+  })
+  t.equal(out.trim(), '123,456.5 1,234,567.5 22% (1,234)', 'german locale')
   t.end()
 })
 
