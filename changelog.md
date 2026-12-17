@@ -86,6 +86,7 @@
   - **[fix]** - .title() could return undefined instead of null
   - **[fix]** - link .json() no longer includes an undefined text key
   - **[fix]** - API fetchList handles an empty batch result without reducing an empty array
+  - **[fix]** - `{{convert|5120|km|0}}` reads the number as the precision and converts to the default unit, instead of dropping the conversion
 
 - **[change]** - default image URL improvements for in-browser CORS
 - **[fix]** - better pass-through for links in templates

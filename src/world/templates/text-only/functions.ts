@@ -615,8 +615,15 @@ export default {
     if (obj.adj === 'on') {
       str = `${fmtNum(obj.num)}-${input(obj.two, obj.num)}`
     }
-    let converted = convertUnits(obj.num || '', obj.two || '', obj.three, {
-      precision: obj.four,
+    // {{convert|5120|km|0}} - a number in place of the output unit is the precision
+    let to = obj.three
+    let precision = obj.four
+    if (/^-?\d+$/.test(obj.three || '') && !obj.four) {
+      to = undefined
+      precision = obj.three
+    }
+    let converted = convertUnits(obj.num || '', obj.two || '', to, {
+      precision,
       sigfig: obj.sigfig,
       abbr: obj.abbr,
       sp: obj.sp,
