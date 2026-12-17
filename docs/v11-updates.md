@@ -139,7 +139,7 @@ Image, Table, List and Paragraph share one `.json()` shape, `{ kind, text, data 
 and that is also how they appear in `section.json().parts`:
 
 ```js
-doc.images()[0].json() // { kind: 'image', text: 'a caption', data: { file, url, caption, … } }
+doc.images()[0].json() // { kind: 'image', text: 'a caption', data: { file, url, … } }
 doc.tables()[0].json() // { kind: 'table', text: 'a\tb', data: { rows, headers } }
 ```
 

@@ -375,7 +375,10 @@ type ImageDataJson = {
   /** a Special:Redirect/file url for the full-size image */
   url: string
   alt?: string
-  caption?: BlockJson
+  /** the caption's links and formatting, at lg. the caption text is the part's `text` */
+  links?: LinkJson[]
+  bolds?: Array<FormattingJson>
+  italics?: Array<FormattingJson>
 }
 type ImageJson = PartJson<'image', ImageDataJson>
 type TableJson = PartJson<'table', { rows: Array<Record<string, BlockJson>>; headers: BlockJson[] }>
@@ -404,7 +407,6 @@ type FlatInfoboxJson = {
 type DocumentJson = {
   title: string | null
   pageID: number | null
-  wikidata: string | null
   description: string | null
   intro: string | null
   image: string | null

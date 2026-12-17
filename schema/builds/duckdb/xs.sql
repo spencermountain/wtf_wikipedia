@@ -4,8 +4,7 @@
 CREATE TABLE pages (
   title VARCHAR,
   pageID BIGINT,
-  wikidata VARCHAR,                       -- 'Q172'
-  description VARCHAR,                    -- the short description, from the api or the page's template
+  description VARCHAR,                    -- the short description, from the api or the page
   intro VARCHAR,                          -- first sentence of the lead section
   image VARCHAR,                          -- url of the page image, or the first image
   categories VARCHAR[],

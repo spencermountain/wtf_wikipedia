@@ -46,7 +46,7 @@ test('xs - page metadata only', (t) => {
   const json = wtf(str).json('xs')
   t.deepEqual(
     Object.keys(json).sort(),
-    ['categories', 'description', 'image', 'intro', 'isDisambiguation', 'isStub', 'pageID', 'redirect', 'title', 'wikidata'],
+    ['categories', 'description', 'image', 'intro', 'isDisambiguation', 'isStub', 'pageID', 'redirect', 'title'],
     'xs keys'
   )
   t.equal(json.pageID, null, 'unknown metadata is null')
@@ -87,7 +87,7 @@ test('md - structure, templates, references', (t) => {
   const [para, image, list, table] = lead.parts
   t.deepEqual(para.data, {}, 'paragraph has no structure yet')
   t.equal(image.data.file, 'File:Jane.jpg', 'image file')
-  t.deepEqual(image.data.caption, { text: 'A portrait of Jane' }, 'caption is text only')
+  t.deepEqual(Object.keys(image.data), ['file', 'url'], 'the caption is the part text')
   t.deepEqual(list.data.items, [{ text: 'one Item' }, { text: 'two' }], 'list items are text only')
   t.deepEqual(table.data.rows[0].name, { text: 'Alpha' }, 'cells are text only')
   t.equal(json.links, undefined, 'no root links')
@@ -102,7 +102,7 @@ test('lg - sentences and links on every block', (t) => {
   t.deepEqual(para.data.sentences[0].links.map((l) => l.page), ['Writer', 'Toronto'], 'sentence links')
   t.equal(para.data.sentences[0].bolds[0].text, 'Jane Doe', 'bolds')
   t.deepEqual(para.data.images, [], 'no inline images')
-  t.equal(image.data.caption.links[0].page, 'Portrait', 'caption links')
+  t.equal(image.data.links[0].page, 'Portrait', 'caption links')
   t.equal(list.data.items[0].links[0].page, 'Item', 'list links')
   t.equal(table.data.rows[0].name.links[0].page, 'Alpha', 'cell links')
   t.deepEqual(doc.json(), json, 'lg is the default')

@@ -11,7 +11,6 @@ below are from `wtf.fetch('Dogs Playing Poker')`.
 {
   title: 'Dogs Playing Poker',
   pageID: 953263,
-  wikidata: 'Q2963501',                                       // string | null
   description: 'Set of paintings by Cassius Marcellus Coolidge',  // string | null - the short description, from the api or the page's template
   intro: 'Dogs Playing Poker is the informal name for a series of oil paintings by American artist Cassius Marcellus Coolidge created between 1894 and 1910.',  // the lead's first sentence. string | null
   image: 'https://upload.wikimedia.org/wikipedia/commons/7/7a/Cassius_Marcellus_Coolidge_-_Poker_Game_%281894%29.png',  // string | null
@@ -125,7 +124,7 @@ Every section gets its templates and references. The lead section:
 
 `templates` includes infoboxes (`kind: 'infobox'`) and excludes references.
 Template names keep their wikitext casing (`Cite web` and `cite web` both
-occur).
+occur). `text` is what the template renders to, and is usually empty.
 
 ## lg — adds sentences and formatting
 
@@ -155,8 +154,8 @@ every other block of text (a list item, a table cell, a caption), is
 }
 ```
 
-List items, table cells and image captions get the same `links`, `bolds` and
-`italics` keys at this size:
+List items and table cells get the same `links`, `bolds` and `italics` keys at
+this size. An image caption's land on the image's `data`, beside `file`:
 
 ```js
 { text: "A Bachelor's Dog – reading the mail", italics: [{ text: "A Bachelor's Dog", start: 0, end: 16 }] }
@@ -170,7 +169,7 @@ section, each part, each template and each reference. On a part it sits beside
 
 ```js
 { …lg, wiki: '{{short description|Set of paintings by Cassius Marcellus Coolidge}}\n{{italic title}}\n{{redirect|A Friend in Need}}\n{{Infobox artwork\n…' }
-{ kind: 'image', text: 'Pinched with Four Aces (1903)', data: { file, url, caption }, wiki: '[[File:Pinched with Four Aces.jpg|thumb|…]]' }
+{ kind: 'image', text: 'Pinched with Four Aces (1903)', data: { file, url, links }, wiki: '[[File:Pinched with Four Aces.jpg|thumb|…]]' }
 ```
 
 ## sizes
@@ -188,5 +187,5 @@ Average per page across the test corpus:
 ## schema files
 
 The npm package ships a DuckDB `CREATE TABLE` for each size, in
-[schema/duckdb/](../schema/duckdb/), with every column type pinned. Load one
+[schema/builds/duckdb/](../schema/builds/duckdb/), with every column type pinned. Load one
 doc.json(size) per line into it.

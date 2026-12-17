@@ -8,13 +8,13 @@ import { allPages, readPage } from '../_examples/index.js'
 import queries from './_queries.js'
 
 // every cached page, as doc.json(size), must load into the shipped
-// schema/duckdb/<size>.sql table the way a user would: one json per line,
+// schema/builds/duckdb/<size>.sql table the way a user would: one json per line,
 // read by duckdb. catches top-level keys and column types drifting from the
 // schema. then the queries in _queries.js check the loaded rows look right.
 const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
 const dir = mkdtempSync(join(tmpdir(), 'wtf-schema-'))
 
-const schemaFor = (size) => readFileSync(new URL(`../../schema/duckdb/${size}.sql`, import.meta.url), 'utf8')
+const schemaFor = (size) => readFileSync(new URL(`../../schema/builds/duckdb/${size}.sql`, import.meta.url), 'utf8')
 
 const writeJsonl = (size) => {
   const lines = allPages.map((page) => JSON.stringify(wtf(readPage(page), { title: page }).json(size)))

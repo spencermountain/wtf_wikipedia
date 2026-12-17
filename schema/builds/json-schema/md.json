@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/spencermountain/wtf_wikipedia/schema/builds/json-schema/md.json",
+  "title": "wtf_wikipedia doc.json('md')",
+  "description": "doc.json(size): one page. xs is metadata, sm adds infobox and sections, md adds data, templates and references, lg adds sentences and formatting, xl adds the wikitext",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pageID": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "the short description, from the api or the page"
+    },
+    "intro": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "first sentence of the lead section"
+    },
+    "image": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "url of the page image, or the first image"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "redirect": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "'Page#Anchor' for a redirect page, else null"
+    },
+    "isDisambiguation": {
+      "type": "boolean"
+    },
+    "isStub": {
+      "type": "boolean"
+    },
+    "infobox": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/infobox",
+          "description": "the main infobox, or null. data is { key: string | string[] }"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "pageID",
+    "description",
+    "intro",
+    "image",
+    "categories",
+    "redirect",
+    "isDisambiguation",
+    "isStub",
+    "infobox",
+    "sections"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "infobox": {
+      "type": "object",
+      "description": "the main infobox, with every value as a plain string (or a list of them)",
+      "properties": {
+        "template": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "template",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "description": "a section of the page. the lead section has an empty title and index 0",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "'' for the lead section"
+        },
+        "depth": {
+          "type": "integer",
+          "description": "0 for ==h2==, 1 for ===h3==="
+        },
+        "index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "position in the page"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          }
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/template"
+          },
+          "description": "includes infoboxes, excludes references"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "depth",
+        "index",
+        "parts",
+        "templates",
+        "references"
+      ],
+      "additionalProperties": false
+    },
+    "part": {
+      "type": "object",
+      "description": "a block-level piece of a section, in page order. data differs by kind, so it is json in sql",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "paragraph",
+            "list",
+            "image",
+            "table"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "description": "a list is \" * \" lines, a table is tab-separated with a header line"
+        },
+        "data": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/paragraphData"
+            },
+            {
+              "$ref": "#/$defs/imageData"
+            },
+            {
+              "$ref": "#/$defs/listData"
+            },
+            {
+              "$ref": "#/$defs/tableData"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "text",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "template": {
+      "type": "object",
+      "description": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json",
+      "properties": {
+        "template": {
+          "type": "string",
+          "description": "the name, with its wikitext casing"
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "the parser that handled it: 'infobox', 'date', 'citation'..."
+        },
+        "text": {
+          "type": "string",
+          "description": "what the template renders to, usually empty"
+        },
+        "data": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {},
+          "description": "null for the 'html' and 'literal' kinds"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        }
+      },
+      "required": [
+        "template",
+        "kind",
+        "text",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "description": "a <ref>: a citation template, or a bare reference",
+      "properties": {
+        "template": {
+          "type": "string"
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "description": "the <ref name=...>"
+        },
+        "group": {
+          "type": "string",
+          "description": "the <ref group=...>"
+        },
+        "text": {
+          "type": "string",
+          "description": "what the reference renders to, always empty"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        }
+      },
+      "required": [
+        "template",
+        "kind",
+        "text",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "paragraphData": {
+      "type": "object",
+      "description": "a paragraph part's data. empty at md",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "imageData": {
+      "type": "object",
+      "description": "an image part's data. the caption text is the part's text - its links and formatting sit here, at lg",
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "'File:Foo.jpg'"
+        },
+        "url": {
+          "type": "string",
+          "description": "a Special:Redirect/file url for the full-size image"
+        },
+        "alt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "listData": {
+      "type": "object",
+      "description": "a list part's data",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "tableData": {
+      "type": "object",
+      "description": "a table part's data. a row is keyed by its lowercased header",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/block"
+            }
+          }
+        },
+        "headers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      },
+      "required": [
+        "rows",
+        "headers"
+      ],
+      "additionalProperties": false
+    },
+    "link": {
+      "type": "object",
+      "description": "a link in some text. page for internal, site for external, lang/project/prefix for interwiki",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "internal",
+            "external",
+            "interwiki"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "description": "the displayed text"
+        },
+        "page": {
+          "type": "string",
+          "description": "internal and interwiki: the target page"
+        },
+        "anchor": {
+          "type": "string",
+          "description": "internal: the #section of the target"
+        },
+        "site": {
+          "type": "string",
+          "description": "external: the url"
+        },
+        "lang": {
+          "type": "string",
+          "description": "interwiki: a language code"
+        },
+        "project": {
+          "type": "string",
+          "description": "interwiki: a sister project"
+        },
+        "prefix": {
+          "type": "string",
+          "description": "interwiki: a non-project prefix, like doi"
+        },
+        "inline": {
+          "type": "boolean",
+          "description": "interwiki: rendered in the text, not as a sidebar link"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object",
+      "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

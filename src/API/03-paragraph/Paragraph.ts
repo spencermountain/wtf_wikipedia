@@ -48,18 +48,16 @@ class Paragraph {
     return joinSentences(this.sentences().map((s) => s.text()))
   }
 
-  // { kind, text, data } - like every section part. sentences arrive at lg, inline images only when there are some
+  // { kind, text, data } - like every section part. sentences and inline images arrive at lg
   json(size = 'lg') {
     const data = () => {
       if (!atLeast(size, 'lg')) {
         return {}
       }
-      const json: Record<string, unknown> = { sentences: this.sentences().map((sentence) => sentence.json(size)) }
-      const images = this.images()
-      if (images.length > 0) {
-        json.images = images.map((image) => image.json(size))
+      return {
+        sentences: this.sentences().map((sentence) => sentence.json(size)),
+        images: this.images().map((image) => image.json(size)),
       }
-      return json
     }
     return partJson('paragraph', this.text(), size, data, this.wikitext())
   }

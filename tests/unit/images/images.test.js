@@ -82,7 +82,7 @@ test('img-alt', (t) => {
   t.equal(img.file, 'File:Wikipedesketch1.png', 'file')
   t.equal(image.thumbnail(), 'https://en.wikipedia.org/wiki/Special:Redirect/file/Wikipedesketch1.png?width=300', 'thumb')
   t.equal(image.url(), 'https://en.wikipedia.org/wiki/Special:Redirect/file/Wikipedesketch1.png', 'image')
-  t.equal(img.caption.text, 'The Wikipede edits Myriapoda.', 'caption')
+  t.equal(image.json().text, 'The Wikipede edits Myriapoda.', 'caption')
   t.equal(img.alt, 'A cartoon centipede detailed description.', 'alt')
   t.end()
 })
@@ -90,7 +90,6 @@ test('img-alt', (t) => {
 test('parsed-captions', (t) => {
   const str = `[[File:Volkswagen W12.jpg|thumb|upright|[[Volkswagen Group]] W12 engine from the [[Volkswagen Phaeton|Volkswagen Phaeton W12]]]]`
   const image = wtf(str).images()[0]
-  const img = image.json().data
-  t.equal(img.caption.text, 'Volkswagen Group W12 engine from the Volkswagen Phaeton W12', 'caption')
+  t.equal(image.json().text, 'Volkswagen Group W12 engine from the Volkswagen Phaeton W12', 'caption')
   t.end()
 })

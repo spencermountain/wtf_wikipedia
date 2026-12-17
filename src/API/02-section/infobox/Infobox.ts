@@ -112,10 +112,6 @@ class Infobox {
 
   json(size = 'lg') {
     const json: any = structuredClone(this.#data)
-    // an infobox renders no text
-    if (json.text === '') {
-      delete json.text
-    }
     if (size === 'xl') {
       return json
     }

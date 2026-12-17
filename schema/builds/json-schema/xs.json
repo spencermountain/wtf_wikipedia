@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/spencermountain/wtf_wikipedia/schema/builds/json-schema/xs.json",
+  "title": "wtf_wikipedia doc.json('xs')",
+  "description": "doc.json(size): one page. xs is metadata, sm adds infobox and sections, md adds data, templates and references, lg adds sentences and formatting, xl adds the wikitext",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pageID": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "the short description, from the api or the page"
+    },
+    "intro": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "first sentence of the lead section"
+    },
+    "image": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "url of the page image, or the first image"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "redirect": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "'Page#Anchor' for a redirect page, else null"
+    },
+    "isDisambiguation": {
+      "type": "boolean"
+    },
+    "isStub": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "title",
+    "pageID",
+    "description",
+    "intro",
+    "image",
+    "categories",
+    "redirect",
+    "isDisambiguation",
+    "isStub"
+  ],
+  "additionalProperties": false,
+  "$defs": {}
+}

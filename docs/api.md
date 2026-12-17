@@ -245,7 +245,7 @@ img.alt() // '' unless |alt= was given
 img.format() // 'jpg'
 img.links() // links inside the caption
 img.text() // 'a caption'
-img.json() // { kind: 'image', text: 'a caption', data: { file, url, caption?: { text, links? }, alt? } }
+img.json() // { kind: 'image', text: 'a caption', data: { file, url, alt?, links? } }  // the caption is text; its links sit on data
 ```
 
 Urls use the document's language and domain, so a `{ lang: 'de' }` document

@@ -1,5 +1,6 @@
 packages:
   - 'plugins/*'
+  - 'schema'
   # - 'plugins/wikis/*'
 
 allowBuilds:

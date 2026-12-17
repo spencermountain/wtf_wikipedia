@@ -1,0 +1,25 @@
+{
+  "name": "wtf-schema",
+  "version": "1.0.0",
+  "private": true,
+  "description": "the shape of wtf_wikipedia doc.json(size), as data. src/ is the source of truth, scripts/ derive builds/, builds/index.js is published as wtf_wikipedia/schema",
+  "license": "MIT",
+  "repository": "github:spencermountain/wtf_wikipedia",
+  "author": "Spencer Kelly <spencermountain@gmail.com> (https://spencermountain.dev)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./builds/index.js"
+    }
+  },
+  "types": "./types/index.d.ts",
+  "scripts": {
+    "build": "node ./scripts/build.js",
+    "test": "tape --strict \"tests/**/*.test.js\" | tap-dancer",
+    "lint": "eslint ."
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

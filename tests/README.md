@@ -6,7 +6,7 @@ Tests that are not passing, but are worth looking at are kept in the `tests/_hmm
 
 Tests that require a live network are found in the `tests/fetch` folder and run seperately with `pnpm test:fetch`
 
-Tests that load every cached page into the DuckDB schemas in `schema/duckdb` are in the `tests/db` folder and run with `pnpm test:db`
+Tests that load every cached page into the DuckDB schemas in `schema/builds/duckdb` are in the `tests/db` folder and run with `pnpm test:db`
 
 pnpm scripts:
 

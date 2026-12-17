@@ -32,6 +32,10 @@
         "default": "./builds/wtf_wikipedia.mjs"
       }
     },
+    "./schema": {
+      "types": "./schema/types/index.d.ts",
+      "default": "./schema/builds/index.js"
+    },
     "./package.json": "./package.json"
   },
   "main": "./builds/wtf_wikipedia.cjs",
@@ -55,7 +59,7 @@
   "scripts": {
     "watch": "node --watch ./scratch.js",
     "version": "node ./scripts/version.js",
-    "build": "node ./scripts/version.js && rollup -c",
+    "build": "node ./scripts/version.js && rollup -c && node ./schema/scripts/build.js",
     "build:all": "pnpm run build && pnpm -r run build",
     "lint": "eslint .",
     "check": "tsc --noEmit",
@@ -69,7 +73,8 @@
     "test:all": "pnpm run test:types && pnpm run test:fetch && pnpm run test:unit && pnpm run test:db && pnpm run test:plugins && pnpm run lint",
     "test:ci": "pnpm run test:types && pnpm run test:unit && pnpm run test:db && pnpm run test:plugins && pnpm run lint",
     "test:hmm": "tape --strict \"tests/{_hmm/**/*.hmm.js,hmm/**/*.hmm.test.js}\" | tap-dancer",
-    "testb": "TESTENV=prod pnpm run test:all"
+    "testb": "TESTENV=prod pnpm run test:all",
+    "test:schema": "pnpm --filter ./schema run test"
   },
   "files": [
     "builds",
