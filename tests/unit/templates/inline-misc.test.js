@@ -30,6 +30,23 @@ test('century name from decade or year', (t) => {
     ['{{century name from decade or year|1800s}}', '19th century'],
     ['{{Century name from decade or year|2003}}', '21st century'],
     ['{{century name from decade or year|1850|dash=yes}}', '19th-century'],
+    ['{{century name from decade or year|1900}}', '19th century'],
+    ['{{century name from decade or year|1900s}}', '20th century'],
+    ['{{century name from decade or year|2000}}', '20th century'],
+    ['{{century name from decade or year|100}}', '1st century'],
+  ])
+  t.end()
+})
+
+test('century', (t) => {
+  check(t, [
+    ['{{century|1}}', '1'],
+    ['{{century|100}}', '1'],
+    ['{{century|101}}', '2'],
+    ['{{century|1999}}', '20'],
+    ['{{century|2000}}', '20'],
+    ['{{century|2001}}', '21'],
+    ['{{century|-50}}', '-1'],
   ])
   t.end()
 })
