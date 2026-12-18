@@ -89,4 +89,31 @@ const splitItems = (arr: string[] = []) => {
     .filter((s) => s)
 }
 
-export { splitItems, asLink, titlecase, sisterProjects, getLang, toOrdinal, percentage, toNumber }
+// {{ship|HMS|Dreadnought|1906}} → [[HMS Dreadnought (1906)]], like Module:WPSHIPS utilities
+// the format option picks the label: 1 id, 2 name, 3 name (id), 5 prefix id, 6 prefix name - and '-6' drops the link
+const shipLink = (prefix = '', name = '', id = '', format = '') => {
+  // the name is required
+  if (!name) {
+    return ''
+  }
+  const withId = (str: string) => (id ? `${str} (${id})` : str)
+  const page = withId([prefix, name].filter(Boolean).join(' '))
+  const labels = {
+    '1': id,
+    '2': name,
+    '3': withId(name),
+    '5': [prefix, id].filter(Boolean).join(' '),
+    '6': [prefix, name].filter(Boolean).join(' '),
+  }
+  const key = format.replace(/^-/, '')
+  const label = (Object.hasOwn(labels, key) && labels[key]) || page
+  if (format.startsWith('-')) {
+    return label
+  }
+  if (label === page) {
+    return `[[${page}]]`
+  }
+  return `[[${page}|${label}]]`
+}
+
+export { splitItems, asLink, titlecase, sisterProjects, getLang, toOrdinal, percentage, toNumber, shipLink }

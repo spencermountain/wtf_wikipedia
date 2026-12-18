@@ -80,6 +80,7 @@
   - **[fix]** - #303 Image caption parsing
   - **[fix]** - #324 Equals signs in nested templates
   - **[fix]** - `{{val}}` and `{{formatnum}}` keep every digit, and no longer follow the system locale
+  - **[fix]** - `{{ship}}` keeps the id and the prefix as written, and the ship templates follow the format option
   - **[fix]** - .interwiki() returned every link, instead of just interwiki links
   - **[fix]** - section .previousSibling() returned the raw previous section, instead of the actual sibling
   - **[fix]** - paragraph .references()/.citations() crashed on reference-less paragraphs

@@ -1,5 +1,5 @@
 import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
-import { splitItems } from '../_lib.ts'
+import { splitItems, shipLink } from '../_lib.ts'
 
 let templates = {
   // https://en.wikipedia.org/wiki/Template:Math
@@ -395,11 +395,8 @@ let templates = {
   },
   // https://en.m.wikipedia.org/wiki/Template:USS
   uss: (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['name', 'id'])
-    if (obj.id) {
-      return { data: obj, replacement: `[[USS ${obj.name} (${obj.id})|USS ''${obj.name}'' (${obj.id})]]` }
-    }
-    return { data: obj, replacement: `[[USS ${obj.name}|USS ''${obj.name}'']]` }
+    let obj = parse(tmpl, ['name', 'id', 'format'])
+    return { data: obj, replacement: shipLink('USS', obj.name, obj.id, obj.format) }
   },
   // https://en.wikipedia.org/wiki/Template:Blockquote
   blockquote: (tmpl, parse = defaultParse) => {

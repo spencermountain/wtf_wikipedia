@@ -1,7 +1,8 @@
 import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
+import { shipLink } from '../_lib.ts'
 let templates = {}
 // these templates all have a predictable pattern
-// {{HSC|Ship Name|ID}} -> [[HSC Name (id)]]
+// {{HSC|Ship Name|ID|format}} -> [[HSC Name (id)]], like {{ship}}
 let arr = [
   // ships
   'mv',
@@ -78,11 +79,8 @@ let arr = [
 
 arr.forEach((word) => {
   templates[word] = (tmpl, parse = defaultParse) => {
-    let { name, id } = parse(tmpl, ['name', 'id'])
-    return {
-      data: null,
-      replacement: id ? `[[${word.toUpperCase()} ${name} (${id})]]` : `[[${word.toUpperCase()} ${name}]]`,
-    }
+    let { name, id, format } = parse(tmpl, ['name', 'id', 'format'])
+    return { data: null, replacement: shipLink(word.toUpperCase(), name, id, format) }
   }
 })
 

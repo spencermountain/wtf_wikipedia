@@ -3,7 +3,7 @@ import parseArguments from '../../../parse/templates/parse/toJSON/index.ts'
 import strip from '../../../parse/templates/parse/toJSON/_strip.ts'
 import roundNumber from './_lib.ts'
 import { superscript } from './_subsup.ts'
-import { splitItems, titlecase, percentage, toOrdinal } from '../_lib.ts'
+import { splitItems, titlecase, percentage, toOrdinal, shipLink } from '../_lib.ts'
 import { units, symbols as unitSymbols, names as unitNames } from './data/units.ts'
 
 // 2001, 2002 → '02'  (1999, 2000 → '2000')
@@ -1053,13 +1053,10 @@ export default {
     return { data: null, replacement: `[[${name} stop|${name}]]` }
   },
   // boats
+  // {{ship|Japanese battleship|Yamato}}, {{ship|HMS|Dreadnought|1906|2}}
   ship: (tmpl, parse = defaultParse) => {
-    let { prefix, name, id } = parse(tmpl, ['prefix', 'name', 'id'])
-    prefix ||= ''
-    return {
-      data: null,
-      replacement: id ? `[[${prefix.toUpperCase()} ${name}]]` : `[[${prefix.toUpperCase()} ${name}]]`,
-    }
+    let { prefix, name, id, format } = parse(tmpl, ['prefix', 'name', 'id', 'format'])
+    return { data: null, replacement: shipLink(prefix, name, id, format) }
   },
   sclass: (tmpl, parse = defaultParse) => {
     let { cl, type } = parse(tmpl, ['cl', 'type', 'fmt'])
