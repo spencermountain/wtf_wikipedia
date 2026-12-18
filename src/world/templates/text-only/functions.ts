@@ -349,8 +349,8 @@ export default {
   century: (tmpl, parse = defaultParse) => {
     let obj = parse(tmpl, ['year'])
     let year = parseInt(obj.year, 10)
-    year = Math.floor(year / 100) + 1
-    return { data: null, replacement: `${year}` }
+    let century = Math.floor((year - 1) / 100) + 1 - (year < 1 ? 1 : 0)
+    return { data: null, replacement: `${century}` }
   },
 
   //https://en.wikipedia.org/wiki/Template:Radic

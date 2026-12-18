@@ -102,7 +102,8 @@ const centuryName = (tmpl, parse = defaultParse) => {
     return { data: null, replacement: '' }
   }
   const sep = obj.dash ? '-' : ' '
-  return { data: null, replacement: `${toOrdinal(Math.floor(year / 100) + 1)}${sep}century` }
+  const isDecade = /s\s*$/.test(obj.year)
+  return { data: null, replacement: `${toOrdinal(Math.floor((isDecade ? year : year - 1) / 100) + 1)}${sep}century` }
 }
 
 // https://en.wikipedia.org/wiki/Template:Crossreference - {{crossref|see Foo}} → (see Foo)
