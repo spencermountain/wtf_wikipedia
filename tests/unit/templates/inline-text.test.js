@@ -218,3 +218,19 @@ test('in lang, years, buttons, boxes, category links', (t) => {
   t.equal(wtf('{{cl|Foo}}').links()[0].json().page, 'Category:Foo', 'cl links to the category')
   t.end()
 })
+
+test('not a typo shows both of its arguments', (t) => {
+  check(t, [
+    ['the {{not a typo|colo|u}}r is', 'the colour is'],
+    ['{{typo|in|to}} {{not typo|in|to}} {{proper name|in|to}} {{as written|in|to}}', 'into into into into'],
+    ['{{not a typo|hte}}', 'hte'],
+  ])
+  t.end()
+})
+
+test('not a typo keeps the links and formatting of its arguments', (t) => {
+  const doc = wtf('a {{proper name|[[Foo Bar]]}} b')
+  t.equal(doc.links()[0]?.page(), 'Foo Bar', 'link')
+  t.equal(wtf("{{not a typo|'''hte'''}}").sentences()[0].json().bolds?.[0].text, 'hte', 'bold')
+  t.end()
+})

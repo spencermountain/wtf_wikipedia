@@ -28,7 +28,7 @@ let zeros = [
   'dcr,mxt,!mxt,mxtn,mxtd,bxt,!bxt,bxtn,bxtd,pre,var,mvar,pre2,code,char,symb,dabsearch',
   // these should escape certain chars
   'nowiki,nowiki2,unstrip,unstripnowiki,plain text,make code,killmarkers,longitem,longlink,strikethrough,underline',
-  'uuline,not a typo,text,var serif,double underline,ne,left,right,center,centered,justify,smalldiv,bold div',
+  'uuline,text,var serif,double underline,ne,left,right,center,centered,justify,smalldiv,bold div',
   'monodiv,italic div,bigdiv,strikethroughdiv,strikethrough color,video game release/abbr,nobel abbr',
   'overline,overarc,normal,norm,tmath,vec,subst,highlight,tq,subst:nft,subst:nwft,subst:nfa',
   // --- inline formatting wrappers that keep their text
@@ -38,7 +38,7 @@ let zeros = [
   // inline-cleanup spans wrap article prose
   'citation needed span,clarify span,dubious span,copyedit span,who span,when span',
   // https://en.wikipedia.org/wiki/Template:Not_a_typo
-  'typo,not typo,proper name,as written,intentionally,visible anchor,usurped',
+  'intentionally,visible anchor,usurped',
   'pagelinks',
   // https://en.wikipedia.org/wiki/Category:Text_color_templates - {{red|text}}
   'aqua,azure,black,blue,brown,burgundy,cyan,dark red,fuchsia,gold,gray,grey,green,lime,magenta,maroon,navy (color)',
@@ -65,5 +65,14 @@ const handlers = Object.fromEntries(Object.entries(templates).map(([name, positi
   }
   return [name, inline.bind(null, position)]
 }))
+
+// https://en.wikipedia.org/wiki/Template:Not_a_typo - {{not a typo|colo|u}}r shows 'colour'
+const bothParts = (tmpl, _parse, opts) => {
+  const args = parseBlocks(tmpl, ['first', 'second'], opts)
+  return { data: null, replacement: (args.first?.wiki || '') + (args.second?.wiki || '') }
+}
+for (const name of ['not a typo', 'typo', 'not typo', 'proper name', 'as written']) {
+  handlers[name] = bothParts
+}
 
 export default handlers
