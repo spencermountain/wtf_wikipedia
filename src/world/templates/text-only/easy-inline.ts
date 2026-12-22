@@ -69,7 +69,7 @@ const handlers = Object.fromEntries(Object.entries(templates).map(([name, positi
 // https://en.wikipedia.org/wiki/Template:Not_a_typo - {{not a typo|colo|u}}r shows 'colour'
 const bothParts = (tmpl, _parse, opts) => {
   const args = parseBlocks(tmpl, ['first', 'second'], opts)
-  return { data: null, replacement: (args.first?.text || '') + (args.second?.text || '') }
+  return { data: null, replacement: (args.first?.wiki || '') + (args.second?.wiki || '') }
 }
 for (const name of ['not a typo', 'typo', 'not typo', 'proper name', 'as written']) {
   handlers[name] = bothParts
