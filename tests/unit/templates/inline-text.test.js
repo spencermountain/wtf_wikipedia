@@ -231,6 +231,6 @@ test('not a typo shows both of its arguments', (t) => {
 test('not a typo keeps the links and formatting of its arguments', (t) => {
   const doc = wtf('a {{proper name|[[Foo Bar]]}} b')
   t.equal(doc.links()[0]?.page(), 'Foo Bar', 'link')
-  t.equal(wtf("{{not a typo|'''hte'''}}").sentences()[0].json().formatting?.bold[0], 'hte', 'bold')
+  t.equal(wtf("{{not a typo|'''hte'''}}").sentences()[0].json().bolds?.[0].text, 'hte', 'bold')
   t.end()
 })
