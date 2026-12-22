@@ -17,3 +17,25 @@ test('External-Link-Labels', (t) => {
   t.equal(link.type(), 'external', 'link-type')
   t.end()
 })
+
+test('External links without ://', (t) => {
+  const cases = [
+    ['[mailto:ann@example.com write to Ann]', 'mailto:ann@example.com', 'write to Ann'],
+    ['[news:comp.lang.javascript the group]', 'news:comp.lang.javascript', 'the group'],
+    ['[//example.com/page the example site]', '//example.com/page', 'the example site'],
+  ]
+  cases.forEach(([wiki, href, text]) => {
+    const doc = wtf(`Please ${wiki} today.`)
+    const link = doc.links()[0]
+    t.equal(doc.text(), `Please ${text} today.`, `${href} text`)
+    t.equal(link?.href(), href, `${href} href`)
+    t.equal(link?.type(), 'external', `${href} type`)
+  })
+  t.end()
+})
+
+test('The short forms leave [[..]] links alone', (t) => {
+  const links = wtf('see [[news:Foo|bar]] and [[//x.com|y]]').links()
+  t.equal(links.filter((l) => l.type() === 'external').length, 0, 'no external link')
+  t.end()
+})
