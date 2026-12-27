@@ -36,3 +36,35 @@ tests.forEach((testCase) => {
     t.end()
   })
 })
+
+test('fetch accepts an array of page URLs', async (t) => {
+  await mockFetch({ query: { pages: {} } }, async (requests) => {
+    await wtf.fetch(['https://nl.wikivoyage.org/wiki/Wandelroute_E9', 'https://nl.wikivoyage.org/wiki/Amsterdam'])
+    const url = new URL(requests[0].url)
+    t.equal(url.hostname, 'nl.wikivoyage.org', 'API hostname')
+    t.equal(url.searchParams.get('titles'), 'Wandelroute_E9|Amsterdam', 'page title parameter')
+  })
+  t.end()
+})
+
+test('fetch accepts page titles mixed with page URLs', async (t) => {
+  await mockFetch({ query: { pages: {} } }, async (requests) => {
+    await wtf.fetch(['Richard P. Feynman', 'https://en.wikipedia.org/wiki/Cosmology', 'Thor Heyerdahl'])
+    const url = new URL(requests[0].url)
+    t.equal(url.hostname, 'en.wikipedia.org', 'API hostname')
+    t.equal(url.searchParams.get('titles'), 'Richard_P._Feynman|Cosmology|Thor_Heyerdahl', 'page title parameter')
+  })
+  t.end()
+})
+
+test('fetch rejects page URLs from different wikis', async (t) => {
+  await mockFetch({ query: { pages: {} } }, async (requests) => {
+    const urls = ['https://en.wikipedia.org/wiki/Cosmology', 'https://fr.wikipedia.org/wiki/Cosmologie']
+    await wtf.fetch(urls).then(
+      () => t.fail('should reject'),
+      (e) => t.match(e.message, /different wikis/, 'rejects')
+    )
+    t.equal(requests.length, 0, 'no request is made')
+  })
+  t.end()
+})

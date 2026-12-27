@@ -20,6 +20,7 @@
 - fetch improvements:
   - **[new]** - colored console warnings explain api errors - 429 rate-limits, 403 user-agent blocks, maxlag
   - **[new]** - `{silent: true}` fetch option suppresses console warnings
+  - **[fix]** - `wtf.fetch()` accepts an array of page URLs, or titles mixed with URLs
   - **[new]** - `.displayTitle` and `.defaultSort` document properties
   - **[change]** - `.description` is now set in any language, via the api's description module
   - **[change]** - `.pageImage` falls back to a page's non-free image

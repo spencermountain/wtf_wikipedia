@@ -51,6 +51,22 @@ const retryWait = function (res): number {
   return 0
 }
 
+const fromUrls = function (list: Array<string | number>) {
+  const hosts = new Set<string>()
+  const titles = list.map((item) => {
+    if (typeof item !== 'string' || !isUrl.test(item)) {
+      return item
+    }
+    const parsed = parseUrl(item)
+    hosts.add(parsed.domain)
+    return parsed.title
+  })
+  if (hosts.size > 1) {
+    throw new Error(`Can not fetch pages from different wikis in one array: ${[...hosts].join(', ')}`)
+  }
+  return { titles, domain: [...hosts][0] }
+}
+
 const getJson = async function (url: string, headers: RequestInit, silent?: boolean, isRetry?: boolean): Promise<ApiResponse> {
   let res
   try {
@@ -180,6 +196,15 @@ const fetchPage = function (title: FetchInput, options?: FetchOptions | string):
   //parse url input
   if (typeof title === 'string' && isUrl.test(title)) {
     opts = { ...opts, ...parseUrl(title) }
+  }
+  if (isArray(title) && title.some((t) => typeof t === 'string' && isUrl.test(t))) {
+    try {
+      const { titles, domain } = fromUrls(title)
+      title = titles
+      opts = { ...opts, title: titles, domain }
+    } catch (e) {
+      return Promise.reject(e)
+    }
   }
   const headers = makeHeaders(opts)
 
