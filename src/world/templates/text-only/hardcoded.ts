@@ -154,7 +154,6 @@ export default {
   dprime: '″',
   minus: '−',
   '−': '−',
-  '±': '±',
   pm: '±',
   'sup minus': '⁻',
   divide: '÷',

@@ -164,7 +164,19 @@ const convertUnits = (value: string, from: string, to?: string, opts: any = {}) 
   return `${out} ${outUnit(to, out)}`
 }
 
+// '5' → '±5', but '+5−3' when the lower one is different
+const plusMinus = (upper = '', lower = '') => {
+  const [up, low] = [upper, lower].map((str) => str.replace(/^[-+−±]/, ''))
+  return low ? `+${up}−${low}` : `±${up}`
+}
+
 export default {
+  // https://en.wikipedia.org/wiki/Template:± - {{±|5}} → ±5, {{±|5|3}} → +5−3
+  '±': (tmpl, parse = defaultParse) => {
+    const obj = parse(tmpl, ['upper', 'lower'])
+    return { data: null, replacement: plusMinus(obj.upper, obj.lower) }
+  },
+
   transliteration: (tmpl, parse = defaultParse) => {
     let obj = parse(tmpl, ['1', '2', '3'])
     // With a scheme in parameter 2, the text moves to parameter 3.
@@ -748,15 +760,21 @@ export default {
 
   //https://en.wikipedia.org/wiki/Template:Val
   val: (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['number', 'uncertainty'])
+    let obj = parse(tmpl, ['number', 'uncertainty', 'lower'])
     let num = obj.number
     if (num && Number(num)) {
       num = groupDigits(num)
     }
     let str = num || ''
     // {{val|1.234|0.005}} → 1.234±0.005, {{val|1.234|(5)}} → 1.234(5)
-    if (obj.uncertainty) {
-      str += obj.uncertainty.startsWith('(') ? obj.uncertainty : `±${obj.uncertainty}`
+    if (obj.uncertainty?.startsWith('(')) {
+      str += obj.uncertainty
+    } else if (obj.uncertainty) {
+      str += plusMinus(obj.uncertainty, obj.lower)
+      // the exponent is for both numbers - (1.5±0.2)×10³
+      if (obj.e && !obj.lower) {
+        str = `(${str})`
+      }
     }
     // {{val|1.234|e=5}} → 1.234×10⁵
     if (obj.e) {
