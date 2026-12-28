@@ -1,4 +1,5 @@
 import pad from './_lib/pad.js'
+import { trimCell } from './_lib/spans.js'
 /* this is a markdown table:
 | Tables        | Are           | Cool  |
 | ------------- |:-------------:| -----:|
@@ -18,7 +19,7 @@ const doTable = function (Sentence, options) {
   if (!this || this.length === 0) {
     return md
   }
-  const rows = this.json().rows
+  const rows = this.json('xl').rows
   if (rows.length === 0) {
     return ''
   }
@@ -38,7 +39,7 @@ const doTable = function (Sentence, options) {
         if (!row[k]) {
           return ''
         }
-        return new Sentence(row[k]).markdown(options) || ''
+        return new Sentence(trimCell(row[k])).markdown(options) || ''
       })
       //make it a nice padded row
       return makeRow(arr)

@@ -76,6 +76,7 @@
 
 * Misc Fixes:
   - **[fix]** - #358 HTML links containing parentheses and brackets now render.
+  - **[fix]** - #300 Words that repeat in a sentence no longer move or drop links, bold and italics in the html, markdown and latex plugins.
   - **[fix]** - #572 Transliteration text and nihongo extra text are retained.
   - **[fix]** - #303 Image captions survive reordered size and layout options.
   - **[fix]** - #599 Keep template list values in their table cells
