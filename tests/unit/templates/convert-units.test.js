@@ -63,7 +63,7 @@ test('convert temperatures', (t) => {
 test('convert leaves what it does not know alone', (t) => {
   check(t, [
     ['{{convert|12|furlong}}', '12 furlong'],
-    ['{{convert|10|m|cm}}', '10 metres'],
+    ['{{convert|10|m|kg}}', '10 metres'],
     ['{{convert|5|ft|11|in|m}}', '5 feet 11 inches'],
     ['{{convert|7|and|8|km}}', '7 and 8 kilometres'],
     ['{{convert|7|to|8|mi}}', '7 to 8 miles'],

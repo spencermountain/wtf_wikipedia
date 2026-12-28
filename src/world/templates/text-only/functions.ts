@@ -4,7 +4,7 @@ import strip from '../../../parse/templates/parse/toJSON/_strip.ts'
 import roundNumber from './_lib.ts'
 import { superscript } from './_subsup.ts'
 import { splitItems, titlecase, percentage, toOrdinal, shipLink } from '../_lib.ts'
-import { units, symbols as unitSymbols, names as unitNames } from './data/units.ts'
+import { units, links, symbols as unitSymbols, names as unitNames } from './data/units.ts'
 
 // 2001, 2002 → '02'  (1999, 2000 → '2000')
 // far more than any real page asks for
@@ -108,11 +108,39 @@ const unitCode = (str = '') => {
   const lower = str.toLowerCase()
   return Object.keys(unitNames).find((code) => unitNames[code].includes(lower)) || str
 }
+// each table has one factor per unit, so most pairs need a few steps: kn → km/h → mph
+const findFactor = (from: string, to: string) => {
+  const factors = { [from]: 1 }
+  const add = (unit: string, factor: number) => {
+    factors[unit] ??= factor
+  }
+  // units found on the way are visited too
+  const queue = [from]
+  for (const unit of queue) {
+    for (const table of [units, links]) {
+      if (Object.hasOwn(table, unit)) {
+        add(table[unit].to, factors[unit] * table[unit].factor)
+      }
+      Object.keys(table).forEach((key) => {
+        if (table[key].to === unit) {
+          add(key, factors[unit] / table[key].factor)
+        }
+      })
+    }
+    if (Object.hasOwn(factors, to)) {
+      return factors[to]
+    }
+    queue.push(...Object.keys(factors).filter((key) => !queue.includes(key)))
+  }
+  return null
+}
 // {{convert|37|ft|m}} → 11 m, or null when we don't know the units
 const convertUnits = (value: string, from: string, to?: string, opts: any = {}) => {
   from = unitCode(from)
   to = unitCode(to)
-  const outUnit = (unit: string, out: string) => (spellOutput(opts) ? unitName(unit, out, opts) : unitSymbol(unit))
+  // acres have no abbreviation
+  const outUnit = (unit: string, out: string) =>
+    spellOutput(opts) || unit === 'acre' ? unitName(unit, out, opts) : unitSymbol(unit)
   let n = Number(value.replace(/,/g, ''))
   if (!Number.isFinite(n)) {
     return null
@@ -145,20 +173,15 @@ const convertUnits = (value: string, from: string, to?: string, opts: any = {}) 
     const kelvin = { C: n + 273.15, F: ((n - 32) * 5) / 9 + 273.15, K: n }[from]
     return `${format(out, kelvin)} ${unitSymbol(to)}`
   }
-  let unit = units[from] || units[from.toLowerCase()]
+  const unitKey = (str: string) => (unitNames[str] ? str : str.toLowerCase())
+  let unit = units[unitKey(from)]
   if (!unit) {
     return null
   }
   to ||= unit.to
-  let factor = unit.factor
-  if (to !== unit.to) {
-    // try the reverse table: m → cm via cm → in → ...? only direct pairs are supported
-    let other = units[to] || units[to.toLowerCase()]
-    if (other && other.to === from) {
-      factor = 1 / other.factor
-    } else {
-      return null
-    }
+  const factor = to === unit.to ? unit.factor : findFactor(unitKey(from), unitKey(to))
+  if (!factor) {
+    return null
   }
   const out = format(n * factor)
   return `${out} ${outUnit(to, out)}`
