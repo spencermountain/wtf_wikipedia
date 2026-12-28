@@ -38,6 +38,17 @@ const units: Record<string, Unit> = {
   'm/s': { to: 'ft/s', factor: 3.2808399 },
   kn: { to: 'km/h', factor: 1.852 },
 }
+// the other factors needed to get from any unit to all units of the same kind
+const links: Record<string, Unit> = {
+  km: { to: 'm', factor: 1000 },
+  m: { to: 'cm', factor: 100 },
+  km2: { to: 'ha', factor: 100 },
+  ha: { to: 'm2', factor: 10000 },
+  t: { to: 'kg', factor: 1000 },
+  kg: { to: 'g', factor: 1000 },
+  l: { to: 'ml', factor: 1000 },
+  'm/s': { to: 'km/h', factor: 3.6 },
+}
 // a unit's symbol as rendered, where it differs from its key
 const symbols: Record<string, string> = {
   km2: 'km²',
@@ -92,4 +103,4 @@ const names: Record<string, string[]> = {
   'ft/s': ['foot per second', 'feet per second'],
   kn: ['knot', 'knots'],
 }
-export { units, symbols, names }
+export { units, links, symbols, names }

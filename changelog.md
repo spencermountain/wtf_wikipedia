@@ -89,6 +89,7 @@
   - **[fix]** - link .json() no longer includes an undefined text key
   - **[fix]** - API fetchList handles an empty batch result without reducing an empty array
   - **[fix]** - `{{convert|5120|km|0}}` reads the number as the precision and converts to the default unit, instead of dropping the conversion
+  - **[fix]** - `{{convert|100|kn|mph}}` converts between any two units of the same kind, not only to the default unit
 
 - **[change]** - default image URL improvements for in-browser CORS
 - **[fix]** - better pass-through for links in templates
