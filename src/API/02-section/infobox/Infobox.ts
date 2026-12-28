@@ -5,6 +5,7 @@ import Blocks from '../../Block/Blocks.ts'
 import { infoboxType } from '../../../parse/templates/parse/infobox.ts'
 import Image from '../../03-paragraph/image/Image.ts'
 import parseImage from '../../../parse/03-paragraph/02-images/parse.ts'
+import nested_find from '../../../parse/03-paragraph/02-images/nested_find.ts'
 import defaults from '../../../_lib/defaults.ts'
 import { defaultWorld } from '../../../world/index.ts'
 import dmsCoordinates from './_lib.ts'
@@ -25,6 +26,13 @@ const imgProperties = [
   'image_map',
   'image_map2',
 ]
+
+// one field can hold several files, like '[[File:A.svg]]<br/>[[File:B.svg]]', or a bare filename
+const splitFiles = function (wiki: string) {
+  const namespace = defaultWorld._cached.fileNamespaceReg
+  const files = nested_find(wiki).filter((str) => namespace.test(str.replace(/^\[\[\s*/, '')))
+  return files.length > 0 ? files : [wiki]
+}
 
 //a formal key-value data table about a topic
 class Infobox {
@@ -85,10 +93,13 @@ class Infobox {
   images() {
     const properties = imgProperties.filter((key) => this.get(key))
     const images = properties
-      .map((key) => {
-        const item = this.get(key)
+      .flatMap((key) => {
+        const files = splitFiles(this.get(key)?.wikitext() || '')
+        return files.map((wiki) => [key, wiki])
+      })
+      .map(([key, wiki]) => {
         const caption = this.get(key === 'image2' ? 'caption2' : 'caption')
-        const image = parseImage(item?.wikitext() || '', this.#info)
+        const image = parseImage(wiki, this.#info)
         if (!image) {
           return null
         }
