@@ -89,6 +89,7 @@
   - **[fix]** - link .json() no longer includes an undefined text key
   - **[fix]** - API fetchList handles an empty batch result without reducing an empty array
   - **[fix]** - `{{convert|5120|km|0}}` reads the number as the precision and converts to the default unit, instead of dropping the conversion
+  - **[fix]** - `{{±|5}}` keeps its number, and `{{val}}` shows different upper and lower uncertainties
   - **[new]** - support `{{duration}}`, often used for the length in music and film infoboxes
   - **[fix]** - `{{convert|100|kn|mph}}` converts between any two units of the same kind, not only to the default unit
 
