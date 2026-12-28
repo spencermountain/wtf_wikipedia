@@ -59,6 +59,8 @@
   "scripts": {
     "watch": "node --watch ./scratch.js",
     "version": "node ./scripts/version.js",
+    "bench": "node ./scripts/bench/index.js",
+    "bench:write": "node ./scripts/bench/index.js --write",
     "build": "node ./scripts/version.js && rollup -c && node ./schema/scripts/build.js",
     "build:all": "pnpm run build && pnpm -r run build",
     "lint": "eslint .",
