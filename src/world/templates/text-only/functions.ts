@@ -304,6 +304,27 @@ export default {
     return { data: null, replacement: str }
   },
 
+  // https://en.wikipedia.org/wiki/Template:Duration
+  // {{duration|1|2|3}} → 1:02:03, {{duration|m=4|s=5}} → 4:05, {{duration|3:45}} → 3:45
+  duration: (tmpl, parse = defaultParse) => {
+    const obj = parse(tmpl, ['h', 'm', 's'])
+    const isText = obj.duration || (obj.h && !Number.isFinite(Number(obj.h)))
+    if (isText) {
+      return { data: null, replacement: obj.duration || obj.h }
+    }
+    // the hours are left out when they're blank, but not when they're zero
+    const parts = [obj.m, obj.s]
+    if (obj.h) {
+      parts.unshift(obj.h)
+    }
+    const nums = parts.map((str) => Number(str || 0))
+    if (!nums.every(Number.isFinite) || nums.every((n) => n === 0)) {
+      return { data: null, replacement: '' }
+    }
+    const padded = nums.map((n, i) => (i > 0 && n < 10 ? `0${n}` : String(n)))
+    return { data: null, replacement: padded.join(':') }
+  },
+
   // https://en.wikipedia.org/wiki/Template:Key_press
   // {{key press|Ctrl|C}} → Ctrl+C
   'key press': (tmpl, parse = defaultParse) => {
