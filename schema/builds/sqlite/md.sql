@@ -1,5 +1,5 @@
 -- wtf_wikipedia doc.json('md') in SQLite: one page per row.
--- adds data to every part, and templates and references to every section. part data differs by kind (items / file+url / rows+headers), so it is JSON: p.data->>'file'
+-- adds structure to every part: list items, image file and url, table rows and headers. plus templates and references on every section
 -- nested values are json text: use json_extract(sections, '$[0].title') or the json_each table function.
 
 CREATE TABLE pages (

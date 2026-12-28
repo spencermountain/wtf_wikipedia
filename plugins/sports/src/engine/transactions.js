@@ -139,7 +139,7 @@ const findTransactions = function (doc, ctx) {
         })
       })
       s.lists().forEach((l) => {
-        const items = l.json().data.items || []
+        const items = l.json().items || []
         items.forEach((item) => {
           const res = buildBullet(item.text, kind)
           if (res) {

@@ -78,7 +78,7 @@ test('from-infobox', (t) => {
 test('img-alt', (t) => {
   const str = `[[File:Wikipedesketch1.png|thumb|alt=A cartoon centipede detailed description.|The Wikipede edits ''[[Myriapoda]]''.]]`
   const image = wtf(str).images()[0]
-  const img = image.json().data
+  const img = image.json()
   t.equal(img.file, 'File:Wikipedesketch1.png', 'file')
   t.equal(image.thumbnail(), 'https://en.wikipedia.org/wiki/Special:Redirect/file/Wikipedesketch1.png?width=300', 'thumb')
   t.equal(image.url(), 'https://en.wikipedia.org/wiki/Special:Redirect/file/Wikipedesketch1.png', 'image')

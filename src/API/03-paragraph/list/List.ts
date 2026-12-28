@@ -45,10 +45,10 @@ class List {
     return this.items().map((b) => toPageOrText(b))
   }
 
-  // { kind, text, data } - like every section part. data arrives at md
+  // { text, items } - items arrive at md
   json(size = 'lg') {
     const data = () => ({ items: this.items().map((b) => b.json(size)) })
-    return partJson('list', this.text(), size, data, this.wikitext())
+    return partJson(this.text(), size, data, this.wikitext())
   }
 
   // 'bare' is one item per line, 'full' keeps the bullets and numbering

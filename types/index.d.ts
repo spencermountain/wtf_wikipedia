@@ -121,6 +121,8 @@ declare class Section {
   json(size?: JsonSize): SectionJson
   links(): LinkCollection
   lists(): Collection<List>
+  /** the kind of every part, in page order - the nth 'table' is tables()[n] */
+  order(): PartKind[]
   paragraphs(): Paragraph[]
   /** every block-level piece of the section, in page order: switch on `.kind` */
   parts(): Array<Paragraph | List | Image | Table>
@@ -361,37 +363,53 @@ type LinkJson = {
   wiki?: string
 }
 
-/** the json() shape of an Image */
-/** the json() shape shared by every section part - and by Image, Table, List and Paragraph themselves. `data` arrives at md, `wiki` at xl */
-type PartJson<K extends string, D> = {
-  kind: K
-  text: string
-  data?: D
-  wiki?: string
-}
+/** the kind of a section part */
+type PartKind = 'paragraph' | 'list' | 'image' | 'table'
 
-type ImageDataJson = {
-  file: string
+/** the json() shape of an Image: the caption is `text`. file and url arrive at md, the caption's links and formatting at lg, `wiki` at xl */
+type ImageJson = {
+  text: string
+  file?: string
   /** a Special:Redirect/file url for the full-size image */
-  url: string
+  url?: string
   alt?: string
-  /** the caption's links and formatting, at lg. the caption text is the part's `text` */
   links?: LinkJson[]
   bolds?: Array<FormattingJson>
   italics?: Array<FormattingJson>
+  wiki?: string
 }
-type ImageJson = PartJson<'image', ImageDataJson>
-type TableJson = PartJson<'table', { rows: Array<Record<string, BlockJson>>; headers: BlockJson[] }>
-type ListJson = PartJson<'list', { items: BlockJson[] }>
-/** sentences and inline images arrive at lg */
-type ParagraphJson = PartJson<'paragraph', { sentences?: BlockJson[]; images?: ImageJson[] }>
+/** the json() shape of a Table: rows and headers arrive at md, `wiki` at xl */
+type TableJson = {
+  text: string
+  rows?: Array<Record<string, BlockJson>>
+  headers?: BlockJson[]
+  wiki?: string
+}
+/** the json() shape of a List: items arrive at md, `wiki` at xl */
+type ListJson = {
+  text: string
+  items?: BlockJson[]
+  wiki?: string
+}
+/** the json() shape of a Paragraph: sentences and inline images arrive at lg, `wiki` at xl */
+type ParagraphJson = {
+  text: string
+  sentences?: BlockJson[]
+  images?: ImageJson[]
+  wiki?: string
+}
 
-/** the json() shape of a Section: title and parts at sm, templates and references from md */
+/** the json() shape of a Section: title, order and each kind of part at sm, templates and references from md */
 type SectionJson = {
   title: string
   depth: number
   index: number | null
-  parts: Array<ParagraphJson | ListJson | ImageJson | TableJson>
+  /** the kind of every part in page order - the nth 'table' is tables[n] */
+  order: PartKind[]
+  paragraphs: ParagraphJson[]
+  lists: ListJson[]
+  images: ImageJson[]
+  tables: TableJson[]
   templates?: TemplateJson[]
   references?: TemplateJson[]
   wiki?: string
@@ -511,7 +529,7 @@ type InfoboxJson_ = InfoboxJson
 type TemplateJson_ = TemplateJson
 type LinkJson_ = LinkJson
 type ImageJson_ = ImageJson
-type PartJson_<K extends string, D> = PartJson<K, D>
+type PartKind_ = PartKind
 type TableJson_ = TableJson
 type ListJson_ = ListJson
 type ParagraphJson_ = ParagraphJson
@@ -555,7 +573,7 @@ declare namespace wtf {
   export type TemplateJson = TemplateJson_
   export type LinkJson = LinkJson_
   export type ImageJson = ImageJson_
-  export type PartJson<K extends string, D> = PartJson_<K, D>
+  export type PartKind = PartKind_
   export type TableJson = TableJson_
   export type ListJson = ListJson_
   export type ParagraphJson = ParagraphJson_
@@ -605,7 +623,7 @@ export type {
   TemplateJson,
   LinkJson,
   ImageJson,
-  PartJson,
+  PartKind,
   TableJson,
   ListJson,
   ParagraphJson,

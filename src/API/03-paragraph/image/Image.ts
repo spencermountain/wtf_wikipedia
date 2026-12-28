@@ -131,14 +131,13 @@ class Image {
     return null
   }
 
-  // { kind, text, data } - like every section part. data arrives at md.
-  // the caption is the part's text - its links and formatting sit on data, beside the file
+  // { text, file, url, alt? } from md. the caption is the text - its links and formatting sit beside the file at lg
   json(size = 'lg') {
     const data = () => {
       const json: any = structuredClone(this.#data)
       json.url = this.url()
       delete json.domain // already encoded in url
-      delete json.wiki // a part's wiki sits beside data
+      delete json.wiki // wiki is added at xl
       delete json.caption
       if (this.#data.caption) {
         const caption = new Block(this.#data.caption).json(size)
@@ -148,7 +147,7 @@ class Image {
       }
       return json
     }
-    return partJson('image', this.text(), size, data, this.wikitext())
+    return partJson(this.text(), size, data, this.wikitext())
   }
 
   // an image reads as its caption

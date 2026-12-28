@@ -183,18 +183,27 @@ class Section {
     return heading + '\n' + out
   }
 
-  // sm: title and parts as text. md: parts gain data, plus templates and references. xl: wikitext
+  // the kind of every part, in page order - the nth 'table' here is tables()[n]
+  order() {
+    return (this.#data.parts || []).map((part) => part.kind)
+  }
+
+  // sm: title, order, and each kind of part as text. md: parts gain structure, plus templates and references. xl: wikitext
   json(size = 'lg') {
     const data: Record<string, unknown> = {
       title: this.title(),
       depth: this.depth(),
       index: this.#data.index,
+      order: this.order(),
+      paragraphs: this.paragraphs().map((p) => p.json(size)),
+      lists: this.lists().map((l) => l.json(size)),
+      images: ofKind(this.#data.parts || [], 'image').map((i) => new Image(i.data, this.#info).json(size)),
+      tables: this.tables().map((t) => t.json(size)),
     }
     if (atLeast(size, 'md')) {
       data.templates = this.templates().map((t) => t.json(size))
       data.references = this.references().map((r) => r.json(size))
     }
-    data.parts = this.parts().map((part) => part.json(size))
     if (size === 'xl') {
       data.wiki = this.wikitext()
     }

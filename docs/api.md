@@ -29,14 +29,15 @@ means `'lg'`.
 | size | adds                                                                                                                    |
 | ---- | ----------------------------------------------------------------------------------------------------------------------- |
 | `xs` | page metadata: `title, pageID, wikidata, description, intro, image, categories, redirect, isDisambiguation, isStub` |
-| `sm` | `infobox` (the main infobox, as plain strings) and `sections`, each `{ title, depth, index, parts }` with parts as `{ kind, text }` |
-| `md` | `data` on every part, `templates` and `references` on every section                                                        |
+| `sm` | `infobox` (the main infobox, as plain strings) and `sections`, each `{ title, depth, index, order, paragraphs, lists, images, tables }` with every part as `{ text }` |
+| `md` | structure on every part: `items` on lists, `file` and `url` on images, `rows` and `headers` on tables; `templates` and `references` on every section |
 | `lg` | `links`, `bolds` and `italics` on every block; `sentences` and inline `images` on paragraphs                           |
 | `xl` | `wiki` — the original markup of the document, each section, part, template and reference                               |
 
 ```js
 doc.json('xs') // one row per page
-doc.json('sm').sections[0].parts // [{ kind: 'paragraph', text: '…' }, { kind: 'image', text: 'a caption' }, …]
+doc.json('sm').sections[0].order // ['paragraph', 'image', 'list', …] - how the four arrays interleave
+doc.json('sm').sections[0].images // [{ text: 'a caption' }, …]
 doc.json('md').sections[0].templates // every template in the lead, the infobox included
 ```
 
@@ -146,20 +147,25 @@ Output:
 - `.depth()` → `number` — `0` for `==`, `1` for `===`, and so on
 - `.parts()` → `Array<Paragraph | List | Image | Table>` — every block-level
   piece of the section in page order; switch on `.kind`
+- `.order()` → `PartKind[]` — the kind of every part, in page order. The nth
+  `'table'` in it is `tables()[n]`
 - `.sentences()`, `.paragraphs()`, `.links()`, `.tables()`, `.templates(clue?)`,
   `.coordinates()`, `.lists()`, `.images()`,
   `.references()`/`.citations()` — same as on Document, scoped to this section
   (not its subsections)
 - `.text(options?)`, `.json()`, `.wikitext()` — `.text()` takes the same [text options](#text-options) as Document
 
-`.json()` → `{ title, depth, index, parts, templates, references }`. `title` is a
-string. Each part is `{ kind, text, data }`, where `data` is that part's own
-`.json()` data. Paragraphs and lists are joined into `.text()`; images and
-tables are not.
+`.json()` → `{ title, depth, index, order, paragraphs, lists, images, tables, templates, references }`.
+`title` is a string. Each array holds that kind's own `.json()`, in page order,
+and `order` says how the arrays interleave. `images` holds standalone images;
+inline ones sit in their paragraph. Paragraphs and lists are joined into
+`.text()`; images and tables are not.
 
 ```js
 let doc = wtf('hi\n[[File:A.jpg|thumb|cap]]\n* one\n\n{|\n|x\n|}')
 doc.sections()[0].parts().map((p) => p.kind) // ['paragraph', 'image', 'list', 'table']
+doc.sections()[0].order() // the same
+doc.sections()[0].json().images // [{ text: 'cap', file: 'File:A.jpg', url, … }]
 ```
 
 ```js
@@ -190,7 +196,7 @@ running text), `.links()`, plus `.text()` / `.json()` / `.wikitext()`. A list,
 a standalone image or a table ends the paragraph; they are section parts of
 their own, so text after a list starts a new paragraph.
 
-`.json()` → `{ kind: 'paragraph', text, data: { sentences, images } }`.
+`.json()` → `{ text, sentences, images }` — sentences and inline images arrive at `lg`.
 
 ## Sentence
 
@@ -245,7 +251,7 @@ img.alt() // '' unless |alt= was given
 img.format() // 'jpg'
 img.links() // links inside the caption
 img.text() // 'a caption'
-img.json() // { kind: 'image', text: 'a caption', data: { file, url, alt?, links? } }  // the caption is text; its links sit on data
+img.json() // { text: 'a caption', file, url, alt?, links? }  // the caption is text; its links sit beside the file
 ```
 
 Urls use the document's language and domain, so a `{ lang: 'de' }` document
@@ -315,7 +321,7 @@ t.getRows(['name', 'age']) // [['jane', '40']]
 t.headers().text() // ['name', 'age']
 t.cells() // every cell as a Block
 t.text() // 'name\tage\njane\t40' — a header line, then one tab-separated line per row
-t.json() // { kind: 'table', text, data: { rows: [{ name: { text }, … }], headers: [{ text }] } }
+t.json() // { text, rows: [{ name: { text }, … }], headers: [{ text }] }
 t.links()
 ```
 
@@ -325,7 +331,7 @@ Tables without headers get `col1`, `col2`, … keys.
 
 - `.lines()` / `.items()` → `Collection<Block>` — one per bullet, nested items flattened
 - `.links()`
-- `.json()` → `{ kind: 'list', text, data: { items: [{ text, links? }] } }`
+- `.json()` → `{ text, items: [{ text, links? }] }`
 - `.text(options?)` → one ` * item` per line, numbered items as ` 1) item`. `{ lists: 'bare' }` drops the markers
 
 ## Text options

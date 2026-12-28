@@ -18,15 +18,15 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
 // what each size adds, for file headers
 const sizeNotes = {
   xs: 'page metadata only.',
-  sm: "adds the main infobox, and each section's parts as { kind, text }.",
-  md: "adds data to every part, and templates and references to every section. part data differs by kind (items / file+url / rows+headers), so it is JSON: p.data->>'file'",
-  lg: "same columns as md. sentences arrive inside each paragraph's data, at $.sentences[*], and every block gets links, bolds and italics.",
+  sm: "adds the main infobox, and each section's paragraphs, lists, images and tables as text, with their page order.",
+  md: 'adds structure to every part: list items, image file and url, table rows and headers. plus templates and references on every section',
+  lg: 'adds sentences to every paragraph, and links, bolds and italics to every block.',
   xl: 'adds wiki, the original markup, on the page and everything in it.',
 }
 
 // ---- the document - one row per page ----
 const page = {
-  note: 'doc.json(size): one page. xs is metadata, sm adds infobox and sections, md adds data, templates and references, lg adds sentences and formatting, xl adds the wikitext',
+  note: 'doc.json(size): one page. xs is metadata, sm adds infobox and sections, md adds structure, templates and references, lg adds sentences and formatting, xl adds the wikitext',
   fields: [
     { name: 'title', type: 'string', nullable: true },
     { name: 'pageID', type: 'bigint', nullable: true },
@@ -52,68 +52,65 @@ const infobox = {
 }
 
 // ---- a == section == of the page ----
+const partKinds = ['paragraph', 'list', 'image', 'table']
 const section = {
-  note: 'a section of the page. the lead section has an empty title and index 0',
+  note: 'a section of the page. the lead section has an empty title and index 0. paragraphs, lists, images and tables each keep page order; `order` says how they interleave',
   fields: [
     { name: 'title', type: 'string', note: "'' for the lead section" },
     { name: 'depth', type: 'int', note: '0 for ==h2==, 1 for ===h3===' },
     { name: 'index', type: 'int', nullable: true, note: 'position in the page' },
-    { name: 'parts', type: { list: { struct: 'part' } } },
+    { name: 'order', type: { list: 'string' }, enum: partKinds, note: "the kind of every part in page order - the nth 'table' is tables[n]" },
+    { name: 'paragraphs', type: { list: { struct: 'paragraph' } }, note: 'prose only' },
+    { name: 'lists', type: { list: { struct: 'list' } } },
+    { name: 'images', type: { list: { struct: 'image' } }, note: 'standalone images. inline ones sit in their paragraph' },
+    { name: 'tables', type: { list: { struct: 'table' } } },
     { name: 'templates', type: { list: { struct: 'template' } }, size: 'md', note: 'includes infoboxes, excludes references' },
     { name: 'references', type: { list: { struct: 'reference' } }, size: 'md' },
     { name: 'wiki', type: 'string', size: 'xl' },
   ],
 }
 
-// ---- the block-level pieces of a section, and the data each kind carries from md ----
-const part = {
-  note: 'a block-level piece of a section, in page order. data differs by kind, so it is json in sql',
+// ---- the block-level parts of a section. every kind has text; its structure arrives at md ----
+const paragraph = {
+  note: 'a run of prose. sentences and inline images arrive at lg',
   fields: [
-    { name: 'kind', type: 'string', enum: ['paragraph', 'list', 'image', 'table'] },
-    { name: 'text', type: 'string', note: 'a list is " * " lines, a table is tab-separated with a header line' },
-    {
-      name: 'data',
-      type: {
-        json: {
-          oneOf: [{ struct: 'paragraphData' }, { struct: 'imageData' }, { struct: 'listData' }, { struct: 'tableData' }],
-        },
-      },
-      size: 'md',
-    },
+    { name: 'text', type: 'string' },
+    { name: 'sentences', type: { list: { struct: 'block' } }, size: 'lg' },
+    { name: 'images', type: { list: { struct: 'image' } }, size: 'lg', note: 'images inline in the paragraph' },
     { name: 'wiki', type: 'string', size: 'xl' },
   ],
 }
 
-const paragraphData = {
-  note: "a paragraph part's data. empty at md",
+const list = {
+  note: 'a bulleted or numbered list. text is " * " lines',
   fields: [
-    { name: 'sentences', type: { list: { struct: 'block' } }, size: 'lg' },
-    { name: 'images', type: { list: { struct: 'part' } }, size: 'lg', note: 'images inline in the paragraph' },
+    { name: 'text', type: 'string' },
+    { name: 'items', type: { list: { struct: 'block' } }, size: 'md' },
+    { name: 'wiki', type: 'string', size: 'xl' },
   ],
 }
 
-const imageData = {
-  note: "an image part's data. the caption text is the part's text - its links and formatting sit here, at lg",
+const image = {
+  note: 'an image. text is the caption - its links and formatting sit beside the file, at lg',
   fields: [
-    { name: 'file', type: 'string', note: "'File:Foo.jpg'" },
-    { name: 'url', type: 'string', note: 'a Special:Redirect/file url for the full-size image' },
-    { name: 'alt', type: 'string', optional: true },
+    { name: 'text', type: 'string', note: 'the caption' },
+    { name: 'file', type: 'string', size: 'md', note: "'File:Foo.jpg'" },
+    { name: 'url', type: 'string', size: 'md', note: 'a Special:Redirect/file url for the full-size image' },
+    { name: 'alt', type: 'string', size: 'md', optional: true },
     { name: 'links', type: { list: { struct: 'link' } }, size: 'lg', optional: true },
     { name: 'bolds', type: { list: { struct: 'span' } }, size: 'lg', optional: true },
     { name: 'italics', type: { list: { struct: 'span' } }, size: 'lg', optional: true },
+    { name: 'wiki', type: 'string', size: 'xl' },
   ],
 }
 
-const listData = {
-  note: "a list part's data",
-  fields: [{ name: 'items', type: { list: { struct: 'block' } } }],
-}
-
-const tableData = {
-  note: "a table part's data. a row is keyed by its lowercased header",
+const table = {
+  note: 'a table. text is tab-separated with a header line. a row is keyed by its lowercased header, so it is json in sql',
   fields: [
-    { name: 'rows', type: { list: { map: { struct: 'block' } } } },
-    { name: 'headers', type: { list: { struct: 'block' } } },
+    { name: 'text', type: 'string' },
+    { name: 'rows', type: { list: { map: { struct: 'block' } } }, size: 'md' },
+    { name: 'headers', type: { list: { struct: 'block' } }, size: 'md' },
+    { name: 'wiki', type: 'string', size: 'xl' },
   ],
 }
 
@@ -183,7 +180,7 @@ const span = {
 }
 
 // every shape by name. `page` is the document; structs refer to the others
-const shapes = { page, infobox, section, part, paragraphData, imageData, listData, tableData, template, reference, block, link, span }
+const shapes = { page, infobox, section, paragraph, list, image, table, template, reference, block, link, span }
 
 
 export { sizes, sizeNotes, shapes }

@@ -1,5 +1,5 @@
 -- wtf_wikipedia doc.json('md') in DuckDB: one page per row.
--- adds data to every part, and templates and references to every section. part data differs by kind (items / file+url / rows+headers), so it is JSON: p.data->>'file'
+-- adds structure to every part: list items, image file and url, table rows and headers. plus templates and references on every section
 
 CREATE TABLE pages (
   title VARCHAR,
@@ -16,7 +16,18 @@ CREATE TABLE pages (
     title VARCHAR,                        -- '' for the lead section
     depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===
     "index" INTEGER,                      -- position in the page
-    parts STRUCT(kind VARCHAR, text VARCHAR, data JSON)[],
+    "order" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]
+    paragraphs STRUCT(text VARCHAR)[],    -- prose only
+    lists STRUCT(
+      text VARCHAR,
+      items STRUCT(text VARCHAR)[]
+    )[],
+    images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR)[], -- standalone images. inline ones sit in their paragraph
+    tables STRUCT(
+      text VARCHAR,
+      rows JSON[],
+      headers STRUCT(text VARCHAR)[]
+    )[],
     templates STRUCT(                     -- includes infoboxes, excludes references
       template VARCHAR,                   -- the name, with its wikitext casing
       kind VARCHAR,                       -- the parser that handled it: 'infobox', 'date', 'citation'...

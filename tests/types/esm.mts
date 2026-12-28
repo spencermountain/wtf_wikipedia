@@ -22,6 +22,9 @@ import type {
   InfoboxJson,
   LinkJson,
   ImageJson,
+  TableJson,
+  SectionJson,
+  PartKind,
   FormattingJson,
   Coordinate,
   Models,
@@ -91,8 +94,10 @@ declare const s2: Sentence
 const b: FormattingJson[] = s2.bolds()
 declare const img2: Image
 const ij: ImageJson = img2.json()
-const _kind: 'image' = ij.kind
-const file: string | undefined = ij.data?.file
+const file: string | undefined = ij.file
+const _order: PartKind[] = sec.order()
+const sj: SectionJson = sec.json()
+const _firstTable: TableJson | undefined = sj.tables[0]
 declare const ref: Reference
 const refTitle: string = ref.title()
 declare const tmpl2: Template

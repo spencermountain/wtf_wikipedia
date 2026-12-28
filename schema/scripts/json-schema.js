@@ -34,7 +34,10 @@ const schemaOf = (t, size, seen) => {
 // one field's schema, with its flags
 const fieldSchema = (f, size, seen) => {
   let out = schemaOf(f.type, size, seen)
-  if (f.enum) {
+  // an enum on a list constrains its items
+  if (f.enum && out.type === 'array') {
+    out.items = { ...out.items, enum: f.enum }
+  } else if (f.enum) {
     out.enum = f.enum
   }
   if (f.note) {

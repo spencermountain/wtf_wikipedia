@@ -48,7 +48,7 @@ class Paragraph {
     return joinSentences(this.sentences().map((s) => s.text()))
   }
 
-  // { kind, text, data } - like every section part. sentences and inline images arrive at lg
+  // { text, sentences, images } - sentences and inline images arrive at lg
   json(size = 'lg') {
     const data = () => {
       if (!atLeast(size, 'lg')) {
@@ -59,7 +59,7 @@ class Paragraph {
         images: this.images().map((image) => image.json(size)),
       }
     }
-    return partJson('paragraph', this.text(), size, data, this.wikitext())
+    return partJson(this.text(), size, data, this.wikitext())
   }
 
   wikitext() {

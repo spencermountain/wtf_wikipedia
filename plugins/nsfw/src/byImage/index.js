@@ -13,7 +13,7 @@ const byImage = function (doc) {
     let file = img.file()
     file = normalize(file.replace(/^[^:]*:/, ''))
     if (bad.has(hash(file))) {
-      found.push({ reason: 'Obscenity', name: file, data: img.json().data })
+      found.push({ reason: 'Obscenity', name: file, data: img.json() })
     }
   }
   return found

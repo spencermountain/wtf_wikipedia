@@ -1,5 +1,5 @@
 -- wtf_wikipedia doc.json('lg') in Postgres: one page per row.
--- same columns as md. sentences arrive inside each paragraph's data, at $.sentences[*], and every block gets links, bolds and italics.
+-- adds sentences to every paragraph, and links, bolds and italics to every block.
 -- camelCase columns are quoted: SELECT "pageID", sections->0->>'title' FROM pages
 
 CREATE TABLE pages (

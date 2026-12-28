@@ -135,12 +135,15 @@ markdown and latex plugins render parts in order.
 doc.sections()[0].parts().map((p) => p.kind) // ['paragraph', 'image', 'list', 'table']
 ```
 
-Image, Table, List and Paragraph share one `.json()` shape, `{ kind, text, data }`,
-and that is also how they appear in `section.json().parts`:
+`section.order()` is the kind of every part, in page order. Since each kind
+keeps its page order too, the nth `'table'` in it is `section.tables()[n]`.
+
+Image, Table, List and Paragraph `.json()` each start with `text`, then their
+own structure beside it:
 
 ```js
-doc.images()[0].json() // { kind: 'image', text: 'a caption', data: { file, url, … } }
-doc.tables()[0].json() // { kind: 'table', text: 'a\tb', data: { rows, headers } }
+doc.images()[0].json() // { text: 'a caption', file, url, … }
+doc.tables()[0].json() // { text: 'a\tb', rows, headers }
 ```
 
 `.json(size)` takes `'xs'`, `'sm'`, `'md'`, `'lg'` or `'xl'`. Each adds keys to
@@ -149,8 +152,10 @@ the one before it; `'lg'` is the default and the old options object means
 document json gains `image` (a url), `infobox` (the main infobox as plain
 strings) and `redirect` (the target as `Page#Anchor`, or null), and loses
 `isRedirect` and `redirectTo`.
-The section json is `{ title, depth, index, parts, templates, references }`,
-with `title` as a string.
+The section json is `{ title, depth, index, order, paragraphs, lists, images, tables, templates, references }`,
+with `title` as a string. Each array is that kind in page order, and `order`
+says how they interleave. `images` holds standalone images; inline ones sit in
+their paragraph.
 
 Infoboxes are templates: `.templates()` includes them with `kind: 'infobox'`,
 a template clue matches a kind (`doc.templates('infobox')`), and

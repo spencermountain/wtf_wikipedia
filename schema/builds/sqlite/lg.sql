@@ -1,5 +1,5 @@
 -- wtf_wikipedia doc.json('lg') in SQLite: one page per row.
--- same columns as md. sentences arrive inside each paragraph's data, at $.sentences[*], and every block gets links, bolds and italics.
+-- adds sentences to every paragraph, and links, bolds and italics to every block.
 -- nested values are json text: use json_extract(sections, '$[0].title') or the json_each table function.
 
 CREATE TABLE pages (

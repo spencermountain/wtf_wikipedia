@@ -39,7 +39,7 @@ sizes.forEach((size) => {
     if (size !== 'xs') {
       t.equal(one(db, `SELECT json_extract(infobox, '$.template') FROM pages WHERE title = 'Radiohead'`), 'Infobox musical artist', 'infobox json')
       t.equal(one(db, `SELECT json_extract(sections, '$[0].title') FROM pages WHERE title = 'Radiohead'`), '', 'lead section')
-      const kinds = one(db, `SELECT count(DISTINCT json_extract(p.value, '$.kind')) FROM pages, json_each(sections) AS s, json_each(s.value, '$.parts') AS p`)
+      const kinds = one(db, `SELECT count(DISTINCT k.value) FROM pages, json_each(sections) AS s, json_each(s.value, '$.order') AS k`)
       t.equal(kinds, 4, 'every part kind appears')
     }
     if (size === 'xl') {

@@ -39,6 +39,7 @@
 
 * sections and parts
   - **[new]** - `section.parts()` - paragraphs, lists, standalone images and tables in page order, each with a `.kind`
+  - **[new]** - `section.order()` - the kind of every part in page order, so the nth `'table'` is `tables()[n]`
   - **[change]** - a Paragraph is prose only. `paragraph.lists()` is removed; lists and block images are section parts. inline images stay with their paragraph
   - **[change]** - `.text()` and the html, markdown and latex plugins follow the page order of parts. a table now ends the paragraph before it
   - **[change]** - infoboxes are templates: `.templates()` includes them with `kind: 'infobox'`, a clue matches a kind, `section.infoboxes()` is removed
@@ -48,8 +49,8 @@
 
 * json
   - **[new]** - `.json(size)` sizes: `xs` metadata, `sm` infobox strings and parts as text, `md` part data, templates, references and links, `lg` sentences and formatting (default), `xl` wikitext. each only adds keys
-  - **[change]** - section json is `{ title, depth, index, parts, templates, references }` - `title` is a string, and `paragraphs`/`tables`/`lists`/`images`/`infoboxes` fold into ordered `parts`
-  - **[change]** - Image, Table, List and Paragraph `.json()` share one shape: `{ kind, text, data }`
+  - **[change]** - section json is `{ title, depth, index, order, paragraphs, lists, images, tables, templates, references }` - `title` is a string, each array is in page order, `order` says how they interleave, `infoboxes` are in `templates`, and lists and block images leave their paragraph
+  - **[change]** - Image, Table, List and Paragraph `.json()` each start with `text`: `{ text, file, url }`, `{ text, rows, headers }`, `{ text, items }`, `{ text, sentences, images }`
   - **[new]** - document json has `image` (a url), `infobox` (the main infobox as plain strings) and `redirect` (the target as `Page#Anchor`, or null); `isRedirect` and `redirectTo` are gone from it
   - **[change]** - an options object passed to `.json()` means the default size
   - **[new]** - `schema/duckdb/{xs,sm,md,lg,xl}.sql` - a DuckDB `CREATE TABLE` per json size, in the package

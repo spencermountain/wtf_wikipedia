@@ -25,6 +25,7 @@ Second section.
 
 // every key of one size is also in the next
 const isSubset = (a, b) => Object.keys(a).every((k) => Object.hasOwn(b, k))
+const kinds = ['paragraphs', 'lists', 'images', 'tables']
 
 test('json sizes only add keys', (t) => {
   const doc = wtf(str)
@@ -34,8 +35,10 @@ test('json sizes only add keys', (t) => {
     t.ok(isSubset(prev, next), `document ${sizes[i - 1]} ⊂ ${sizes[i]}`)
     if (prev.sections) {
       t.ok(isSubset(prev.sections[0], next.sections[0]), `section ${sizes[i - 1]} ⊂ ${sizes[i]}`)
-      prev.sections[0].parts.forEach((part, n) => {
-        t.ok(isSubset(part, next.sections[0].parts[n]), `${part.kind} part ${sizes[i - 1]} ⊂ ${sizes[i]}`)
+      kinds.forEach((kind) => {
+        prev.sections[0][kind].forEach((part, n) => {
+          t.ok(isSubset(part, next.sections[0][kind][n]), `${kind} ${sizes[i - 1]} ⊂ ${sizes[i]}`)
+        })
       })
     }
   }
@@ -62,18 +65,13 @@ test('sm - infobox strings and parts as text', (t) => {
   const json = wtf(str).json('sm')
   t.deepEqual(json.infobox, { template: 'Infobox person', data: { name: 'Jane Doe', occupation: 'Writer' } }, 'flat infobox')
   const lead = json.sections[0]
-  t.deepEqual(Object.keys(lead).sort(), ['depth', 'index', 'parts', 'title'], 'section keys')
+  t.deepEqual(Object.keys(lead).sort(), ['depth', 'images', 'index', 'lists', 'order', 'paragraphs', 'tables', 'title'], 'section keys')
   t.equal(lead.title, '', 'title is a string')
-  t.deepEqual(
-    lead.parts,
-    [
-      { kind: 'paragraph', text: 'Jane Doe is a writer from Toronto. She wrote 1 kilometre (0.62 mi) of text.' },
-      { kind: 'image', text: 'A portrait of Jane' },
-      { kind: 'list', text: ' * one Item\n * two' },
-      { kind: 'table', text: 'Name\tYear\nAlpha\t1999' },
-    ],
-    'parts are kind and text'
-  )
+  t.deepEqual(lead.order, ['paragraph', 'image', 'list', 'table'], 'order is the kind of every part')
+  t.deepEqual(lead.paragraphs, [{ text: 'Jane Doe is a writer from Toronto. She wrote 1 kilometre (0.62 mi) of text.' }], 'paragraphs are text')
+  t.deepEqual(lead.images, [{ text: 'A portrait of Jane' }], 'an image is its caption')
+  t.deepEqual(lead.lists, [{ text: ' * one Item\n * two' }], 'lists are text')
+  t.deepEqual(lead.tables, [{ text: 'Name\tYear\nAlpha\t1999' }], 'tables are text')
   t.equal(json.sections[1].title, 'Career', 'second section')
   t.end()
 })
@@ -84,12 +82,12 @@ test('md - structure, templates, references', (t) => {
   t.equal(lead.templates.length, 1, 'the infobox is a template; convert was rendered to text')
   t.equal(lead.templates[0].kind, 'infobox', 'infobox is a template')
   t.equal(lead.references.length, 1, 'reference')
-  const [para, image, list, table] = lead.parts
-  t.deepEqual(para.data, {}, 'paragraph has no structure yet')
-  t.equal(image.data.file, 'File:Jane.jpg', 'image file')
-  t.deepEqual(Object.keys(image.data), ['file', 'url'], 'the caption is the part text')
-  t.deepEqual(list.data.items, [{ text: 'one Item' }, { text: 'two' }], 'list items are text only')
-  t.deepEqual(table.data.rows[0].name, { text: 'Alpha' }, 'cells are text only')
+  const [para, image, list, table] = [lead.paragraphs[0], lead.images[0], lead.lists[0], lead.tables[0]]
+  t.deepEqual(Object.keys(para), ['text'], 'paragraph has no structure yet')
+  t.equal(image.file, 'File:Jane.jpg', 'image file')
+  t.deepEqual(Object.keys(image), ['text', 'file', 'url'], 'the caption is the text')
+  t.deepEqual(list.items, [{ text: 'one Item' }, { text: 'two' }], 'list items are text only')
+  t.deepEqual(table.rows[0].name, { text: 'Alpha' }, 'cells are text only')
   t.equal(json.links, undefined, 'no root links')
   t.end()
 })
@@ -97,14 +95,15 @@ test('md - structure, templates, references', (t) => {
 test('lg - sentences and links on every block', (t) => {
   const doc = wtf(str)
   const json = doc.json('lg')
-  const [para, image, list, table] = json.sections[0].parts
-  t.equal(para.data.sentences.length, 2, 'sentences')
-  t.deepEqual(para.data.sentences[0].links.map((l) => l.page), ['Writer', 'Toronto'], 'sentence links')
-  t.equal(para.data.sentences[0].bolds[0].text, 'Jane Doe', 'bolds')
-  t.deepEqual(para.data.images, [], 'no inline images')
-  t.equal(image.data.links[0].page, 'Portrait', 'caption links')
-  t.equal(list.data.items[0].links[0].page, 'Item', 'list links')
-  t.equal(table.data.rows[0].name.links[0].page, 'Alpha', 'cell links')
+  const lead = json.sections[0]
+  const [para, image, list, table] = [lead.paragraphs[0], lead.images[0], lead.lists[0], lead.tables[0]]
+  t.equal(para.sentences.length, 2, 'sentences')
+  t.deepEqual(para.sentences[0].links.map((l) => l.page), ['Writer', 'Toronto'], 'sentence links')
+  t.equal(para.sentences[0].bolds[0].text, 'Jane Doe', 'bolds')
+  t.deepEqual(para.images, [], 'no inline images')
+  t.equal(image.links[0].page, 'Portrait', 'caption links')
+  t.equal(list.items[0].links[0].page, 'Item', 'list links')
+  t.equal(table.rows[0].name.links[0].page, 'Alpha', 'cell links')
   t.deepEqual(doc.json(), json, 'lg is the default')
   t.deepEqual(doc.json({ sentences: false }), json, 'an options object means the default')
   t.equal(json.wiki, undefined, 'no wikitext')
@@ -115,8 +114,8 @@ test('xl - wikitext everywhere', (t) => {
   const json = wtf(str).json('xl')
   t.ok(json.wiki.includes('Infobox person'), 'document wiki')
   t.ok(json.sections[0].wiki.includes('Jane Doe'), 'section wiki')
-  t.ok(json.sections[0].parts[0].wiki.includes('Jane Doe'), 'paragraph wiki')
-  t.ok(json.sections[0].parts[1].wiki.includes('File:Jane.jpg'), 'image wiki')
+  t.ok(json.sections[0].paragraphs[0].wiki.includes('Jane Doe'), 'paragraph wiki')
+  t.ok(json.sections[0].images[0].wiki.includes('File:Jane.jpg'), 'image wiki')
   t.ok(json.sections[0].templates[0].wiki.includes('Infobox person'), 'template wiki')
   t.end()
 })
@@ -130,6 +129,7 @@ test('sizes on a real page', (t) => {
   const sm = doc.json('sm')
   t.equal(sm.infobox.template.toLowerCase().includes('infobox'), true, 'infobox template name')
   t.equal(typeof sm.infobox.data.name, 'string', 'infobox values are strings')
-  t.ok(sm.sections.every((s) => s.parts.every((p) => p.data === undefined)), 'sm parts have no data')
+  t.ok(sm.sections.every((s) => s.tables.every((p) => p.rows === undefined)), 'sm tables have no rows')
+  t.ok(sm.sections.every((s) => s.order.length === s.paragraphs.length + s.lists.length + s.images.length + s.tables.length), 'order counts every part')
   t.end()
 })

@@ -17,8 +17,8 @@ of the library.
 | classify empty result `{ detail, type, score }` | always `{ root, type, score, details }`                                 | classify v3 |
 | runs on Node 12/14/16, uses cross-fetch         | native fetch, Node ≥ 18                                                 | v11         |
 | `paragraph.lists()`                             | removed — lists, block images and tables are **section parts**: `section.parts()` / `section.lists()` | v11 |
-| `section.json().paragraphs` / `.tables` / `.lists` | one ordered `section.json().parts` array, each `{ kind, text, data }`; `title` is a string | v11 |
-| `image.json().file`, `table.json().rows`        | `image.json().data.file`, `table.json().data.rows` — every part's json is `{ kind, text, data }` | v11 |
+| `section.json().paragraphs[0].lists`            | lists, block images and tables are section arrays: `section.json().lists`, `.images`, `.tables`; `.order` says how they interleave; `title` is a string | v11 |
+| `image.json().caption.text`                     | `image.json().text` — the caption is the image's text; its links sit beside `file` | v11 |
 | `doc.json({ sentences: false })`                | sizes: `doc.json('xs' \| 'sm' \| 'md' \| 'lg' \| 'xl')`; an options object means `'lg'` | v11 |
 | `doc.infoboxes()` sorted biggest-first          | page order; `doc.infobox()` is the first in the lead; infoboxes are also in `.templates()` | v11 |
 

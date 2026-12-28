@@ -16,7 +16,61 @@ CREATE TABLE pages (
     title VARCHAR,                        -- '' for the lead section
     depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===
     "index" INTEGER,                      -- position in the page
-    parts STRUCT(kind VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)[],
+    "order" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]
+    paragraphs STRUCT(                    -- prose only
+      text VARCHAR,
+      sentences STRUCT(
+        text VARCHAR,
+        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],
+        bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
+        italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
+        wiki VARCHAR
+      )[],
+      images STRUCT(                      -- images inline in the paragraph
+        text VARCHAR,                     -- the caption
+        file VARCHAR,                     -- 'File:Foo.jpg'
+        url VARCHAR,                      -- a Special:Redirect/file url for the full-size image
+        alt VARCHAR,
+        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],
+        bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
+        italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
+        wiki VARCHAR
+      )[],
+      wiki VARCHAR
+    )[],
+    lists STRUCT(
+      text VARCHAR,
+      items STRUCT(
+        text VARCHAR,
+        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],
+        bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
+        italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
+        wiki VARCHAR
+      )[],
+      wiki VARCHAR
+    )[],
+    images STRUCT(                        -- standalone images. inline ones sit in their paragraph
+      text VARCHAR,                       -- the caption
+      file VARCHAR,                       -- 'File:Foo.jpg'
+      url VARCHAR,                        -- a Special:Redirect/file url for the full-size image
+      alt VARCHAR,
+      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],
+      bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
+      italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
+      wiki VARCHAR
+    )[],
+    tables STRUCT(
+      text VARCHAR,
+      rows JSON[],
+      headers STRUCT(
+        text VARCHAR,
+        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],
+        bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
+        italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
+        wiki VARCHAR
+      )[],
+      wiki VARCHAR
+    )[],
     templates STRUCT(                     -- includes infoboxes, excludes references
       template VARCHAR,                   -- the name, with its wikitext casing
       kind VARCHAR,                       -- the parser that handled it: 'infobox', 'date', 'citation'...

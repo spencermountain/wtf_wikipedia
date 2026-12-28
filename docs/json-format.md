@@ -24,7 +24,8 @@ below are from `wtf.fetch('Dogs Playing Poker')`.
 ## sm — adds `infobox` and `sections`
 
 The main infobox, with every value as a plain string, and each section's
-parts as `{ kind, text }`:
+paragraphs, lists, images and tables as `{ text }`, with `order` saying how
+they interleave on the page:
 
 ```js
 {
@@ -45,52 +46,58 @@ parts as `{ kind, text }`:
       title: '',                  // the lead section
       depth: 0,                   // 0 for ==h2==, 1 for ===h3===, …
       index: 0,                   // position in the page
-      parts: [
-        { kind: 'paragraph', text: 'Dogs Playing Poker is the informal name for a series of …' },
+      order: ['paragraph', 'paragraph'],
+      paragraphs: [
+        { text: 'Dogs Playing Poker is the informal name for a series of …' },
         …
       ],
+      lists: [],
+      images: [],
+      tables: [],
     },
-    { title: 'Description', depth: 0, index: 1, parts: […] },
+    { title: 'Description', depth: 0, index: 1, order: […], paragraphs: […], lists: [], images: [], tables: [] },
     {
       title: 'Coolidge paintings', depth: 0, index: 2,
-      parts: [
-        { kind: 'image',     text: 'Pinched with Four Aces (1903)' },    // the caption
-        { kind: 'image',     text: 'A Friend in Need (1903)' },
-        …
-        { kind: 'paragraph', text: 'The titles in the Brown & Bigelow series are:' },
-        { kind: 'list',      text: " * A Bachelor's Dog – reading the mail\n * A Bold Bluff – poker\n * …" },
+      order: ['image', 'image', …, 'paragraph', 'list', …],
+      paragraphs: [{ text: 'The titles in the Brown & Bigelow series are:' }, …],
+      lists: [{ text: " * A Bachelor's Dog – reading the mail\n * A Bold Bluff – poker\n * …" }, …],
+      images: [
+        { text: 'Pinched with Four Aces (1903)' },    // the caption
+        { text: 'A Friend in Need (1903)' },
         …
       ],
+      tables: [],
     },
     …
   ],
 }
 ```
 
-`kind` is one of `paragraph`, `list`, `image` or `table`, in the order they
-appear in the section. `text` is always a plain string: a list is ` * ` lines,
-a table is tab-separated with a header line.
+Each array is in page order, and `order` lists the kind of every part in page
+order, so the nth `'image'` in `order` is `images[n]`. `text` is always a
+plain string: a list is ` * ` lines, a table is tab-separated with a header
+line, an image is its caption. `images` holds standalone images; one inline in
+a paragraph stays with that paragraph, at `lg`.
 
-## md — adds `data`, `templates` and `references`
+## md — adds structure, `templates` and `references`
 
-Every part gets a `data` object, whose keys depend on its `kind`:
+Every part gains its own keys, beside `text`:
 
 ```js
-{ kind: 'paragraph', text, data: {} }                     // sentences arrive at lg
-{ kind: 'image',     text, data: {
+paragraphs: [{ text }]                                    // sentences arrive at lg
+images: [{ text,
     file: 'File:Pinched_with_Four_Aces.jpg',
     url: 'https://en.wikipedia.org/wiki/Special:Redirect/file/Pinched_with_Four_Aces.jpg',
-    caption: { text: 'Pinched with Four Aces (1903)' },
     alt: '…',                                             // optional
-} }
-{ kind: 'list',      text, data: { items: [{ text: "A Bachelor's Dog – reading the mail" }, { text: 'A Bold Bluff – poker' }, …] } }
-{ kind: 'table',     text, data: {                        // this page has no table; from 'Toronto Blue Jays'
+}]
+lists: [{ text, items: [{ text: "A Bachelor's Dog – reading the mail" }, { text: 'A Bold Bluff – poker' }, …] }]
+tables: [{ text,                                          // this page has no table; from 'Toronto Blue Jays'
     headers: [{ text: 'No.' }, { text: 'Inductee' }, { text: 'Position' }, { text: 'Tenure' }, { text: 'Notes' }],
     rows: [
       { 'no.': { text: '12' }, inductee: { text: 'Roberto Alomar' }, position: { text: '2B' }, tenure: { text: '1991–1995' }, notes: { text: '' } },
       …
     ],
-} }
+}]
 ```
 
 Every section gets its templates and references. The lead section:
@@ -98,7 +105,7 @@ Every section gets its templates and references. The lead section:
 ```js
 {
   title: '', depth: 0, index: 0,
-  parts: […],
+  order: […], paragraphs: […], lists: [], images: [], tables: [],
   templates: [
     { template: 'short description', kind: 'short description', text: '',
       data: { description: 'Set of paintings by Cassius Marcellus Coolidge' } },
@@ -128,48 +135,46 @@ occur). `text` is what the template renders to, and is usually empty.
 
 ## lg — adds sentences and formatting
 
-Paragraph `data` gets its `sentences` and inline `images`. A sentence, like
-every other block of text (a list item, a table cell, a caption), is
+A paragraph gets its `sentences` and inline `images`. A sentence, like every
+other block of text (a list item, a table cell, a caption), is
 `{ text, links?, bolds?, italics? }`:
 
 ```js
 {
-  kind: 'paragraph',
   text: 'Dogs Playing Poker is the informal name for a series of oil paintings …',
-  data: {
-    sentences: [
-      {
-        text: 'Dogs Playing Poker is the informal name for a series of oil paintings by American artist Cassius Marcellus Coolidge created between 1894 and 1910.',
-        links: [
-          { type: 'internal', page: 'Oil paintings', text: 'oil paintings' },
-          { type: 'internal', page: 'Cassius Marcellus Coolidge', text: 'Cassius Marcellus Coolidge' },
-        ],
-        bolds: [{ text: 'Dogs Playing Poker', start: 0, end: 18 }],
-        italics: [{ text: 'Dogs Playing Poker', start: 0, end: 18 }],
-      },
-      …
-    ],
-    images: [],                   // images inline in the paragraph, same shape as an image part
-  },
+  sentences: [
+    {
+      text: 'Dogs Playing Poker is the informal name for a series of oil paintings by American artist Cassius Marcellus Coolidge created between 1894 and 1910.',
+      links: [
+        { type: 'internal', page: 'Oil paintings', text: 'oil paintings' },
+        { type: 'internal', page: 'Cassius Marcellus Coolidge', text: 'Cassius Marcellus Coolidge' },
+      ],
+      bolds: [{ text: 'Dogs Playing Poker', start: 0, end: 18 }],
+      italics: [{ text: 'Dogs Playing Poker', start: 0, end: 18 }],
+    },
+    …
+  ],
+  images: [],                   // images inline in the paragraph, same shape as a section image
 }
 ```
 
 List items and table cells get the same `links`, `bolds` and `italics` keys at
-this size. An image caption's land on the image's `data`, beside `file`:
+this size. An image caption's land on the image itself, beside `file`:
 
 ```js
 { text: "A Bachelor's Dog – reading the mail", italics: [{ text: "A Bachelor's Dog", start: 0, end: 16 }] }
+{ text: 'Pinched with Four Aces (1903)', file, url, links: [{ type: 'internal', page: 'Pinched with Four Aces', text: 'Pinched with Four Aces' }] }
 ```
 
 ## xl — adds `wiki`
 
-The original wikitext, as a top-level `wiki` key on the document, each
-section, each part, each template and each reference. On a part it sits beside
-`data`, never inside it:
+The original wikitext, as a `wiki` key on the document, each section, each
+paragraph, list, image and table, each block, each template and each
+reference:
 
 ```js
 { …lg, wiki: '{{short description|Set of paintings by Cassius Marcellus Coolidge}}\n{{italic title}}\n{{redirect|A Friend in Need}}\n{{Infobox artwork\n…' }
-{ kind: 'image', text: 'Pinched with Four Aces (1903)', data: { file, url, links }, wiki: '[[File:Pinched with Four Aces.jpg|thumb|…]]' }
+{ text: 'Pinched with Four Aces (1903)', file, url, links, wiki: '[[File:Pinched with Four Aces.jpg|thumb|…]]' }
 ```
 
 ## sizes
@@ -188,4 +193,5 @@ Average per page across the test corpus:
 
 The npm package ships a DuckDB `CREATE TABLE` for each size, in
 [schema/builds/duckdb/](../schema/builds/duckdb/), with every column type pinned. Load one
-doc.json(size) per line into it.
+doc.json(size) per line into it. Every part column is a typed STRUCT; only a
+table's `rows` is JSON, since its keys are the page's own headers.

@@ -1,5 +1,5 @@
 -- wtf_wikipedia doc.json('sm') in Postgres: one page per row.
--- adds the main infobox, and each section's parts as { kind, text }.
+-- adds the main infobox, and each section's paragraphs, lists, images and tables as text, with their page order.
 -- camelCase columns are quoted: SELECT "pageID", sections->0->>'title' FROM pages
 
 CREATE TABLE pages (

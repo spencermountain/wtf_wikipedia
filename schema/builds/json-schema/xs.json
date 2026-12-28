@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/spencermountain/wtf_wikipedia/schema/builds/json-schema/xs.json",
   "title": "wtf_wikipedia doc.json('xs')",
-  "description": "doc.json(size): one page. xs is metadata, sm adds infobox and sections, md adds data, templates and references, lg adds sentences and formatting, xl adds the wikitext",
+  "description": "doc.json(size): one page. xs is metadata, sm adds infobox and sections, md adds structure, templates and references, lg adds sentences and formatting, xl adds the wikitext",
   "type": "object",
   "properties": {
     "title": {

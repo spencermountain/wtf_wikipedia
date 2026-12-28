@@ -1,5 +1,5 @@
 -- wtf_wikipedia doc.json('md') in Postgres: one page per row.
--- adds data to every part, and templates and references to every section. part data differs by kind (items / file+url / rows+headers), so it is JSON: p.data->>'file'
+-- adds structure to every part: list items, image file and url, table rows and headers. plus templates and references on every section
 -- camelCase columns are quoted: SELECT "pageID", sections->0->>'title' FROM pages
 
 CREATE TABLE pages (

@@ -22,6 +22,6 @@ test('json-schema rejects drift', (t) => {
   t.ok(validate({ ...page, pageID: '1' }, schema), 'a retyped key fails')
   const { title: _title, ...rest } = page
   t.ok(validate(rest, schema), 'a missing key fails')
-  t.ok(validate({ ...page, sections: [{ ...page.sections[0], parts: [{ kind: 'video', text: '' }] }] }, schema), 'an unknown kind fails')
+  t.ok(validate({ ...page, sections: [{ ...page.sections[0], order: ['video'] }] }, schema), 'an unknown kind fails')
   t.end()
 })

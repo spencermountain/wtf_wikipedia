@@ -111,7 +111,7 @@ class Table {
     return []
   }
 
-  // { kind, text, data } - like every section part. data arrives at md
+  // { text, rows, headers } - rows and headers arrive at md
   json(size = 'lg') {
     const data = () => {
       const toJson = (b) => new Block(b).json(size)
@@ -124,7 +124,7 @@ class Table {
       })
       return { rows, headers: this.#data.headers.map(toJson) }
     }
-    return partJson('table', this.text(), size, data, this.wikitext())
+    return partJson(this.text(), size, data, this.wikitext())
   }
 
   // header row, then one tab-separated line per row

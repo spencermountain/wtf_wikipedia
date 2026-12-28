@@ -1,5 +1,5 @@
 -- wtf_wikipedia doc.json('lg') in DuckDB: one page per row.
--- same columns as md. sentences arrive inside each paragraph's data, at $.sentences[*], and every block gets links, bolds and italics.
+-- adds sentences to every paragraph, and links, bolds and italics to every block.
 
 CREATE TABLE pages (
   title VARCHAR,
@@ -16,7 +16,53 @@ CREATE TABLE pages (
     title VARCHAR,                        -- '' for the lead section
     depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===
     "index" INTEGER,                      -- position in the page
-    parts STRUCT(kind VARCHAR, text VARCHAR, data JSON)[],
+    "order" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]
+    paragraphs STRUCT(                    -- prose only
+      text VARCHAR,
+      sentences STRUCT(
+        text VARCHAR,
+        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],
+        bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[],
+        italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[]
+      )[],
+      images STRUCT(                      -- images inline in the paragraph
+        text VARCHAR,                     -- the caption
+        file VARCHAR,                     -- 'File:Foo.jpg'
+        url VARCHAR,                      -- a Special:Redirect/file url for the full-size image
+        alt VARCHAR,
+        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],
+        bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[],
+        italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[]
+      )[]
+    )[],
+    lists STRUCT(
+      text VARCHAR,
+      items STRUCT(
+        text VARCHAR,
+        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],
+        bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[],
+        italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[]
+      )[]
+    )[],
+    images STRUCT(                        -- standalone images. inline ones sit in their paragraph
+      text VARCHAR,                       -- the caption
+      file VARCHAR,                       -- 'File:Foo.jpg'
+      url VARCHAR,                        -- a Special:Redirect/file url for the full-size image
+      alt VARCHAR,
+      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],
+      bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[],
+      italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[]
+    )[],
+    tables STRUCT(
+      text VARCHAR,
+      rows JSON[],
+      headers STRUCT(
+        text VARCHAR,
+        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],
+        bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[],
+        italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[]
+      )[]
+    )[],
     templates STRUCT(                     -- includes infoboxes, excludes references
       template VARCHAR,                   -- the name, with its wikitext casing
       kind VARCHAR,                       -- the parser that handled it: 'infobox', 'date', 'citation'...

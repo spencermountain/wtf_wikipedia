@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/spencermountain/wtf_wikipedia/schema/builds/json-schema/xl.json",
   "title": "wtf_wikipedia doc.json('xl')",
-  "description": "doc.json(size): one page. xs is metadata, sm adds infobox and sections, md adds data, templates and references, lg adds sentences and formatting, xl adds the wikitext",
+  "description": "doc.json(size): one page. xs is metadata, sm adds infobox and sections, md adds structure, templates and references, lg adds sentences and formatting, xl adds the wikitext",
   "type": "object",
   "properties": {
     "title": {
@@ -127,7 +127,7 @@
     },
     "section": {
       "type": "object",
-      "description": "a section of the page. the lead section has an empty title and index 0",
+      "description": "a section of the page. the lead section has an empty title and index 0. paragraphs, lists, images and tables each keep page order; `order` says how they interleave",
       "properties": {
         "title": {
           "type": "string",
@@ -144,10 +144,43 @@
           ],
           "description": "position in the page"
         },
-        "parts": {
+        "order": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/part"
+            "type": "string",
+            "enum": [
+              "paragraph",
+              "list",
+              "image",
+              "table"
+            ]
+          },
+          "description": "the kind of every part in page order - the nth 'table' is tables[n]"
+        },
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/paragraph"
+          },
+          "description": "prose only"
+        },
+        "lists": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/list"
+          }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/image"
+          },
+          "description": "standalone images. inline ones sit in their paragraph"
+        },
+        "tables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/table"
           }
         },
         "templates": {
@@ -171,54 +204,152 @@
         "title",
         "depth",
         "index",
-        "parts",
+        "order",
+        "paragraphs",
+        "lists",
+        "images",
+        "tables",
         "templates",
         "references",
         "wiki"
       ],
       "additionalProperties": false
     },
-    "part": {
+    "paragraph": {
       "type": "object",
-      "description": "a block-level piece of a section, in page order. data differs by kind, so it is json in sql",
+      "description": "a run of prose. sentences and inline images arrive at lg",
       "properties": {
-        "kind": {
-          "type": "string",
-          "enum": [
-            "paragraph",
-            "list",
-            "image",
-            "table"
-          ]
-        },
         "text": {
-          "type": "string",
-          "description": "a list is \" * \" lines, a table is tab-separated with a header line"
+          "type": "string"
         },
-        "data": {
-          "oneOf": [
-            {
-              "$ref": "#/$defs/paragraphData"
-            },
-            {
-              "$ref": "#/$defs/imageData"
-            },
-            {
-              "$ref": "#/$defs/listData"
-            },
-            {
-              "$ref": "#/$defs/tableData"
-            }
-          ]
+        "sentences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/image"
+          },
+          "description": "images inline in the paragraph"
         },
         "wiki": {
           "type": "string"
         }
       },
       "required": [
-        "kind",
         "text",
-        "data",
+        "sentences",
+        "images",
+        "wiki"
+      ],
+      "additionalProperties": false
+    },
+    "list": {
+      "type": "object",
+      "description": "a bulleted or numbered list. text is \" * \" lines",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "items",
+        "wiki"
+      ],
+      "additionalProperties": false
+    },
+    "image": {
+      "type": "object",
+      "description": "an image. text is the caption - its links and formatting sit beside the file, at lg",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "the caption"
+        },
+        "file": {
+          "type": "string",
+          "description": "'File:Foo.jpg'"
+        },
+        "url": {
+          "type": "string",
+          "description": "a Special:Redirect/file url for the full-size image"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        },
+        "bolds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        },
+        "italics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "file",
+        "url",
+        "wiki"
+      ],
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "description": "a table. text is tab-separated with a header line. a row is keyed by its lowercased header, so it is json in sql",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/block"
+            }
+          }
+        },
+        "headers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "rows",
+        "headers",
         "wiki"
       ],
       "additionalProperties": false
@@ -317,43 +448,11 @@
       ],
       "additionalProperties": false
     },
-    "paragraphData": {
+    "block": {
       "type": "object",
-      "description": "a paragraph part's data. empty at md",
+      "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
       "properties": {
-        "sentences": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/block"
-          }
-        },
-        "images": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/part"
-          },
-          "description": "images inline in the paragraph"
-        }
-      },
-      "required": [
-        "sentences",
-        "images"
-      ],
-      "additionalProperties": false
-    },
-    "imageData": {
-      "type": "object",
-      "description": "an image part's data. the caption text is the part's text - its links and formatting sit here, at lg",
-      "properties": {
-        "file": {
-          "type": "string",
-          "description": "'File:Foo.jpg'"
-        },
-        "url": {
-          "type": "string",
-          "description": "a Special:Redirect/file url for the full-size image"
-        },
-        "alt": {
+        "text": {
           "type": "string"
         },
         "links": {
@@ -373,53 +472,14 @@
           "items": {
             "$ref": "#/$defs/span"
           }
-        }
-      },
-      "required": [
-        "file",
-        "url"
-      ],
-      "additionalProperties": false
-    },
-    "listData": {
-      "type": "object",
-      "description": "a list part's data",
-      "properties": {
-        "items": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/block"
-          }
-        }
-      },
-      "required": [
-        "items"
-      ],
-      "additionalProperties": false
-    },
-    "tableData": {
-      "type": "object",
-      "description": "a table part's data. a row is keyed by its lowercased header",
-      "properties": {
-        "rows": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": {
-              "$ref": "#/$defs/block"
-            }
-          }
         },
-        "headers": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/block"
-          }
+        "wiki": {
+          "type": "string"
         }
       },
       "required": [
-        "rows",
-        "headers"
+        "text",
+        "wiki"
       ],
       "additionalProperties": false
     },
@@ -473,41 +533,6 @@
       },
       "required": [
         "type",
-        "text",
-        "wiki"
-      ],
-      "additionalProperties": false
-    },
-    "block": {
-      "type": "object",
-      "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
-      "properties": {
-        "text": {
-          "type": "string"
-        },
-        "links": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/link"
-          }
-        },
-        "bolds": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/span"
-          }
-        },
-        "italics": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/span"
-          }
-        },
-        "wiki": {
-          "type": "string"
-        }
-      },
-      "required": [
         "text",
         "wiki"
       ],
