@@ -93,6 +93,7 @@
   - **[fix]** - `{{±|5}}` keeps its number, and `{{val}}` shows different upper and lower uncertainties
   - **[new]** - support `{{duration}}`, often used for the length in music and film infoboxes
   - **[fix]** - `{{convert|100|kn|mph}}` converts between any two units of the same kind, not only to the default unit
+  - **[fix]** - `{{tlit}}`, `{{translit}}`, `{{xlit}}` and `{{x10^}}` keep their text
 
 - **[change]** - default image URL improvements for in-browser CORS
 - **[fix]** - better pass-through for links in templates
