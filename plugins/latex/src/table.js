@@ -1,6 +1,8 @@
+import { trimCell } from './_lib/spans.js'
+
 //create a formal LATEX table
 const doTable = function (Sentence, options) {
-  const rows = this.json().rows
+  const rows = this.json('xl').rows
   if (rows.length === 0) {
     return ''
   }
@@ -38,7 +40,7 @@ const doTable = function (Sentence, options) {
     vSep = ' '
     out += '\n  % ----- table row -----'
     Object.keys(o).forEach((k) => {
-      const s = new Sentence(o[k])
+      const s = new Sentence(trimCell(o[k]))
       const val = s.latex(options)
       out += '\n    ' + vSep + val + ''
       vSep = ' & '

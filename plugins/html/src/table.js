@@ -1,9 +1,11 @@
+import { trimCell } from './_lib/spans.js'
+
 const escape = (str) =>
   String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 //turn a json table into a html table
 const toHtml = function (Block, options) {
-  const rows = this.json().rows
+  const rows = this.json('xl').rows
   if (rows.length === 0) {
     return ''
   }
@@ -23,7 +25,7 @@ const toHtml = function (Block, options) {
   rows.forEach((o) => {
     html += '  <tr>\n'
     Object.keys(o).forEach((k) => {
-      const val = new Block(o[k]).html(options)
+      const val = new Block(trimCell(o[k])).html(options)
       html += '    <td>' + val + '</td>\n'
     })
     html += '  </tr>\n'

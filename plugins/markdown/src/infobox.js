@@ -16,7 +16,7 @@ import pad from './_lib/pad.js'
 // render an infobox as a table with two columns, key + value
 const doInfobox = function (Sentence, options) {
   options = { ...defaults, ...options }
-  const data = this.json().data
+  const data = this.json('xl').data
   let md = '|' + pad('', 35) + '|' + pad('', 30) + '|\n'
   md += '|' + pad('---', 35) + '|' + pad('---', 30) + '|\n'
   //todo: render top image here (somehow)

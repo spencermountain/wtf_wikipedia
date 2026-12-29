@@ -13,7 +13,7 @@ const defaults = {
 //
 const infobox = function (Sentence, options) {
   options = { ...defaults, ...options }
-  const data = this.json().data
+  const data = this.json('xl').data
   let out = '\n \\vspace*{0.3cm} % Info Box\n\n'
   out += '\\begin{tabular}{|@{\\qquad}l|p{9.5cm}@{\\qquad}|} \n'
   out += '  \\hline  %horizontal line\n'

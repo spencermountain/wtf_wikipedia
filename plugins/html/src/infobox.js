@@ -15,7 +15,7 @@ const dontDo = {
 //
 const infobox = function (Block, options) {
   options = { ...defaults, ...options }
-  const data = this.json().data
+  const data = this.json('xl').data
   let html = '<table class="infobox">\n'
   html += '  <thead>\n'
   html += '  </thead>\n'
