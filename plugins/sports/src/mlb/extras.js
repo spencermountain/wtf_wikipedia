@@ -1,4 +1,4 @@
-import { findSection, withChildren } from '../_lib.js'
+import { findSection, withChildren, templateData } from '../_lib.js'
 
 // roster sections group players by position
 const positions = {
@@ -19,7 +19,7 @@ const parseRoster = function (doc, year) {
   withChildren(doc, s).forEach((c) => {
     const pos = positions[c.title().trim().toLowerCase()] || ''
     c.templates('mlbplayer').forEach((tmpl) => {
-      const data = tmpl.json().data || {}
+      const data = templateData(tmpl)
       players.push({
         number: parseInt(data.number, 10) || null,
         name: data.name || '',

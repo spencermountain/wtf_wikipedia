@@ -2,7 +2,7 @@ import { sizeNotes } from '../src/index.js'
 import { normalize, fieldsAt, kindOf, quote, pad } from './_lib.js'
 
 // sqlite has no bool, list or struct: nested values are json text
-const scalars = { string: 'TEXT', int: 'INTEGER', bigint: 'INTEGER', bool: 'INTEGER' }
+const scalars = { string: 'TEXT', int: 'INTEGER', bigint: 'INTEGER', double: 'REAL', bool: 'INTEGER' }
 
 const type = (t) => scalars[kindOf(t)] || 'TEXT'
 

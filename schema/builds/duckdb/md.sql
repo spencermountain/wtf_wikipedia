@@ -11,7 +11,7 @@ CREATE TABLE pages (
   redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null
   isDisambiguation BOOLEAN,
   isStub BOOLEAN,
-  infobox STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON), -- the main infobox, or null. data is { key: block | block[] }
+  infobox STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON), -- the main infobox, or null. data is { key: block | block[] }
   sections STRUCT(
     title VARCHAR,                        -- '' for the lead section
     depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===
@@ -20,30 +20,15 @@ CREATE TABLE pages (
     paragraphs STRUCT(text VARCHAR)[],    -- prose only
     lists STRUCT(
       text VARCHAR,
-      items STRUCT(text VARCHAR)[]
+      items STRUCT(text VARCHAR, number DOUBLE)[]
     )[],
     images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR)[], -- standalone images. inline ones sit in their paragraph
     tables STRUCT(
       text VARCHAR,
       rows JSON[],
-      headers STRUCT(text VARCHAR)[]
+      headers STRUCT(text VARCHAR, number DOUBLE)[]
     )[],
-    templates STRUCT(                     -- includes infoboxes, excludes references
-      template VARCHAR,                   -- the name, with its wikitext casing
-      kind VARCHAR,                       -- the parser that handled it: 'infobox', 'date', 'citation'...
-      display VARCHAR,                    -- 'block', 'inline' or 'none' - how it sits on the page
-      text VARCHAR,                       -- what the template renders to, usually empty
-      data JSON,                          -- null for the 'html' and 'literal' kinds
-      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[]
-    )[],
-    "references" STRUCT(
-      template VARCHAR,
-      kind VARCHAR,
-      name VARCHAR,                       -- the <ref name=...>
-      "group" VARCHAR,                    -- the <ref group=...>
-      text VARCHAR,                       -- what the reference renders to, always empty
-      data JSON,
-      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[]
-    )[]
+    templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON)[], -- includes infoboxes, excludes references
+    "references" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, "group" VARCHAR, text VARCHAR, data JSON)[]
   )[]
 );

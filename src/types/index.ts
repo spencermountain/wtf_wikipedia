@@ -27,6 +27,8 @@ export interface FormattingData {
 export interface BlockData {
   text: string
   wiki: string
+  // set when a template handler parsed the value as a number
+  number?: number
   links?: LinkData[]
   bolds?: FormattingData[]
   italics?: FormattingData[]
@@ -37,6 +39,7 @@ export type DisplayMode = 'block' | 'inline' | 'none'
 
 export interface TemplateData {
   display: DisplayMode
+  // the links not rendered into the template's text, for Section.links(). not in json(): every field carries its own
   links?: LinkData[]
   template: string
   kind: string | null

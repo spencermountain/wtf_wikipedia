@@ -34,7 +34,8 @@ const makeResult = (
     text: parseBlock(String(replacement), opts).text,
     data,
   }
-  // Links retained in replacement markup will be collected by its eventual parent.
+  // the links that did not render into the text. the ones that did are collected by the parent sentence.
+  // not published: every data field carries its own links
   let remaining = wiki
   const renderedLinks = parseLinks(String(replacement), opts) || []
   renderedLinks.forEach((link) => {

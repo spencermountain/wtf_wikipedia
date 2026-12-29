@@ -40,7 +40,7 @@ const md = [
   { name: 'every list has items', sql: `SELECT count(*) FROM ${lists} WHERE len(l.items) = 0`, expect: 0 },
   { name: 'the infobox is a template', sql: `SELECT tm.data->'name'->>'text' FROM ${templates} WHERE title = 'Radiohead' AND tm.kind = 'infobox'`, expect: 'Radiohead' },
   { name: 'citations are references', sql: `SELECT count(*) FROM ${refs} WHERE ref.template ILIKE 'cite%'`, expect: (n) => n > 100 },
-  { name: 'template links have pages', sql: `SELECT count(*) FROM ${templates}, unnest(tm.links) AS ll(lk) WHERE lk.type = 'internal' AND lk.page IS NULL`, expect: 0 },
+  { name: 'template data values are blocks', sql: `SELECT json_type(tm.data->'description') FROM ${templates} WHERE title = 'Radiohead' AND tm.kind = 'short description'`, expect: 'OBJECT' },
 ]
 
 const lg = [

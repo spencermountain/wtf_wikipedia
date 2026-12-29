@@ -125,32 +125,32 @@ test('text-and-data templates', (t) => {
   t.deepEqual(
     first(vg).data.releases,
     [
-      { region: 'NA', date: 'March 5, 2010' },
-      { region: 'EU', date: 'March 12, 2010' },
+      { region: { text: 'NA' }, date: { text: 'March 5, 2010' } },
+      { region: { text: 'EU' }, date: { text: 'March 12, 2010' } },
     ],
     'video game release data'
   )
   t.equal(wtf('{{tweet|text=hello world|date=2020}}').text(), 'hello world 2020', 'tweet text and date')
-  t.equal(first('{{tweet|text=hello world|date=2020}}').data.text, 'hello world', 'tweet data')
+  t.equal(first('{{tweet|text=hello world|date=2020}}').data.text.text, 'hello world', 'tweet data')
   const poem = wtf('{{poem quote|text=Roses are red|char=Bob|title=Poems}}').text()
   t.ok(poem.startsWith('Roses are red'), 'poem quote text')
   t.match(poem, /— Bob Poems/, 'poem quote attribution')
-  t.equal(first('{{poem quote|Roses are red}}').data.text, 'Roses are red', 'poem quote positional text')
+  t.equal(first('{{poem quote|Roses are red}}').data.text.text, 'Roses are red', 'poem quote positional text')
   t.end()
 })
 
 test('data-only templates', (t) => {
   const spoken = first('{{spoken wikipedia|Foo.ogg|2010-01-01}}')
-  t.equal(spoken.data.file, 'Foo.ogg', 'spoken wikipedia file')
-  t.equal(spoken.data.date, '2010-01-01', 'spoken wikipedia date')
+  t.equal(spoken.data.file.text, 'Foo.ogg', 'spoken wikipedia file')
+  t.equal(spoken.data.date.text, '2010-01-01', 'spoken wikipedia date')
   t.equal(spoken.kind, 'audio', 'spoken wikipedia is an audio template')
   t.equal(wtf('{{spoken wikipedia|Foo.ogg|2010-01-01}}').text(), '', 'spoken wikipedia renders no text')
   const graph = first('{{graph|x=1,2,3|y=4, 5 ,6}}')
-  t.deepEqual(graph.data.x, ['1', '2', '3'], 'graph x values split')
-  t.deepEqual(graph.data.y, ['4', '5', '6'], 'graph y values trimmed')
+  t.deepEqual(graph.data.x.map((b) => b.text), ['1', '2', '3'], 'graph x values split')
+  t.deepEqual(graph.data.y.map((b) => b.text), ['4', '5', '6'], 'graph y values trimmed')
   const multi = first('{{graph|x=1,2|y1=3,4|y2=5, 6}}')
-  t.deepEqual(multi.data.y1, ['3', '4'], 'graph y1 series split')
-  t.deepEqual(multi.data.y2, ['5', '6'], 'graph y2 series split')
+  t.deepEqual(multi.data.y1.map((b) => b.text), ['3', '4'], 'graph y1 series split')
+  t.deepEqual(multi.data.y2.map((b) => b.text), ['5', '6'], 'graph y2 series split')
   t.equal(wtf('{{graph|x=1,2|y=3,4}}').text(), '', 'graph renders no text')
   t.end()
 })
@@ -185,7 +185,7 @@ test('data templates: fixed', (t) => {
   t.match(wtf('{{ReptileDatabase|genus=Naja|species=naja}}').text(), /Naja naja/, 'ReptileDatabase renders the taxon')
   t.match(wtf('{{GEOnet3|-123|Foo}}').text(), /GEOnet Names Server/, 'GEOnet3 renders a source line')
   const ref = wtf('Foo<ref>{{cite gnis|1234|Foo Creek}}</ref>').references()[0]?.json().data || {}
-  t.equal(ref.id, '1234', 'cite gnis id')
-  t.equal(ref.name, 'Foo Creek', 'cite gnis name')
+  t.equal(ref.id.text, '1234', 'cite gnis id')
+  t.equal(ref.name.text, 'Foo Creek', 'cite gnis name')
   t.end()
 })

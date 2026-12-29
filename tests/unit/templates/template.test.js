@@ -177,8 +177,8 @@ test('climate template', (t) => {
 |float=right
 |source= Environment Canada }}`
   const data = wtf(str).templates()[0].json().data
-  t.equal(data.months[0].low, -6.7, 'jan low')
-  t.equal(data.months[1].precip, 55, 'feb precip')
+  t.equal(data.months[0].low.number, -6.7, 'jan low')
+  t.equal(data.months[1].precip.number, 55, 'feb precip')
   t.end()
 })
 test('german ones', (t) => {

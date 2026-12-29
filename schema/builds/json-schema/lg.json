@@ -105,6 +105,10 @@
           ],
           "description": "always 'infobox'"
         },
+        "display": {
+          "type": "string",
+          "description": "'block', 'inline' or 'none' - how it sits on the page"
+        },
         "text": {
           "type": "string",
           "description": "always empty"
@@ -129,6 +133,7 @@
       "required": [
         "template",
         "kind",
+        "display",
         "text",
         "data"
       ],
@@ -222,10 +227,14 @@
     },
     "block": {
       "type": "object",
-      "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
+      "description": "a run of text: a sentence, list item, table cell, caption or template field. links and formatting arrive at lg",
       "properties": {
         "text": {
           "type": "string"
+        },
+        "number": {
+          "type": "number",
+          "description": "a template field a handler parsed as a number"
         },
         "links": {
           "type": "array",
@@ -376,7 +385,7 @@
     },
     "template": {
       "type": "object",
-      "description": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json",
+      "description": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json: every text value is a block, a parsed number a block with `number`, positional params keyed 1, 2, …",
       "properties": {
         "template": {
           "type": "string",
@@ -403,13 +412,7 @@
             "null"
           ],
           "additionalProperties": {},
-          "description": "null for the 'html' and 'literal' kinds"
-        },
-        "links": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/link"
-          }
+          "description": "{ key: block | block[] | nested }. null for the 'html' and 'literal' kinds. the links sit on each block"
         }
       },
       "required": [
@@ -434,6 +437,10 @@
             "null"
           ]
         },
+        "display": {
+          "type": "string",
+          "description": "'block', 'inline' or 'none' - how it sits on the page"
+        },
         "name": {
           "type": "string",
           "description": "the <ref name=...>"
@@ -448,18 +455,14 @@
         },
         "data": {
           "type": "object",
-          "additionalProperties": {}
-        },
-        "links": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/link"
-          }
+          "additionalProperties": {},
+          "description": "{ key: block }. a bare <ref> has one field, inline. the links sit on each block"
         }
       },
       "required": [
         "template",
         "kind",
+        "display",
         "text",
         "data"
       ],

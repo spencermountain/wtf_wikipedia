@@ -29,9 +29,9 @@ test('film date', (t) => {
     'infobox value'
   )
   const data = doc.templates()[0].json().data
-  t.equal(data.year, 2010, 'first release year')
+  t.equal(data.year.number, 2010, 'first release year')
   t.equal(data.releases.length, 2, 'all releases kept')
-  t.equal(data.releases[1].location, 'Italy', 'second location')
+  t.equal(data.releases[1].location.text, 'Italy', 'second location')
   t.end()
 })
 
@@ -104,10 +104,10 @@ test('date templates always use the date key', (t) => {
     `{{Birth date and age|1947|04|01}} {{death date and age|2020|1|2|1947|4|1}} {{start date|2001|9|11}} {{as of|2020|7|16}}`
   )
   let data = doc.templates().map((tmpl) => tmpl.json().data || {})
-  t.equal(data[0].date, '01', 'birth date and age')
-  t.equal(data[1].date, '2', 'death date and age')
-  t.equal(data[1].birth_date, '1', 'death date and age - birth')
-  t.equal(data[2].date, '11', 'start date')
+  t.equal(data[0].date.text, '01', 'birth date and age')
+  t.equal(data[1].date.text, '2', 'death date and age')
+  t.equal(data[1].birth_date.text, '1', 'death date and age - birth')
+  t.equal(data[2].date.text, '11', 'start date')
   t.ok(
     doc.templates().every((tmpl) => !('day' in (tmpl.json().data || {}))),
     'no day keys'

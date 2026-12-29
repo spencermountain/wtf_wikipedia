@@ -32,7 +32,7 @@ test('rnli stations', (t) => {
 
   const lifeboat = doc.sections()[2]
   t.equal(lifeboat.depth(), 1, 'lifeboat-depth')
-  t.equal(lifeboat.templates()[0].json().data.list[0], 'Royal National Lifeboat Institution lifeboats', 'lifeboat-main')
+  t.equal(lifeboat.templates()[0].json().data['1'].text, 'Royal National Lifeboat Institution lifeboats', 'lifeboat-main')
   t.equal(lifeboat.lists()[0].json().items.length, 3, 'lifeboat-list')
   t.equal(lifeboat.sentences().length, 3, 'lifeboat-sentences')
   t.deepEqual(lifeboat.images().length, 0, 'lifeboat-no-images')

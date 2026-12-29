@@ -79,9 +79,9 @@ test('Infoboxes forwards field arguments and preserves missing results', (t) => 
     'missing field keeps its result slot'
   )
   t.deepEqual(
-    boxes.get('list').map((block) => block?.text()),
+    boxes.get('1').map((block) => block?.text()),
     ['First', undefined],
-    'get returns only the first value'
+    'positional params are numbered'
   )
   // t.deepEqual(boxes.getFirst(['name', 'occupation'])?.text(), 'Alice', 'choice arguments forwarded')
   // t.deepEqual(

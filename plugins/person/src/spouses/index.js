@@ -11,10 +11,15 @@ const parseSpouse = function (str) {
 
 const spouses = function (doc) {
   // prefer structured {{marriage}} templates
-  const found = doc.templates('marriage').map((tmpl) => tmpl.json().data)
+  const found = doc.templates('marriage')
   if (found.length > 0) {
-    return found.map((d) => {
-      return { name: d.spouse || '', from: d.from || null, to: d.to || null, end: d.end || null }
+    return found.map((tmpl) => {
+      return {
+        name: tmpl.getText('spouse') || '',
+        from: tmpl.getText('from'),
+        to: tmpl.getText('to'),
+        end: tmpl.getText('end'),
+      }
     })
   }
   // fall back to the infobox field's text

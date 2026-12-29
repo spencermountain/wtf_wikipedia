@@ -124,8 +124,8 @@ test('external-link templates keep their data and work in lists and infoboxes', 
   t.equal(items[0].links[0].site, 'https://www.imdb.com/name/nm0000008/', 'list item link')
   t.equal(items[1].text, 'Marlon Brando on Twitter', 'page title fallback')
   const tmpl = doc.templates()[0].json()
-  t.equal(tmpl.data.id, '0000008', 'id kept as data')
-  t.equal(tmpl.data.title, 'Marlon Brando', 'title kept as data')
+  t.equal(tmpl.data.id.text, '0000008', 'id kept as data')
+  t.equal(tmpl.data.title.text, 'Marlon Brando', 'title kept as data')
   t.equal(tmpl.kind, 'imdb name', 'kind')
 
   const box = wtf('{{Infobox company|name=Acme|website={{URL|https://acme.com}}}}').infobox()

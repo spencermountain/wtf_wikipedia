@@ -9,7 +9,7 @@ import parseArguments from './toJSON/index.ts'
 import parseTextArguments from './toJSON/text.ts'
 import fmtName from './toJSON/_fmtName.ts'
 import makeResult from '../result.ts'
-import toText from './toJSON/toText.ts'
+import { toBlock, numberPositional } from './toJSON/toBlock.ts'
 import displayOf from './_display.ts'
 
 // Handlers supply payload and replacement; only this boundary builds public results.
@@ -18,8 +18,7 @@ const finish = (wiki, kind, payload, opts, replacement = '') => {
     return { replacement, result: null }
   }
   const { template: _template, ...data } = payload
-  // infobox fields stay as blocks
-  const clean = kind === 'infobox' ? data : toText(data, opts)
+  const clean = toBlock(numberPositional(data), opts)
   return { replacement, result: makeResult(wiki, kind, clean, replacement, opts) }
 }
 

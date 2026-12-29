@@ -88,10 +88,11 @@ class Section {
     this.references().forEach((s) => {
       arr.push(s.links())
     })
+    // a template's links that rendered into the text are counted with that sentence, so only the rest here
     this.#data.templates
       .filter((t) => !boxes.includes(t))
       .forEach((t) => {
-        arr.push(new Template(t).links())
+        arr.push((t.links || []).map((l) => new Link(l)))
       })
     this.tables().forEach((t) => {
       arr.push(t.links())
@@ -120,7 +121,17 @@ class Section {
 
   coordinates() {
     let arr = this.templates('coord')
-    let list = arr.map((tmpl) => ({ ...tmpl.json().data, wiki: tmpl.wikitext() }))
+    // each field as its number, or its text, through nested objects like props
+    const plain = (value: any) => {
+      if (typeof value?.text === 'string') {
+        return value.number ?? value.text
+      }
+      if (value && typeof value === 'object') {
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, plain(v)]))
+      }
+      return value
+    }
+    let list = arr.map((tmpl) => ({ ...plain(tmpl.json().data), wiki: tmpl.wikitext() }))
     //try to get coord from the first infobox
     const box = topInfoboxes(this.#data.templates)[0]
     const coordinates = box ? new Infobox(box, this.#info).coordinates() : null

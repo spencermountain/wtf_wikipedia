@@ -19,8 +19,8 @@ test('IPAc-en keys become IPA, as data', (t) => {
   cases.forEach(([input, want]) => {
     const doc = wtf(input)
     t.equal(doc.text(), '', input + ' omitted from text')
-    t.equal(doc.templates()[0].json().data.transcription, want, input)
+    t.equal(doc.templates()[0].json().data.transcription.text, want, input)
   })
-  t.equal(wtf('{{IPAc-ko|h|a|n|g|u|k}}').templates()[0].json().data.transcription, 'h,a,n,g,u,k', 'other languages are left as keys')
+  t.equal(wtf('{{IPAc-ko|h|a|n|g|u|k}}').templates()[0].json().data.transcription.text, 'h,a,n,g,u,k', 'other languages are left as keys')
   t.end()
 })

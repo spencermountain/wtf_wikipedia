@@ -44,14 +44,13 @@ const byTemplate = function (doc) {
     }
   }
   // `{{WikiProject Biography|living=yes|activepol=yes}}`
-  let bio = doc.templates('WikiProject Biography')[0]
+  const bio = doc.templates('WikiProject Biography')[0]
   if (bio) {
-    bio = bio.json().data
     //living blp BLP
-    if (bio.living === 'yes' || bio.blp === 'yes' || bio.activepol === 'yes' || bio.BLP === 'yes') {
+    if (['living', 'blp', 'activepol', 'BLP'].some((k) => bio.getText(k) === 'yes')) {
       return true
     }
-    if (bio.living === 'no' || bio.blp === 'no' || bio.BLP === 'no') {
+    if (['living', 'blp', 'BLP'].some((k) => bio.getText(k) === 'no')) {
       return false
     }
   }

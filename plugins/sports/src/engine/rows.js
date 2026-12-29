@@ -1,4 +1,4 @@
-import { withChildren } from '../_lib.js'
+import { withChildren, templateData } from '../_lib.js'
 
 // one normalized row: {cells: {key: text}, links: {key: page}, attrs: 'style=..'}
 const fromTable = function (table) {
@@ -19,7 +19,7 @@ const fromTable = function (table) {
 }
 
 const fromTemplate = function (tmpl) {
-  const rows = tmpl.json().data?.rows || []
+  const rows = templateData(tmpl).rows || []
   return rows.map((row) => {
     const { rowLinks, rowAttrs, ...cells } = row
     return { cells, links: rowLinks || {}, attrs: rowAttrs || '' }
@@ -44,7 +44,7 @@ const rowGroups = function (doc, section, skip) {
     }
     s.tables().forEach((t) => groups.push({ title: '', rows: fromTable(t) }))
     s.templates('game log section').forEach((t) => {
-      const data = t.json().data || {}
+      const data = templateData(t)
       groups.push({ title: String(data.title || ''), rows: fromTemplate(t) })
     })
   })

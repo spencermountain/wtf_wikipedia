@@ -1,4 +1,4 @@
-import { findSection, withChildren } from '../_lib.js'
+import { findSection, withChildren, templateData } from '../_lib.js'
 
 // the roster is a list of {{CFL player|21|N|[[Daniel Adeboboye]]}} templates
 const parseRoster = function (doc) {
@@ -8,7 +8,8 @@ const parseRoster = function (doc) {
   }
   const entries = withChildren(doc, s).flatMap((c) => c.templates('cfl player'))
   return entries.map((tmpl) => {
-    const list = tmpl.json().data?.list || []
+    const data = templateData(tmpl)
+    const list = [data['1'], data['2'], data['3']]
     return {
       number: parseInt(String(list[0]).replace(/[^0-9]/g, ''), 10) || null,
       name: String(list[2] || '').trim(),

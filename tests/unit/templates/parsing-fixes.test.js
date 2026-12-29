@@ -26,14 +26,14 @@ test('talk-page leftovers', (t) => {
 
 test('ipa argument order', (t) => {
   let data = wtf('{{IPA|fr|paʁi|lang|audio=Fr-Paris.ogg}}').templates()[0].json().data
-  t.equal(data.lang, 'fr', 'language first')
-  t.equal(data.transcription, 'paʁi', 'transcription second')
-  t.equal(data.audio, 'Fr-Paris.ogg', 'audio')
+  t.equal(data.lang.text, 'fr', 'language first')
+  t.equal(data.transcription.text, 'paʁi', 'transcription second')
+  t.equal(data.audio.text, 'Fr-Paris.ogg', 'audio')
   data = wtf('{{IPA|/ˌlɔːrəm/}}').templates()[0].json().data
-  t.equal(data.transcription, '/ˌlɔːrəm/', 'transcription alone')
+  t.equal(data.transcription.text, '/ˌlɔːrəm/', 'transcription alone')
   data = wtf('{{IPA-de|ˈbɛʁliːn}}').templates()[0].json().data
-  t.equal(data.lang, 'de', 'language from the template name')
-  t.equal(data.transcription, 'ˈbɛʁliːn', 'transcription from ipa-de')
+  t.equal(data.lang.text, 'de', 'language from the template name')
+  t.equal(data.transcription.text, 'ˈbɛʁliːn', 'transcription from ipa-de')
   t.end()
 })
 
@@ -124,8 +124,8 @@ test('quote box renders like blockquote', (t) => {
   t.equal(wtf(str).text(), `"[The agnostic] principle may be 'stated' in various ways."`, 'named quote=')
   t.equal(wtf(`{{quotebox|Some words.|Huxley}}`).text(), '"Some words."', 'positional text')
   let data = wtf(`{{Quote box|quote=Words.|source=A Book|author=Huxley}}`).templates()[0].json().data
-  t.equal(data.text, 'Words.', 'text in data')
-  t.equal(data.author, 'Huxley', 'author in data')
-  t.equal(data.source, 'A Book', 'source in data')
+  t.equal(data.text.text, 'Words.', 'text in data')
+  t.equal(data.author.text, 'Huxley', 'author in data')
+  t.equal(data.source.text, 'A Book', 'source in data')
   t.end()
 })

@@ -14,7 +14,7 @@ test('date template json', (t) => {
         kind: 'date',
         display: 'inline',
         text: 'April 12, 1941',
-        data: { year: '1941', month: '4', date: '12', text: 'April 12, 1941' },
+        data: { year: { text: '1941' }, month: { text: '4' }, date: { text: '12' }, text: { text: 'April 12, 1941' } },
       },
     ],
     [
@@ -24,7 +24,7 @@ test('date template json', (t) => {
         kind: 'birth date and age',
         display: 'inline',
         text: 'April 12, 1941',
-        data: { year: '1941', month: '4', date: '12' },
+        data: { year: { text: '1941' }, month: { text: '4' }, date: { text: '12' } },
       },
     ],
     [
@@ -34,7 +34,14 @@ test('date template json', (t) => {
         kind: 'birth date and age',
         display: 'inline',
         text: 'February 24, 1993',
-        data: { year: '1993', month: '2', date: '24', birth_year: '1941', birth_month: '4', birth_date: '12' },
+        data: {
+          year: { text: '1993' },
+          month: { text: '2' },
+          date: { text: '24' },
+          birth_year: { text: '1941' },
+          birth_month: { text: '4' },
+          birth_date: { text: '12' },
+        },
       },
     ],
   ]
@@ -51,10 +58,10 @@ test('start date json keeps parsed data', (t) => {
   t.equal(json.template, 'start date', 'template name')
   t.equal(json.kind, 'date', 'recognized date parser')
   t.deepEqual(json.data, {
-    year: '1976',
-    month: '4',
-    date: '1',
-    text: 'April 1, 1976',
+    year: { text: '1976' },
+    month: { text: '4' },
+    date: { text: '1' },
+    text: { text: 'April 1, 1976' },
   },
     'parsed date fields')
   t.end()

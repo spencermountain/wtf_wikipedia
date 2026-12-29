@@ -1,6 +1,7 @@
 import Links from '../../03-paragraph/link/Links.ts'
 import Link from '../../03-paragraph/link/Link.ts'
 import templateJson from '../../_lib/templateJson.ts'
+import { dataLinks } from '../../_lib/templateData.ts'
 import type { ReferenceData } from '../../../types/index.ts'
 
 //also called 'citations'
@@ -15,9 +16,9 @@ class Reference {
     return this.#data.kind
   }
 
+  // every link in the citation's fields, or in a bare reference's inline text
   links() {
-    const items = this.#data.links || this.#data.data.inline?.links || []
-    return Links.from(items.map((item) => new Link(item)))
+    return Links.from(dataLinks(this.#data.data).map((item) => new Link(item)))
   }
 
   text() {
@@ -25,7 +26,7 @@ class Reference {
   }
 
   title() {
-    return this.#data.data.title || ''
+    return this.#data.data?.title?.text || ''
   }
 
   wikitext() {

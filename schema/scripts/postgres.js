@@ -1,7 +1,7 @@
 import { sizeNotes } from '../src/index.js'
 import { normalize, fieldsAt, kindOf, reserved, pad } from './_lib.js'
 
-const scalars = { string: 'TEXT', int: 'INTEGER', bigint: 'BIGINT', bool: 'BOOLEAN' }
+const scalars = { string: 'TEXT', int: 'INTEGER', bigint: 'BIGINT', double: 'DOUBLE PRECISION', bool: 'BOOLEAN' }
 
 // lists of strings are native arrays. everything else nested is jsonb
 const type = (t) => {

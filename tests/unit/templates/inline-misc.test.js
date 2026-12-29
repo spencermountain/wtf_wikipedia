@@ -89,7 +89,7 @@ test('marriage dates show as years', (t) => {
     ['{{marriage|John Doe|1885|July 27, 1888|end=d.}}', 'John Doe (m. 1885; died 1888)'],
   ])
   t.equal(
-    wtf('{{marriage|Jo|November 4, 1842}}').templates()[0].json().data.from,
+    wtf('{{marriage|Jo|November 4, 1842}}').templates()[0].json().data.from.text,
     'November 4, 1842',
     'data keeps the full date'
   )

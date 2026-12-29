@@ -1,4 +1,4 @@
-import { withChildren, maxCandidates } from '../_lib.js'
+import { withChildren, maxCandidates, templateData } from '../_lib.js'
 import buildGame, { parseScore, sameTeam, parseAttendance } from './game.js'
 import rowGroups from './rows.js'
 import { finish } from './games.js'
@@ -22,7 +22,7 @@ const collectBoxes = function (doc, section, skip) {
       }
     }
     boxNames.forEach((name) => {
-      s.templates(name).forEach((t) => boxes.push(t.json().data || {}))
+      s.templates(name).forEach((t) => boxes.push(templateData(t)))
     })
   })
   return boxes
@@ -99,7 +99,7 @@ const collectAll = function (doc, skip) {
       }
     }
     boxNames.forEach((name) => {
-      s.templates(name).forEach((t) => boxes.push(t.json().data || {}))
+      s.templates(name).forEach((t) => boxes.push(templateData(t)))
     })
   })
   return boxes

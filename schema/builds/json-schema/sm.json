@@ -105,6 +105,10 @@
           ],
           "description": "always 'infobox'"
         },
+        "display": {
+          "type": "string",
+          "description": "'block', 'inline' or 'none' - how it sits on the page"
+        },
         "text": {
           "type": "string",
           "description": "always empty"
@@ -129,6 +133,7 @@
       "required": [
         "template",
         "kind",
+        "display",
         "text",
         "data"
       ],
@@ -207,10 +212,14 @@
     },
     "block": {
       "type": "object",
-      "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
+      "description": "a run of text: a sentence, list item, table cell, caption or template field. links and formatting arrive at lg",
       "properties": {
         "text": {
           "type": "string"
+        },
+        "number": {
+          "type": "number",
+          "description": "a template field a handler parsed as a number"
         }
       },
       "required": [

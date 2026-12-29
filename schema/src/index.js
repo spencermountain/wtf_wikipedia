@@ -48,6 +48,7 @@ const infobox = {
   fields: [
     { name: 'template', type: 'string', note: 'the name, with its wikitext casing' },
     { name: 'kind', type: 'string', nullable: true, note: "always 'infobox'" },
+    { name: 'display', type: 'string', note: "'block', 'inline' or 'none' - how it sits on the page" },
     { name: 'text', type: 'string', note: 'always empty' },
     { name: 'data', type: { json: { map: { oneOf: [{ struct: 'block' }, { list: { struct: 'block' } }] } } } },
     { name: 'wiki', type: 'string', size: 'xl' },
@@ -119,14 +120,13 @@ const table = {
 
 // ---- templates and references, as they appear on a section from md ----
 const template = {
-  note: 'a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json',
+  note: 'a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json: every text value is a block, a parsed number a block with `number`, positional params keyed 1, 2, …',
   fields: [
     { name: 'template', type: 'string', note: 'the name, with its wikitext casing' },
     { name: 'kind', type: 'string', nullable: true, note: "the parser that handled it: 'infobox', 'date', 'citation'..." },
     { name: 'display', type: 'string', note: "'block', 'inline' or 'none' - how it sits on the page" },
     { name: 'text', type: 'string', note: 'what the template renders to, usually empty' },
-    { name: 'data', type: { json: { map: 'any' } }, nullable: true, note: "null for the 'html' and 'literal' kinds" },
-    { name: 'links', type: { list: { struct: 'link' } }, optional: true },
+    { name: 'data', type: { json: { map: 'any' } }, nullable: true, note: "{ key: block | block[] | nested }. null for the 'html' and 'literal' kinds. the links sit on each block" },
     { name: 'wiki', type: 'string', size: 'xl' },
   ],
 }
@@ -136,20 +136,21 @@ const reference = {
   fields: [
     { name: 'template', type: 'string' },
     { name: 'kind', type: 'string', nullable: true },
+    { name: 'display', type: 'string', note: "'block', 'inline' or 'none' - how it sits on the page" },
     { name: 'name', type: 'string', optional: true, note: 'the <ref name=...>' },
     { name: 'group', type: 'string', optional: true, note: 'the <ref group=...>' },
     { name: 'text', type: 'string', note: 'what the reference renders to, always empty' },
-    { name: 'data', type: { json: { map: 'any' } } },
-    { name: 'links', type: { list: { struct: 'link' } }, optional: true },
+    { name: 'data', type: { json: { map: 'any' } }, note: '{ key: block }. a bare <ref> has one field, inline. the links sit on each block' },
     { name: 'wiki', type: 'string', size: 'xl' },
   ],
 }
 
 // ---- runs of text, and what sits inside them ----
 const block = {
-  note: 'a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg',
+  note: 'a run of text: a sentence, list item, table cell, caption or template field. links and formatting arrive at lg',
   fields: [
     { name: 'text', type: 'string' },
+    { name: 'number', type: 'double', optional: true, note: 'a template field a handler parsed as a number' },
     { name: 'links', type: { list: { struct: 'link' } }, size: 'lg', optional: true },
     { name: 'bolds', type: { list: { struct: 'span' } }, size: 'lg', optional: true },
     { name: 'italics', type: { list: { struct: 'span' } }, size: 'lg', optional: true },

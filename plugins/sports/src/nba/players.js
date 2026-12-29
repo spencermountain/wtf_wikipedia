@@ -1,4 +1,4 @@
-import { findSection, getCell, stripNotes, withChildren } from '../_lib.js'
+import { findSection, getCell, stripNotes, withChildren, templateData } from '../_lib.js'
 
 const asNum = (val) => Number(String(val).replace(/[*†‡]/g, '')) || 0
 
@@ -26,7 +26,7 @@ const parseRoster = function (doc) {
     return []
   }
   const players = withChildren(doc, s).flatMap((c) => c.templates('player2'))
-  return players.map((tmpl) => rosterRow(tmpl.json().data)).filter((p) => p.name)
+  return players.map((tmpl) => rosterRow(templateData(tmpl))).filter((p) => p.name)
 }
 
 // per-player averages from the 'Player statistics' tables

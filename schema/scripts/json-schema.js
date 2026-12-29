@@ -1,7 +1,7 @@
 import { sizeNotes } from '../src/index.js'
 import { normalize, shape, fieldsAt, kindOf } from './_lib.js'
 
-const scalars = { string: 'string', int: 'integer', bigint: 'integer', bool: 'boolean' }
+const scalars = { string: 'string', int: 'integer', bigint: 'integer', double: 'number', bool: 'boolean' }
 
 // the json-schema for a shape type. structs become $refs, filled in below
 const schemaOf = (t, size, seen) => {

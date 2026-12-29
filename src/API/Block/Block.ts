@@ -21,14 +21,18 @@ class Block {
   text() {
     return this.#data.text || ''
   }
+  // the value a template handler parsed, or null
+  number() {
+    return this.#data.number ?? null
+  }
   json(size = 'lg'): any {
     const json = structuredClone(this.#data)
     if (size === 'xl') {
       return json
     }
-    // links and formatting arrive at lg
+    // links and formatting arrive at lg. a parsed number is data, and stays at every size
     if (!atLeast(size, 'lg')) {
-      return { text: json.text }
+      return json.number === undefined ? { text: json.text } : { text: json.text, number: json.number }
     }
     delete json.wiki
     json.links?.forEach((link) => {

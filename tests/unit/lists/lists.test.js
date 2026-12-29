@@ -50,9 +50,9 @@ test('collapsible list', function (t) {
   }}`
   let doc = wtf(str)
   let tmpl = doc.templates()[0].json().data
-  t.equal(tmpl.title, 'European Free Trade Association members', 'got title 1')
-  t.equal(tmpl.list.length, 4, 'got list')
-  t.equal(tmpl.list[1], 'Liechtenstein', 'got list member')
+  t.equal(tmpl.title.text, 'European Free Trade Association members', 'got title 1')
+  t.equal(Object.keys(tmpl).filter((k) => /^[0-9]+$/.test(k)).length, 4, 'got list')
+  t.equal(tmpl['2'].text, 'Liechtenstein', 'got list member')
   t.equal(
     doc.text(),
     'European Free Trade Association members\n\nIceland\n\nLiechtenstein\n\nNorway\n\nSwitzerland',
@@ -66,9 +66,9 @@ test('collapsible list', function (t) {
    }}`
   doc = wtf(str)
   tmpl = doc.templates()[0].json().data
-  t.equal(tmpl.title, 'List of MPs', 'got title 2')
-  t.equal(tmpl.list.length, 5, 'got list2')
-  t.equal(tmpl.list[1], 'Chris Charlton', 'got list member2')
+  t.equal(tmpl.title.text, 'List of MPs', 'got title 2')
+  t.equal(Object.keys(tmpl).filter((k) => /^[0-9]+$/.test(k)).length, 5, 'got list2')
+  t.equal(tmpl['2'].text, 'Chris Charlton', 'got list member2')
   t.equal(
     doc.text(),
     'List of MPs\n\nDean Allison\n\nChris Charlton\n\nDavid Christopherson\n\nWayne Marston\n\nDavid Sweet',
@@ -82,8 +82,8 @@ test('unbulleted list', function (t) {
   const doc = wtf(str)
   const tmpl = doc.templates()[0].json().data
   t.equal(tmpl.title, undefined, 'got title 3')
-  t.equal(tmpl.list.length, 3, 'got list3')
-  t.equal(tmpl.list[1], 'second item', 'got list member3')
+  t.equal(Object.keys(tmpl).filter((k) => /^[0-9]+$/.test(k)).length, 3, 'got list3')
+  t.equal(tmpl['2'].text, 'second item', 'got list member3')
   t.equal(doc.text(), 'first item\n\nsecond item\n\nthird item', 'text 3')
   t.end()
 })
@@ -93,8 +93,8 @@ test('ordered list', function (t) {
   const doc = wtf(str)
   const tmpl = doc.templates()[0].json().data
   t.equal(tmpl.title, undefined, 'got title 4')
-  t.equal(tmpl.list.length, 3, 'got list4')
-  t.equal(tmpl.list[1], 'second item', 'got list member4')
+  t.equal(Object.keys(tmpl).filter((k) => /^[0-9]+$/.test(k)).length, 3, 'got list4')
+  t.equal(tmpl['2'].text, 'second item', 'got list member4')
   t.equal(doc.text(), '1. first item\n\n2. second item\n\n3. third item', 'text 4')
   t.end()
 })

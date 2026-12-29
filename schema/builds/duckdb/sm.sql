@@ -11,7 +11,7 @@ CREATE TABLE pages (
   redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null
   isDisambiguation BOOLEAN,
   isStub BOOLEAN,
-  infobox STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON), -- the main infobox, or null. data is { key: block | block[] }
+  infobox STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON), -- the main infobox, or null. data is { key: block | block[] }
   sections STRUCT(
     title VARCHAR,                        -- '' for the lead section
     depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===

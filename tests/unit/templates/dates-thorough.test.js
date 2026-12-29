@@ -96,22 +96,22 @@ test('date templates - inside a sentence', (t) => {
 
 test('date templates - json data', (t) => {
   let data = wtf('{{start date|1993|2|24|15|30}}').templates()[0].json().data
-  t.equal(data.year, '1993', 'start date year')
-  t.equal(data.month, '2', 'start date month')
-  t.equal(data.hour, '15', 'start date hour')
-  t.equal(data.minute, '30', 'start date minute')
+  t.equal(data.year.text, '1993', 'start date year')
+  t.equal(data.month.text, '2', 'start date month')
+  t.equal(data.hour.text, '15', 'start date hour')
+  t.equal(data.minute.text, '30', 'start date minute')
 
   data = wtf('{{start date|2010|5|3|12|30|00|Z}}').templates()[0].json().data
-  t.equal(data.timezone, 'UTC', 'Z timezone becomes UTC')
+  t.equal(data.timezone.text, 'UTC', 'Z timezone becomes UTC')
 
   data = wtf('{{start-date|February 10, 1992}}').templates()[0].json().data
-  t.deepEqual([data.year, data.month, data.date], [1992, 2, 10], 'natural date is parsed into numbers')
+  t.deepEqual([data.year.number, data.month.number, data.date.number], [1992, 2, 10], 'natural date is parsed into numbers')
 
   data = wtf('{{BirthDeathAge|B|1976|6|6|1990|8|8}}').templates()[0].json().data
-  t.deepEqual([data.year, data.month, data.date], [1976, 6, 6], 'BirthDeathAge birth payload')
+  t.deepEqual([data.year.number, data.month.number, data.date.number], [1976, 6, 6], 'BirthDeathAge birth payload')
 
   data = wtf('{{death date and age|1993|2|24|1941|4|12}}').templates()[0].json().data
-  t.equal(data.year, '1993', 'death date and age keeps death year')
+  t.equal(data.year.text, '1993', 'death date and age keeps death year')
   t.end()
 })
 

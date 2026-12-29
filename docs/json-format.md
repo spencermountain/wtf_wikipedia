@@ -111,21 +111,20 @@ Every section gets its templates and references. The lead section:
   order: […], paragraphs: […], lists: [], images: [], tables: [],
   templates: [
     { template: 'short description', kind: 'short description', display: 'none', text: '',
-      data: { description: 'Set of paintings by Cassius Marcellus Coolidge' } },
+      data: { description: { text: 'Set of paintings by Cassius Marcellus Coolidge' } } },
     { template: 'italic title', kind: null, display: 'inline', text: '', data: {} },   // kind is null for unrecognized templates
-    { template: 'redirect', kind: 'redirect', display: 'none', text: '', data: { redirect: 'A Friend in Need', links: [] } },
-    { template: 'Start date', kind: 'date', display: 'inline', text: '1894', data: { year: '1894', text: '1894' } },
+    { template: 'redirect', kind: 'redirect', display: 'none', text: '', data: { redirect: { text: 'A Friend in Need' } } },
+    { template: 'Start date', kind: 'date', display: 'inline', text: '1894', data: { year: { text: '1894' }, text: { text: '1894' } } },
     { template: 'Infobox artwork', kind: 'infobox', display: 'block', text: '',
-      data: { title: { text: 'Dogs Playing Poker' }, artist: { text: 'Cassius Marcellus Coolidge' }, … } },  // no links of its own: each field is a block, and gets its links at lg
+      data: { title: { text: 'Dogs Playing Poker' }, artist: { text: 'Cassius Marcellus Coolidge' }, … } },
     …
   ],
   references: [
-    { template: 'Cite web', kind: 'citation', text: '', name: 'luckydog',   // name and group are optional
-      data: { url: 'http://www.tenbyten.net/luckydog.html', title: 'Lucky Dog!', first: 'Annette', last: 'Ferrara',
-              work: 'Ten by Ten Magazine', date: 'April 2008', location: 'Chicago', … },
-      links: [{ type: 'internal', page: 'Chicago', text: 'Chicago' }] },
-    { template: 'ref', kind: 'reference', text: '',                          // a bare <ref> with no cite template
-      data: { inline: { text: '"A New York auction offers artistic treats for dog lovers", San Jose Mercury News (Feb 11, 2005).', … } } },
+    { template: 'Cite web', kind: 'citation', display: 'inline', name: 'luckydog', text: '',   // name and group are optional
+      data: { url: { text: 'http://www.tenbyten.net/luckydog.html' }, title: { text: 'Lucky Dog!' }, first: { text: 'Annette' },
+              last: { text: 'Ferrara' }, work: { text: 'Ten by Ten Magazine' }, date: { text: 'April 2008' }, location: { text: 'Chicago' }, … } },
+    { template: 'ref', kind: 'reference', display: 'inline', text: '',       // a bare <ref> with no cite template
+      data: { inline: { text: '"A New York auction offers artistic treats for dog lovers", San Jose Mercury News (Feb 11, 2005).' } } },
     …
   ],
 }
@@ -134,6 +133,15 @@ Every section gets its templates and references. The lead section:
 `templates` includes infoboxes (`kind: 'infobox'`) and excludes references.
 Template names keep their wikitext casing (`Cite web` and `cite web` both
 occur). `text` is what the template renders to, and is usually empty.
+
+Every template is `{ template, kind, display, text, data }`, whether or not a
+handler knows it. Every value in `data` is a block like any other text on the
+page: `{ text }` here, with its `links`, `bolds` and `italics` at lg. A value a
+handler parsed as a number carries it beside the text, at every size:
+`{{coord|43.6|-79.4}}` gives `data: { lat: { text: '43.6', number: 43.6 }, lon: { text: '-79.4', number: -79.4 } }`.
+Positional params are keyed as mediawiki numbers them: `{{foo|a|b}}` gives
+`data: { 1: { text: 'a' }, 2: { text: 'b' } }`. A template has no links of its
+own: each field carries the links inside it.
 
 ## lg — adds sentences and formatting
 
@@ -160,7 +168,7 @@ other block of text (a list item, a table cell, a caption), is
 }
 ```
 
-List items, table cells and infobox fields get the same `links`, `bolds` and
+List items, table cells and template fields get the same `links`, `bolds` and
 `italics` keys at this size. An image caption's land on the image itself, beside `file`:
 
 ```js

@@ -45,7 +45,7 @@ test('description - the last template wins, unless noreplace', (t) => {
   t.equal(wtf('{{short description|First}}\n{{short description|Second}}').description, 'Second', 'last wins')
   t.equal(wtf('{{short description|First}}\n{{short description|Second|noreplace}}').description, 'First', 'noreplace keeps the earlier one')
   t.equal(wtf('{{short description|Only|noreplace}}').description, 'Only', 'noreplace alone still sets it')
-  t.equal(wtf('{{short description|Only|noreplace}}').templates()[0].json().data.noreplace, 'noreplace', 'noreplace is in the template data')
+  t.equal(wtf('{{short description|Only|noreplace}}').templates()[0].json().data.noreplace.text, 'noreplace', 'noreplace is in the template data')
   t.end()
 })
 

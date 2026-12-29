@@ -163,7 +163,7 @@ test('weather', function (t) {
   }}`
   let arr = wtf(str).template('Weather box').json().data?.byMonth['high c']
   t.equal(arr.length, 12, 'got twelve months')
-  t.equal(arr[1], 0.7, 'got february')
+  t.equal(arr[1].number, 0.7, 'got february')
 
   str = `{{Weather box/concise_C
   | location=Marrakech, Morocco (1961-1990)
@@ -172,7 +172,7 @@ test('weather', function (t) {
   }}`
   arr = wtf(str).templates()[0].json().data?.byMonth['high c']
   t.equal(arr.length, 12, 'got twelve months concise')
-  t.equal(arr[1], 19.9, 'got february')
+  t.equal(arr[1].number, 19.9, 'got february')
   t.end()
 })
 
@@ -211,7 +211,7 @@ test('test-flexible-format', function (t) {
   let doc = wtf(`hello {{Hollywood Walk of Fame|Alan Alda}} world`)
   let tmpl = doc.templates()[0].json() || {}
   t.equal(tmpl.kind, 'hollywood walk of fame', 'template1')
-  t.equal(tmpl.data.name, 'Alan Alda', 'name1')
+  t.equal(tmpl.data.name.text, 'Alan Alda', 'name1')
   t.equal(doc.text(), 'hello world', 'text1')
   t.equal(doc.templates().length, 1, 'got-template1')
 
@@ -219,7 +219,7 @@ test('test-flexible-format', function (t) {
   doc = wtf(`hello {{Hollywood Walk of Fame|name = Alan Alda}} world`)
   tmpl = doc.templates()[0].json() || {}
   t.equal(tmpl.kind, 'hollywood walk of fame', 'template2')
-  t.equal(tmpl.data.name, 'Alan Alda', 'name2')
+  t.equal(tmpl.data.name.text, 'Alan Alda', 'name2')
   t.equal(doc.text(), 'hello world', 'text2')
   t.equal(doc.templates().length, 1, 'got-template2')
   t.end()
@@ -246,9 +246,9 @@ test('covid-1', function (t) {
   `
   const doc = wtf(str)
   const obj = doc.templates()[0].json()
-  t.equal(obj.data.location, 'Savannah', 'location')
+  t.equal(obj.data.location.text, 'Savannah', 'location')
   t.equal(obj.data.data.length, 5, '5 rows')
-  t.equal(obj.data.data[0].date, '2009-04-13', 'row[0]')
+  t.equal(obj.data.data[0].date.text, '2009-04-13', 'row[0]')
   t.end()
 })
 
@@ -285,6 +285,6 @@ test('playoff-brackets', function (t) {
   const rounds = doc.templates()[0].json().data.rounds
   t.equal(rounds.length, 2, 'two rounds')
   const final = rounds[1][0]
-  t.equal(final[0].score, '217 (49.4 overs)', 'got score')
+  t.equal(final[0].score.text, '217 (49.4 overs)', 'got score')
   t.end()
 })

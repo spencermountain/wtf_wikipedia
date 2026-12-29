@@ -23,9 +23,9 @@ test('i18n localized cite params are renamed in data', (t) => {
   const ref = doc.references()[0]
   t.equal(ref.title(), 'Das Buch', 'german book title')
   const data = ref.json().data
-  t.equal(data.author, 'Anna Schmidt', 'autor → author')
-  t.equal(data.year, '2001', 'jahr → year')
-  t.equal(data.publisher, 'Springer', 'verlag → publisher')
+  t.equal(data.author.text, 'Anna Schmidt', 'autor → author')
+  t.equal(data.year.text, '2001', 'jahr → year')
+  t.equal(data.publisher.text, 'Springer', 'verlag → publisher')
   t.end()
 })
 

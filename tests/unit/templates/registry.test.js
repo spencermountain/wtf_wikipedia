@@ -35,7 +35,7 @@ test('plugins can override a template, its aliases, or disable it', (t) => {
   t.equal(wtf('{{xmark}}').text(), 'NOPE', 'override')
   t.equal(wtf('{{x mark}}').text(), 'NOPE', 'aliases follow the override')
   t.equal(wtf('a {{convert|5|km}} b').text(), 'a b', 'disabled template is treated as unknown')
-  t.deepEqual(wtf('{{convert|5|km}}').templates()[0].json().data, { list: ['5', 'km'] }, 'but its arguments are still captured')
+  t.deepEqual(wtf('{{convert|5|km}}').templates()[0].json().data, { 1: { text: '5' }, 2: { text: 'km' } }, 'but its arguments are still captured')
   t.equal(wtf('{{foo}}', { lang: 'de' }).text(), 'bar', 'plugin overlay')
   t.equal(wtf('{{foo}}').text(), '', 'plugin overlay only applies to its lang')
   t.end()

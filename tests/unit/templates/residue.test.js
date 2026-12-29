@@ -77,7 +77,7 @@ test('audio template renders its text', (t) => {
   t.equal(wtf(`'''Москва́''' ([[МФА]]: {{IPA|m|ɐ}} {{audio|Москва.ogg|произношение}}) — столица.`).text(), 'Москва́ (МФА: произношение) — столица.', 'text keeps its label')
   t.equal(wtf(`{{Audio|Huawei pronunciation.ogg}}`).text(), '', 'no text, nothing rendered')
   const tmpl = wtf(`{{Audio|en-us-Alabama.ogg|pronunciation of "Alabama"|help=no}}`).templates()[0].json()
-  t.equal(tmpl.data.file, 'en-us-Alabama.ogg', 'file is kept as data')
+  t.equal(tmpl.data.file.text, 'en-us-Alabama.ogg', 'file is kept as data')
   t.equal(tmpl.template, 'Audio', 'still a template')
   t.end()
 })

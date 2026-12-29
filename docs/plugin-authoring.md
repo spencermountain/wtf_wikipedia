@@ -58,6 +58,12 @@ wtf.extend((models, templates) => {
 Unknown templates are kept in `.templates()` as data but render as `''` in
 `.text()`.
 
+Inside a handler, `parse(tmpl)` gives each param as its wikitext string, with
+positional params in a `list` array. What you push is published through
+`.json().data` with every string as a block `{ text, links… }`, every number as
+`{ text, number }`, and `list` renumbered as `'1'`, `'2'`, … — so a handler
+returns plain values and never builds blocks itself.
+
 ### Overriding and disabling built-ins
 
 Template names are looked up lowercase, and resolved at parse time in this order:

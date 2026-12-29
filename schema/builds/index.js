@@ -112,6 +112,11 @@ export const shapes = {
         "note": "always 'infobox'"
       },
       {
+        "name": "display",
+        "type": "string",
+        "note": "'block', 'inline' or 'none' - how it sits on the page"
+      },
+      {
         "name": "text",
         "type": "string",
         "note": "always empty"
@@ -388,7 +393,7 @@ export const shapes = {
     ]
   },
   "template": {
-    "note": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json",
+    "note": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json: every text value is a block, a parsed number a block with `number`, positional params keyed 1, 2, …",
     "fields": [
       {
         "name": "template",
@@ -419,16 +424,7 @@ export const shapes = {
           }
         },
         "nullable": true,
-        "note": "null for the 'html' and 'literal' kinds"
-      },
-      {
-        "name": "links",
-        "type": {
-          "list": {
-            "struct": "link"
-          }
-        },
-        "optional": true
+        "note": "{ key: block | block[] | nested }. null for the 'html' and 'literal' kinds. the links sit on each block"
       },
       {
         "name": "wiki",
@@ -448,6 +444,11 @@ export const shapes = {
         "name": "kind",
         "type": "string",
         "nullable": true
+      },
+      {
+        "name": "display",
+        "type": "string",
+        "note": "'block', 'inline' or 'none' - how it sits on the page"
       },
       {
         "name": "name",
@@ -472,16 +473,8 @@ export const shapes = {
           "json": {
             "map": "any"
           }
-        }
-      },
-      {
-        "name": "links",
-        "type": {
-          "list": {
-            "struct": "link"
-          }
         },
-        "optional": true
+        "note": "{ key: block }. a bare <ref> has one field, inline. the links sit on each block"
       },
       {
         "name": "wiki",
@@ -491,11 +484,17 @@ export const shapes = {
     ]
   },
   "block": {
-    "note": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
+    "note": "a run of text: a sentence, list item, table cell, caption or template field. links and formatting arrive at lg",
     "fields": [
       {
         "name": "text",
         "type": "string"
+      },
+      {
+        "name": "number",
+        "type": "double",
+        "optional": true,
+        "note": "a template field a handler parsed as a number"
       },
       {
         "name": "links",
@@ -631,24 +630,24 @@ export const duckdb = {
     "structure": "{\"title\":\"VARCHAR\",\"pageID\":\"BIGINT\",\"description\":\"VARCHAR\",\"intro\":\"VARCHAR\",\"image\":\"VARCHAR\",\"categories\":[\"VARCHAR\"],\"redirect\":\"VARCHAR\",\"isDisambiguation\":\"BOOLEAN\",\"isStub\":\"BOOLEAN\"}"
   },
   "sm": {
-    "table": "-- wtf_wikipedia doc.json('sm') in DuckDB: one page per row.\n-- adds the main infobox, and each section's paragraphs, lists, images and tables as text, with their page order.\n\nCREATE TABLE pages (\n  title VARCHAR,\n  pageID BIGINT,\n  description VARCHAR,                    -- the short description, from the api or the page\n  intro VARCHAR,                          -- first sentence of the lead section\n  image VARCHAR,                          -- url of the page image, or the first image\n  categories VARCHAR[],\n  redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null\n  isDisambiguation BOOLEAN,\n  isStub BOOLEAN,\n  infobox STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON), -- the main infobox, or null. data is { key: block | block[] }\n  sections STRUCT(\n    title VARCHAR,                        -- '' for the lead section\n    depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===\n    \"index\" INTEGER,                      -- position in the page\n    \"order\" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]\n    paragraphs STRUCT(text VARCHAR)[],    -- prose only\n    lists STRUCT(text VARCHAR)[],\n    images STRUCT(text VARCHAR)[],        -- standalone images. inline ones sit in their paragraph\n    tables STRUCT(text VARCHAR)[]\n  )[]\n);\n",
-    "columns": "{\"title\": 'VARCHAR', \"pageID\": 'BIGINT', \"description\": 'VARCHAR', \"intro\": 'VARCHAR', \"image\": 'VARCHAR', \"categories\": 'VARCHAR[]', \"redirect\": 'VARCHAR', \"isDisambiguation\": 'BOOLEAN', \"isStub\": 'BOOLEAN', \"infobox\": 'STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON)', \"sections\": 'STRUCT(title VARCHAR, depth INTEGER, \"index\" INTEGER, \"order\" VARCHAR[], paragraphs STRUCT(text VARCHAR)[], lists STRUCT(text VARCHAR)[], images STRUCT(text VARCHAR)[], tables STRUCT(text VARCHAR)[])[]'}",
-    "structure": "{\"title\":\"VARCHAR\",\"pageID\":\"BIGINT\",\"description\":\"VARCHAR\",\"intro\":\"VARCHAR\",\"image\":\"VARCHAR\",\"categories\":[\"VARCHAR\"],\"redirect\":\"VARCHAR\",\"isDisambiguation\":\"BOOLEAN\",\"isStub\":\"BOOLEAN\",\"infobox\":{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\"},\"sections\":[{\"title\":\"VARCHAR\",\"depth\":\"INTEGER\",\"index\":\"INTEGER\",\"order\":[\"VARCHAR\"],\"paragraphs\":[{\"text\":\"VARCHAR\"}],\"lists\":[{\"text\":\"VARCHAR\"}],\"images\":[{\"text\":\"VARCHAR\"}],\"tables\":[{\"text\":\"VARCHAR\"}]}]}"
+    "table": "-- wtf_wikipedia doc.json('sm') in DuckDB: one page per row.\n-- adds the main infobox, and each section's paragraphs, lists, images and tables as text, with their page order.\n\nCREATE TABLE pages (\n  title VARCHAR,\n  pageID BIGINT,\n  description VARCHAR,                    -- the short description, from the api or the page\n  intro VARCHAR,                          -- first sentence of the lead section\n  image VARCHAR,                          -- url of the page image, or the first image\n  categories VARCHAR[],\n  redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null\n  isDisambiguation BOOLEAN,\n  isStub BOOLEAN,\n  infobox STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON), -- the main infobox, or null. data is { key: block | block[] }\n  sections STRUCT(\n    title VARCHAR,                        -- '' for the lead section\n    depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===\n    \"index\" INTEGER,                      -- position in the page\n    \"order\" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]\n    paragraphs STRUCT(text VARCHAR)[],    -- prose only\n    lists STRUCT(text VARCHAR)[],\n    images STRUCT(text VARCHAR)[],        -- standalone images. inline ones sit in their paragraph\n    tables STRUCT(text VARCHAR)[]\n  )[]\n);\n",
+    "columns": "{\"title\": 'VARCHAR', \"pageID\": 'BIGINT', \"description\": 'VARCHAR', \"intro\": 'VARCHAR', \"image\": 'VARCHAR', \"categories\": 'VARCHAR[]', \"redirect\": 'VARCHAR', \"isDisambiguation\": 'BOOLEAN', \"isStub\": 'BOOLEAN', \"infobox\": 'STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON)', \"sections\": 'STRUCT(title VARCHAR, depth INTEGER, \"index\" INTEGER, \"order\" VARCHAR[], paragraphs STRUCT(text VARCHAR)[], lists STRUCT(text VARCHAR)[], images STRUCT(text VARCHAR)[], tables STRUCT(text VARCHAR)[])[]'}",
+    "structure": "{\"title\":\"VARCHAR\",\"pageID\":\"BIGINT\",\"description\":\"VARCHAR\",\"intro\":\"VARCHAR\",\"image\":\"VARCHAR\",\"categories\":[\"VARCHAR\"],\"redirect\":\"VARCHAR\",\"isDisambiguation\":\"BOOLEAN\",\"isStub\":\"BOOLEAN\",\"infobox\":{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\"},\"sections\":[{\"title\":\"VARCHAR\",\"depth\":\"INTEGER\",\"index\":\"INTEGER\",\"order\":[\"VARCHAR\"],\"paragraphs\":[{\"text\":\"VARCHAR\"}],\"lists\":[{\"text\":\"VARCHAR\"}],\"images\":[{\"text\":\"VARCHAR\"}],\"tables\":[{\"text\":\"VARCHAR\"}]}]}"
   },
   "md": {
-    "table": "-- wtf_wikipedia doc.json('md') in DuckDB: one page per row.\n-- adds structure to every part: list items, image file and url, table rows and headers. plus templates and references on every section\n\nCREATE TABLE pages (\n  title VARCHAR,\n  pageID BIGINT,\n  description VARCHAR,                    -- the short description, from the api or the page\n  intro VARCHAR,                          -- first sentence of the lead section\n  image VARCHAR,                          -- url of the page image, or the first image\n  categories VARCHAR[],\n  redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null\n  isDisambiguation BOOLEAN,\n  isStub BOOLEAN,\n  infobox STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON), -- the main infobox, or null. data is { key: block | block[] }\n  sections STRUCT(\n    title VARCHAR,                        -- '' for the lead section\n    depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===\n    \"index\" INTEGER,                      -- position in the page\n    \"order\" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]\n    paragraphs STRUCT(text VARCHAR)[],    -- prose only\n    lists STRUCT(\n      text VARCHAR,\n      items STRUCT(text VARCHAR)[]\n    )[],\n    images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR)[], -- standalone images. inline ones sit in their paragraph\n    tables STRUCT(\n      text VARCHAR,\n      rows JSON[],\n      headers STRUCT(text VARCHAR)[]\n    )[],\n    templates STRUCT(                     -- includes infoboxes, excludes references\n      template VARCHAR,                   -- the name, with its wikitext casing\n      kind VARCHAR,                       -- the parser that handled it: 'infobox', 'date', 'citation'...\n      display VARCHAR,                    -- 'block', 'inline' or 'none' - how it sits on the page\n      text VARCHAR,                       -- what the template renders to, usually empty\n      data JSON,                          -- null for the 'html' and 'literal' kinds\n      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[]\n    )[],\n    \"references\" STRUCT(\n      template VARCHAR,\n      kind VARCHAR,\n      name VARCHAR,                       -- the <ref name=...>\n      \"group\" VARCHAR,                    -- the <ref group=...>\n      text VARCHAR,                       -- what the reference renders to, always empty\n      data JSON,\n      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[]\n    )[]\n  )[]\n);\n",
-    "columns": "{\"title\": 'VARCHAR', \"pageID\": 'BIGINT', \"description\": 'VARCHAR', \"intro\": 'VARCHAR', \"image\": 'VARCHAR', \"categories\": 'VARCHAR[]', \"redirect\": 'VARCHAR', \"isDisambiguation\": 'BOOLEAN', \"isStub\": 'BOOLEAN', \"infobox\": 'STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON)', \"sections\": 'STRUCT(title VARCHAR, depth INTEGER, \"index\" INTEGER, \"order\" VARCHAR[], paragraphs STRUCT(text VARCHAR)[], lists STRUCT(text VARCHAR, items STRUCT(text VARCHAR)[])[], images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR)[], tables STRUCT(text VARCHAR, rows JSON[], headers STRUCT(text VARCHAR)[])[], templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[])[], \"references\" STRUCT(template VARCHAR, kind VARCHAR, name VARCHAR, \"group\" VARCHAR, text VARCHAR, data JSON, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[])[])[]'}",
-    "structure": "{\"title\":\"VARCHAR\",\"pageID\":\"BIGINT\",\"description\":\"VARCHAR\",\"intro\":\"VARCHAR\",\"image\":\"VARCHAR\",\"categories\":[\"VARCHAR\"],\"redirect\":\"VARCHAR\",\"isDisambiguation\":\"BOOLEAN\",\"isStub\":\"BOOLEAN\",\"infobox\":{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\"},\"sections\":[{\"title\":\"VARCHAR\",\"depth\":\"INTEGER\",\"index\":\"INTEGER\",\"order\":[\"VARCHAR\"],\"paragraphs\":[{\"text\":\"VARCHAR\"}],\"lists\":[{\"text\":\"VARCHAR\",\"items\":[{\"text\":\"VARCHAR\"}]}],\"images\":[{\"text\":\"VARCHAR\",\"file\":\"VARCHAR\",\"url\":\"VARCHAR\",\"alt\":\"VARCHAR\"}],\"tables\":[{\"text\":\"VARCHAR\",\"rows\":[\"JSON\"],\"headers\":[{\"text\":\"VARCHAR\"}]}],\"templates\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}]}],\"references\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"name\":\"VARCHAR\",\"group\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}]}]}]}"
+    "table": "-- wtf_wikipedia doc.json('md') in DuckDB: one page per row.\n-- adds structure to every part: list items, image file and url, table rows and headers. plus templates and references on every section\n\nCREATE TABLE pages (\n  title VARCHAR,\n  pageID BIGINT,\n  description VARCHAR,                    -- the short description, from the api or the page\n  intro VARCHAR,                          -- first sentence of the lead section\n  image VARCHAR,                          -- url of the page image, or the first image\n  categories VARCHAR[],\n  redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null\n  isDisambiguation BOOLEAN,\n  isStub BOOLEAN,\n  infobox STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON), -- the main infobox, or null. data is { key: block | block[] }\n  sections STRUCT(\n    title VARCHAR,                        -- '' for the lead section\n    depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===\n    \"index\" INTEGER,                      -- position in the page\n    \"order\" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]\n    paragraphs STRUCT(text VARCHAR)[],    -- prose only\n    lists STRUCT(\n      text VARCHAR,\n      items STRUCT(text VARCHAR, number DOUBLE)[]\n    )[],\n    images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR)[], -- standalone images. inline ones sit in their paragraph\n    tables STRUCT(\n      text VARCHAR,\n      rows JSON[],\n      headers STRUCT(text VARCHAR, number DOUBLE)[]\n    )[],\n    templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON)[], -- includes infoboxes, excludes references\n    \"references\" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, \"group\" VARCHAR, text VARCHAR, data JSON)[]\n  )[]\n);\n",
+    "columns": "{\"title\": 'VARCHAR', \"pageID\": 'BIGINT', \"description\": 'VARCHAR', \"intro\": 'VARCHAR', \"image\": 'VARCHAR', \"categories\": 'VARCHAR[]', \"redirect\": 'VARCHAR', \"isDisambiguation\": 'BOOLEAN', \"isStub\": 'BOOLEAN', \"infobox\": 'STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON)', \"sections\": 'STRUCT(title VARCHAR, depth INTEGER, \"index\" INTEGER, \"order\" VARCHAR[], paragraphs STRUCT(text VARCHAR)[], lists STRUCT(text VARCHAR, items STRUCT(text VARCHAR, number DOUBLE)[])[], images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR)[], tables STRUCT(text VARCHAR, rows JSON[], headers STRUCT(text VARCHAR, number DOUBLE)[])[], templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON)[], \"references\" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, \"group\" VARCHAR, text VARCHAR, data JSON)[])[]'}",
+    "structure": "{\"title\":\"VARCHAR\",\"pageID\":\"BIGINT\",\"description\":\"VARCHAR\",\"intro\":\"VARCHAR\",\"image\":\"VARCHAR\",\"categories\":[\"VARCHAR\"],\"redirect\":\"VARCHAR\",\"isDisambiguation\":\"BOOLEAN\",\"isStub\":\"BOOLEAN\",\"infobox\":{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\"},\"sections\":[{\"title\":\"VARCHAR\",\"depth\":\"INTEGER\",\"index\":\"INTEGER\",\"order\":[\"VARCHAR\"],\"paragraphs\":[{\"text\":\"VARCHAR\"}],\"lists\":[{\"text\":\"VARCHAR\",\"items\":[{\"text\":\"VARCHAR\",\"number\":\"DOUBLE\"}]}],\"images\":[{\"text\":\"VARCHAR\",\"file\":\"VARCHAR\",\"url\":\"VARCHAR\",\"alt\":\"VARCHAR\"}],\"tables\":[{\"text\":\"VARCHAR\",\"rows\":[\"JSON\"],\"headers\":[{\"text\":\"VARCHAR\",\"number\":\"DOUBLE\"}]}],\"templates\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\"}],\"references\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"name\":\"VARCHAR\",\"group\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\"}]}]}"
   },
   "lg": {
-    "table": "-- wtf_wikipedia doc.json('lg') in DuckDB: one page per row.\n-- adds sentences to every paragraph, and links, bolds and italics to every block.\n\nCREATE TABLE pages (\n  title VARCHAR,\n  pageID BIGINT,\n  description VARCHAR,                    -- the short description, from the api or the page\n  intro VARCHAR,                          -- first sentence of the lead section\n  image VARCHAR,                          -- url of the page image, or the first image\n  categories VARCHAR[],\n  redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null\n  isDisambiguation BOOLEAN,\n  isStub BOOLEAN,\n  infobox STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON), -- the main infobox, or null. data is { key: block | block[] }\n  sections STRUCT(\n    title VARCHAR,                        -- '' for the lead section\n    depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===\n    \"index\" INTEGER,                      -- position in the page\n    \"order\" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]\n    paragraphs STRUCT(                    -- prose only\n      text VARCHAR,\n      sentences STRUCT(\n        text VARCHAR,\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[]\n      )[],\n      images STRUCT(                      -- images inline in the paragraph\n        text VARCHAR,                     -- the caption\n        file VARCHAR,                     -- 'File:Foo.jpg'\n        url VARCHAR,                      -- a Special:Redirect/file url for the full-size image\n        alt VARCHAR,\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[]\n      )[]\n    )[],\n    lists STRUCT(\n      text VARCHAR,\n      items STRUCT(\n        text VARCHAR,\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[]\n      )[]\n    )[],\n    images STRUCT(                        -- standalone images. inline ones sit in their paragraph\n      text VARCHAR,                       -- the caption\n      file VARCHAR,                       -- 'File:Foo.jpg'\n      url VARCHAR,                        -- a Special:Redirect/file url for the full-size image\n      alt VARCHAR,\n      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],\n      bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[],\n      italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[]\n    )[],\n    tables STRUCT(\n      text VARCHAR,\n      rows JSON[],\n      headers STRUCT(\n        text VARCHAR,\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[]\n      )[]\n    )[],\n    templates STRUCT(                     -- includes infoboxes, excludes references\n      template VARCHAR,                   -- the name, with its wikitext casing\n      kind VARCHAR,                       -- the parser that handled it: 'infobox', 'date', 'citation'...\n      display VARCHAR,                    -- 'block', 'inline' or 'none' - how it sits on the page\n      text VARCHAR,                       -- what the template renders to, usually empty\n      data JSON,                          -- null for the 'html' and 'literal' kinds\n      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[]\n    )[],\n    \"references\" STRUCT(\n      template VARCHAR,\n      kind VARCHAR,\n      name VARCHAR,                       -- the <ref name=...>\n      \"group\" VARCHAR,                    -- the <ref group=...>\n      text VARCHAR,                       -- what the reference renders to, always empty\n      data JSON,\n      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[]\n    )[]\n  )[]\n);\n",
-    "columns": "{\"title\": 'VARCHAR', \"pageID\": 'BIGINT', \"description\": 'VARCHAR', \"intro\": 'VARCHAR', \"image\": 'VARCHAR', \"categories\": 'VARCHAR[]', \"redirect\": 'VARCHAR', \"isDisambiguation\": 'BOOLEAN', \"isStub\": 'BOOLEAN', \"infobox\": 'STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON)', \"sections\": 'STRUCT(title VARCHAR, depth INTEGER, \"index\" INTEGER, \"order\" VARCHAR[], paragraphs STRUCT(text VARCHAR, sentences STRUCT(text VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[])[], images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[])[])[], lists STRUCT(text VARCHAR, items STRUCT(text VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[])[])[], images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[])[], tables STRUCT(text VARCHAR, rows JSON[], headers STRUCT(text VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[])[])[], templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[])[], \"references\" STRUCT(template VARCHAR, kind VARCHAR, name VARCHAR, \"group\" VARCHAR, text VARCHAR, data JSON, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[])[])[]'}",
-    "structure": "{\"title\":\"VARCHAR\",\"pageID\":\"BIGINT\",\"description\":\"VARCHAR\",\"intro\":\"VARCHAR\",\"image\":\"VARCHAR\",\"categories\":[\"VARCHAR\"],\"redirect\":\"VARCHAR\",\"isDisambiguation\":\"BOOLEAN\",\"isStub\":\"BOOLEAN\",\"infobox\":{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\"},\"sections\":[{\"title\":\"VARCHAR\",\"depth\":\"INTEGER\",\"index\":\"INTEGER\",\"order\":[\"VARCHAR\"],\"paragraphs\":[{\"text\":\"VARCHAR\",\"sentences\":[{\"text\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}]}],\"images\":[{\"text\":\"VARCHAR\",\"file\":\"VARCHAR\",\"url\":\"VARCHAR\",\"alt\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}]}]}],\"lists\":[{\"text\":\"VARCHAR\",\"items\":[{\"text\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}]}]}],\"images\":[{\"text\":\"VARCHAR\",\"file\":\"VARCHAR\",\"url\":\"VARCHAR\",\"alt\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}]}],\"tables\":[{\"text\":\"VARCHAR\",\"rows\":[\"JSON\"],\"headers\":[{\"text\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}]}]}],\"templates\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}]}],\"references\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"name\":\"VARCHAR\",\"group\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}]}]}]}"
+    "table": "-- wtf_wikipedia doc.json('lg') in DuckDB: one page per row.\n-- adds sentences to every paragraph, and links, bolds and italics to every block.\n\nCREATE TABLE pages (\n  title VARCHAR,\n  pageID BIGINT,\n  description VARCHAR,                    -- the short description, from the api or the page\n  intro VARCHAR,                          -- first sentence of the lead section\n  image VARCHAR,                          -- url of the page image, or the first image\n  categories VARCHAR[],\n  redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null\n  isDisambiguation BOOLEAN,\n  isStub BOOLEAN,\n  infobox STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON), -- the main infobox, or null. data is { key: block | block[] }\n  sections STRUCT(\n    title VARCHAR,                        -- '' for the lead section\n    depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===\n    \"index\" INTEGER,                      -- position in the page\n    \"order\" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]\n    paragraphs STRUCT(                    -- prose only\n      text VARCHAR,\n      sentences STRUCT(\n        text VARCHAR,\n        number DOUBLE,                    -- a template field a handler parsed as a number\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[]\n      )[],\n      images STRUCT(                      -- images inline in the paragraph\n        text VARCHAR,                     -- the caption\n        file VARCHAR,                     -- 'File:Foo.jpg'\n        url VARCHAR,                      -- a Special:Redirect/file url for the full-size image\n        alt VARCHAR,\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[]\n      )[]\n    )[],\n    lists STRUCT(\n      text VARCHAR,\n      items STRUCT(\n        text VARCHAR,\n        number DOUBLE,                    -- a template field a handler parsed as a number\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[]\n      )[]\n    )[],\n    images STRUCT(                        -- standalone images. inline ones sit in their paragraph\n      text VARCHAR,                       -- the caption\n      file VARCHAR,                       -- 'File:Foo.jpg'\n      url VARCHAR,                        -- a Special:Redirect/file url for the full-size image\n      alt VARCHAR,\n      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],\n      bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[],\n      italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[]\n    )[],\n    tables STRUCT(\n      text VARCHAR,\n      rows JSON[],\n      headers STRUCT(\n        text VARCHAR,\n        number DOUBLE,                    -- a template field a handler parsed as a number\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[]\n      )[]\n    )[],\n    templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON)[], -- includes infoboxes, excludes references\n    \"references\" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, \"group\" VARCHAR, text VARCHAR, data JSON)[]\n  )[]\n);\n",
+    "columns": "{\"title\": 'VARCHAR', \"pageID\": 'BIGINT', \"description\": 'VARCHAR', \"intro\": 'VARCHAR', \"image\": 'VARCHAR', \"categories\": 'VARCHAR[]', \"redirect\": 'VARCHAR', \"isDisambiguation\": 'BOOLEAN', \"isStub\": 'BOOLEAN', \"infobox\": 'STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON)', \"sections\": 'STRUCT(title VARCHAR, depth INTEGER, \"index\" INTEGER, \"order\" VARCHAR[], paragraphs STRUCT(text VARCHAR, sentences STRUCT(text VARCHAR, number DOUBLE, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[])[], images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[])[])[], lists STRUCT(text VARCHAR, items STRUCT(text VARCHAR, number DOUBLE, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[])[])[], images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[])[], tables STRUCT(text VARCHAR, rows JSON[], headers STRUCT(text VARCHAR, number DOUBLE, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER)[])[])[], templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON)[], \"references\" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, \"group\" VARCHAR, text VARCHAR, data JSON)[])[]'}",
+    "structure": "{\"title\":\"VARCHAR\",\"pageID\":\"BIGINT\",\"description\":\"VARCHAR\",\"intro\":\"VARCHAR\",\"image\":\"VARCHAR\",\"categories\":[\"VARCHAR\"],\"redirect\":\"VARCHAR\",\"isDisambiguation\":\"BOOLEAN\",\"isStub\":\"BOOLEAN\",\"infobox\":{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\"},\"sections\":[{\"title\":\"VARCHAR\",\"depth\":\"INTEGER\",\"index\":\"INTEGER\",\"order\":[\"VARCHAR\"],\"paragraphs\":[{\"text\":\"VARCHAR\",\"sentences\":[{\"text\":\"VARCHAR\",\"number\":\"DOUBLE\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}]}],\"images\":[{\"text\":\"VARCHAR\",\"file\":\"VARCHAR\",\"url\":\"VARCHAR\",\"alt\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}]}]}],\"lists\":[{\"text\":\"VARCHAR\",\"items\":[{\"text\":\"VARCHAR\",\"number\":\"DOUBLE\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}]}]}],\"images\":[{\"text\":\"VARCHAR\",\"file\":\"VARCHAR\",\"url\":\"VARCHAR\",\"alt\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}]}],\"tables\":[{\"text\":\"VARCHAR\",\"rows\":[\"JSON\"],\"headers\":[{\"text\":\"VARCHAR\",\"number\":\"DOUBLE\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\"}]}]}],\"templates\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\"}],\"references\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"name\":\"VARCHAR\",\"group\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\"}]}]}"
   },
   "xl": {
-    "table": "-- wtf_wikipedia doc.json('xl') in DuckDB: one page per row.\n-- adds wiki, the original markup, on the page and everything in it.\n\nCREATE TABLE pages (\n  title VARCHAR,\n  pageID BIGINT,\n  description VARCHAR,                    -- the short description, from the api or the page\n  intro VARCHAR,                          -- first sentence of the lead section\n  image VARCHAR,                          -- url of the page image, or the first image\n  categories VARCHAR[],\n  redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null\n  isDisambiguation BOOLEAN,\n  isStub BOOLEAN,\n  infobox STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON, wiki VARCHAR), -- the main infobox, or null. data is { key: block | block[] }\n  sections STRUCT(\n    title VARCHAR,                        -- '' for the lead section\n    depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===\n    \"index\" INTEGER,                      -- position in the page\n    \"order\" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]\n    paragraphs STRUCT(                    -- prose only\n      text VARCHAR,\n      sentences STRUCT(\n        text VARCHAR,\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        wiki VARCHAR\n      )[],\n      images STRUCT(                      -- images inline in the paragraph\n        text VARCHAR,                     -- the caption\n        file VARCHAR,                     -- 'File:Foo.jpg'\n        url VARCHAR,                      -- a Special:Redirect/file url for the full-size image\n        alt VARCHAR,\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        wiki VARCHAR\n      )[],\n      wiki VARCHAR\n    )[],\n    lists STRUCT(\n      text VARCHAR,\n      items STRUCT(\n        text VARCHAR,\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        wiki VARCHAR\n      )[],\n      wiki VARCHAR\n    )[],\n    images STRUCT(                        -- standalone images. inline ones sit in their paragraph\n      text VARCHAR,                       -- the caption\n      file VARCHAR,                       -- 'File:Foo.jpg'\n      url VARCHAR,                        -- a Special:Redirect/file url for the full-size image\n      alt VARCHAR,\n      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n      bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n      italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n      wiki VARCHAR\n    )[],\n    tables STRUCT(\n      text VARCHAR,\n      rows JSON[],\n      headers STRUCT(\n        text VARCHAR,\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        wiki VARCHAR\n      )[],\n      wiki VARCHAR\n    )[],\n    templates STRUCT(                     -- includes infoboxes, excludes references\n      template VARCHAR,                   -- the name, with its wikitext casing\n      kind VARCHAR,                       -- the parser that handled it: 'infobox', 'date', 'citation'...\n      display VARCHAR,                    -- 'block', 'inline' or 'none' - how it sits on the page\n      text VARCHAR,                       -- what the template renders to, usually empty\n      data JSON,                          -- null for the 'html' and 'literal' kinds\n      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n      wiki VARCHAR\n    )[],\n    \"references\" STRUCT(\n      template VARCHAR,\n      kind VARCHAR,\n      name VARCHAR,                       -- the <ref name=...>\n      \"group\" VARCHAR,                    -- the <ref group=...>\n      text VARCHAR,                       -- what the reference renders to, always empty\n      data JSON,\n      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n      wiki VARCHAR\n    )[],\n    wiki VARCHAR\n  )[],\n  wiki VARCHAR                            -- the original wikitext\n);\n",
-    "columns": "{\"title\": 'VARCHAR', \"pageID\": 'BIGINT', \"description\": 'VARCHAR', \"intro\": 'VARCHAR', \"image\": 'VARCHAR', \"categories\": 'VARCHAR[]', \"redirect\": 'VARCHAR', \"isDisambiguation\": 'BOOLEAN', \"isStub\": 'BOOLEAN', \"infobox\": 'STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)', \"sections\": 'STRUCT(title VARCHAR, depth INTEGER, \"index\" INTEGER, \"order\" VARCHAR[], paragraphs STRUCT(text VARCHAR, sentences STRUCT(text VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], wiki VARCHAR)[], images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], wiki VARCHAR)[], wiki VARCHAR)[], lists STRUCT(text VARCHAR, items STRUCT(text VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], wiki VARCHAR)[], wiki VARCHAR)[], images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], wiki VARCHAR)[], tables STRUCT(text VARCHAR, rows JSON[], headers STRUCT(text VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], wiki VARCHAR)[], wiki VARCHAR)[], templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], wiki VARCHAR)[], \"references\" STRUCT(template VARCHAR, kind VARCHAR, name VARCHAR, \"group\" VARCHAR, text VARCHAR, data JSON, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], wiki VARCHAR)[], wiki VARCHAR)[]', \"wiki\": 'VARCHAR'}",
-    "structure": "{\"title\":\"VARCHAR\",\"pageID\":\"BIGINT\",\"description\":\"VARCHAR\",\"intro\":\"VARCHAR\",\"image\":\"VARCHAR\",\"categories\":[\"VARCHAR\"],\"redirect\":\"VARCHAR\",\"isDisambiguation\":\"BOOLEAN\",\"isStub\":\"BOOLEAN\",\"infobox\":{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\",\"wiki\":\"VARCHAR\"},\"sections\":[{\"title\":\"VARCHAR\",\"depth\":\"INTEGER\",\"index\":\"INTEGER\",\"order\":[\"VARCHAR\"],\"paragraphs\":[{\"text\":\"VARCHAR\",\"sentences\":[{\"text\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"images\":[{\"text\":\"VARCHAR\",\"file\":\"VARCHAR\",\"url\":\"VARCHAR\",\"alt\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"lists\":[{\"text\":\"VARCHAR\",\"items\":[{\"text\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"images\":[{\"text\":\"VARCHAR\",\"file\":\"VARCHAR\",\"url\":\"VARCHAR\",\"alt\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"tables\":[{\"text\":\"VARCHAR\",\"rows\":[\"JSON\"],\"headers\":[{\"text\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"templates\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"references\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"name\":\"VARCHAR\",\"group\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}"
+    "table": "-- wtf_wikipedia doc.json('xl') in DuckDB: one page per row.\n-- adds wiki, the original markup, on the page and everything in it.\n\nCREATE TABLE pages (\n  title VARCHAR,\n  pageID BIGINT,\n  description VARCHAR,                    -- the short description, from the api or the page\n  intro VARCHAR,                          -- first sentence of the lead section\n  image VARCHAR,                          -- url of the page image, or the first image\n  categories VARCHAR[],\n  redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null\n  isDisambiguation BOOLEAN,\n  isStub BOOLEAN,\n  infobox STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON, wiki VARCHAR), -- the main infobox, or null. data is { key: block | block[] }\n  sections STRUCT(\n    title VARCHAR,                        -- '' for the lead section\n    depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===\n    \"index\" INTEGER,                      -- position in the page\n    \"order\" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]\n    paragraphs STRUCT(                    -- prose only\n      text VARCHAR,\n      sentences STRUCT(\n        text VARCHAR,\n        number DOUBLE,                    -- a template field a handler parsed as a number\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        wiki VARCHAR\n      )[],\n      images STRUCT(                      -- images inline in the paragraph\n        text VARCHAR,                     -- the caption\n        file VARCHAR,                     -- 'File:Foo.jpg'\n        url VARCHAR,                      -- a Special:Redirect/file url for the full-size image\n        alt VARCHAR,\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        wiki VARCHAR\n      )[],\n      wiki VARCHAR\n    )[],\n    lists STRUCT(\n      text VARCHAR,\n      items STRUCT(\n        text VARCHAR,\n        number DOUBLE,                    -- a template field a handler parsed as a number\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        wiki VARCHAR\n      )[],\n      wiki VARCHAR\n    )[],\n    images STRUCT(                        -- standalone images. inline ones sit in their paragraph\n      text VARCHAR,                       -- the caption\n      file VARCHAR,                       -- 'File:Foo.jpg'\n      url VARCHAR,                        -- a Special:Redirect/file url for the full-size image\n      alt VARCHAR,\n      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n      bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n      italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n      wiki VARCHAR\n    )[],\n    tables STRUCT(\n      text VARCHAR,\n      rows JSON[],\n      headers STRUCT(\n        text VARCHAR,\n        number DOUBLE,                    -- a template field a handler parsed as a number\n        links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],\n        bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[],\n        wiki VARCHAR\n      )[],\n      wiki VARCHAR\n    )[],\n    templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)[], -- includes infoboxes, excludes references\n    \"references\" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, \"group\" VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)[],\n    wiki VARCHAR\n  )[],\n  wiki VARCHAR                            -- the original wikitext\n);\n",
+    "columns": "{\"title\": 'VARCHAR', \"pageID\": 'BIGINT', \"description\": 'VARCHAR', \"intro\": 'VARCHAR', \"image\": 'VARCHAR', \"categories\": 'VARCHAR[]', \"redirect\": 'VARCHAR', \"isDisambiguation\": 'BOOLEAN', \"isStub\": 'BOOLEAN', \"infobox\": 'STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)', \"sections\": 'STRUCT(title VARCHAR, depth INTEGER, \"index\" INTEGER, \"order\" VARCHAR[], paragraphs STRUCT(text VARCHAR, sentences STRUCT(text VARCHAR, number DOUBLE, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], wiki VARCHAR)[], images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], wiki VARCHAR)[], wiki VARCHAR)[], lists STRUCT(text VARCHAR, items STRUCT(text VARCHAR, number DOUBLE, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], wiki VARCHAR)[], wiki VARCHAR)[], images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], wiki VARCHAR)[], tables STRUCT(text VARCHAR, rows JSON[], headers STRUCT(text VARCHAR, number DOUBLE, links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[], bolds STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], italics STRUCT(text VARCHAR, start INTEGER, \"end\" INTEGER, wiki VARCHAR)[], wiki VARCHAR)[], wiki VARCHAR)[], templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)[], \"references\" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, \"group\" VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)[], wiki VARCHAR)[]', \"wiki\": 'VARCHAR'}",
+    "structure": "{\"title\":\"VARCHAR\",\"pageID\":\"BIGINT\",\"description\":\"VARCHAR\",\"intro\":\"VARCHAR\",\"image\":\"VARCHAR\",\"categories\":[\"VARCHAR\"],\"redirect\":\"VARCHAR\",\"isDisambiguation\":\"BOOLEAN\",\"isStub\":\"BOOLEAN\",\"infobox\":{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\",\"wiki\":\"VARCHAR\"},\"sections\":[{\"title\":\"VARCHAR\",\"depth\":\"INTEGER\",\"index\":\"INTEGER\",\"order\":[\"VARCHAR\"],\"paragraphs\":[{\"text\":\"VARCHAR\",\"sentences\":[{\"text\":\"VARCHAR\",\"number\":\"DOUBLE\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"images\":[{\"text\":\"VARCHAR\",\"file\":\"VARCHAR\",\"url\":\"VARCHAR\",\"alt\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"lists\":[{\"text\":\"VARCHAR\",\"items\":[{\"text\":\"VARCHAR\",\"number\":\"DOUBLE\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"images\":[{\"text\":\"VARCHAR\",\"file\":\"VARCHAR\",\"url\":\"VARCHAR\",\"alt\":\"VARCHAR\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"tables\":[{\"text\":\"VARCHAR\",\"rows\":[\"JSON\"],\"headers\":[{\"text\":\"VARCHAR\",\"number\":\"DOUBLE\",\"links\":[{\"type\":\"VARCHAR\",\"text\":\"VARCHAR\",\"page\":\"VARCHAR\",\"anchor\":\"VARCHAR\",\"site\":\"VARCHAR\",\"lang\":\"VARCHAR\",\"project\":\"VARCHAR\",\"prefix\":\"VARCHAR\",\"inline\":\"BOOLEAN\",\"wiki\":\"VARCHAR\"}],\"bolds\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"italics\":[{\"text\":\"VARCHAR\",\"start\":\"INTEGER\",\"end\":\"INTEGER\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"templates\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\",\"wiki\":\"VARCHAR\"}],\"references\":[{\"template\":\"VARCHAR\",\"kind\":\"VARCHAR\",\"display\":\"VARCHAR\",\"name\":\"VARCHAR\",\"group\":\"VARCHAR\",\"text\":\"VARCHAR\",\"data\":\"JSON\",\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}],\"wiki\":\"VARCHAR\"}"
   }
 }
 
@@ -875,6 +874,10 @@ export const jsonSchema = {
             ],
             "description": "always 'infobox'"
           },
+          "display": {
+            "type": "string",
+            "description": "'block', 'inline' or 'none' - how it sits on the page"
+          },
           "text": {
             "type": "string",
             "description": "always empty"
@@ -899,6 +902,7 @@ export const jsonSchema = {
         "required": [
           "template",
           "kind",
+          "display",
           "text",
           "data"
         ],
@@ -977,10 +981,14 @@ export const jsonSchema = {
       },
       "block": {
         "type": "object",
-        "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
+        "description": "a run of text: a sentence, list item, table cell, caption or template field. links and formatting arrive at lg",
         "properties": {
           "text": {
             "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "description": "a template field a handler parsed as a number"
           }
         },
         "required": [
@@ -1150,6 +1158,10 @@ export const jsonSchema = {
             ],
             "description": "always 'infobox'"
           },
+          "display": {
+            "type": "string",
+            "description": "'block', 'inline' or 'none' - how it sits on the page"
+          },
           "text": {
             "type": "string",
             "description": "always empty"
@@ -1174,6 +1186,7 @@ export const jsonSchema = {
         "required": [
           "template",
           "kind",
+          "display",
           "text",
           "data"
         ],
@@ -1267,10 +1280,14 @@ export const jsonSchema = {
       },
       "block": {
         "type": "object",
-        "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
+        "description": "a run of text: a sentence, list item, table cell, caption or template field. links and formatting arrive at lg",
         "properties": {
           "text": {
             "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "description": "a template field a handler parsed as a number"
           }
         },
         "required": [
@@ -1370,7 +1387,7 @@ export const jsonSchema = {
       },
       "template": {
         "type": "object",
-        "description": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json",
+        "description": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json: every text value is a block, a parsed number a block with `number`, positional params keyed 1, 2, …",
         "properties": {
           "template": {
             "type": "string",
@@ -1397,13 +1414,7 @@ export const jsonSchema = {
               "null"
             ],
             "additionalProperties": {},
-            "description": "null for the 'html' and 'literal' kinds"
-          },
-          "links": {
-            "type": "array",
-            "items": {
-              "$ref": "#/$defs/link"
-            }
+            "description": "{ key: block | block[] | nested }. null for the 'html' and 'literal' kinds. the links sit on each block"
           }
         },
         "required": [
@@ -1428,6 +1439,10 @@ export const jsonSchema = {
               "null"
             ]
           },
+          "display": {
+            "type": "string",
+            "description": "'block', 'inline' or 'none' - how it sits on the page"
+          },
           "name": {
             "type": "string",
             "description": "the <ref name=...>"
@@ -1442,71 +1457,16 @@ export const jsonSchema = {
           },
           "data": {
             "type": "object",
-            "additionalProperties": {}
-          },
-          "links": {
-            "type": "array",
-            "items": {
-              "$ref": "#/$defs/link"
-            }
+            "additionalProperties": {},
+            "description": "{ key: block }. a bare <ref> has one field, inline. the links sit on each block"
           }
         },
         "required": [
           "template",
           "kind",
+          "display",
           "text",
           "data"
-        ],
-        "additionalProperties": false
-      },
-      "link": {
-        "type": "object",
-        "description": "a link in some text. page for internal, site for external, lang/project/prefix for interwiki",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "internal",
-              "external",
-              "interwiki"
-            ]
-          },
-          "text": {
-            "type": "string",
-            "description": "the displayed text"
-          },
-          "page": {
-            "type": "string",
-            "description": "internal and interwiki: the target page"
-          },
-          "anchor": {
-            "type": "string",
-            "description": "internal: the #section of the target"
-          },
-          "site": {
-            "type": "string",
-            "description": "external: the url"
-          },
-          "lang": {
-            "type": "string",
-            "description": "interwiki: a language code"
-          },
-          "project": {
-            "type": "string",
-            "description": "interwiki: a sister project"
-          },
-          "prefix": {
-            "type": "string",
-            "description": "interwiki: a non-project prefix, like doi"
-          },
-          "inline": {
-            "type": "boolean",
-            "description": "interwiki: rendered in the text, not as a sidebar link"
-          }
-        },
-        "required": [
-          "type",
-          "text"
         ],
         "additionalProperties": false
       }
@@ -1619,6 +1579,10 @@ export const jsonSchema = {
             ],
             "description": "always 'infobox'"
           },
+          "display": {
+            "type": "string",
+            "description": "'block', 'inline' or 'none' - how it sits on the page"
+          },
           "text": {
             "type": "string",
             "description": "always empty"
@@ -1643,6 +1607,7 @@ export const jsonSchema = {
         "required": [
           "template",
           "kind",
+          "display",
           "text",
           "data"
         ],
@@ -1736,10 +1701,14 @@ export const jsonSchema = {
       },
       "block": {
         "type": "object",
-        "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
+        "description": "a run of text: a sentence, list item, table cell, caption or template field. links and formatting arrive at lg",
         "properties": {
           "text": {
             "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "description": "a template field a handler parsed as a number"
           },
           "links": {
             "type": "array",
@@ -1890,7 +1859,7 @@ export const jsonSchema = {
       },
       "template": {
         "type": "object",
-        "description": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json",
+        "description": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json: every text value is a block, a parsed number a block with `number`, positional params keyed 1, 2, …",
         "properties": {
           "template": {
             "type": "string",
@@ -1917,13 +1886,7 @@ export const jsonSchema = {
               "null"
             ],
             "additionalProperties": {},
-            "description": "null for the 'html' and 'literal' kinds"
-          },
-          "links": {
-            "type": "array",
-            "items": {
-              "$ref": "#/$defs/link"
-            }
+            "description": "{ key: block | block[] | nested }. null for the 'html' and 'literal' kinds. the links sit on each block"
           }
         },
         "required": [
@@ -1948,6 +1911,10 @@ export const jsonSchema = {
               "null"
             ]
           },
+          "display": {
+            "type": "string",
+            "description": "'block', 'inline' or 'none' - how it sits on the page"
+          },
           "name": {
             "type": "string",
             "description": "the <ref name=...>"
@@ -1962,18 +1929,14 @@ export const jsonSchema = {
           },
           "data": {
             "type": "object",
-            "additionalProperties": {}
-          },
-          "links": {
-            "type": "array",
-            "items": {
-              "$ref": "#/$defs/link"
-            }
+            "additionalProperties": {},
+            "description": "{ key: block }. a bare <ref> has one field, inline. the links sit on each block"
           }
         },
         "required": [
           "template",
           "kind",
+          "display",
           "text",
           "data"
         ],
@@ -2165,6 +2128,10 @@ export const jsonSchema = {
             ],
             "description": "always 'infobox'"
           },
+          "display": {
+            "type": "string",
+            "description": "'block', 'inline' or 'none' - how it sits on the page"
+          },
           "text": {
             "type": "string",
             "description": "always empty"
@@ -2192,6 +2159,7 @@ export const jsonSchema = {
         "required": [
           "template",
           "kind",
+          "display",
           "text",
           "data",
           "wiki"
@@ -2290,10 +2258,14 @@ export const jsonSchema = {
       },
       "block": {
         "type": "object",
-        "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
+        "description": "a run of text: a sentence, list item, table cell, caption or template field. links and formatting arrive at lg",
         "properties": {
           "text": {
             "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "description": "a template field a handler parsed as a number"
           },
           "links": {
             "type": "array",
@@ -2464,7 +2436,7 @@ export const jsonSchema = {
       },
       "template": {
         "type": "object",
-        "description": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json",
+        "description": "a parsed template. kind is null when unrecognized. data keys depend on the kind, so it is json: every text value is a block, a parsed number a block with `number`, positional params keyed 1, 2, …",
         "properties": {
           "template": {
             "type": "string",
@@ -2491,13 +2463,7 @@ export const jsonSchema = {
               "null"
             ],
             "additionalProperties": {},
-            "description": "null for the 'html' and 'literal' kinds"
-          },
-          "links": {
-            "type": "array",
-            "items": {
-              "$ref": "#/$defs/link"
-            }
+            "description": "{ key: block | block[] | nested }. null for the 'html' and 'literal' kinds. the links sit on each block"
           },
           "wiki": {
             "type": "string"
@@ -2526,6 +2492,10 @@ export const jsonSchema = {
               "null"
             ]
           },
+          "display": {
+            "type": "string",
+            "description": "'block', 'inline' or 'none' - how it sits on the page"
+          },
           "name": {
             "type": "string",
             "description": "the <ref name=...>"
@@ -2540,13 +2510,8 @@ export const jsonSchema = {
           },
           "data": {
             "type": "object",
-            "additionalProperties": {}
-          },
-          "links": {
-            "type": "array",
-            "items": {
-              "$ref": "#/$defs/link"
-            }
+            "additionalProperties": {},
+            "description": "{ key: block }. a bare <ref> has one field, inline. the links sit on each block"
           },
           "wiki": {
             "type": "string"
@@ -2555,6 +2520,7 @@ export const jsonSchema = {
         "required": [
           "template",
           "kind",
+          "display",
           "text",
           "data",
           "wiki"

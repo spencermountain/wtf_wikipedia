@@ -564,7 +564,7 @@ test('templates - get - return all templates', (t) => {
 })
 
 test('templates - get - if the clue is a number return the template at that index', (t) => {
-  t.deepEqual(page.templates()[1].json().data, { display: 'title', lat: 43.65, lon: -79.38 }, 'indexed template JSON')
+  t.deepEqual(page.templates()[1].json().data, { display: { text: 'title' }, lat: { text: '43.65', number: 43.65 }, lon: { text: '-79.38', number: -79.38 } }, 'indexed template JSON')
   t.end()
 })
 

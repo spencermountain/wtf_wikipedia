@@ -197,8 +197,8 @@ test('tricky-based-on', (t) => {
   t.equal(doc.text(), 'Jurassic Park by Michael Crichton', 'formatted title and author')
   const data = doc.templates()[0].json().data || {}
   t.equal(doc.templates()[0].json().kind, 'based on', 'template name')
-  t.equal(data.title, 'Jurassic Park', 'title')
-  t.equal(data.author, 'Michael Crichton', 'author')
+  t.equal(data.title.text, 'Jurassic Park', 'title')
+  t.equal(data.author.text, 'Michael Crichton', 'author')
   t.end()
 })
 

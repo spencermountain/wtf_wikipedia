@@ -1,7 +1,7 @@
 import { sizeNotes } from '../src/index.js'
 import { normalize, fieldsAt, kindOf, quote, pad } from './_lib.js'
 
-const scalars = { string: 'VARCHAR', int: 'INTEGER', bigint: 'BIGINT', bool: 'BOOLEAN' }
+const scalars = { string: 'VARCHAR', int: 'INTEGER', bigint: 'BIGINT', double: 'DOUBLE', bool: 'BOOLEAN' }
 
 // a duckdb type for a shape type, on one line. structs are written out in full
 const type = (t, size = 'lg') => {

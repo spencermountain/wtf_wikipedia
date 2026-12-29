@@ -76,3 +76,23 @@ const stripNotes = function (str = '') {
 const dashSplit = /[–\-−—]|&[nm]dash;/
 
 export { withChildren, findSection, getCell, findKey, stripNotes, dashSplit, maxCandidates }
+
+// a template field in json() is a block - { text, links?, number? }
+const blockKeys = new Set(['text', 'links', 'bolds', 'italics', 'number'])
+const isBlock = (val) => typeof val?.text === 'string' && Object.keys(val).every((k) => blockKeys.has(k))
+
+// a template's data with every block as its text, the way these parsers read it
+const plainData = function (value) {
+  if (Array.isArray(value)) {
+    return value.map(plainData)
+  }
+  if (value && typeof value === 'object') {
+    if (isBlock(value)) {
+      return value.text
+    }
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, plainData(v)]))
+  }
+  return value
+}
+const templateData = (tmpl) => plainData(tmpl.json().data || {})
+export { templateData }

@@ -1,4 +1,4 @@
-import { findSection, getCell, stripNotes, withChildren } from '../_lib.js'
+import { findSection, getCell, stripNotes, withChildren, templateData } from '../_lib.js'
 
 const asNum = (val) => Number(String(val).replace(/[−–]/, '-')) || 0
 
@@ -60,7 +60,7 @@ const parseGoalies = function (doc) {
 // the {{Ice hockey team player}} roster rows - stat-less pages often have these instead
 const parseRoster = function (doc) {
   const players = doc.templates('ice hockey team player').map((t) => {
-    const data = t.json().data || {}
+    const data = templateData(t)
     return {
       number: parseInt(data.num, 10) || null,
       name: [data.first, data.last].filter(Boolean).join(' '),

@@ -86,8 +86,8 @@ test('i18n shorthand defs parse end-to-end', (t) => {
   const doc = wtf('a {{shorthand-i18n-test|abc|4:20}} b')
   const json = doc.templates()[0].json()
   t.equal(json.template, 'shorthand-i18n-test', 'template keeps its name')
-  t.equal(json.data.id, 'abc', 'first positional param named')
-  t.equal(json.data.start, '4:20', 'second positional param named')
+  t.equal(json.data.id.text, 'abc', 'first positional param named')
+  t.equal(json.data.start.text, '4:20', 'second positional param named')
   t.end()
 })
 

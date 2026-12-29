@@ -6,7 +6,7 @@ test('math-simple', (t) => {
   let str = `hello {{math|big=1|1 + 2 {{=}} 3}} world`
   let doc = wtf(str)
   let tmpl = doc.templates()[0].json() || {}
-  t.equal(tmpl.data.formula, '1 + 2 = 3', 'tmpl formula')
+  t.equal(tmpl.data.formula.text, '1 + 2 = 3', 'tmpl formula')
   t.equal(doc.text(), 'hello 1 + 2 = 3 world', 'text output')
 
   str = `<math>y^3</math>`

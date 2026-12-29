@@ -1,6 +1,8 @@
-//
+// every citation field is a block
+const plain = (data = {}) => Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v?.text ?? v]))
+
 const toMarkdown = function () {
-  const data = this.json().data
+  const data = plain(this.json().data)
   if (data && data.url && data.title) {
     return `⌃ [${data.title}](${data.url})`
   } else if (data.encyclopedia) {
@@ -16,7 +18,7 @@ const toMarkdown = function () {
     }
     return `⌃ ${str}`
   } else if (data.inline) {
-    return `⌃ ${data.inline.text}`
+    return `⌃ ${data.inline}`
   }
   return ''
 }

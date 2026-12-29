@@ -27,9 +27,9 @@ test('langx keeps the text, transliteration and literal translation', (t) => {
   t.equal(wtf('{{lang-la|Salix}}', { lang: 'ru' }).text(), 'Salix', 'no english label on other wikis')
   t.equal(wtf('{{langx|la|Salix}}', { lang: 'fr' }).text(), 'Salix', 'no english label on other wikis (langx)')
   const data = wtf('{{langx|ar|العربية|al-ʿarabiyya|lit=Arabic}}').templates()[0].json().data
-  t.equal(data.lang, 'ar', 'langx lang code')
-  t.equal(data.translit, 'al-ʿarabiyya', 'langx translit')
-  t.equal(data.lit, 'Arabic', 'langx lit')
+  t.equal(data.lang.text, 'ar', 'langx lang code')
+  t.equal(data.translit.text, 'al-ʿarabiyya', 'langx translit')
+  t.equal(data.lit.text, 'Arabic', 'langx lit')
   t.end()
 })
 
@@ -67,7 +67,7 @@ test('script and ruby wrappers', (t) => {
 test('pronunciation guides stay out of the text, but are kept as data', (t) => {
   t.equal(wtf('Paris ({{respell|PARR|iss}}) is').text(), 'Paris is', 'respell omitted')
   const data = wtf('{{respell|PARR|iss}}').templates()[0].json().data
-  t.equal(data.transcription, 'PARR-iss', 'respell transcription')
+  t.equal(data.transcription.text, 'PARR-iss', 'respell transcription')
   t.end()
 })
 

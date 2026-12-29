@@ -270,21 +270,29 @@ Templates are `{{name|...}}` structures. `.json()` is the way in:
 
 ```js
 wtf('{{coord|43.6|-79.4}}').templates()[0].json()
-// { template: 'coord', kind: 'coord', text: '43.6°N 79.4°W', data: { lat: 43.6, lon: -79.4 } }
+// { template: 'coord', kind: 'coord', display: 'inline', text: '43.6°N 79.4°W',
+//   data: { lat: { text: '43.6', number: 43.6 }, lon: { text: '-79.4', number: -79.4 } } }
 ```
 
-- `.json()` → `{ template, kind, text, data }` — `template` is the lower-cased
-  name, `kind` is the parser family that handled it (`'coord'`, `'citation'`,
-  `'infobox'`, … or `null` for unknown templates), `data` the parsed params
+- `.json()` → `{ template, kind, display, text, data }` — `template` is the
+  name as written, `kind` is the parser family that handled it (`'coord'`,
+  `'citation'`, `'infobox'`, … or `null` for unknown templates), `data` the
+  parsed params. Every value in `data` is a block `{ text, links?, … }`, a
+  number a handler parsed rides beside the text as `number`, and positional
+  params are keyed `'1'`, `'2'`, … — see [json format](json-format.md)
+- `.get(key)` → `Block | undefined` — a param, trying each key when given several
+- `.getText(key)`, `.getNumber(key)`, `.getDate(key)`, `.getPage(key)`,
+  `.getPageOrText(key)` — plain values from a param, `null` when missing
 - `.type` → `string` — the template name (property)
 - `.kind` → `string | null` (property)
+- `.display` → `'block' | 'inline' | 'none'` (property)
 - `.text()` → what the template renders inline (often `''`)
-- `.links()`, `.wikitext()`
+- `.links()` → every link in the params, `.wikitext()`
 
 Which templates appear in `.templates()`:
 
 - **known data templates** (coord, convert, …) — parsed into `data`
-- **unknown templates** — kept, with `kind: null` and positional params under `data.list`
+- **unknown templates** — kept, with `kind: null` and positional params under `data['1']`, `data['2']`, …
 - **known text-only templates** (nowrap, lang, …) — consumed into `.text()`
   output and **not** listed
 - **infoboxes** — listed, with `kind: 'infobox'`. `.templates('infobox')`

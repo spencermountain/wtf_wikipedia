@@ -18,12 +18,12 @@ test('hatnotes are kept as templates with their pages', (t) => {
     t.equal(doc.text(), '', input + ' renders nothing')
     const tmpl = doc.templates()[0].json()
     t.equal(tmpl.kind, 'hatnote', input + ' kind')
-    t.equal(tmpl.data.type, type, input + ' type')
-    t.deepEqual(tmpl.data.pages, pages, input + ' pages')
+    t.equal(tmpl.data.type.text, type, input + ' type')
+    t.deepEqual(tmpl.data.pages.map((p) => p.text), pages, input + ' pages')
   })
   const labelled = wtf('{{main|Foo|l1=Label}}').templates()[0].json().data
-  t.deepEqual(labelled.labels, { l1: 'Label' }, 'main labels')
-  t.equal(wtf('{{hatnote|free text}}').templates()[0].json().data.text, 'free text', 'free-text hatnote')
+  t.deepEqual(labelled.labels, { l1: { text: 'Label' } }, 'main labels')
+  t.equal(wtf('{{hatnote|free text}}').templates()[0].json().data.text.text, 'free text', 'free-text hatnote')
   t.end()
 })
 
@@ -31,7 +31,7 @@ test('hatnotes can be collected by kind', (t) => {
   const doc = wtf('== Sec ==\n{{main|Foo|Bar}}\n{{about|the film|the band|Foo (band)}}\nSome text here.')
   t.equal(doc.text(), 'Some text here.', 'text')
   t.deepEqual(
-    doc.templates('hatnote').map((tmpl) => tmpl.json().data.pages),
+    doc.templates('hatnote').map((tmpl) => tmpl.json().data.pages.map((p) => p.text)),
     [['Foo', 'Bar'], ['Foo (band)']],
     'two hatnotes'
   )

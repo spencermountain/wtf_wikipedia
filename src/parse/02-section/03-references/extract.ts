@@ -1,9 +1,8 @@
 import type { DocInfo, ReferenceData } from '../../../types/index.ts'
 import defaults from '../../../_lib/defaults.ts'
 import parseTextArguments from '../../templates/parse/toJSON/text.ts'
-import toText from '../../templates/parse/toJSON/toText.ts'
+import { toBlock, numberPositional } from '../../templates/parse/toJSON/toBlock.ts'
 import parseBlock from '../../block/index.ts'
-import parseLinks from '../../block/links/parse.ts'
 import makeResult from '../../templates/result.ts'
 import getTemplates from '../../templates/find/flat.ts'
 import { resolve } from '../../../world/templates/index.ts'
@@ -51,8 +50,8 @@ const parseBody = (text, wiki, opts: DocInfo = defaults) => {
       const payload =
         found && found.handler ? runParser(found.handler, template, opts).data : parseTextArguments(template, [], opts)
       // unregistered 'cite xyz' names still get their param synonyms folded in
-      // citation data is plain text, like any template's
-      const { template: _template, ...data } = toText(normalizeCite(payload) || {}, opts)
+      // citation data is blocks, like any template's
+      const { template: _template, ...data } = toBlock(numberPositional(normalizeCite(payload) || {}), opts)
       const result = makeResult(template, 'citation', data, '', opts)
       result.wiki = wiki
       return result
@@ -61,10 +60,10 @@ const parseBody = (text, wiki, opts: DocInfo = defaults) => {
     // Without a citation template, retain the body as formatted inline text.
     references.push(makeResult(wiki, 'reference', { inline: parseBlock(text, opts) }, '', opts))
   } else {
-    // Attach surrounding prose once, even when a ref contains several citations.
-    const links = parseLinks(prose, opts) || []
-    if (links.length) {
-      references[0].links = [...(references[0].links || []), ...links]
+    // keep any surrounding prose once, as inline text, even when a ref contains several citations
+    const inline = parseBlock(prose, opts)
+    if (inline.text.trim()) {
+      references[0].data.inline = inline
     }
   }
   return references

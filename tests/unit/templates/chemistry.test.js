@@ -32,7 +32,7 @@ test('chem2 formulas and equations', (t) => {
     ['Iron(III) chloride'],
     'link= wraps the formula'
   )
-  t.equal(doc.templates()[0].json().data.equation, 'FeCl₃', 'equation data is the rendered formula')
+  t.equal(doc.templates()[0].json().data.equation.text, 'FeCl₃', 'equation data is the rendered formula')
   t.end()
 })
 
@@ -52,6 +52,6 @@ test('chemical compound templates', (t) => {
   t.deepEqual(links('{{CO2|link=yes}}'), ['Carbon dioxide'], 'link=yes links the compound')
   t.deepEqual(links('{{H2O}}'), ['Water'], 'water is linked by default')
   t.deepEqual(links('{{H2O-nl}}'), [], 'h2o-nl is not')
-  t.equal(wtf('{{SO2}}').templates()[0].json().data.formula, 'SO₂', 'formula data')
+  t.equal(wtf('{{SO2}}').templates()[0].json().data.formula.text, 'SO₂', 'formula data')
   t.end()
 })

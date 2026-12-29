@@ -27,9 +27,9 @@ Nel 1905 pubblicò la teoria della relatività ristretta.`
     'dead male, two nationalities'
   )
   const data = doc.templates().find((tm) => tm.json().template === 'Bio').json().data
-  t.equal(data.nome, 'Albert', 'keeps nome')
-  t.equal(data.annomorte, '1955', 'keeps annomorte')
-  t.equal(data.attività, 'fisico', 'keeps attività')
+  t.equal(data.nome.text, 'Albert', 'keeps nome')
+  t.equal(data.annomorte.text, '1955', 'keeps annomorte')
+  t.equal(data.attività.text, 'fisico', 'keeps attività')
 
   const living = `{{Bio|Nome=Samantha|Cognome=Cristoforetti|Sesso=F|LuogoNascita=Milano|GiornoMeseNascita=26 aprile|AnnoNascita=1977|Attività=astronauta|Attività2=aviatrice|Attività3=ingegnera|Nazionalità=italiana}}`
   t.equal(
@@ -53,7 +53,7 @@ test('ja: reading and short lang templates', (t) => {
   const doc = wtf(str, { lang: 'ja' })
   t.equal(doc.intro(), '東京都（とうきょうと、Tokyo Metropolis）は、日本の関東地方に位置する都。', 'title, reading and english name')
   t.equal(wtf('{{読み仮名|漢字|かんじ}}', { lang: 'ja' }).text(), '漢字（かんじ）', 'reading only')
-  t.equal(wtf('{{読み仮名|漢字|かんじ}}', { lang: 'ja' }).templates()[0].json().data.reading, 'かんじ', 'reading as data')
+  t.equal(wtf('{{読み仮名|漢字|かんじ}}', { lang: 'ja' }).templates()[0].json().data.reading.text, 'かんじ', 'reading as data')
   t.equal(wtf('{{lang-el-short|Ἀθῆναι}}、{{lang-grc-Latn|grc|Athēnai}}', { lang: 'ja' }).text(), 'Ἀθῆναι、Athēnai', 'lang-xx-short and lang-xx-Latn give the text')
   t.end()
 })
@@ -77,7 +77,7 @@ test('zh: {{bd}} birth and death dates', (t) => {
   t.equal(wtf('毛泽东（{{bd|1893年|12月26日|1976年|9月9日|catIdx=M毛}}）', { lang: 'zh' }).text(), '毛泽东（1893年12月26日—1976年9月9日）', 'dead')
   t.equal(wtf('习近平（{{bd|1953年|6月15日}}）', { lang: 'zh' }).text(), '习近平（1953年6月15日—）', 'living')
   const data = wtf('{{bd|1953年|6月15日}}', { lang: 'zh' }).templates()[0].json().data
-  t.equal(data.birthYear, '1953年', 'birth year as data')
+  t.equal(data.birthYear.text, '1953年', 'birth year as data')
   t.end()
 })
 

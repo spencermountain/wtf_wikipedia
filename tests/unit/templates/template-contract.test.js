@@ -11,8 +11,10 @@ test('template envelope preserves unknown names and simplifies arguments', (t) =
       kind: null,
       display: 'inline',
       text: '',
-      data: { one: 'yes', caption: 'long text with link' },
-      links: [{ type: 'internal', page: 'Link', text: 'link' }],
+      data: {
+        one: { text: 'yes' },
+        caption: { text: 'long text with link', links: [{ type: 'internal', page: 'Link', text: 'link' }] },
+      },
     },
     'unknown template has a predictable envelope'
   )
@@ -41,9 +43,9 @@ test('recognized dates separate source name from parser kind', (t) => {
   const result = wtf(wiki).templates()[0].json()
   t.equal(result.template, 'Start date', 'source capitalization survives parser lookup')
   t.equal(result.kind, 'date', 'kind identifies the normalized date parser')
-  t.equal(result.data.year, '2020', 'date fields live directly in data')
-  t.equal(result.data.month, '1', 'month lives directly in data')
-  t.equal(result.data.date, '2', 'day lives directly in data')
+  t.equal(result.data.year.text, '2020', 'date fields live directly in data')
+  t.equal(result.data.month.text, '1', 'month lives directly in data')
+  t.equal(result.data.date.text, '2', 'day lives directly in data')
   t.equal(result.data.data, undefined, 'date payload has no second envelope')
   t.end()
 })

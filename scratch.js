@@ -6,7 +6,7 @@ import { readPage } from './tests/_examples/index.js'
 let str = ''
 
 str = `
-hello [[cool|cool times]
+hello [[cool|cool times]] {{foo|[[nice]]}}
 
 {{Infobox settlement
 | spouse = {{marriage|[[Michael Cooper (editor)]]}}
@@ -15,7 +15,7 @@ hello [[cool|cool times]
 }}
 `
 const doc = wtf(str)
-console.log(doc.templates().json('lg'))
+console.log(doc.templates().json('lg')[0])
 // console.log(doc.infobox().json('lg'))
 
 // wtf.fetch('Toronto_Raptors').then((doc) => {

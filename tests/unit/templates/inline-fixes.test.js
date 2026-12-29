@@ -219,7 +219,7 @@ test('currency symbols', (t) => {
     ['{{currency|5|BTC}}', '5 BTC'],
   ])
   const usd = wtf('{{USD|100|2020}}').templates()[0].json()
-  t.equal(usd.data.year, '2020', 'inflation year is kept as data')
+  t.equal(usd.data.year.text, '2020', 'inflation year is kept as data')
   t.end()
 })
 

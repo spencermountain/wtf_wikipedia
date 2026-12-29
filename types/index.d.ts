@@ -172,12 +172,16 @@ declare class Template {
   readonly display: DisplayMode
   readonly type: string
   json(size?: JsonSize): TemplateJson
+  /** every link in the template's params */
   links(): LinkCollection
-  /** A string param, or null when missing */
+  /** a param as a Block, or the first that exists when given several. positional params are '1', '2', … */
+  get(key: string | string[]): Block | undefined
+  /** a param's text, or null when missing */
   getText(key: string | string[]): string | null
+  /** the number the handler parsed, else one read from the text */
   getNumber(key: string | string[]): number | null
   getDate(key: string | string[]): DateJson | null
-  /** Page title of the template link whose text matches this param */
+  /** the page of the first internal link in this param */
   getPage(key: string | string[]): string | null
   getPageOrText(key: string | string[]): string | null
   text(): string
@@ -258,6 +262,8 @@ declare class List {
 
 declare class Block {
   links(): LinkCollection
+  /** the value a template handler parsed, or null */
+  number(): number | null
   bolds(): FormattingJson[]
   italics(): FormattingJson[]
   text(): string
@@ -329,25 +335,27 @@ type DisplayMode = 'block' | 'inline' | 'none'
 
 /** Template identity, recognized parser kind, display and parsed payload. */
 type TemplateJson = {
-  links?: LinkJson[]
   template: string
   kind: string | null
   display: DisplayMode
   wiki?: string
   text: string
+  /** every text value is a block, a parsed number a block with `number`; positional params are keyed '1', '2', … */
   data: Record<string, any>
 }
 
 type BlockJson = {
   text: string
+  /** the value a template handler parsed, at every size */
+  number?: number
   wiki?: string
   links?: LinkJson[]
   bolds?: Array<FormattingJson>
   italics?: Array<FormattingJson>
 }
 
-/** the json() shape of an Infobox: each field is a block, so its links arrive at lg. no template-level links */
-type InfoboxJson = Omit<TemplateJson, 'data' | 'links'> & {
+/** the json() shape of an Infobox: each field is a block, so its links arrive at lg */
+type InfoboxJson = Omit<TemplateJson, 'data'> & {
   data: Record<string, BlockJson | BlockJson[]>
 }
 

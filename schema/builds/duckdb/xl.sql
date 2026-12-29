@@ -11,7 +11,7 @@ CREATE TABLE pages (
   redirect VARCHAR,                       -- 'Page#Anchor' for a redirect page, else null
   isDisambiguation BOOLEAN,
   isStub BOOLEAN,
-  infobox STRUCT(template VARCHAR, kind VARCHAR, text VARCHAR, data JSON, wiki VARCHAR), -- the main infobox, or null. data is { key: block | block[] }
+  infobox STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON, wiki VARCHAR), -- the main infobox, or null. data is { key: block | block[] }
   sections STRUCT(
     title VARCHAR,                        -- '' for the lead section
     depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===
@@ -21,6 +21,7 @@ CREATE TABLE pages (
       text VARCHAR,
       sentences STRUCT(
         text VARCHAR,
+        number DOUBLE,                    -- a template field a handler parsed as a number
         links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],
         bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
         italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
@@ -42,6 +43,7 @@ CREATE TABLE pages (
       text VARCHAR,
       items STRUCT(
         text VARCHAR,
+        number DOUBLE,                    -- a template field a handler parsed as a number
         links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],
         bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
         italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
@@ -64,6 +66,7 @@ CREATE TABLE pages (
       rows JSON[],
       headers STRUCT(
         text VARCHAR,
+        number DOUBLE,                    -- a template field a handler parsed as a number
         links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],
         bolds STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
         italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER, wiki VARCHAR)[],
@@ -71,25 +74,8 @@ CREATE TABLE pages (
       )[],
       wiki VARCHAR
     )[],
-    templates STRUCT(                     -- includes infoboxes, excludes references
-      template VARCHAR,                   -- the name, with its wikitext casing
-      kind VARCHAR,                       -- the parser that handled it: 'infobox', 'date', 'citation'...
-      display VARCHAR,                    -- 'block', 'inline' or 'none' - how it sits on the page
-      text VARCHAR,                       -- what the template renders to, usually empty
-      data JSON,                          -- null for the 'html' and 'literal' kinds
-      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],
-      wiki VARCHAR
-    )[],
-    "references" STRUCT(
-      template VARCHAR,
-      kind VARCHAR,
-      name VARCHAR,                       -- the <ref name=...>
-      "group" VARCHAR,                    -- the <ref group=...>
-      text VARCHAR,                       -- what the reference renders to, always empty
-      data JSON,
-      links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN, wiki VARCHAR)[],
-      wiki VARCHAR
-    )[],
+    templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)[], -- includes infoboxes, excludes references
+    "references" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, "group" VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)[],
     wiki VARCHAR
   )[],
   wiki VARCHAR                            -- the original wikitext

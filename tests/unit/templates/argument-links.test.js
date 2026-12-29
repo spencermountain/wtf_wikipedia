@@ -22,11 +22,11 @@ test('links inside template arguments survive in infobox fields', (t) => {
   t.end()
 })
 
-test('template data stays plain text', (t) => {
+test('template data text stays plain', (t) => {
   const doc = wtf('{{marriage|[[Michael Cooper (editor)|Michael Cooper]]|1994|2002}} {{cite book|title=[[Dune (novel)|Dune]]|author=\'\'\'Frank Herbert\'\'\'}}')
-  t.equal(doc.templates()[0].json().data.spouse, 'Michael Cooper', 'marriage data is text')
-  t.equal(doc.citations()[0].json().data.title, 'Dune', 'citation title is text')
-  t.equal(doc.citations()[0].json().data.author, 'Frank Herbert', 'citation author is text')
+  t.equal(doc.templates()[0].json().data.spouse.text, 'Michael Cooper', 'marriage data is a block')
+  t.equal(doc.citations()[0].json().data.title.text, 'Dune', 'citation title is a block')
+  t.equal(doc.citations()[0].json().data.author.text, 'Frank Herbert', 'citation author is a block')
   t.end()
 })
 
