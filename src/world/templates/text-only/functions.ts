@@ -187,6 +187,9 @@ const convertUnits = (value: string, from: string, to?: string, opts: any = {}) 
   return `${out} ${outUnit(to, out)}`
 }
 
+// between the values of {{convert}} - https://en.wikipedia.org/wiki/Template:Convert#Ranges_of_values
+const rangeWords = new Set(['-', '–', 'to', 'and', 'or', 'by', 'x', 'xx', '×'])
+
 // '5' → '±5', but '+5−3' when the lower one is different
 const plusMinus = (upper = '', lower = '') => {
   const [up, low] = [upper, lower].map((str) => str.replace(/^[-+−±]/, ''))
@@ -639,25 +642,32 @@ export default {
   //https://en.wikipedia.org/wiki/Template:Convert#Ranges_of_values
   // {{convert|37|ft|m}} → 37 feet (11 m) - the input unit is spelled out, the output abbreviated
   convert: (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['num', 'two', 'three', 'four', 'five'])
+    let obj = parse(tmpl, ['num', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'])
     // {{cvt}} is {{convert}} with abbr=on
     if (obj.template === 'cvt' && obj.abbr === undefined) {
       obj.abbr = 'on'
     }
     const fmtNum = (n = '') => (/^-?\d+(\.\d+)?$/.test(n) && obj.comma !== 'off' ? withCommas(n) : n)
     const input = (unit = '', value = '') => (spellInput(obj) ? unitName(unit, value, obj) : unitSymbol(unit))
-    // {{convert|7|to|8|km}}
-    if (obj.two === '-' || obj.two === 'to' || obj.two === 'and') {
-      if (obj.four) {
-        let str = `${fmtNum(obj.num)} ${obj.two} ${fmtNum(obj.three)} ${input(obj.four, obj.three)}`
-        // {{cvt|68|and|70|cm|in}} → 68 and 70 cm (27 and 28 in)
-        const a = obj.five ? convertUnits(obj.num, obj.four, obj.five, { abbr: obj.abbr }) : null
-        const b = obj.five ? convertUnits(obj.three, obj.four, obj.five, { abbr: obj.abbr }) : null
-        if (a && b) {
-          str += ` (${a.replace(/ [^ ]+$/, '')} ${obj.two} ${b})`
-        }
-        return { data: null, replacement: str }
+    // {{convert|7|to|8|km}}, {{convert|5|x|6|x|7|m|ft}}
+    const args = [obj.two, obj.three, obj.four, obj.five, obj.six, obj.seven, obj.eight, obj.nine]
+    const values = [{ sep: '', num: obj.num }]
+    while (rangeWords.has(args[0]) && args[2]) {
+      const [sep, num] = args.splice(0, 2)
+      values.push({ sep: sep === 'xx' ? ' × ' : ` ${sep} `, num })
+    }
+    if (values.length > 1) {
+      const [from, to] = args
+      let str = `${values.map((o) => o.sep + fmtNum(o.num)).join('')} ${input(from, values.at(-1).num)}`
+      // {{cvt|68|and|70|cm|in}} → 68 and 70 cm (27 and 28 in)
+      const converted = values.map((o) => (to ? convertUnits(o.num, from, to, { abbr: obj.abbr }) : null))
+      if (converted.every((c) => c)) {
+        const unit = converted.at(-1).replace(/^[^ ]+/, '')
+        str += ` (${values.map((o, k) => o.sep + converted[k].split(' ')[0]).join('')}${unit})`
       }
+      return { data: null, replacement: str }
+    }
+    if (obj.two === '-' || obj.two === 'to' || obj.two === 'and') {
       return { data: null, replacement: `${fmtNum(obj.num)} ${obj.two} ${input(obj.three, obj.num)}` }
     }
     // {{convert|5|ft|11|in|m}} - a second unit pair
