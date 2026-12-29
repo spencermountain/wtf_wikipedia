@@ -84,6 +84,15 @@ arr.forEach((word) => {
   }
 })
 
+// names are case-sensitive after the first letter: {{HS|Averof}} is a Greek ship, but {{hs|1}} is a hidden sort key
+const hellenicShip = templates['hs']
+templates['hs'] = (tmpl, parse = defaultParse) => {
+  if (/^\{\{\s*HS\b/.test(tmpl)) {
+    return hellenicShip(tmpl, parse)
+  }
+  return { data: null, replacement: '' }
+}
+
 let links = ['no redirect', 'tl-r', 'template link no redirect', 'redirect?', 'auto link', 'bl']
 links.forEach((word) => {
   templates[word] = (tmpl, parse = defaultParse) => {
