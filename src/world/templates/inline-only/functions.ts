@@ -1,6 +1,5 @@
 import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
 import parseArguments from '../../../parse/templates/parse/toJSON/index.ts'
-import strip from '../../../parse/templates/parse/toJSON/_strip.ts'
 import roundNumber from './_lib.ts'
 import { superscript } from './_subsup.ts'
 import { splitItems, titlecase, percentage, toOrdinal, shipLink } from '../_lib.ts'
@@ -449,12 +448,6 @@ export default {
     return { data: null, replacement: '{{' + (obj.text || '') + attrs + '}}' }
   },
 
-  hlist: (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl)
-    obj.list ||= []
-    return { data: null, replacement: obj.list.join(' · ') }
-  },
-
   pagelist: (tmpl, parse = defaultParse) => {
     let arr = parse(tmpl).list || []
     return { data: null, replacement: arr.join(', ') }
@@ -493,15 +486,6 @@ export default {
 
   'bulleted list': (tmpl, parse = defaultParse) => {
     let arr = splitItems(parse(tmpl).list).map((str) => '• ' + str)
-    return { data: null, replacement: arr.join('\n\n') }
-  },
-
-  //a strange, newline-based list - https://en.wikipedia.org/wiki/Template:Plainlist
-  plainlist: (tmpl) => {
-    tmpl = strip(tmpl)
-    let arr = tmpl.split('|').slice(1) //remove the title
-    arr = arr.join('|').split(/\n ?\* ?/) //split on newline
-    arr = arr.filter((s) => s)
     return { data: null, replacement: arr.join('\n\n') }
   },
 

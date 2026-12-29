@@ -74,3 +74,48 @@ hello {{start date|1894}} and {{nonsense template|a}}
   t.equal(doc.sections()[0].templates().block().length, 3, 'works on a section too')
   t.end()
 })
+
+test('i18n overlay templates declare or inherit display', (t) => {
+  wtf.extend((models, templates, infoboxes, i18n) => {
+    const kasten = (tmpl, list, parse) => {
+      list.push(parse(tmpl))
+      return ''
+    }
+    kasten.display = 'block'
+    // stands for a core hatnote, so it takes the hatnote's display
+    const siehe = (tmpl, list, parse) => {
+      list.push(parse(tmpl))
+      return ''
+    }
+    siehe.kind = 'see also'
+    // renders text, declares nothing
+    const zahl = (tmpl, list, parse) => parse(tmpl).list[0] || ''
+    i18n.byLang.xx = { kasten, siehe, zahl }
+  })
+  const onXx = (str) => wtf(str, { lang: 'xx' }).templates()[0]
+  t.equal(onXx(`{{kasten|a}}`).display, 'block', 'declared block')
+  t.equal(onXx(`{{siehe|Foo}}`).display, 'block', 'inherits block from its kind')
+  t.equal(onXx(`{{siehe|Foo}}`).kind, 'see also', 'keeps its kind')
+  t.equal(wtf(`{{siehe|Foo}}`).templates()[0].display, 'none', 'unknown off the overlay wiki')
+  t.equal(wtf(`x {{zahl|7}}`, { lang: 'xx' }).templates().length, 0, 'text-only handler keeps no data')
+  wtf.extend((models, templates, infoboxes, i18n) => {
+    delete i18n.byLang.xx
+  })
+  t.end()
+})
+
+test('english block template aliases', (t) => {
+  const firstOf = (str) => wtf(str).templates()[0]
+  // hatnotes all share the kind, and keep their flavour in data.type
+  t.equal(firstOf(`{{also|Foo}}`).kind, 'hatnote', 'also')
+  t.equal(firstOf(`{{also|Foo}}`).json().data.type.text, 'see also', 'also is a see-also')
+  t.equal(firstOf(`{{also|Foo}}`).display, 'block', 'also is block')
+  t.equal(firstOf(`{{otheruses}}`).json().data.type.text, 'other uses', 'otheruses')
+  t.equal(firstOf(`{{dablink|some note}}`).kind, 'hatnote', 'dablink')
+  t.equal(firstOf(`{{confused|Bar}}`).json().data.type.text, 'distinguish', 'confused')
+  t.equal(firstOf(`{{unref|date=May 2020}}`).kind, 'unreferenced', 'unref')
+  t.equal(firstOf(`{{panorama|Foo.jpg|800px|a view}}`).kind, 'wide image', 'panorama')
+  t.equal(firstOf(`{{panorama|Foo.jpg|800px|a view}}`).display, 'block', 'panorama is block')
+  t.equal(firstOf(`{{redirects here|Foo}}`).kind, 'redirect', 'redirects here')
+  t.end()
+})

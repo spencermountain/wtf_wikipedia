@@ -281,11 +281,15 @@ wtf('{{coord|43.6|-79.4}}').templates()[0].json()
   number a handler parsed rides beside the text as `number`, and positional
   params are keyed `'1'`, `'2'`, … — see [json format](json-format.md)
 - `.get(key)` → `Block | undefined` — a param, trying each key when given several
+- `.list()` → `Collection<Block>` — the positional params `'1'`, `'2'`, … in order
 - `.getText(key)`, `.getNumber(key)`, `.getDate(key)`, `.getPage(key)`,
   `.getPageOrText(key)` — plain values from a param, `null` when missing
 - `.type` → `string` — the template name (property)
 - `.kind` → `string | null` (property)
-- `.display` → `'block' | 'inline' | 'none'` (property)
+- `.display` → `'block' | 'inline' | 'none'` (property) — whether the template takes
+  its own line on the page, sits within the prose, or renders nothing. Built-ins
+  declare it by the folder they ship in, and `world.display` overrides it by kind
+  or name (`{ hatnote: 'block' }`). An unknown template is `'none'`
 - `.text()` → what the template renders inline (often `''`)
 - `.links()` → every link in the params, `.wikitext()`
 
@@ -301,6 +305,18 @@ Which templates appear in `.templates()`:
 
 A clue matches a template's name (`'coord'`), its type, or its kind (`'infobox'`).
 
+Collections of templates add `.block()`, `.inline()` and `.displayNone()` filters.
+Each returns a collection, so `.json()` and the rest still chain:
+
+```js
+let doc = wtf(`{{short description|a painter}}
+{{main|Painting}}
+born {{start date|1894}}`)
+doc.templates().block().json() // [{ template: 'main', kind: 'hatnote', display: 'block', … }]
+doc.templates().inline().text() // ['1894']
+doc.templates().displayNone().length // 1 - the short description
+```
+
 ## Infobox
 
 ```js
@@ -315,7 +331,8 @@ inf.image() // Image | undefined
 inf.images() // every image field
 inf.coordinates() // Coordinate | null
 inf.links() // links in any field
-inf.json() // { template: 'Infobox person', kind: 'infobox', text: '', data: { name: { text, links }, … } } - fields are blocks; links arrive at lg
+inf.display // 'block'
+inf.json() // { template: 'Infobox person', kind: 'infobox', display: 'block', text: '', data: { name: { text, links }, … } } - fields are blocks; links arrive at lg
 ```
 
 ## Table
@@ -378,7 +395,7 @@ doc.section('History').text({ headings: 'bare', lists: false })
 
 - `.title()` → `string` — best-effort human title of the citation
 - `.kind` → `'citation'` for `{{cite …}}` templates, else `null`
-- `.json()` → `{ template, kind, text, data, name?, group? }`
+- `.json()` → `{ template, kind, display, text, data, name?, group? }` — `display` is `'inline'`
 - `.links()`, `.wikitext()`; `.text()` returns `''`
 
 ## Coordinate (plain object, not a class)

@@ -1,8 +1,16 @@
 {
-  "_fetched": "2026-10-31",
+  "_fetched": "2026-12-29",
   "ar": {
     "portal": [
       "قالب:Portal"
+    ],
+    "about": [
+      "قالب:رسالة توضيح1",
+      "قالب:Otheruses4",
+      "قالب:أخرى",
+      "قالب:About",
+      "قالب:رسالة توضيح 1",
+      "قالب:وضح"
     ],
     "taxobox": [
       "قالب:Taxobox",
@@ -20,10 +28,27 @@
       "قالب:معلومات فيروس",
       "قالب:Virusbox"
     ],
+    "sister project links": [
+      "قالب:Sisterlinks",
+      "قالب:وصلات شقيقة",
+      "قالب:Sister project links",
+      "قالب:روابط المشاريع الشقيقة"
+    ],
     "commons cat": [
       "قالب:تصنيف كومونز",
       "قالب:Commons category",
       "قالب:تك"
+    ],
+    "unreferenced": [
+      "قالب:Unreferenced section",
+      "قالب:Unreferenced",
+      "قالب:بدون مصدر",
+      "قالب:Unreferenced stub",
+      "قالب:Source",
+      "قالب:Unreferencedsect",
+      "قالب:لا مصادر",
+      "قالب:المصدر",
+      "قالب:مصدر"
     ],
     "cite journal": [
       "قالب:استشهاد صحيفة",
@@ -44,6 +69,55 @@
       "قالب:FlAgicon",
       "قالب:إيقونة علم",
       "قالب:أيقونة علم"
+    ],
+    "wide image": [
+      "قالب:مكبرة",
+      "قالب:صورة كبيرة",
+      "قالب:Wide image"
+    ],
+    "hatnote": [
+      "قالب:سطر توضيح",
+      "قالب:Dablink",
+      "قالب:رسالة علوية2",
+      "قالب:ربط وضح",
+      "قالب:Hatnote",
+      "قالب:ترويسة",
+      "قالب:رسالة علوية"
+    ],
+    "other uses": [
+      "قالب:استخدامات أخرى",
+      "قالب:Otheruses",
+      "قالب:استخدامات أخرى6",
+      "قالب:استخدامات أخرى1",
+      "قالب:استخدامات أخرى3",
+      "قالب:استعمالات أخرى4",
+      "قالب:Otheruses3",
+      "قالب:Otheruses1",
+      "قالب:Otheruses6",
+      "قالب:استخدامات أخرى5",
+      "قالب:Voir homonymes",
+      "قالب:Other uses",
+      "قالب:Other uses2",
+      "قالب:استعمالات اخرى",
+      "قالب:استخدامات أخرى2"
+    ],
+    "redirect": [
+      "قالب:Redirect",
+      "قالب:Redirect5",
+      "قالب:رسالة توضيح4",
+      "قالب:رسالة توضيح 4",
+      "قالب:تحول هنا",
+      "قالب:إعادة توجيه",
+      "قالب:محول هنا",
+      "قالب:تحويل غير مباشر",
+      "قالب:Redirects here"
+    ],
+    "further": [
+      "قالب:تفاصيل",
+      "قالب:Details",
+      "قالب:Further",
+      "قالب:معلومات اكثر",
+      "قالب:More"
     ],
     "reflist": [
       "قالب:مصادر",
@@ -110,6 +184,21 @@
       "قالب:Mainarticle",
       "قالب:Main articles"
     ],
+    "see also": [
+      "قالب:انظر أيضاً",
+      "قالب:أنظر أيضا",
+      "قالب:See also",
+      "قالب:Seealso",
+      "قالب:طالع أيضاً",
+      "قالب:See",
+      "قالب:طالع",
+      "قالب:طالع ايضا",
+      "قالب:طالع أيضًا",
+      "قالب:انظر أيضا",
+      "قالب:Also",
+      "قالب:أيضا",
+      "قالب:انظر أيضًا"
+    ],
     "birth date and age": [
       "قالب:Birth date and age",
       "قالب:Bda",
@@ -119,6 +208,15 @@
       "قالب:الولادة والسن",
       "قالب:تاريخ ميلاد والعمر",
       "قالب:تاريخ ميلاد وعمر"
+    ],
+    "distinguish": [
+      "قالب:Distinguish",
+      "قالب:رسالة توضيح 3",
+      "قالب:رسالة توضيح3",
+      "قالب:تجنب الخلط",
+      "قالب:هل تقصد",
+      "قالب:Confuse",
+      "قالب:ميز عن"
     ],
     "start": [
       "قالب:تاريخ البدء",
@@ -136,6 +234,9 @@
       "قالب:Isbn",
       "قالب:ISBN"
     ],
+    "quote box": [
+      "قالب:Quote box"
+    ],
     "sfn": [
       "قالب:HarvRef",
       "قالب:Harvnp",
@@ -144,6 +245,10 @@
     "formatnum": [
       "قالب:صيغةعدد",
       "قالب:Formatnumber"
+    ],
+    "gallery": [
+      "قالب:Gallery",
+      "قالب:معرض"
     ],
     "cite book": [
       "قالب:Cite book",
@@ -157,143 +262,10 @@
       "قالب:Country",
       "قالب:العلم",
       "قالب:Flag data"
-    ]
-  },
-  "az": {
-    "commons cat": [
-      "Şablon:Commons category",
-      "Şablon:Commonscat",
-      "Şablon:Commons cat",
-      "Şablon:Commonscategory",
-      "Şablon:Commons kateqoriyası",
-      "Şablon:CommonsKat",
-      "Şablon:Vikianbar kat",
-      "Şablon:Commonskateqoriyası",
-      "Şablon:Commonskat",
-      "Şablon:Commons kat"
     ],
-    "reflist": [
-      "Şablon:Reflist",
-      "Şablon:İstinadlar",
-      "Şablon:Ref list",
-      "Şablon:İstinadlar siyahısı"
-    ],
-    "cite web": [
-      "Şablon:Sayt Mənbə",
-      "Şablon:Citeweb",
-      "Şablon:Web kaynağı",
-      "Şablon:AntCat",
-      "Şablon:Cite EBD",
-      "Şablon:Cite ODNB",
-      "Şablon:Lien web"
-    ],
-    "flagicon": [
-      "Şablon:Bayraq-ölkə",
-      "Şablon:Flaq",
-      "Şablon:Flag",
-      "Şablon:Flagdeco"
-    ],
-    "birth date and age": [
-      "Şablon:DTY",
-      "Şablon:Doğum tarixi və yaş",
-      "Şablon:Birth date and age"
-    ],
-    "main": [
-      "Şablon:Main",
-      "Şablon:Əsas səhifə",
-      "Şablon:Əsas məqalə"
-    ],
-    "cite journal": [
-      "Şablon:Cite paper"
-    ],
-    "start": [
-      "Şablon:Başlama tarixi",
-      "Şablon:Start date"
-    ],
-    "small": [
-      "Şablon:Small"
-    ],
-    "isbn": [
-      "Şablon:İsbn"
-    ]
-  },
-  "be": {
-    "main": [
-      "Шаблон:Catmain",
-      "Шаблон:Галоўны артыкул у катэгорыі",
-      "Шаблон:Main2",
-      "Шаблон:Галоўны артыкул",
-      "Шаблон:Catmore",
-      "Шаблон:Болей",
-      "Шаблон:Асноўны артыкул па тэме катэгорыі",
-      "Шаблон:Maincat",
-      "Шаблон:CatMain",
-      "Шаблон:See",
-      "Шаблон:Main",
-      "Шаблон:Cat main",
-      "Шаблон:Галоўная",
-      "Шаблон:Асноўны",
-      "Шаблон:Асноўная",
-      "Шаблон:Глядзіце таксама",
-      "Шаблон:Асноўны артыкул катэгорыі",
-      "Шаблон:Асноўныя артыкулы"
-    ],
-    "reflist": [
-      "Шаблон:Refs",
-      "Шаблон:Reflist+",
-      "Шаблон:Reflist"
-    ],
-    "coord": [
-      "Шаблон:Каардынаты",
-      "Шаблон:Coord/display"
-    ],
-    "flagicon": [
-      "Шаблон:Flag",
-      "Шаблон:Flagcountry",
-      "Шаблон:Flagicon"
-    ],
-    "commons cat": [
-      "Шаблон:Вікісховішча",
-      "Шаблон:Вікісховішча-кат",
-      "Шаблон:Commons category",
-      "Шаблон:CommonsCat",
-      "Шаблон:Commons cat"
-    ],
-    "portal": [
-      "Шаблон:Portal"
-    ],
-    "cite book": [
-      "Шаблон:Harvard reference"
-    ],
-    "cite journal": [
-      "Шаблон:Cite paper"
-    ],
-    "cite web": [
-      "Шаблон:Citeweb",
-      "Шаблон:Cw",
-      "Шаблон:Cita web",
-      "Шаблон:Cite web 2",
-      "Шаблон:Cite"
-    ],
-    "taxobox": [
-      "Шаблон:Таксанамія",
-      "Шаблон:Taxobox"
-    ],
-    "nihongo": [
-      "Шаблон:Ніханго"
-    ],
-    "sfn": [
-      "Шаблон:Зноска",
-      "Шаблон:Sfn-1",
-      "Шаблон:Sfnp",
-      "Шаблон:Odn",
-      "Шаблон:Sfn"
-    ],
-    "start": [
-      "Шаблон:Initial release"
-    ],
-    "isbn": [
-      "Шаблон:Isbn"
+    "blockquote": [
+      "قالب:Blockquote",
+      "قالب:Bquote"
     ]
   },
   "bg": {
@@ -316,10 +288,20 @@
       "Шаблон:Cite document",
       "Шаблон:Цитат периодика"
     ],
+    "unreferenced": [
+      "Шаблон:Факти",
+      "Шаблон:Източници"
+    ],
     "cite web": [
       "Шаблон:Cite web",
       "Шаблон:Citeweb",
       "Шаблон:Cita web"
+    ],
+    "redirect": [
+      "Шаблон:Redirect"
+    ],
+    "see also": [
+      "Шаблон:See also"
     ],
     "birth date and age": [
       "Шаблон:Дрг"
@@ -332,6 +314,15 @@
     ],
     "flagicon": [
       "Шаблон:Икона-флаг"
+    ],
+    "portal": [
+      "Шаблон:Portal"
+    ],
+    "hatnote": [
+      "Шаблон:Hatnote"
+    ],
+    "distinguish": [
+      "Шаблон:Distinguish"
     ]
   },
   "bn": {
@@ -375,7 +366,11 @@
       "টেমপ্লেট:Cite website",
       "টেমপ্লেট:Web kaynağı",
       "টেমপ্লেট:ওয়েব উদ্বৃতি",
-      "টেমপ্লেট:ওয়েব উৎস"
+      "টেমপ্লেট:ওয়েব উৎস",
+      "টেমপ্লেট:উদ্ধৃতি ওয়েব",
+      "টেমপ্লেট:ওয়েব উদ্ধৃত করুন",
+      "টেমপ্লেট:উদ্ধৃত করুন ওয়েব",
+      "টেমপ্লেট:Cite-web"
     ],
     "cite journal": [
       "টেমপ্লেট:Cite journal",
@@ -389,9 +384,22 @@
       "টেমপ্লেট:শ্রেণিবিন্যাস ছক",
       "টেমপ্লেট:তথ্যছক শ্রেণীবিন্যাস"
     ],
+    "sister project links": [
+      "টেমপ্লেট:Sisterlinks",
+      "টেমপ্লেট:Sister project links",
+      "টেমপ্লেট:সহপ্রকল্প-সংযোগছক",
+      "টেমপ্লেট:Wikimedia",
+      "টেমপ্লেট:উইকিমিডিয়া",
+      "টেমপ্লেট:সহপ্রকল্প সংযোগ"
+    ],
     "flagicon": [
       "টেমপ্লেট:Flag icon",
-      "টেমপ্লেট:Flagicon"
+      "টেমপ্লেট:Flagicon",
+      "টেমপ্লেট:পতাকাচিত্র"
+    ],
+    "wide image": [
+      "টেমপ্লেট:Wideimage",
+      "টেমপ্লেট:Wide image"
     ],
     "reflist": [
       "টেমপ্লেট:Footnote",
@@ -401,6 +409,28 @@
       "টেমপ্লেট:সূতা",
       "টেমপ্লেট:Kaynakça",
       "টেমপ্লেট:Références"
+    ],
+    "unreferenced": [
+      "টেমপ্লেট:উৎসবিহীন",
+      "টেমপ্লেট:Citesources",
+      "টেমপ্লেট:No references",
+      "টেমপ্লেট:Noref",
+      "টেমপ্লেট:Noreferences",
+      "টেমপ্লেট:Norefs",
+      "টেমপ্লেট:Notverifiable",
+      "টেমপ্লেট:References",
+      "টেমপ্লেট:Uncited-article",
+      "টেমপ্লেট:Unref",
+      "টেমপ্লেট:Unrefart",
+      "টেমপ্লেট:Unrefarticle",
+      "টেমপ্লেট:Unsourced",
+      "টেমপ্লেট:Unverified",
+      "টেমপ্লেট:Unreferenced",
+      "টেমপ্লেট:তথ্যসূত্র",
+      "টেমপ্লেট:Unreferenced stub",
+      "টেমপ্লেট:তথ্যসূত্রবিহীন",
+      "টেমপ্লেট:তথ্যসূত্রহীন",
+      "টেমপ্লেট:তথ্যসূত্র নেই"
     ],
     "birth date and age": [
       "টেমপ্লেট:Bda",
@@ -425,12 +455,33 @@
       "টেমপ্লেট:Coordinates",
       "টেমপ্লেট:Coords"
     ],
+    "redirect": [
+      "টেমপ্লেট:পুনর্নিদেশনা",
+      "টেমপ্লেট:Redirect",
+      "টেমপ্লেট:পুননির্দেশ",
+      "টেমপ্লেট:Redirects here"
+    ],
+    "quote box": [
+      "টেমপ্লেট:Quote box2",
+      "টেমপ্লেট:Quotebox",
+      "টেমপ্লেট:Quote box",
+      "টেমপ্লেট:উক্তি বাক্স"
+    ],
     "portal": [
       "টেমপ্লেট:তথ্যছক-portals",
       "টেমপ্লেট:Portalpar",
       "টেমপ্লেট:Portal box",
       "টেমপ্লেট:Portal",
       "টেমপ্লেট:পোর্টাল"
+    ],
+    "see also": [
+      "টেমপ্লেট:Seealso",
+      "টেমপ্লেট:See also",
+      "টেমপ্লেট:See Also",
+      "টেমপ্লেট:আরো দেখুন",
+      "টেমপ্লেট:এছাড়াও দেখুন",
+      "টেমপ্লেট:Also",
+      "টেমপ্লেট:আরও পড়ুন"
     ],
     "small": [
       "টেমপ্লেট:Small"
@@ -459,12 +510,48 @@
       "টেমপ্লেট:Category commons",
       "টেমপ্লেট:Cc"
     ],
+    "about": [
+      "টেমপ্লেট:About"
+    ],
     "isbn": [
       "টেমপ্লেট:ISBN",
       "টেমপ্লেট:Isbn"
     ],
     "sfn": [
       "টেমপ্লেট:Shortened footnote template"
+    ],
+    "distinguish": [
+      "টেমপ্লেট:Confuse",
+      "টেমপ্লেট:Not to be confused with",
+      "টেমপ্লেট:বিভ্রান্ত হবেন না",
+      "টেমপ্লেট:Confused",
+      "টেমপ্লেট:Distinguish",
+      "টেমপ্লেট:Not to be confused",
+      "টেমপ্লেট:Confusion"
+    ],
+    "further": [
+      "টেমপ্লেট:See details",
+      "টেমপ্লেট:See",
+      "টেমপ্লেট:বিস্তারিত",
+      "টেমপ্লেট:More",
+      "টেমপ্লেট:Further information",
+      "টেমপ্লেট:Details",
+      "টেমপ্লেট:Further",
+      "টেমপ্লেট:আরও"
+    ],
+    "gallery": [
+      "টেমপ্লেট:Gallery"
+    ],
+    "other uses": [
+      "টেমপ্লেট:অন্যব্যবহার",
+      "টেমপ্লেট:Otheruses",
+      "টেমপ্লেট:Other uses",
+      "টেমপ্লেট:For other uses"
+    ],
+    "hatnote": [
+      "টেমপ্লেট:Dablink",
+      "T:HAT",
+      "টেমপ্লেট:Hatnote"
     ]
   },
   "ca": {
@@ -472,9 +559,21 @@
       "Plantilla:IPA",
       "Plantilla:IPA-pl"
     ],
+    "about": [
+      "Plantilla:Polisèmia descripció",
+      "Plantilla:Vegeu (des)",
+      "Plantilla:Vegeu (desambiguació)",
+      "Plantilla:Homonímia"
+    ],
     "commons cat": [
       "Plantilla:Commons cat",
       "Plantilla:Commons category"
+    ],
+    "unreferenced": [
+      "Plantilla:FR",
+      "Plantilla:Sense referències",
+      "Plantilla:Sense referencies",
+      "Plantilla:Manquen referències"
     ],
     "main": [
       "Plantilla:Main",
@@ -484,6 +583,11 @@
     ],
     "flag": [
       "Plantilla:Flag icon"
+    ],
+    "sister project links": [
+      "Plantilla:Sisterlinks",
+      "Plantilla:Wikimedia",
+      "Plantilla:Interprojecte"
     ],
     "nihongo": [
       "Plantilla:Nihongo"
@@ -496,6 +600,16 @@
       "Plantilla:Ref llibre",
       "Plantilla:Cite Book",
       "Plantilla:Cite work"
+    ],
+    "see also": [
+      "Plantilla:See also",
+      "Plantilla:VT",
+      "Plantilla:Seealso",
+      "Plantilla:Details"
+    ],
+    "wide image": [
+      "Plantilla:Wide image",
+      "Plantilla:Panorama"
     ],
     "reflist": [
       "Plantilla:Reflist",
@@ -545,6 +659,19 @@
     "isbn": [
       "Plantilla:Isbn"
     ],
+    "distinguish": [
+      "Plantilla:Confondre",
+      "Plantilla:Distingir",
+      "Plantilla:Distinguish"
+    ],
+    "gallery": [
+      "Plantilla:Gallery",
+      "Plantilla:Galeria d'imatges"
+    ],
+    "quote box": [
+      "Plantilla:Quote box",
+      "Plantilla:Quotebox"
+    ],
     "start": [
       "Plantilla:Initial release",
       "Plantilla:Start date",
@@ -553,6 +680,9 @@
     "sfn": [
       "Plantilla:Societat Catalana de Matemàtiques",
       "Plantilla:Harvnp"
+    ],
+    "hatnote": [
+      "Plantilla:Rellink"
     ],
     "taxobox": [
       "Plantilla:Taxocaixa",
@@ -595,6 +725,14 @@
     "cite book": [
       "Šablona:Citace knihy"
     ],
+    "unreferenced": [
+      "Šablona:Bez zdrojů",
+      "Šablona:Ověřitelnost",
+      "Šablona:Ověřit",
+      "Šablona:Bez zdroje",
+      "Šablona:Neozdrojováno",
+      "Šablona:Reference"
+    ],
     "cite web": [
       "Šablona:Citace webu",
       "Šablona:Citace databáze",
@@ -604,8 +742,16 @@
       "Šablona:Flag",
       "Šablona:Vlajka"
     ],
+    "other uses": [
+      "Šablona:Homonyma",
+      "Šablona:Homonymum"
+    ],
     "taxobox": [
       "Šablona:Taxonbox"
+    ],
+    "see also": [
+      "Šablona:Viz také",
+      "Šablona:Související"
     ],
     "cite journal": [
       "Šablona:Cite magazine",
@@ -623,40 +769,17 @@
     "reflist": [
       "Šablona:References scrollable"
     ],
+    "redirect": [
+      "Šablona:Redirect"
+    ],
     "isbn": [
       "Šablona:Isbn"
     ]
   },
-  "cy": {
-    "main": [
-      "Nodyn:Main"
-    ],
-    "flagicon": [
-      "Nodyn:Eiconbaner",
-      "Nodyn:Flag icon"
-    ],
-    "birth date and age": [
-      "Nodyn:Birth date and age"
-    ],
-    "reflist": [
-      "Nodyn:Reflist"
-    ],
-    "coord": [
-      "Wicipedia:COORD",
-      "Nodyn:Coor",
-      "Nodyn:Coordinates",
-      "Nodyn:Location"
-    ],
-    "commons cat": [
-      "Nodyn:Commonscat",
-      "Nodyn:Commons cat",
-      "Nodyn:Commons category"
-    ],
-    "small": [
-      "Nodyn:Bach"
-    ]
-  },
   "da": {
+    "other uses": [
+      "Skabelon:Har flertydig"
+    ],
     "ipa": [
       "Skabelon:Ipa"
     ],
@@ -670,6 +793,9 @@
       "Skabelon:Flagkant",
       "Skabelon:Flagikon2",
       "Skabelon:Drapeau"
+    ],
+    "sister project links": [
+      "Skabelon:Sister project links"
     ],
     "cite web": [
       "Skabelon:Cite www",
@@ -694,6 +820,10 @@
       "Skabelon:Kilde tidsskrift",
       "Skabelon:Cite tidsskrift"
     ],
+    "wide image": [
+      "Skabelon:Wide image",
+      "Skabelon:Panorama"
+    ],
     "coord": [
       "Skabelon:Coor title dm",
       "Skabelon:Coor dms",
@@ -706,9 +836,16 @@
       "Skabelon:Coordinates",
       "Skabelon:Koordinater"
     ],
+    "distinguish": [
+      "Skabelon:Forveksling",
+      "Skabelon:Forveksle"
+    ],
     "citation": [
       "Skabelon:Cite",
       "Skabelon:Citation"
+    ],
+    "see also": [
+      "Skabelon:See also"
     ],
     "main": [
       "Skabelon:Uddybende artikel",
@@ -720,20 +857,38 @@
       "Skabelon:Taxobox3",
       "Skabelon:Taxobox"
     ],
+    "unreferenced": [
+      "Skabelon:Unreferenced",
+      "Skabelon:Uden kilder"
+    ],
     "sfn": [
       "Skabelon:SFN",
       "Skabelon:Shortened footnote template"
     ],
+    "about": [
+      "Skabelon:About"
+    ],
     "start": [
       "Skabelon:Start date"
+    ],
+    "further": [
+      "Skabelon:Further"
     ],
     "isbn": [
       "Skabelon:Isbn"
     ]
   },
   "de": {
+    "other uses": [
+      "Hilfe:Bkh",
+      "Vorlage:BKH",
+      "Vorlage:Bkh"
+    ],
     "cite web": [
       "Wikipedia:IQ"
+    ],
+    "wide image": [
+      "Vorlage:Großes Bild"
     ],
     "main": [
       "Vorlage:Hauptseite",
@@ -749,10 +904,16 @@
       "Πρότυπο:Portal",
       "Πρότυπο:Portal box"
     ],
+    "other uses": [
+      "Πρότυπο:Other uses"
+    ],
     "ipa": [
       "Πρότυπο:IPA link",
       "Πρότυπο:Σύνδεσμος IPA",
       "Πρότυπο:IPA"
+    ],
+    "redirect": [
+      "Πρότυπο:Redirect"
     ],
     "cite book": [
       "Πρότυπο:Cita libro",
@@ -770,6 +931,10 @@
       "Πρότυπο:Citeweb",
       "Πρότυπο:Lien web",
       "Πρότυπο:Cite website"
+    ],
+    "quote box": [
+      "Πρότυπο:Quote box",
+      "Πρότυπο:Απόφθεγμα"
     ],
     "reflist": [
       "Πρότυπο:Reflist",
@@ -801,6 +966,17 @@
     "citation": [
       "Πρότυπο:Cite"
     ],
+    "about": [
+      "Πρότυπο:Otheruses4",
+      "Πρότυπο:Για",
+      "Πρότυπο:About"
+    ],
+    "see also": [
+      "Πρότυπο:See also",
+      "Πρότυπο:Δείτε επίσης",
+      "Πρότυπο:Seealso",
+      "Πρότυπο:Also"
+    ],
     "commons cat": [
       "Πρότυπο:Commons cat",
       "Πρότυπο:Commonscat",
@@ -811,67 +987,21 @@
     "start": [
       "Πρότυπο:Start date"
     ],
+    "gallery": [
+      "Πρότυπο:Gallery",
+      "Πρότυπο:Γκάλερι"
+    ],
     "small": [
       "Πρότυπο:Petit"
     ],
+    "further": [
+      "Πρότυπο:See"
+    ],
     "isbn": [
       "Πρότυπο:Isbn"
-    ]
-  },
-  "eo": {
-    "commons cat": [
-      "Ŝablono:Komuneja kategorio",
-      "Ŝablono:Commons category"
     ],
-    "main": [
-      "Ŝablono:Plu",
-      "Ŝablono:Ĉefa",
-      "Ŝablono:Lupeo",
-      "Ŝablono:Main",
-      "Ŝablono:Ĉefa artikolo"
-    ],
-    "ipa": [
-      "Ŝablono:IPA"
-    ],
-    "cite web": [
-      "Ŝablono:Citreto",
-      "Ŝablono:Citaĵo el reto",
-      "Ŝablono:Citaĵo el retejo",
-      "Ŝablono:CER"
-    ],
-    "cite journal": [
-      "Ŝablono:Citado de ĵurnalo",
-      "Ŝablono:Citgazeto",
-      "Ŝablono:Citajxo el gazeto",
-      "Ŝablono:CEG"
-    ],
-    "coord": [
-      "Ŝ:KOORD",
-      "Vikipedio:KOORD",
-      "Ŝablono:Coor dm",
-      "Ŝablono:Coord"
-    ],
-    "birth date and age": [
-      "Ŝablono:Naskiĝtago kaj aĝo"
-    ],
-    "cite book": [
-      "Ŝablono:Citlibro",
-      "Ŝablono:Citado de libro",
-      "Ŝablono:Citaĵo de libro",
-      "Ŝablono:Citajxo el libro"
-    ],
-    "small": [
-      "Ŝablono:Eta",
-      "Ŝablono:Small"
-    ],
-    "sfn": [
-      "Ŝablono:Odn"
-    ],
-    "formatnum": [
-      "Ŝablono:FormatNum"
-    ],
-    "start": [
-      "Ŝablono:Start date"
+    "distinguish": [
+      "Πρότυπο:Confused"
     ]
   },
   "es": {
@@ -892,6 +1022,25 @@
       "Plantilla:IPA link",
       "Plantilla:IPAblink",
       "Plantilla:IPAslink"
+    ],
+    "redirect": [
+      "Plantilla:Redirigeaquí",
+      "Plantilla:Redirigir",
+      "Plantilla:Redirige",
+      "Plantilla:Redirige aqui",
+      "Plantilla:Redirect",
+      "Plantilla:Ra"
+    ],
+    "see also": [
+      "Plantilla:Ver",
+      "Plantilla:Vt",
+      "Plantilla:Véase también",
+      "Plantilla:Seealso",
+      "Plantilla:Véase",
+      "Plantilla:See also",
+      "Plantilla:Más información",
+      "Plantilla:Further",
+      "Plantilla:Futher"
     ],
     "main": [
       "Plantilla:Main",
@@ -937,6 +1086,19 @@
       "Plantilla:Citado en web",
       "Plantilla:Cita Web"
     ],
+    "distinguish": [
+      "Plantilla:Confusión",
+      "Plantilla:No confundir",
+      "Plantilla:Noconfundir",
+      "Plantilla:Nc",
+      "Plantilla:Confundir",
+      "Plantilla:Distinguish",
+      "Plantilla:No confundir con"
+    ],
+    "sister project links": [
+      "Plantilla:Sisterlinks",
+      "Plantilla:Sister project links"
+    ],
     "coord": [
       "Plantilla:Coor dm",
       "Plantilla:Coor",
@@ -963,7 +1125,8 @@
       "Plantilla:Citar publicación",
       "Plantilla:Ref-publicació",
       "Plantilla:Cita documento",
-      "Plantilla:Cite publication"
+      "Plantilla:Cite publication",
+      "Plantilla:Cita publicación periódica"
     ],
     "reflist": [
       "Plantilla:Reflist",
@@ -976,6 +1139,16 @@
     ],
     "small": [
       "Plantilla:Pequeño"
+    ],
+    "wide image": [
+      "Plantilla:Panorámica",
+      "Plantilla:Wide image"
+    ],
+    "quote box": [
+      "Plantilla:Quote box",
+      "Plantilla:Cuadro azul",
+      "Plantilla:Cuadro azul2",
+      "Plantilla:Rquote"
     ],
     "citation": [
       "Plantilla:Cite",
@@ -1001,110 +1174,45 @@
       "Plantilla:Harvref",
       "Plantilla:Sfnb",
       "Plantilla:HarvnpHP"
-    ]
-  },
-  "et": {
-    "flag": [
-      "Mall:Pisilipp"
     ],
-    "flagicon": [
-      "Mall:Riigi lipp",
-      "Mall:Riigiikoon",
-      "Mall:Flagicon"
+    "gallery": [
+      "Plantilla:Galería",
+      "Plantilla:Image gallery",
+      "Plantilla:Gallery"
     ],
-    "main": [
-      "Mall:Main",
-      "Mall:Pikemalt artiklis",
-      "Mall:Pikemalt",
-      "Mall:Peamine artikkel"
+    "other uses": [
+      "Plantilla:Otrosusos",
+      "Plantilla:Otheruses",
+      "Plantilla:Otheruses4",
+      "Plantilla:Sobre",
+      "Plantilla:Para",
+      "Plantilla:Other uses",
+      "Plantilla:For",
+      "Plantilla:Otros Usos"
     ],
-    "reflist": [
-      "Mall:Reflist"
-    ],
-    "cite journal": [
-      "Mall:Cite document"
-    ],
-    "birth date and age": [
-      "Mall:Birth date and age",
-      "Mall:Süv",
-      "Mall:Bda"
-    ],
-    "start": [
-      "Mall:Start date"
-    ],
-    "cite web": [
-      "Mall:Cite url",
-      "Mall:Cite press release",
-      "Mall:Cite mailing list",
-      "Mall:Citeweb"
-    ],
-    "commons cat": [
-      "Mall:Commonscat",
-      "Mall:Commonskat",
-      "Mall:Commons cat",
-      "Mall:Commons category"
-    ],
-    "taxobox": [
-      "Mall:Taxobox"
-    ],
-    "coord": [
-      "Mall:Koordinaadid",
-      "Mall:Geokoordinaadid",
-      "Mall:Coordinate",
-      "Mall:Asukoht"
-    ]
-  },
-  "eu": {
-    "reflist": [
-      "Txantiloi:Erref zer",
-      "Txantiloi:Reflist",
-      "Txantiloi:Txikipedia-Erreferentzia zerrenda"
-    ],
-    "commons cat": [
-      "Txantiloi:Commonscat",
-      "Txantiloi:Txikipedia-Commonskat"
-    ],
-    "coord": [
-      "Txantiloi:Coord"
-    ],
-    "citation": [
-      "Txantiloi:Albiste erref",
-      "Txantiloi:Web erref",
-      "Txantiloi:Liburu erref",
-      "Txantiloi:Cite web",
-      "Txantiloi:Cite news",
-      "Txantiloi:Cite book",
-      "Txantiloi:Cite journal",
-      "Txantiloi:Cite aldizkari",
-      "Txantiloi:Txikipedia-Erreferentzia",
-      "Txantiloi:Citation"
-    ],
-    "flagicon": [
-      "Txantiloi:Flagicon",
-      "Txantiloi:Txikipedia-Banderaikur"
-    ],
-    "isbn": [
-      "Txantiloi:Isbn"
-    ],
-    "taxobox": [
-      "Wikipedia:Taxotaula",
-      "Txantiloi:Taxotaula"
-    ],
-    "nihongo": [
-      "Txantiloi:Jp"
-    ],
-    "start": [
-      "Txantiloi:Start date",
-      "Txantiloi:Txikipedia-Data"
-    ],
-    "sfn": [
-      "Txantiloi:Harvnp"
-    ],
-    "formatnum": [
-      "Txantiloi:Formatnum"
+    "unreferenced": [
+      "Plantilla:Ref",
+      "Plantilla:Refs",
+      "Plantilla:Unreferenced",
+      "Plantilla:Unsourced",
+      "Plantilla:Unreferenced section",
+      "Plantilla:Référence nécessaire"
     ]
   },
   "fa": {
+    "other uses": [
+      "الگو:دیگرکاربردها",
+      "الگو:کاربرد دیگر",
+      "الگو:کاربردهای دیگر",
+      "الگو:Other uses",
+      "الگو:Otheruse",
+      "الگو:ديگر كاربردها",
+      "الگو:کاربرهای دیگر"
+    ],
+    "gallery": [
+      "الگو:گالری",
+      "الگو:Gallery"
+    ],
     "flagicon": [
       "الگو:Flagicon",
       "الگو:Flag icon",
@@ -1177,6 +1285,12 @@
     ],
     "flag": [
       "الگو:Flag"
+    ],
+    "wide image": [
+      "الگو:نگاره پهن",
+      "الگو:تصویر عریض",
+      "الگو:Wide image",
+      "الگو:Wideimage"
     ],
     "portal": [
       "الگو:Portal",
@@ -1251,6 +1365,26 @@
       "الگو:شابک2",
       "الگو:Isbn"
     ],
+    "distinguish": [
+      "الگو:Distinguish",
+      "الگو:اشتباه نشود با",
+      "الگو:Confused",
+      "الگو:Nottobeconfusedwith",
+      "الگو:Not to be confused with"
+    ],
+    "unreferenced": [
+      "الگو:درخواست یادکرد منبع",
+      "الگو:ذکر منبع",
+      "الگو:بدون مرجع",
+      "الگو:نیاز به منبع",
+      "الگو:بی منبع",
+      "الگو:درخواست یادکرد منابع",
+      "الگو:منبع کم",
+      "الگو:Unreferenced",
+      "الگو:بی‌منبع",
+      "الگو:منبع",
+      "الگو:فاقد منبع"
+    ],
     "cite journal": [
       "الگو:Cite paper",
       "الگو:Cite document",
@@ -1260,6 +1394,23 @@
       "الگو:Cite Journal",
       "الگو:Cita publicación",
       "الگو:Citation journal"
+    ],
+    "see also": [
+      "الگو:وابسته",
+      "الگو:See also",
+      "الگو:نوشتار مرتبط",
+      "الگو:همچنین رجوع کنید به",
+      "الگو:همچنین",
+      "الگو:جستار وابسته",
+      "الگو:هم‌چنین ببینید",
+      "الگو:جستار",
+      "الگو:مرتبط",
+      "الگو:نوشتارهای وابسته",
+      "الگو:نوشتار وابسته",
+      "الگو:VT",
+      "الگو:Seealso",
+      "الگو:Also",
+      "الگو:نگاه کنید به"
     ],
     "birth date and age": [
       "الگو:Birth date and age",
@@ -1279,6 +1430,14 @@
       "الگو:Initial release",
       "الگو:Foundation date"
     ],
+    "sister project links": [
+      "الگو:پیوندهای خواهر",
+      "الگو:Sisterlinks",
+      "الگو:پروژه‌های خواهر",
+      "الگو:پیوندهای پروژه‌های خواهر",
+      "الگو:Sister project links",
+      "الگو:پیوند پروژه‌های خواهر"
+    ],
     "reflist": [
       "الگو:Reflist",
       "الگو:پانویس‌ها",
@@ -1291,8 +1450,20 @@
       "الگو:منابع",
       "الگو:Footnote"
     ],
+    "quote box": [
+      "الگو:Quote box",
+      "الگو:جعبه نقل‌قول",
+      "الگو:Quotebox",
+      "الگو:جعبه نقل قول",
+      "الگو:Qb"
+    ],
     "nihongo": [
       "الگو:Nihongo"
+    ],
+    "about": [
+      "الگو:About",
+      "الگو:This",
+      "الگو:Dieser Artikel"
     ],
     "sfn": [
       "الگو:Hf",
@@ -1301,6 +1472,40 @@
       "الگو:Shortened footnote",
       "الگو:Shortened footnote template",
       "الگو:Odn"
+    ],
+    "blockquote": [
+      "الگو:نقل‌قول",
+      "الگو:Quote",
+      "الگو:\"",
+      "الگو:Cita",
+      "الگو:نقل قول",
+      "الگو:Blockquote"
+    ],
+    "further": [
+      "الگو:بیش‌تر",
+      "الگو:جزئیات",
+      "الگو:Further",
+      "الگو:Details",
+      "الگو:See",
+      "الگو:More",
+      "الگو:Further information"
+    ],
+    "hatnote": [
+      "الگو:Dablink",
+      "الگو:پیونداز",
+      "الگو:پیوند ابهام‌زدایی",
+      "الگو:Hatnote"
+    ],
+    "redirect": [
+      "الگو:تغییر مسیر",
+      "الگو:Redirect3",
+      "الگو:تم",
+      "الگو:Redirect",
+      "الگو:تغییرمسیر۳",
+      "الگو:تغییر مسیر ۳",
+      "الگو:تغییر مسیر۳",
+      "الگو:Redir",
+      "الگو:Redirects"
     ]
   },
   "fi": {
@@ -1337,8 +1542,14 @@
       "Malline:Coor dms",
       "Malline:Koordinaatit"
     ],
+    "quote box": [
+      "Malline:Quote box"
+    ],
     "isbn": [
       "Malline:Isbn"
+    ],
+    "distinguish": [
+      "Malline:Ei pidä sekoittaa"
     ]
   },
   "fr": {
@@ -1356,10 +1567,22 @@
       "Modèle:Détail",
       "Modèle:Loupe"
     ],
+    "sister project links": [
+      "Modèle:Proj",
+      "Modèle:Wikitionnaire"
+    ],
     "flagicon": [
       "Modèle:Flagicon",
       "Modèle:Bandiera",
       "Modèle:Bandera"
+    ],
+    "other uses": [
+      "Modèle:Homonyme",
+      "Modèle:Voir homonymie",
+      "Modèle:Homon",
+      "Modèle:Homonymes",
+      "Modèle:Homonymies",
+      "Modèle:Other uses"
     ],
     "isbn": [
       "Modèle:Isbn"
@@ -1370,12 +1593,28 @@
       "Modèle:Literatur",
       "Modèle:Cite iucn"
     ],
+    "see also": [
+      "Modèle:Voir aussi",
+      "Modèle:Articles connexes",
+      "Modèle:See also",
+      "Modèle:Article lié"
+    ],
     "nihongo": [
       "Modèle:Nihongo"
+    ],
+    "redirect": [
+      "Modèle:Redirige ici",
+      "Modèle:Redirige"
     ],
     "reflist": [
       "Modèle:References",
       "Modèle:Reflist"
+    ],
+    "distinguish": [
+      "Aide:Confusion",
+      "Modèle:Ne pas confondre",
+      "Modèle:Confondre",
+      "Modèle:Cnf"
     ],
     "flag": [
       "Modèle:Flag",
@@ -1404,6 +1643,9 @@
       "Modèle:Cite magazine",
       "Modèle:Cite Journal"
     ],
+    "about": [
+      "Modèle:Autre1"
+    ],
     "birth date and age": [
       "Modèle:Date de naissance-",
       "Modèle:Date naissance"
@@ -1411,73 +1653,28 @@
     "small": [
       "Modèle:Small"
     ],
+    "wide image": [
+      "Modèle:Panorama",
+      "Modèle:Wide image"
+    ],
     "start": [
       "Modèle:Start date"
+    ],
+    "unreferenced": [
+      "Modèle:Article sans source",
+      "Modèle:Aucune source",
+      "Modèle:Non sourcé",
+      "Modèle:Sans sources"
     ],
     "formatnum": [
       "Modèle:Affiche nombre"
     ]
   },
-  "gl": {
-    "coord": [
-      "Modelo:Coor"
-    ],
-    "ipa": [
-      "Modelo:IPA"
-    ],
-    "cite book": [
-      "Modelo:Cite book",
-      "Modelo:Citar libro",
-      "Modelo:Cite document"
-    ],
-    "main": [
-      "Modelo:Ver artigo principal",
-      "Modelo:Principal",
-      "Modelo:AP",
-      "Modelo:Ap",
-      "Modelo:Artigo Principal",
-      "Modelo:Main"
-    ],
-    "reflist": [
-      "Modelo:Referencias",
-      "Modelo:Reflist"
-    ],
-    "cite journal": [
-      "Modelo:Cite journal",
-      "Modelo:Cita publicación",
-      "Modelo:Cite magazine",
-      "Modelo:Cita revista"
-    ],
-    "cite web": [
-      "Modelo:Cite web",
-      "Modelo:Citar web",
-      "Modelo:Cita Web",
-      "Modelo:Obra citada",
-      "Modelo:Citation",
-      "Modelo:Citaweb",
-      "Modelo:Lien web",
-      "Modelo:WebCite",
-      "Vorlage:Internetquelle"
-    ],
-    "commons cat": [
-      "Modelo:Commonscategoría"
-    ],
-    "small": [
-      "Modelo:Small"
-    ],
-    "sfn": [
-      "Modelo:Harvnp",
-      "Modelo:Nota curta"
-    ],
-    "flag": [
-      "Modelo:Bandeira2",
-      "Modelo:Flag"
-    ],
-    "isbn": [
-      "Modelo:Isbn"
-    ]
-  },
   "he": {
+    "other uses": [
+      "ויקיפדיה:פירוש נוסף",
+      "תבנית:פרוש נוסף"
+    ],
     "main": [
       "תבנית:ערך מורחב",
       "תבנית:ערכים מורחבים"
@@ -1490,7 +1687,8 @@
       "תבנית:Cite Web"
     ],
     "reflist": [
-      "תבנית:סימוכין"
+      "תבנית:סימוכין",
+      "תבנית:Reflist"
     ],
     "cite journal": [
       "תבנית:Cite document",
@@ -1500,8 +1698,17 @@
     "citation": [
       "תבנית:Cite"
     ],
+    "see also": [
+      "תבנית:ראו גם/קוד"
+    ],
+    "distinguish": [
+      "תבנית:לא לבלבל עם"
+    ],
     "isbn": [
       "תבנית:Isbn"
+    ],
+    "quote box": [
+      "תבנית:טקסט צף"
     ],
     "start": [
       "תבנית:Start date",
@@ -1537,6 +1744,11 @@
       "साँचा:टिसू",
       "साँचा:सूत्र सूची"
     ],
+    "redirect": [
+      "साँचा:Redir",
+      "साँचा:Redirects",
+      "साँचा:Redirects here"
+    ],
     "cite journal": [
       "साँचा:Citejournal",
       "साँचा:जर्नल सन्दर्भ"
@@ -1556,6 +1768,30 @@
       "साँचा:कॉमन्स",
       "साँचा:Commonscat"
     ],
+    "see also": [
+      "साँचा:Seealso",
+      "साँचा:See also",
+      "साँचा:देखें",
+      "साँचा:Also",
+      "साँचा:यह भी देखें"
+    ],
+    "sister project links": [
+      "साँचा:Wikimedia",
+      "साँचा:विकिमीडिया",
+      "साँचा:Sisterlinkswp",
+      "साँचा:Sisterlinks",
+      "साँचा:Sister project links"
+    ],
+    "about": [
+      "साँचा:This",
+      "साँचा:Otheruses4",
+      "साँचा:This article is about"
+    ],
+    "distinguish": [
+      "साँचा:भिन्न",
+      "साँचा:Confuse",
+      "साँचा:Confused"
+    ],
     "portal": [
       "साँचा:Portal/doc",
       "साँचा:Portal",
@@ -1564,12 +1800,43 @@
     "taxobox": [
       "साँचा:टैक्सोबॉक्स"
     ],
+    "gallery": [
+      "साँचा:चित्र दीर्घा",
+      "साँचा:Image gallery"
+    ],
     "main": [
       "साँचा:Main",
       "साँचा:Main article",
       "साँचा:Mainarticle",
       "साँचा:Seemain",
       "साँचा:See main"
+    ],
+    "other uses": [
+      "साँचा:Otheruses",
+      "साँचा:अन्य प्रयोग",
+      "साँचा:बारे में",
+      "साँचा:अतिरिक्त प्रयोग",
+      "साँचा:Other usage",
+      "साँचा:Otherusage",
+      "साँचा:Others",
+      "साँचा:Other"
+    ],
+    "unreferenced": [
+      "साँचा:स्रोत",
+      "साँचा:स्रोत्रो",
+      "साँचा:असंदर्भित",
+      "साँचा:सत्यजित रहित",
+      "साँचा:Noref",
+      "साँचा:Unsourced",
+      "साँचा:Unreferenced",
+      "साँचा:स्रोत हीन",
+      "साँचा:स्त्रोतहीन",
+      "साँचा:Unref",
+      "साँचा:References",
+      "साँचा:Srotheen",
+      "साँचा:Srotaheen",
+      "साँचा:Srotaheena",
+      "साँचा:No references"
     ],
     "cite web": [
       "साँचा:उद्धृत अंतर्जाल",
@@ -1584,6 +1851,12 @@
     ],
     "small": [
       "साँचा:छोटा"
+    ],
+    "blockquote": [
+      "साँचा:Blockquote"
+    ],
+    "quote box": [
+      "साँचा:Quote box3"
     ],
     "sfn": [
       "साँचा:Sf"
@@ -1612,6 +1885,9 @@
     ]
   },
   "hr": {
+    "other uses": [
+      "Predložak:Otheruses"
+    ],
     "commons cat": [
       "Predložak:Commons category",
       "Predložak:Commons cat"
@@ -1633,14 +1909,26 @@
       "Predložak:Citebook",
       "Predložak:Bokref"
     ],
+    "redirect": [
+      "Predložak:Redirect"
+    ],
+    "unreferenced": [
+      "Predložak:Sources",
+      "Predložak:Bez izvora",
+      "Predložak:Izvor"
+    ],
     "cite web": [
       "Predložak:Cite web",
       "Predložak:Citiranje www",
       "Predložak:Citiranje weba/1",
-      "Predložak:Webbref"
+      "Predložak:Webbref",
+      "Predložak:Cite blog"
     ],
     "coord": [
       "Predložak:Koordinate"
+    ],
+    "about": [
+      "Predložak:Distinguish"
     ],
     "reflist": [
       "Predložak:Reflist"
@@ -1708,8 +1996,18 @@
       "Sablon:Fő",
       "Sablon:Main"
     ],
+    "unreferenced": [
+      "Sablon:Nincsforrás"
+    ],
     "flag": [
       "Sablon:Flagicon"
+    ],
+    "other uses": [
+      "Sablon:Egyert3",
+      "Sablon:Other uses"
+    ],
+    "sister project links": [
+      "Sablon:Sisterlinks"
     ],
     "coord": [
       "Sablon:Coor dms",
@@ -1736,6 +2034,12 @@
     "formatnum": [
       "Sablon:FormatNum"
     ],
+    "see also": [
+      "Sablon:Lásd",
+      "Sablon:Lásdmég",
+      "Sablon:Seealso",
+      "Sablon:See also"
+    ],
     "citation": [
       "Sablon:Cite"
     ],
@@ -1749,70 +2053,14 @@
       "Sablon:Cite publication",
       "Sablon:Cite chapter"
     ],
+    "gallery": [
+      "Sablon:Gallery"
+    ],
     "taxobox": [
       "Wikipédia:Taxobox szerkesztése"
-    ]
-  },
-  "hy": {
-    "main": [
-      "Կաղապար:Հիմնական",
-      "Կաղապար:Main",
-      "Կաղապար:Հիմնական հոդված2",
-      "Կաղապար:Գլխավորը",
-      "Կաղապար:Main article"
     ],
-    "reflist": [
-      "Կաղապար:Reflist",
-      "Կաղապար:Ծանոթագրություններ",
-      "Կաղապար:Աղբյուրներ",
-      "Կաղապար:Աղբյուր",
-      "Կաղապար:Refs",
-      "Կաղապար:Примечания"
-    ],
-    "cite web": [
-      "Կաղապար:Citeweb",
-      "Կաղապար:Cytuj stronę",
-      "Կաղապար:Cw",
-      "Կաղապար:Lien web",
-      "Կաղապար:Cita web",
-      "Կաղապար:Citar web",
-      "Կաղապար:웹 인용"
-    ],
-    "citation": [
-      "Կաղապար:Cite"
-    ],
-    "cite book": [
-      "Կաղապար:Ouvrage",
-      "Կաղապար:Cytuj książkę"
-    ],
-    "portal": [
-      "Կաղապար:Portal",
-      "Կաղապար:Portal bar"
-    ],
-    "birth date and age": [
-      "Կաղապար:Birth date and age",
-      "Կաղապար:ԾԱՏ"
-    ],
-    "cite journal": [
-      "Կաղապար:Cytuj pismo"
-    ],
-    "coord": [
-      "Կաղապար:Կոորդինատներ",
-      "Կաղապար:Կոորդ",
-      "Կաղապար:Coord-nocat"
-    ],
-    "taxobox": [
-      "Կաղապար:Taxobox"
-    ],
-    "nihongo": [
-      "Կաղապար:Nihongo"
-    ],
-    "small": [
-      "Կաղապար:Small",
-      "Կաղապար:Smaller"
-    ],
-    "isbn": [
-      "Կաղապար:Isbn"
+    "quote box": [
+      "Sablon:Quote box"
     ]
   },
   "id": {
@@ -1896,6 +2144,26 @@
       "Templat:Tidskriftsref",
       "Templat:Cite Journal"
     ],
+    "redirect": [
+      "Templat:Header",
+      "Templat:Redirect3",
+      "Templat:Redireksi",
+      "Templat:Redir",
+      "Templat:Redirects here",
+      "Templat:Redirects",
+      "Templat:Redirect text",
+      "Templat:Beralih",
+      "Templat:Redirect"
+    ],
+    "hatnote": [
+      "Templat:Dablink",
+      "Templat:Artilain",
+      "Templat:Dab",
+      "Templat:Hat note",
+      "Templat:Arti lain",
+      "Templat:Catatan topi",
+      "Templat:Hatnote"
+    ],
     "birth date and age": [
       "Templat:Birth date and age",
       "Templat:Bda",
@@ -1904,9 +2172,41 @@
       "Templat:Date of birth",
       "Templat:Birth Date and age"
     ],
+    "unreferenced": [
+      "Templat:Rujukan",
+      "Templat:Tanpa-referensi",
+      "Templat:Referensi",
+      "Templat:Unreferenced",
+      "Templat:Tanpa rujukan",
+      "Templat:Tanpareferensi",
+      "Templat:Noref",
+      "Templat:No ref",
+      "Templat:Unsourced",
+      "Templat:Unref",
+      "Templat:NOREF"
+    ],
     "citation": [
       "Templat:Cite study",
       "Templat:Cite"
+    ],
+    "see also": [
+      "Templat:Lihatpula",
+      "Templat:Lihat juga",
+      "Templat:Also",
+      "Templat:Seealso",
+      "Templat:See also"
+    ],
+    "wide image": [
+      "Templat:Wide image-noborder"
+    ],
+    "about": [
+      "Templat:Otheruses4",
+      "Templat:Two other uses",
+      "Templat:Rujuk ke",
+      "Templat:Rujukke",
+      "Templat:About",
+      "Templat:Perihal",
+      "Templat:This"
     ],
     "coord": [
       "Templat:Coor dm",
@@ -1935,14 +2235,55 @@
       "Templat:Start year",
       "Templat:Initial-release"
     ],
+    "other uses": [
+      "Templat:Kegunaanlain",
+      "Templat:Disambig info",
+      "Templat:Otheruses",
+      "Templat:Disambiginfo",
+      "Templat:Otheruses2",
+      "Templat:Other",
+      "Templat:Alternateuses",
+      "Templat:Other uses2",
+      "Templat:Penggunaan lain",
+      "Templat:Other uses"
+    ],
+    "distinguish": [
+      "Templat:Distinguish",
+      "Templat:Distinguish2",
+      "Templat:Confused",
+      "Templat:Not to be confused with",
+      "Templat:Confuse",
+      "Templat:Confusion",
+      "Templat:Not to be confused",
+      "Templat:Not confuse",
+      "Templat:Bukanlah",
+      "Templat:Bedakan",
+      "Templat:Dist"
+    ],
+    "sister project links": [
+      "Templat:Sister project links"
+    ],
     "portal": [
       "Templat:Wikiportal",
       "Templat:Portalpar",
       "Templat:Portalbox",
       "Templat:Portal box"
     ],
+    "blockquote": [
+      "Templat:Quotation",
+      "Templat:\"",
+      "Templat:Bq",
+      "Templat:Kutipan",
+      "Templat:Block quote",
+      "Templat:Quote"
+    ],
     "small": [
       "Templat:Kecil"
+    ],
+    "quote box": [
+      "Templat:Quotebox",
+      "Templat:Box quote",
+      "Templat:Qb"
     ],
     "reflist": [
       "Templat:Ref-list",
@@ -1956,27 +2297,63 @@
       "Templat:Rflist",
       "Templat:Footnotes"
     ],
+    "gallery": [
+      "Templat:Gallery"
+    ],
     "sfn": [
       "Templat:Sf",
       "Templat:Snf"
     ],
     "isbn": [
       "Templat:Isbn"
+    ],
+    "further": [
+      "Templat:Lihat",
+      "Templat:Futher",
+      "Templat:Detail",
+      "Templat:Details",
+      "Templat:See",
+      "Templat:More",
+      "Templat:Further information",
+      "Templat:Lebih lanjut",
+      "Templat:Further",
+      "Templat:Further info"
     ]
   },
   "it": {
     "ipa": [
-      "Template:IPA-fr",
       "Template:Ipa"
+    ],
+    "other uses": [
+      "Template:Nd",
+      "Template:Other uses",
+      "Template:Nota disamb"
+    ],
+    "see also": [
+      "Template:Main",
+      "Template:Per approfondire",
+      "Template:See also",
+      "Template:Further"
     ],
     "taxobox": [
       "Template:Taxobox"
+    ],
+    "unreferenced": [
+      "Template:Senzafonti"
     ],
     "cite web": [
       "Template:Cita sito",
       "Template:Lien web",
       "Template:URL",
       "Template:Cw"
+    ],
+    "sister project links": [
+      "Template:Ip",
+      "Template:Wiktionary",
+      "Template:Wikt"
+    ],
+    "wide image": [
+      "Template:Wide image"
     ],
     "cite journal": [
       "Template:Cita rivista",
@@ -2017,6 +2394,11 @@
     ]
   },
   "ja": {
+    "other uses": [
+      "Otheruses",
+      "Template:About",
+      "Template:Other uses"
+    ],
     "commons cat": [
       "Template:Commons cat",
       "Template:Commons category",
@@ -2029,6 +2411,9 @@
       "Template:Portal",
       "Template:Portalpar",
       "Template:Portalbox"
+    ],
+    "quote box": [
+      "Template:Quotebox"
     ],
     "cite book": [
       "Template‐ノート:Cite book/Draft/Cite book",
@@ -2081,6 +2466,32 @@
     "small": [
       "Template:Sma"
     ],
+    "unreferenced": [
+      "Template:Unreferenced",
+      "Template:Refimprove",
+      "Template:References",
+      "Template:出典明記",
+      "Template:Unref",
+      "Template:出典なし",
+      "Template:More citations needed",
+      "Template:More citations needed section",
+      "Template:出典の追加が必要"
+    ],
+    "see also": [
+      "Template:Seealso",
+      "Template:Vedi anche",
+      "Template:Further2",
+      "Template:Also",
+      "Template:関連記事",
+      "Template:See Also"
+    ],
+    "redirect": [
+      "Template:転送"
+    ],
+    "sister project links": [
+      "Template:Sister project links",
+      "Template:Wikimedia"
+    ],
     "reflist": [
       "Template:Refls",
       "Template:脚注リスト",
@@ -2097,6 +2508,11 @@
       "Template:Bda",
       "生年月日と年齢",
       "Template:Alter"
+    ],
+    "distinguish": [
+      "Template:Distinguish",
+      "Template:Confused",
+      "Template:Confuse"
     ],
     "start": [
       "Template:Initial release",
@@ -2133,98 +2549,19 @@
       "Template:Isbn2"
     ]
   },
-  "ka": {
-    "flagicon": [
-      "თარგი:Flag icon",
-      "თარგი:დროშანიშანი"
-    ],
-    "main": [
-      "თარგი:დეტალები",
-      "თარგი:Main",
-      "თარგი:მთავარი სტატია",
-      "თარგი:Main article"
-    ],
-    "portal": [
-      "თარგი:Portal"
-    ],
-    "cite web": [
-      "თარგი:Citeweb"
-    ],
-    "reflist": [
-      "თარგი:სქოლიო",
-      "თარგი:სქოლიოს სია გრძელი",
-      "თარგი:Reflist"
-    ],
-    "taxobox": [
-      "თარგი:Taxobox",
-      "თარგი:ტაქსოდაფა *"
-    ],
-    "cite journal": [
-      "თარგი:Cite magazine"
-    ],
-    "flag": [
-      "თარგი:Flag"
-    ],
-    "commons cat": [
-      "თარგი:Commonscat",
-      "თარგი:Commons category"
-    ],
-    "start": [
-      "თარგი:Start date"
-    ],
-    "birth date and age": [
-      "თარგი:Birth date and age"
-    ],
-    "coord": [
-      "თარგი:კოორდ",
-      "თარგი:კოორდინატი"
-    ],
-    "nihongo": [
-      "თარგი:ნიჰონგი",
-      "თარგი:Nihongo"
-    ],
-    "isbn": [
-      "თარგი:Isbn"
-    ]
-  },
-  "kk": {
-    "main": [
-      "Үлгі:Mainarticle",
-      "Үлгі:Негізгі мақала",
-      "Үлгі:Main"
-    ],
-    "reflist": [
-      "Үлгі:References",
-      "Үлгі:Reflist"
-    ],
-    "cite web": [
-      "Үлгі:Citeweb",
-      "Үлгі:Веб-сайт",
-      "Үлгі:Веб сайт",
-      "Үлгі:Cw"
-    ],
-    "coord": [
-      "Үлгі:Coord/conversion",
-      "Үлгі:Coor/new",
-      "Үлгі:Coor d/new"
-    ],
-    "cite journal": [
-      "Үлгі:Cite magazine"
-    ],
-    "citation": [
-      "Үлгі:Cite"
-    ],
-    "commons cat": [
-      "Үлгі:Commons2",
-      "Үлгі:Commons cat",
-      "Үлгі:Commons category"
-    ],
-    "portal": [
-      "Үлгі:Портал 2",
-      "Үлгі:Portal"
-    ]
-  },
   "ko": {
+    "other uses": [
+      "틀:다른뜻",
+      "틀:Other",
+      "틀:About",
+      "틀:대해서",
+      "틀:Other uses",
+      "틀:This",
+      "틀:Otheruses",
+      "틀:Ou",
+      "틀:다른 의미",
+      "틀:다른의미"
+    ],
     "ipa": [
       "틀:Ipa",
       "틀:IPAc"
@@ -2243,9 +2580,37 @@
       "틀:국기 그림",
       "틀:Fbaicon"
     ],
+    "redirect": [
+      "틀:Redirect",
+      "틀:다른 뜻 넘어온다",
+      "틀:REDIRECT",
+      "틀:다른뜻넘어옴",
+      "틀:Redir"
+    ],
     "taxobox": [
       "틀:Taxobox",
       "틀:새 정보"
+    ],
+    "unreferenced": [
+      "틀:출처필요",
+      "틀:출처 없음",
+      "틀:Unreferenced",
+      "틀:출처없음",
+      "틀:출처 부족",
+      "틀:Refimprove",
+      "틀:출필",
+      "틀:Unr",
+      "틀:Unref",
+      "틀:인용 필요",
+      "틀:인용 없음"
+    ],
+    "see also": [
+      "틀:참조",
+      "틀:Seealso",
+      "틀:See also",
+      "틀:See",
+      "틀:Also",
+      "틀:함께 보기"
     ],
     "commons cat": [
       "틀:Commons cat",
@@ -2283,11 +2648,19 @@
       "틀:주석",
       "틀:참고주"
     ],
+    "quote box": [
+      "틀:Quote box",
+      "틀:Quotebox"
+    ],
     "birth date and age": [
       "틀:출생일과 만나이",
       "틀:Birth date and age",
       "틀:Bda",
       "틀:Birth-date and age"
+    ],
+    "sister project links": [
+      "틀:Sisterlinks",
+      "틀:Sister project links"
     ],
     "flag": [
       "틀:Flag",
@@ -2318,10 +2691,28 @@
       "틀:Coord",
       "틀:Coordinates"
     ],
+    "wide image": [
+      "틀:넓은그림",
+      "틀:Wide image"
+    ],
+    "distinguish": [
+      "틀:혼동",
+      "틀:Distinguish",
+      "틀:비슷",
+      "틀:Confused",
+      "틀:Not to be confused with",
+      "틀:Dist"
+    ],
+    "gallery": [
+      "틀:Gallery"
+    ],
     "sfn": [
       "틀:Snf",
       "틀:Sf",
       "틀:Cita"
+    ],
+    "hatnote": [
+      "틀:Rellink"
     ],
     "start": [
       "틀:Startdate",
@@ -2339,341 +2730,51 @@
       "틀:Cita libro",
       "틀:Citebook"
     ],
+    "further": [
+      "틀:상세",
+      "틀:상세한내용",
+      "틀:Details",
+      "틀:Further",
+      "틀:More",
+      "틀:Further information",
+      "틀:더 자세히"
+    ],
     "isbn": [
       "틀:Isbn",
       "틀:ISBN2"
     ]
   },
-  "lt": {
-    "portal": [
-      "Šablonas:Portal"
-    ],
-    "main": [
-      "Šablonas:Main"
-    ],
-    "commons cat": [
-      "Šablonas:Commons cat",
-      "Šablonas:Commons category"
-    ],
-    "flagicon": [
-      "Šablonas:Vlv",
-      "Šablonas:Flag icon",
-      "Šablonas:Fb",
-      "Šablonas:Fbicon",
-      "Šablonas:Bandera",
-      "Šablonas:Bandiera",
-      "Šablonas:Fbaicon"
-    ],
-    "cite web": [
-      "Šablonas:Citeweb"
-    ],
-    "isbn": [
-      "Šablonas:Isbn"
-    ],
-    "cite book": [
-      "Šablonas:Book"
-    ],
-    "cite journal": [
-      "Šablonas:Cite paper"
-    ],
-    "reflist": [
-      "Šablonas:Išn",
-      "Šablonas:Reflist",
-      "Šablonas:Ref"
-    ],
-    "coord": [
-      "Šablonas:Coor dms",
-      "Šablonas:Coor dm",
-      "Šablonas:Coor title dm",
-      "Šablonas:Coor title dms",
-      "Šablonas:Coor title d",
-      "Šablonas:Coor at dms"
-    ],
-    "citation": [
-      "Šablonas:Citation"
-    ],
-    "small": [
-      "Šablonas:Small"
-    ]
-  },
-  "lv": {
-    "commons cat": [
-      "Veidne:CommonsCat",
-      "Veidne:Commons cat",
-      "Veidne:Commonscat",
-      "Veidne:Commons category"
-    ],
-    "cite web": [
-      "Veidne:Citeweb",
-      "Veidne:Cite web",
-      "Veidne:Tīmekļa vietne",
-      "Veidne:Web cite"
-    ],
-    "ipa": [
-      "Veidne:IPA",
-      "Veidne:IPAslink"
-    ],
-    "main": [
-      "Veidne:Galvenais",
-      "Veidne:Main"
-    ],
-    "flag": [
-      "Veidne:Flag"
-    ],
-    "reflist": [
-      "Veidne:Reflist",
-      "Veidne:Atsauces2",
-      "Veidne:RefList",
-      "Veidne:Viited"
-    ],
-    "cite book": [
-      "Veidne:Cite book"
-    ],
-    "coord": [
-      "Veidne:Coordinates"
-    ],
-    "birth date and age": [
-      "Veidne:Dzim diena un vecums",
-      "Veidne:Birth date and age",
-      "Veidne:Datdv",
-      "Veidne:Ddv",
-      "Veidne:Birth year and age"
-    ],
-    "taxobox": [
-      "Veidne:Dzīvnieki infobox",
-      "Veidne:Info Taxo",
-      "Veidne:Info BioTakso",
-      "Veidne:Biotaksonomijas infokaste",
-      "Veidne:Taksonomijas infokaste",
-      "Veidne:Bioloģiskās taksonomijas infokaste",
-      "Veidne:Biotakso infokaste",
-      "Veidne:Taxobox",
-      "Veidne:Biotakso"
-    ],
-    "cite journal": [
-      "Veidne:Cite paper",
-      "Veidne:Cite magazine",
-      "Veidne:Cite journal",
-      "Veidne:Žurnāla atsauce",
-      "Veidne:Cite press release",
-      "Veidne:Dokumenta atsauce",
-      "Veidne:Cite press",
-      "Veidne:Laikraksta atsauce"
-    ],
-    "citation": [
-      "Veidne:Citation",
-      "Veidne:Cite"
-    ],
-    "flagicon": [
-      "Veidne:Flagicon",
-      "Veidne:Karoga ikona"
-    ],
-    "portal": [
-      "Veidne:Portal2",
-      "Veidne:Portāls2"
-    ]
-  },
-  "mk": {
-    "flagicon": [
-      "Предлошка:Flagicon"
-    ],
-    "taxobox": [
-      "Предлошка:Taxobox"
-    ],
-    "portal": [
-      "Предлошка:Portal",
-      "Предлошка:Portalpar"
-    ],
-    "main": [
-      "Предлошка:Main",
-      "Предлошка:Главна статија",
-      "Предлошка:Main article",
-      "Предлошка:Главно",
-      "Предлошка:AP"
-    ],
-    "commons cat": [
-      "Предлошка:Commonscat",
-      "Предлошка:Commons cat",
-      "Предлошка:CommonsCat",
-      "Предлошка:Commons2",
-      "Предлошка:Commons category",
-      "Предлошка:Р-в",
-      "Предлошка:Рв",
-      "Предлошка:РВ",
-      "Предлошка:Р-В"
-    ],
-    "cite book": [
-      "Предлошка:Cite book",
-      "Предлошка:Книга",
-      "Предлошка:Citebook"
-    ],
-    "ipa": [
-      "Предлошка:IPA",
-      "Предлошка:ИФА",
-      "Предлошка:Ipa"
-    ],
-    "cite web": [
-      "Предлошка:Citeweb",
-      "Предлошка:Cite web",
-      "Предлошка:Web cite",
-      "Предлошка:Cw",
-      "Предлошка:Нмс",
-      "Предлошка:Lien web",
-      "Предлошка:Cite website",
-      "Предлошка:Наведено мрежно место"
-    ],
-    "cite journal": [
-      "Предлошка:Cite journal",
-      "Предлошка:Cite document",
-      "Предлошка:Cite дневник",
-      "Предлошка:Наведен документ"
-    ],
-    "flag": [
-      "Предлошка:Country",
-      "Предлошка:Flag"
-    ],
-    "reflist": [
-      "Предлошка:Refs",
-      "Предлошка:Reflist",
-      "Предлошка:Референци"
-    ],
-    "citation": [
-      "Предлошка:Cite",
-      "Предлошка:Citation",
-      "Предлошка:Цитирање"
-    ],
-    "coord": [
-      "Предлошка:Coor",
-      "Предлошка:Geolinks-US-hoodscale",
-      "Предлошка:Coor at dms",
-      "Предлошка:Coords",
-      "Предлошка:Coordinates"
-    ],
-    "nihongo": [
-      "Предлошка:Nihongo",
-      "Предлошка:Нихонго"
-    ],
-    "birth date and age": [
-      "Предлошка:Дата на раѓање и возраст",
-      "Предлошка:Birth date and age",
-      "Предлошка:Bda",
-      "Предлошка:Датум на раѓање и возраст",
-      "Предлошка:Дата на раѓање и години",
-      "Предлошка:Рнив",
-      "Предлошка:Родена на и возраст",
-      "Предлошка:Рнв"
-    ],
-    "start": [
-      "Предлошка:Initial release",
-      "Предлошка:Start date",
-      "Предлошка:Start-date",
-      "Предлошка:Почеток-датум",
-      "Предлошка:Foundation date"
-    ],
-    "small": [
-      "Предлошка:Small"
-    ],
-    "isbn": [
-      "Предлошка:Isbn"
-    ],
-    "sfn": [
-      "Предлошка:Snf"
-    ]
-  },
-  "ml": {
-    "portal": [
-      "ഫലകം:Portalpar"
-    ],
-    "main": [
-      "ഫലകം:പ്രധാന ലേഖനം",
-      "ഫലകം:പ്രലേ",
-      "ഫലകം:Mainarticle",
-      "ഫലകം:Main article",
-      "ഫലകം:AP"
-    ],
-    "cite book": [
-      "ഫലകം:Citebook",
-      "ഫലകം:Cite manual",
-      "ഫലകം:Cite work",
-      "ഫലകം:Cite Book",
-      "ഫലകം:Cite-book"
-    ],
-    "flag": [
-      "ഫലകം:Country"
-    ],
-    "birth date and age": [
-      "ഫലകം:Bda",
-      "ഫലകം:Date of birth and age",
-      "ഫലകം:Birthdate and age",
-      "ഫലകം:Birthdateandage",
-      "ഫലകം:ജന്മദിനം, വയസ്സ്"
-    ],
-    "reflist": [
-      "ഫലകം:Refs",
-      "ഫലകം:Ref list",
-      "ഫലകം:RL",
-      "ഫലകം:അവലംബങ്ങൾ",
-      "ഫലകം:RefList",
-      "ഫലകം:Realist",
-      "ഫലകം:Reference"
-    ],
-    "coord": [
-      "ഫലകം:Coor d",
-      "ഫലകം:Geolinks-US-cityscale",
-      "വിക്കിപീഡിയ:COORD",
-      "ഫലകം:Location",
-      "ഫലകം:Coords",
-      "ഫലകം:Coordinates"
-    ],
-    "citation": [
-      "ഫലകം:Cite"
-    ],
-    "small": [
-      "ഫലകം:Smaller",
-      "ഫലകം:Small"
-    ],
-    "cite web": [
-      "ഫലകം:Citeweb",
-      "ഫലകം:Cite Web",
-      "ഫലകം:Web cite",
-      "ഫലകം:Cite-web",
-      "ഫലകം:Cite website",
-      "ഫലകം:Cita web",
-      "Cite web",
-      "ഫലകം:Cite blog"
-    ],
-    "commons cat": [
-      "ഫലകം:Commonscat",
-      "ഫലകം:Cms-catlist-up",
-      "ഫലകം:Commons cat",
-      "ഫലകം:Commons2",
-      "ഫലകം:CC",
-      "ഫലകം:Ccat",
-      "ഫലകം:Commons Category",
-      "ഫലകം:C cat",
-      "ഫലകം:Commonscategory"
-    ],
-    "flagicon": [
-      "ഫലകം:Flagicon"
-    ],
-    "sfn": [
-      "ഫലകം:Snf"
-    ],
-    "cite journal": [
-      "ഫലകം:Cite paper",
-      "ഫലകം:Citejournal",
-      "ഫലകം:Cite document"
-    ],
-    "isbn": [
-      "ഫലകം:Isbn"
-    ]
-  },
   "ms": {
+    "unreferenced": [
+      "Templat:Citations missing",
+      "Templat:Unreferenced",
+      "Templat:Rujukan",
+      "Templat:Unref",
+      "Templat:Tanpa rujukan",
+      "Templat:Tak sah",
+      "Templat:References",
+      "Templat:Tidak disahkan",
+      "Templat:Tiada sumber",
+      "Templat:Noref"
+    ],
     "main": [
       "Templat:Main",
       "Templat:Mainarticle",
       "Templat:Main article",
       "Templat:Main Article"
+    ],
+    "other uses": [
+      "Templat:Otheruses1",
+      "Templat:Other",
+      "Templat:Otheruses",
+      "Templat:Alternateuses",
+      "Templat:Otheruses7",
+      "Templat:Other uses",
+      "Templat:Otheruses3",
+      "Templat:Kegunaanlain"
+    ],
+    "redirect": [
+      "Templat:Redirect"
     ],
     "ipa": [
       "Templat:Pronounced",
@@ -2689,6 +2790,13 @@
       "Templat:Cite work",
       "Templat:Kutip buku",
       "Templat:Cite publication"
+    ],
+    "see also": [
+      "Templat:Seealso",
+      "Templat:Lihatjuga",
+      "Templat:See also",
+      "Templat:Also",
+      "Templat:Lihat pula"
     ],
     "flagicon": [
       "Templat:Flag icon",
@@ -2717,12 +2825,31 @@
       "Templat:Cite url",
       "Templat:Cita web"
     ],
+    "sister project links": [
+      "Templat:Sister project links"
+    ],
+    "further": [
+      "Templat:See",
+      "Templat:Further",
+      "Templat:Lanjut",
+      "Templat:Further information"
+    ],
     "taxobox": [
       "Templat:Taxobox",
       "Templat:Kotak taksonomi"
     ],
     "portal": [
       "Templat:Portalpar"
+    ],
+    "distinguish": [
+      "Templat:Bukan",
+      "Templat:Confuse",
+      "Templat:Confused",
+      "Templat:Whoops",
+      "Templat:Not to be confused with",
+      "Templat:Nottobeconfusedwith",
+      "Templat:Distinguish",
+      "Templat:Keliru"
     ],
     "reflist": [
       "Templat:FootnotesSmall",
@@ -2738,19 +2865,30 @@
       "Templat:Birth date & age",
       "Templat:Birth date and age"
     ],
+    "about": [
+      "Templat:Otheruses4",
+      "Templat:About"
+    ],
     "flag": [
       "Templat:Country",
       "Templat:Flag"
+    ],
+    "quote box": [
+      "Templat:Quote box"
     ],
     "citation": [
       "Templat:Cite",
       "Templat:Kutipan"
     ],
+    "wide image": [
+      "Templat:Wide image"
+    ],
     "start": [
       "Templat:Release date",
       "Templat:Startdate",
       "Templat:Initial release",
-      "Templat:Start date"
+      "Templat:Start date",
+      "Templat:Start Date"
     ],
     "small": [
       "Templat:Small"
@@ -2763,19 +2901,39 @@
       "Templat:Commonscategory",
       "Templat:Cc"
     ],
+    "blockquote": [
+      "Templat:Quote",
+      "Templat:Cquote2"
+    ],
+    "gallery": [
+      "Templat:Gallery"
+    ],
     "isbn": [
       "Templat:Isbn"
     ]
   },
   "nl": {
+    "other uses": [
+      "Sjabloon:Ziedp"
+    ],
     "ipa": [
       "Sjabloon:Ipa"
+    ],
+    "portal": [
+      "Sjabloon:Portaal"
+    ],
+    "about": [
+      "Sjabloon:Zieartikel"
     ],
     "isbn": [
       "Sjabloon:Isbn"
     ],
     "coord": [
       "Sjabloon:Coordinaten"
+    ],
+    "see also": [
+      "Sjabloon:Zieook",
+      "Sjabloon:See also"
     ],
     "reflist": [
       "Sjabloon:Referenties",
@@ -2794,97 +2952,49 @@
     "cite book": [
       "Sjabloon:Cite book"
     ],
+    "quote box": [
+      "Sjabloon:Citatiebox"
+    ],
     "main": [
       "Sjabloon:Main",
       "Sjabloon:Hoofdartikel"
     ],
     "sfn": [
       "Sjabloon:Footnotes"
-    ]
-  },
-  "nn": {
-    "taxobox": [
-      "Mal:Taxobox",
-      "Mal:Taxoboks",
-      "Mal:Taksobox",
-      "Mal:Taxonomibox",
-      "Mal:Taxonomiboks",
-      "Mal:Taksonomibox",
-      "Mal:Taksonomiboks",
-      "Wikipedia:Prosjekt taksonomi/Bruk av taksoboksen",
-      "Mal:Taksoboks2",
-      "Wikipedia:Prosjekt taksonomi/Lag ein taksoboks"
     ],
-    "main": [
-      "Mal:Hovud",
-      "Mal:Main",
-      "Mal:Hovedartikkel",
-      "Mal:Hovudartikkel"
-    ],
-    "commons cat": [
-      "Mal:Commons cat",
-      "Mal:Commons category",
-      "Mal:Commonscat"
-    ],
-    "coord": [
-      "Mal:Coor dms",
-      "Mal:Koor",
-      "Mal:Koordinatar",
-      "Mal:Coor title dm",
-      "Mal:Coor title",
-      "Mal:Coor title dms"
-    ],
-    "reflist": [
-      "Mal:Reflist",
-      "Mal:Kjeldeliste",
-      "Mal:Notelist"
-    ],
-    "cite web": [
-      "Mal:Cite-web",
-      "Mal:Citeweb",
-      "Mal:Cite website",
-      "Mal:Kjelde AV-medium"
-    ],
-    "small": [
-      "Mal:Litenskrift",
-      "Mal:Small"
-    ],
-    "cite book": [
-      "Mal:Citebook",
-      "Mal:Cite book/en",
-      "Mal:Cite book-en",
-      "Mal:Cite work"
-    ],
-    "flagicon": [
-      "Mal:Flagicon",
-      "Mal:Flaggbild"
-    ],
-    "citation": [
-      "Mal:Kjelde film",
-      "Mal:Cite article",
-      "Mal:Cite report",
-      "Mal:Citenews"
-    ],
-    "birth date and age": [
-      "Mal:Birth date and age"
-    ],
-    "sfn": [
-      "Mal:Sf"
-    ],
-    "isbn": [
-      "Mal:Isbn"
+    "redirect": [
+      "Sjabloon:Redirect template"
     ]
   },
   "no": {
+    "other uses": [
+      "Mal:Andrebetydninger3",
+      "Mal:Flerebetydninger",
+      "Mal:Flere betydninger",
+      "Mal:Andrebetydninger5",
+      "Mal:Andrebetydninger"
+    ],
     "taxobox": [
       "Mal:Infoboks taksoboks",
       "Mal:Taksoboks-kunstig-gruppe",
       "Mal:Taksoboks fugl",
       "Mal:Taksoboks krepsdyr"
     ],
+    "about": [
+      "Mal:Denne",
+      "Mal:Andrebetydninger6",
+      "Mal:About",
+      "Mal:Andrebetydninger2"
+    ],
     "cite book": [
       "Mal:Bok",
       "Mal:Kilde tidsskrift"
+    ],
+    "see also": [
+      "Mal:Se",
+      "Mal:See",
+      "Mal:Seealso",
+      "Mal:See also"
     ],
     "cite web": [
       "Mal:Kilde web"
@@ -2898,6 +3008,10 @@
     ],
     "cite journal": [
       "Mal:Tidsskriftsref"
+    ],
+    "sister project links": [
+      "Mal:Sister project links",
+      "Mal:Søsterlinks"
     ],
     "main": [
       "Mal:Hovedartikkel",
@@ -2920,8 +3034,30 @@
     "citation": [
       "Mal:Cite"
     ],
+    "unreferenced": [
+      "Mal:Mangler kilder",
+      "Mal:Verifiserbar",
+      "Mal:Unreferenced",
+      "Mal:Kildelaus",
+      "Mal:Kilder mangler"
+    ],
+    "distinguish": [
+      "Mal:Distinguish",
+      "Mal:Forveksling",
+      "Mal:Forveksle"
+    ],
+    "wide image": [
+      "Mal:Wide image",
+      "Mal:Panorama",
+      "Mal:Bredt bilde"
+    ],
     "reflist": [
       "Mal:Reflist"
+    ],
+    "hatnote": [
+      "Mal:Hatnote",
+      "Mal:Hattnote",
+      "Mal:Dablink"
     ],
     "start": [
       "Mal:Start date"
@@ -2938,18 +3074,43 @@
     "isbn": [
       "Mal:Isbn"
     ],
+    "redirect": [
+      "Mal:Omdiriger",
+      "Mal:Redirect",
+      "Mal:Omdirigerandrebetydninger",
+      "Mal:Omdirigererfor",
+      "Mal:Omdirigerfor",
+      "Mal:Omdf",
+      "Mal:Omdab",
+      "Mal:Omdirigeres"
+    ],
+    "gallery": [
+      "Mal:Gallery"
+    ],
     "flagicon": [
       "Mal:Flagicon",
       "Mal:Lippukuvake"
     ]
   },
   "pl": {
+    "other uses": [
+      "Szablon:DisambigR"
+    ],
     "main": [
       "Szablon:Main",
       "Szablon:Osobna strona"
     ],
+    "see also": [
+      "Szablon:Seealso"
+    ],
+    "gallery": [
+      "Wikipedysta:Saper/Szablon:Obrazki"
+    ],
     "cite journal": [
       "Szablon:Cytuj czasopismo"
+    ],
+    "distinguish": [
+      "Szablon:Distinguish"
     ],
     "coord": [
       "Szablon:Koordynaty",
@@ -2981,6 +3142,11 @@
     "ipa": [
       "Predefinição:IPA"
     ],
+    "coord": [
+      "Predefinição:Coordenadas",
+      "Predefinição:Coordinate",
+      "Predefinição:Coordenada"
+    ],
     "commons cat": [
       "Predefinição:Commons cat",
       "Predefinição:Commons category",
@@ -3009,6 +3175,9 @@
       "Predefinição:Flag icon",
       "Predefinição:Bandiera"
     ],
+    "unreferenced": [
+      "Predefinição:Sem-fontes"
+    ],
     "cite web": [
       "Predefinição:Cite web",
       "Predefinição:Citeweb",
@@ -3023,6 +3192,12 @@
     "nihongo": [
       "Predefinição:Nihongo"
     ],
+    "further": [
+      "Predefinição:Further",
+      "Predefinição:Mais",
+      "Predefinição:Catmore1",
+      "Predefinição:See"
+    ],
     "isbn": [
       "Predefinição:Isbn"
     ],
@@ -3034,6 +3209,10 @@
     "reflist": [
       "Predefinição:Refs",
       "Predefinição:Ref-list"
+    ],
+    "wide image": [
+      "Predefinição:Wide image",
+      "Predefinição:Panorama"
     ],
     "cite journal": [
       "Predefinição:Cite journal",
@@ -3049,18 +3228,91 @@
     "birth date and age": [
       "Predefinição:Data de nascimento e idade"
     ],
+    "quote box": [
+      "Predefinição:QuadrocitaçãoGrande",
+      "Predefinição:Quadrocitação-left",
+      "Predefinição:Pcita",
+      "Predefinição:Template:Pcita",
+      "Predefinição:Quote box2",
+      "Predefinição:Pquote",
+      "Predefinição:Quote box"
+    ],
     "flag": [
       "Predefinição:Flagu"
+    ],
+    "distinguish": [
+      "Predefinição:Nãoconfundir",
+      "Predefinição:Não confundir",
+      "Predefinição:Não confunda",
+      "Predefinição:Confusão",
+      "Predefinição:Distinguir",
+      "Predefinição:Distinguir de",
+      "Predefinição:Confundir",
+      "Predefinição:Distinguish",
+      "Predefinição:Nao confundir com",
+      "Predefinição:Dist"
+    ],
+    "redirect": [
+      "Predefinição:Redir",
+      "Predefinição:Redirecionamento"
+    ],
+    "gallery": [
+      "Predefinição:Gallery"
     ],
     "start": [
       "Predefinição:Start-date",
       "Predefinição:Start date",
       "Predefinição:Data de Início"
+    ],
+    "other uses": [
+      "Predefinição:Ver",
+      "Predefinição:Outros usos",
+      "Predefinição:Seprocura",
+      "Predefinição:Outros significados",
+      "Predefinição:Outrossignificados",
+      "Predefinição:Sobre",
+      "Predefinição:Other uses",
+      "Predefinição:Desambiguação com explicação",
+      "Predefinição:Desambig-multi"
+    ],
+    "see also": [
+      "Predefinição:Ver também",
+      "Predefinição:Veja também",
+      "Predefinição:Ver Também",
+      "Predefinição:Outro artigo",
+      "Predefinição:Ver outro artigo",
+      "Predefinição:Veja",
+      "Predefinição:Anexo",
+      "Predefinição:Ver anexo",
+      "Predefinição:Seealso",
+      "Predefinição:Ver página anexa",
+      "Predefinição:Vertambém",
+      "Predefinição:See also",
+      "Predefinição:Vt"
+    ],
+    "hatnote": [
+      "Predefinição:Dablink",
+      "T:HAT",
+      "P:HAT",
+      "Predefinição:Hatnote"
     ]
   },
   "ro": {
     "ipa": [
       "Format:IPA"
+    ],
+    "unreferenced": [
+      "Format:Lipsăref",
+      "Format:Lipsă referințe",
+      "Format:Referinte",
+      "Format:Lipsă referinţe",
+      "Format:Referinţe",
+      "Format:Surse",
+      "Format:Unreferenced",
+      "Format:Unreferenced section",
+      "Format:Bibliografie inexistentă",
+      "Format:Bibliografie incompletă",
+      "Format:Fără surse"
     ],
     "main": [
       "Format:Articolprincipal",
@@ -3109,6 +3361,15 @@
       "Format:Cîte web",
       "Format:Cite web2"
     ],
+    "sister project links": [
+      "Format:Sister project links",
+      "Format:Sister links",
+      "Format:Wikimedia"
+    ],
+    "wide image": [
+      "Format:Wide image",
+      "Format:Wide Image"
+    ],
     "cite journal": [
       "Format:Cite journal",
       "Format:Cite paper",
@@ -3116,6 +3377,26 @@
       "Format:Cite revistă",
       "Format:Cita publicación",
       "Format:Citați jurnalul"
+    ],
+    "redirect": [
+      "Format:Redirect",
+      "Format:Legătură",
+      "Format:Redir"
+    ],
+    "see also": [
+      "Format:Vs",
+      "Format:See also",
+      "Format:Vezi şi",
+      "Format:VS"
+    ],
+    "other uses": [
+      "Format:Otheruses",
+      "Format:Other uses",
+      "Format:Alte sensuri",
+      "Format:Alts"
+    ],
+    "quote box": [
+      "Format:Quote box"
     ],
     "flag": [
       "Format:Country",
@@ -3145,7 +3426,8 @@
       "Format:Birthdate",
       "Format:Birth date and age",
       "Format:Dnv",
-      "Format:Data naşterii şi vârsta"
+      "Format:Data naşterii şi vârsta",
+      "Format:Dată nașterii și vârsta"
     ],
     "citation": [
       "Format:Cite",
@@ -3155,20 +3437,56 @@
       "Format:CutieTaxonomie",
       "Format:Casetă taxonomie"
     ],
+    "distinguish": [
+      "Format:Nu confunda",
+      "Format:Distinguish",
+      "Format:Confusion",
+      "Format:Confuse"
+    ],
     "start": [
       "Format:Release date",
       "Format:Startdate",
       "Format:Launch date",
       "Format:Initial release"
     ],
+    "hatnote": [
+      "Format:Dablink",
+      "Format:Hatnote"
+    ],
+    "about": [
+      "Format:Confuzie",
+      "Format:Otheruses4",
+      "Format:Omonime",
+      "Format:About",
+      "Format:Despre"
+    ],
+    "further": [
+      "Format:Further",
+      "Format:Informaţii suplimentare",
+      "Format:Date suplimentare"
+    ],
     "sfn": [
       "Format:Harvnp"
     ],
     "isbn": [
       "Format:Isbn"
+    ],
+    "gallery": [
+      "Format:Galerie"
     ]
   },
   "ru": {
+    "other uses": [
+      "Шаблон:Otheruses",
+      "Шаблон:Значения",
+      "Шаблон:ДЗ",
+      "Шаблон:Other uses",
+      "Шаблон:DisambigR"
+    ],
+    "hatnote": [
+      "Шаблон:Dablink",
+      "Шаблон:Значения2"
+    ],
     "commons cat": [
       "Шаблон:Викисклад-кат",
       "Шаблон:Commons category",
@@ -3208,17 +3526,58 @@
     "nihongo": [
       "Шаблон:Nihongo"
     ],
+    "redirect": [
+      "Шаблон:Redirect",
+      "Шаблон:←",
+      "Шаблон:Перенаправляется сюда",
+      "Шаблон:Redir",
+      "Шаблон:Перенаправляет",
+      "Шаблон:Перенаправляется"
+    ],
     "cite web": [
       "Шаблон:Citeweb",
       "Шаблон:Cw",
       "Шаблон:Cita web",
       "Шаблон:Веб-сайт"
     ],
+    "unreferenced": [
+      "Шаблон:References",
+      "Шаблон:Nosources",
+      "Шаблон:Unreferenced",
+      "Шаблон:Refimprove",
+      "Шаблон:No sources",
+      "Шаблон:NS",
+      "Шаблон:Отсутствие источников",
+      "Шаблон:Нет источников в статье",
+      "Шаблон:Нет ссылок",
+      "Шаблон:Статья без источников"
+    ],
+    "sister project links": [
+      "Шаблон:CommonsCat",
+      "Шаблон:Навигация",
+      "Шаблон:НавигацияВД",
+      "Шаблон:Sisterlinks",
+      "Шаблон:Sister project links"
+    ],
     "cite book": [
       "Шаблон:Cite work",
       "Шаблон:Cita libro",
       "Шаблон:Cytuj książkę",
       "Шаблон:Article"
+    ],
+    "see also": [
+      "Шаблон:Catmore",
+      "Шаблон:Также",
+      "Шаблон:See also",
+      "Шаблон:Seealso",
+      "Шаблон:Addon",
+      "Шаблон:Also",
+      "Шаблон:Смотри также",
+      "Шаблон:Смотрите также",
+      "Шаблон:Термины",
+      "Шаблон:Terms",
+      "Шаблон:Cat more",
+      "Шаблон:См также"
     ],
     "cite journal": [
       "Шаблон:Citejournal",
@@ -3229,12 +3588,25 @@
       "Шаблон:Cite Journal",
       "Шаблон:Cite periodical"
     ],
+    "wide image": [
+      "Шаблон:Panorama",
+      "Шаблон:Wide image",
+      "Шаблон:Панорама"
+    ],
     "ipa": [
       "Шаблон:МФА"
     ],
     "reflist": [
       "Шаблон:Reflist",
       "Шаблон:Список примечаний"
+    ],
+    "distinguish": [
+      "Шаблон:Distinguish",
+      "Шаблон:Confuse",
+      "Шаблон:Не следует путать",
+      "Шаблон:Не стоит путать",
+      "Шаблон:Не путать с",
+      "Шаблон:Не надо путать"
     ],
     "birth date and age": [
       "Шаблон:Родилась",
@@ -3263,6 +3635,15 @@
       "Шаблон:Fbaicon",
       "Шаблон:Bandiera"
     ],
+    "further": [
+      "Шаблон:Further",
+      "Шаблон:Further information"
+    ],
+    "about": [
+      "Шаблон:Об",
+      "Шаблон:About",
+      "Шаблон:O"
+    ],
     "sfn": [
       "Шаблон:Sfn-1",
       "Шаблон:Sfnp",
@@ -3274,220 +3655,18 @@
     ],
     "isbn": [
       "Шаблон:Isbn"
-    ]
-  },
-  "sh": {
-    "portal": [
-      "Šablon:Portal-lat"
     ],
-    "taxobox": [
-      "Šablon:Taxobox-lat",
-      "Šablon:Taxobox",
-      "Šablon:Taksonomska infokutija",
-      "Šablon:Taksonomska kutija",
-      "Šablon:Taksonomski okvir",
-      "Šablon:Taksonomski infokvir",
-      "Šablon:Taksonomski infookvir",
-      "Šablon:Infokutija taksonomija",
-      "Šablon:Infookvir taksonomija",
-      "Šablon:Infokvir taksonomija",
-      "Šablon:Infokutija takson",
-      "Šablon:Infookvir takson",
-      "Šablon:Infokvir takson"
+    "blockquote": [
+      "Шаблон:Цитата-таблица",
+      "Шаблон:Block quote",
+      "Шаблон:Bquote",
+      "Шаблон:Bq",
+      "Шаблон:Cytat",
+      "Шаблон:Zitat"
     ],
-    "commons cat": [
-      "Šablon:Commons cat",
-      "Šablon:CommonsCat",
-      "Šablon:Commons category",
-      "Šablon:Spremnik",
-      "Šablon:Commonscategory",
-      "Šablon:Commonscat-lat",
-      "Šablon:Commons Category",
-      "Šablon:Category commons",
-      "Šablon:Commons category-lat",
-      "Šablon:Kategorija na Ostavi",
-      "Šablon:Commonscat"
-    ],
-    "main": [
-      "Šablon:Poseban članak",
-      "Šablon:Glavni članak",
-      "Šablon:Mainarticle",
-      "Šablon:Маин",
-      "Šablon:Main-lat",
-      "Šablon:Glavni-lat",
-      "Šablon:Main article",
-      "Šablon:Main article-lat",
-      "Šablon:Main"
-    ],
-    "cite book": [
-      "Šablon:Book reference",
-      "Šablon:Citebook",
-      "Šablon:Citiranje knjige",
-      "Šablon:Knjiga",
-      "Šablon:Knjiga (SR)"
-    ],
-    "cite web": [
-      "Šablon:Web reference",
-      "Šablon:Citeweb",
-      "Šablon:Web cite",
-      "Šablon:Cite web-lat",
-      "Šablon:Citiranje weba"
-    ],
-    "ipa": [
-      "Šablon:MFA",
-      "Šablon:МФА",
-      "Šablon:ИПА"
-    ],
-    "reflist": [
-      "Šablon:Refs",
-      "Šablon:Ref-list",
-      "Šablon:Reference",
-      "Šablon:Refspisak",
-      "Šablon:Reflist",
-      "Šablon:Spisref",
-      "Šablon:Извори",
-      "Šablon:Рефлист",
-      "Šablon:Izvori"
-    ],
-    "cite journal": [
-      "Šablon:Cite document",
-      "Šablon:Cite journal2",
-      "Šablon:Citiranje časopisa"
-    ],
-    "flagicon": [
-      "Šablon:ZD",
-      "Šablon:ЗД",
-      "Šablon:Ikonazastave",
-      "Šablon:Flag icon",
-      "Šablon:Zas"
-    ],
-    "flag": [
-      "Šablon:Zastava",
-      "Šablon:ZID"
-    ],
-    "citation": [
-      "Šablon:Cite"
-    ],
-    "small": [
-      "Šablon:Malo"
-    ],
-    "coord": [
-      "Šablon:Координате"
-    ],
-    "start": [
-      "Šablon:Startdate"
-    ],
-    "isbn": [
-      "Šablon:Isbn"
-    ]
-  },
-  "simple": {
-    "ipa": [
-      "Template:Ipa"
-    ],
-    "main": [
-      "Template:Mainarticle",
-      "Template:Main article",
-      "Template:Hurricane main",
-      "Template:Main articles"
-    ],
-    "cite journal": [
-      "Template:Citejournal",
-      "Template:Cite document",
-      "Template:Cite Journal",
-      "Template:BibISBN"
-    ],
-    "nihongo": [
-      "Template:Jp",
-      "Template:Nihongo4"
-    ],
-    "flagicon": [
-      "Template:Flagiconb",
-      "Template:Flag icon"
-    ],
-    "reflist": [
-      "Template:Refs",
-      "Template:RefList",
-      "Template:Footnotes",
-      "Template:Reference list",
-      "Template:Ref list",
-      "Template:Rflist",
-      "Template:Reference",
-      "Template:REFLIST",
-      "Template:Ref List"
-    ],
-    "birth date and age": [
-      "Template:Bda",
-      "Template:Birthdateandage",
-      "Template:Birthdate and age"
-    ],
-    "citation": [
-      "Template:Cite",
-      "Template:Cite study"
-    ],
-    "flag": [
-      "Template:Vbw",
-      "Template:Vb",
-      "Template:Hb",
-      "Template:Country",
-      "Template:Flag country"
-    ],
-    "coord": [
-      "Template:Coor dms",
-      "Template:Coor at dms",
-      "Wikipedia:COORD",
-      "Template:Location",
-      "Template:Coords",
-      "Template:Coordinates"
-    ],
-    "small": [
-      "Template:Smaller"
-    ],
-    "start": [
-      "Template:Release date",
-      "Template:Startdate",
-      "Template:Start Date",
-      "Template:Start year"
-    ],
-    "isbn": [
-      "Template:Isbn"
-    ],
-    "sfn": [
-      "Template:Snf"
-    ],
-    "commons cat": [
-      "Template:Commonscat",
-      "Template:Commons cat",
-      "Template:Commonscat2",
-      "Template:Ccat",
-      "Template:Wikimedia commons cat",
-      "Template:Category commons",
-      "Template:C cat",
-      "Template:Commonscategory",
-      "Template:Commonsimages cat",
-      "Template:Commons Category"
-    ],
-    "cite web": [
-      "Template:Web-cite",
-      "Template:Citeweb",
-      "Template:Cite website",
-      "Template:Cita web",
-      "Template:Web link",
-      "Template:Internetquelle"
-    ],
-    "cite book": [
-      "Template:Citebook",
-      "Template:Citebooks",
-      "Template:Cite manual",
-      "Template:Cite work",
-      "Template:Cite publication",
-      "Template:Book source"
-    ],
-    "taxobox": [
-      "Wikipedia:TX"
-    ],
-    "portal": [
-      "Template:Portal box"
+    "gallery": [
+      "Шаблон:Фотогалерея",
+      "Шаблон:Gallery"
     ]
   },
   "sk": {
@@ -3497,6 +3676,12 @@
     "flagicon": [
       "Šablóna:Flagicon"
     ],
+    "see also": [
+      "Šablóna:See also"
+    ],
+    "unreferenced": [
+      "Šablóna:Unreferenced"
+    ],
     "reflist": [
       "Šablóna:Reflist"
     ],
@@ -3505,141 +3690,6 @@
     ],
     "small": [
       "Šablóna:Small"
-    ]
-  },
-  "sl": {
-    "ipa": [
-      "Predloga:Ipa"
-    ],
-    "portal": [
-      "Predloga:Portalpar",
-      "Predloga:Portal box"
-    ],
-    "commons cat": [
-      "Predloga:Commonscat",
-      "Predloga:Kategorija v zbirki",
-      "Predloga:Commons cat",
-      "Predloga:Katzbirke",
-      "Predloga:Commons category"
-    ],
-    "taxobox": [
-      "Predloga:Taxobox"
-    ],
-    "cite web": [
-      "Predloga:Test-Cite web",
-      "Predloga:Cite web",
-      "Predloga:Citeweb",
-      "Predloga:Navedi splet/lua",
-      "Predloga:Navedi splet/old",
-      "Predloga:Cite website",
-      "Predloga:Cite Sports-Reference"
-    ],
-    "flagicon": [
-      "Predloga:Flagicon",
-      "Predloga:Flag icon",
-      "Predloga:Ikonazastave"
-    ],
-    "cite book": [
-      "Predloga:Cite book",
-      "Predloga:Navedi knjigo/lua"
-    ],
-    "main": [
-      "Predloga:Glavno",
-      "Predloga:Main",
-      "Predloga:Main articles",
-      "Predloga:Main Article",
-      "Predloga:Main article"
-    ],
-    "birth date and age": [
-      "Predloga:Birth date and age",
-      "Predloga:Bda"
-    ],
-    "citation": [
-      "Predloga:Citation",
-      "Predloga:Cite",
-      "Predloga:Citat/new",
-      "Predloga:Citation/new",
-      "Predloga:Navedi citat"
-    ],
-    "coord": [
-      "Predloga:Coord",
-      "Predloga:Geopolje koor/peskovnik",
-      "Wikipedija:COORD",
-      "Wikipedija:KOORD",
-      "Predloga:Koord novi",
-      "Predloga:Coords"
-    ],
-    "flag": [
-      "Predloga:Flag",
-      "Predloga:Country"
-    ],
-    "start": [
-      "Predloga:Start date",
-      "Predloga:Start-date"
-    ],
-    "sfn": [
-      "Predloga:SFN",
-      "Predloga:Shortened footnote template"
-    ],
-    "reflist": [
-      "Predloga:Reflist",
-      "Predloga:Refsez",
-      "Predloga:Seznam referenc"
-    ],
-    "isbn": [
-      "Predloga:Isbn"
-    ],
-    "cite journal": [
-      "Predloga:Cite journal",
-      "Predloga:Cite newspaper"
-    ]
-  },
-  "sq": {
-    "commons cat": [
-      "Stampa:Commonscat",
-      "Stampa:Commons cat"
-    ],
-    "ipa": [
-      "Stampa:SAPI"
-    ],
-    "main": [
-      "Stampa:Main",
-      "Stampa:Kryesore",
-      "Stampa:Artikulli kryesor",
-      "Stampa:Main article"
-    ],
-    "reflist": [
-      "Stampa:Referencat",
-      "Stampa:Referime"
-    ],
-    "cite web": [
-      "Stampa:Cito uebin",
-      "Stampa:Cito web"
-    ],
-    "cite journal": [
-      "Stampa:Cito revistë shk"
-    ],
-    "citation": [
-      "Stampa:Cite document",
-      "Stampa:Citim"
-    ],
-    "coord": [
-      "Stampa:Coordinates"
-    ],
-    "birth date and age": [
-      "Stampa:DM",
-      "Stampa:DLM",
-      "Stampa:Dm",
-      "Stampa:Birth date and age/Mashkull",
-      "Stampa:Birth date and age/Femër",
-      "Stampa:Date of birth and age",
-      "Stampa:Ditëlindja dhe mosha",
-      "Stampa:Ditëlindja dhe mosha/Femër",
-      "Stampa:Ditëlindja dhe mosha/Mashkull",
-      "Stampa:Bda"
-    ],
-    "isbn": [
-      "Stampa:Isbn"
     ]
   },
   "sr": {
@@ -3655,6 +3705,26 @@
       "Шаблон:Commonscat",
       "Шаблон:Commonscat-lat",
       "Шаблон:Категорија на остави"
+    ],
+    "redirect": [
+      "Шаблон:Редирект",
+      "Шаблон:Преусмери",
+      "Шаблон:Преусмjери",
+      "Шаблон:Преусмерава",
+      "Шаблон:Redir",
+      "Шаблон:Header",
+      "Шаблон:Redirect1",
+      "Шаблон:RDR",
+      "Шаблон:REdir",
+      "Шаблон:Redirects here",
+      "Шаблон:Redirects",
+      "Шаблон:Редирект1",
+      "Шаблон:Преусмери овде",
+      "Шаблон:Преусмерења",
+      "Шаблон:Преусмјерење",
+      "Шаблон:Преусмјери",
+      "Шаблон:Redirect",
+      "Шаблон:Преусмерава овде"
     ],
     "main": [
       "Шаблон:ГлавниЧланак",
@@ -3676,6 +3746,16 @@
       "Шаблон:Портал2",
       "Шаблон:Portal box"
     ],
+    "unreferenced": [
+      "Шаблон:Без референци",
+      "Шаблон:Потребни извори",
+      "Шаблон:Би",
+      "Шаблон:Unreferenced",
+      "Шаблон:Нема извора",
+      "Шаблон:Безизвора",
+      "Шаблон:Без-извора",
+      "Шаблон:Недостају извори"
+    ],
     "cite web": [
       "Шаблон:Цитат веба",
       "Шаблон:Citeweb",
@@ -3695,6 +3775,29 @@
       "Шаблон:Cite chapter",
       "Шаблон:Cite work"
     ],
+    "see also": [
+      "Шаблон:Такође погледајте",
+      "Шаблон:Seealso",
+      "Шаблон:See",
+      "Шаблон:Види такође",
+      "Шаблон:Погледај",
+      "Шаблон:Also",
+      "Шаблон:Такође видети",
+      "Шаблон:Види исто",
+      "Шаблон:Повезани чланци",
+      "Шаблон:Повезани чланак",
+      "Шаблон:Погледај такође",
+      "Шаблон:Још види",
+      "Шаблон:Такође",
+      "Шаблон:See Also",
+      "Шаблон:Looking",
+      "Шаблон:Related articles",
+      "Шаблон:Related article",
+      "Шаблон:Looking for",
+      "Шаблон:See other",
+      "Шаблон:Sa",
+      "Шаблон:See also"
+    ],
     "birth date and age": [
       "Шаблон:Birth date and age"
     ],
@@ -3706,6 +3809,10 @@
     "flagicon": [
       "Шаблон:Flagicon",
       "Шаблон:Flag icon"
+    ],
+    "wide image": [
+      "Шаблон:Wide image",
+      "Шаблон:Wideimage"
     ],
     "reflist": [
       "Шаблон:Наводи",
@@ -3741,15 +3848,146 @@
     "ipa": [
       "Шаблон:МФА"
     ],
+    "quote box": [
+      "Шаблон:Quote box2",
+      "Шаблон:Кутијица за цитат",
+      "Шаблон:Quote box",
+      "Шаблон:Quotebox"
+    ],
+    "distinguish": [
+      "Шаблон:Разликовати",
+      "Шаблон:Confuse",
+      "Шаблон:Dist",
+      "Шаблон:Distinct",
+      "Шаблон:Confusion",
+      "Шаблон:Confused",
+      "Шаблон:Not confuse",
+      "Шаблон:Notconfuse",
+      "Шаблон:Not to be confused",
+      "Шаблон:Nottobeconfusedwith",
+      "Шаблон:Did you mean",
+      "Шаблон:Didyoumean",
+      "Шаблон:Misspelling",
+      "Шаблон:Not to be confused with",
+      "Шаблон:Разл",
+      "Шаблон:Мешати",
+      "Шаблон:Помешати",
+      "Шаблон:Помешани",
+      "Шаблон:Не мешати",
+      "Шаблон:Не помешати",
+      "Шаблон:Да ли сте мислили",
+      "Шаблон:Мислили сте",
+      "Шаблон:Погрешно написано",
+      "Шаблон:Не поистовећивати",
+      "Шаблон:Не мешати са",
+      "Шаблон:Distinguish"
+    ],
+    "gallery": [
+      "Шаблон:Gallery"
+    ],
     "sfn": [
       "Шаблон:Извор",
       "Шаблон:Sfn"
+    ],
+    "about": [
+      "Шаблон:About2",
+      "Шаблон:This",
+      "Шаблон:This article is about",
+      "Шаблон:Otheruses4",
+      "Шаблон:Other uses-section",
+      "Шаблон:Otheruses-section",
+      "Шаблон:Otheruses-sect",
+      "Шаблон:Otheruses section",
+      "Шаблон:Other uses-sect",
+      "Шаблон:Otheruses sect",
+      "Шаблон:Otherusessect",
+      "Шаблон:Otherusessection",
+      "Шаблон:Овај",
+      "Шаблон:Овај чланак је о",
+      "Шаблон:Овај чланак говори о",
+      "Шаблон:Овај чланак се тиче",
+      "Шаблон:Друге употребе-одељак",
+      "Шаблон:About-distinguish-custom",
+      "Шаблон:Овај2",
+      "Шаблон:Овај чланак је о2",
+      "Шаблон:Овај чланак говори о2",
+      "Шаблон:Овај чланак се тиче2",
+      "Шаблон:About"
     ],
     "start": [
       "Шаблон:Launch date",
       "Шаблон:Release date",
       "Шаблон:Start date",
       "Шаблон:Почетни датум"
+    ],
+    "sister project links": [
+      "Шаблон:Братски пројекти",
+      "Шаблон:Сестрински пројекти",
+      "Шаблон:Sisterproject",
+      "Шаблон:Sister project links",
+      "Шаблон:Sisterlinks",
+      "Шаблон:Sister projects"
+    ],
+    "hatnote": [
+      "Шаблон:Rellink",
+      "Шаблон:Dablink",
+      "Шаблон:HAT",
+      "Шаблон:Dabpage",
+      "Шаблон:Dab link",
+      "Шаблон:Hatlink",
+      "Шаблон:Dabnote",
+      "Шаблон:HATNOTE",
+      "Шаблон:Hat note",
+      "Шаблон:Dezlink",
+      "Шаблон:Хетноут",
+      "Шаблон:Хетнота",
+      "Шаблон:Hatnote",
+      "Шаблон:Горња напомена",
+      "Шаблон:Хутнота"
+    ],
+    "other uses": [
+      "Шаблон:Друго значење 2",
+      "Шаблон:За друга значења",
+      "Шаблон:Забуна",
+      "Шаблон:Остале употребе",
+      "Шаблон:Друга употреба",
+      "Шаблон:Друго значење0",
+      "Шаблон:Otheruses",
+      "Шаблон:Other",
+      "Шаблон:За другу употребу",
+      "Шаблон:Other use1",
+      "Шаблон:Otheruse1",
+      "Шаблон:Other uses1",
+      "Шаблон:Otheruses1",
+      "Шаблон:Alternateuse",
+      "Шаблон:Alternate use",
+      "Шаблон:Forotheruses",
+      "Шаблон:For other uses",
+      "Шаблон:Othervalues",
+      "Шаблон:Other values",
+      "Шаблон:Otheruse",
+      "Шаблон:Alternate uses",
+      "Шаблон:Alternateuses",
+      "Шаблон:Друго",
+      "Шаблон:Друге",
+      "Шаблон:Друга",
+      "Шаблон:Други",
+      "Шаблон:Алтернативна употреба",
+      "Шаблон:Друга вредност",
+      "Шаблон:Друга употреба1",
+      "Шаблон:Алтернативне употребе",
+      "Шаблон:За друге употребе",
+      "Шаблон:Друге вредности",
+      "Шаблон:Друге употребе1",
+      "Шаблон:Other value",
+      "Шаблон:Othervalue",
+      "Шаблон:For other use",
+      "Шаблон:Forotheruse",
+      "Шаблон:Other uses",
+      "Шаблон:Друге употребе (вишезначна одредница)",
+      "Шаблон:Другеупотребе",
+      "Шаблон:Other use",
+      "Шаблон:Друге употребе"
     ],
     "small": [
       "Шаблон:Small",
@@ -3764,9 +4002,57 @@
     ],
     "isbn": [
       "Шаблон:Isbn"
+    ],
+    "further": [
+      "Шаблон:Додатне информације",
+      "Шаблон:Детаљи",
+      "Шаблон:Details",
+      "Шаблон:AP",
+      "Википедија:Main article",
+      "Шаблон:Further information",
+      "Шаблон:Details more",
+      "Шаблон:More information",
+      "Шаблон:Furtherinfo",
+      "Шаблон:Furtherinformation",
+      "Шаблон:See further",
+      "Шаблон:Further info",
+      "Шаблон:More details",
+      "Шаблон:Moreinformation",
+      "Шаблон:Moredetails",
+      "Шаблон:Detailsmore",
+      "Шаблон:Seefurther",
+      "Шаблон:Детаљније информације",
+      "Шаблон:Погледај за детаљније информације",
+      "Шаблон:За детаљније информације погледај",
+      "Шаблон:Више информација",
+      "Шаблон:Погледај за више информација",
+      "Шаблон:За више информација погледај",
+      "Шаблон:Више детаља",
+      "Шаблон:Погледај за више детаља",
+      "Шаблон:За више детаља погледај",
+      "Шаблон:More",
+      "Шаблон:See details",
+      "Шаблон:Seedetails",
+      "Шаблон:Seesubarticle",
+      "Шаблон:Detail",
+      "Шаблон:Детаљ",
+      "Шаблон:Више",
+      "Шаблон:За више информација погледајте",
+      "Шаблон:Further"
+    ],
+    "blockquote": [
+      "Шаблон:Блок цитат"
     ]
   },
   "sv": {
+    "other uses": [
+      "Mall:Andra betydelser",
+      "Mall:Olikabetydelser",
+      "Mall:Olika",
+      "Mall:Olika betydleser",
+      "Mall:Olikas betydelser",
+      "Mall:Andrabetydelser"
+    ],
     "portal": [
       "Mall:+Portal",
       "Mall:Portal länk",
@@ -3787,6 +4073,15 @@
       "Mall:Huvudsidor",
       "Mall:Huvud"
     ],
+    "redirect": [
+      "Mall:Redirect",
+      "Mall:OMDIRIGERING",
+      "Mall:Leder hit",
+      "Mall:Uppslagsordet leder hit"
+    ],
+    "sister project links": [
+      "Mall:Sisterlinks"
+    ],
     "flag": [
       "Mall:Flag",
       "Mall:Flagg"
@@ -3795,6 +4090,22 @@
       "Mall:Flagicon",
       "Mall:Flaggikon",
       "Mall:Flag icon"
+    ],
+    "unreferenced": [
+      "Mall:Källor saknas",
+      "Mall:Källor behövs",
+      "Mall:Källhänvisningar",
+      "Mall:Unreferenced",
+      "Mall:Saknar källor",
+      "Mall:Verifieras"
+    ],
+    "distinguish": [
+      "Mall:Förväxla",
+      "Mall:Förväxling",
+      "Mall:Föväxling",
+      "Mall:Ej",
+      "Mall:Ej att förväxla",
+      "Mall:Distinguish"
     ],
     "commons cat": [
       "Mall:Commonscat-rad",
@@ -3811,10 +4122,26 @@
     "cite web": [
       "Mall:Källa www"
     ],
+    "wide image": [
+      "Mall:Bred Bild",
+      "Mall:Bredbild",
+      "Mall:Panoramabild",
+      "Mall:Wide image",
+      "Mall:Bred bild"
+    ],
     "birth date and age": [
       "Mall:Födelsedatumochålder",
       "Mall:Birth date",
       "Mall:Birth date and age"
+    ],
+    "see also": [
+      "Mall:Se också",
+      "Mall:Se även2",
+      "Mall:See also",
+      "Mall:Seealso",
+      "Mall:Även",
+      "Mall:Also",
+      "Mall:Seäven"
     ],
     "coord": [
       "Mall:Koordinat",
@@ -3839,149 +4166,17 @@
       "Mall:Cite magazine",
       "Mall:Cite letter"
     ],
+    "about": [
+      "Mall:Den här",
+      "Mall:Relevanskonflikt",
+      "Mall:Den här artikeln",
+      "Mall:Den här artikeln handlar om"
+    ],
     "start": [
       "Mall:Start date"
     ],
     "isbn": [
       "Mall:Isbn"
-    ]
-  },
-  "ta": {
-    "main": [
-      "வார்ப்புரு:முதன்மை",
-      "வார்ப்புரு:Seemain",
-      "வார்ப்புரு:Mainarticle",
-      "வார்ப்புரு:Main",
-      "வார்ப்புரு:முதன்மைக் கட்டுரை",
-      "வார்ப்புரு:Main articles"
-    ],
-    "portal": [
-      "வார்ப்புரு:வலைவாசல்",
-      "வார்ப்புரு:Portalpar"
-    ],
-    "cite journal": [
-      "வார்ப்புரு:Cite paper",
-      "வார்ப்புரு:Cite Journal",
-      "வார்ப்புரு:Citejournal",
-      "வார்ப்புரு:Cite document"
-    ],
-    "cite book": [
-      "வார்ப்புரு:Citebook",
-      "வார்ப்புரு:Cite publication",
-      "வார்ப்புரு:Cite books"
-    ],
-    "flag": [
-      "வார்ப்புரு:Flag"
-    ],
-    "flagicon": [
-      "வார்ப்புரு:Flag icon"
-    ],
-    "birth date and age": [
-      "வார்ப்புரு:Bda",
-      "வார்ப்புரு:Birthdate and age",
-      "வார்ப்புரு:Birth date and age"
-    ],
-    "reflist": [
-      "வார்ப்புரு:Ref list",
-      "வார்ப்புரு:Refs",
-      "வார்ப்புரு:^",
-      "வார்ப்புரு:மேற்கோள்பட்டியல்",
-      "வார்ப்புரு:சான்று"
-    ],
-    "coord": [
-      "வார்ப்புரு:Coor d",
-      "வார்ப்புரு:Coor dm",
-      "வார்ப்புரு:Coor dms",
-      "வார்ப்புரு:புவியியல் அமைவு",
-      "வார்ப்புரு:Coor title dms",
-      "வார்ப்புரு:Coor at dm",
-      "வார்ப்புரு:Coor title dm",
-      "வார்ப்புரு:Coor title d",
-      "வார்ப்புரு:Coor at d",
-      "வார்ப்புரு:Coor at dms",
-      "வார்ப்புரு:Coords",
-      "வார்ப்புரு:Coordinates",
-      "வார்ப்புரு:Coor"
-    ],
-    "citation": [
-      "வார்ப்புரு:Cite",
-      "வார்ப்புரு:Cite gazette"
-    ],
-    "start": [
-      "வார்ப்புரு:Startdate",
-      "வார்ப்புரு:Start Date"
-    ],
-    "sfn": [
-      "வார்ப்புரு:Snf"
-    ],
-    "commons cat": [
-      "வார்ப்புரு:Commonscat",
-      "வார்ப்புரு:Commons cat",
-      "வார்ப்புரு:Commoncat",
-      "வார்ப்புரு:Commons2",
-      "வார்ப்புரு:Commons+cat",
-      "வார்ப்புரு:Ccat"
-    ],
-    "isbn": [
-      "வார்ப்புரு:Isbn"
-    ]
-  },
-  "te": {
-    "cite web": [
-      "మూస:వెబ్ మూలము",
-      "మూస:Citeweb",
-      "మూస:Cite blog",
-      "మూస:Web reference"
-    ],
-    "cite book": [
-      "మూస:Book reference",
-      "మూస:Citebook"
-    ],
-    "flag": [
-      "మూస:Country",
-      "మూస:Flag"
-    ],
-    "reflist": [
-      "మూస:మూలాలజాబితా",
-      "మూస:Refs",
-      "మూస:మూలాలు",
-      "మూస:మూలాల జాబితా"
-    ],
-    "flagicon": [
-      "మూస:Flagicon"
-    ],
-    "start": [
-      "మూస:Release date",
-      "మూస:Launch date"
-    ],
-    "citation": [
-      "మూస:Cite"
-    ],
-    "sfn": [
-      "మూస:Shortened footnote template"
-    ],
-    "commons cat": [
-      "మూస:Commonscat",
-      "మూస:Commons cat",
-      "మూస:Ccat"
-    ],
-    "main": [
-      "మూస:Seemain",
-      "మూస:Main2",
-      "మూస:Mainarticle"
-    ],
-    "isbn": [
-      "మూస:Isbn"
-    ],
-    "coord": [
-      "మూస:Coor dm",
-      "మూస:Coor dms",
-      "మూస:Coor at d",
-      "మూస:Coordinates",
-      "మూస:Coor at dm",
-      "మూస:Coor at dms",
-      "మూస:Coor title d",
-      "మూస:Coords"
     ]
   },
   "th": {
@@ -4001,7 +4196,17 @@
       "แม่แบบ:Commons Category",
       "แม่แบบ:หมวดหมู่คอมมอนส์",
       "แม่แบบ:Cc",
-      "แม่แบบ:คอมมอนส์หมวดหมู่"
+      "แม่แบบ:คอมมอนส์หมวดหมู่",
+      "แม่แบบ:Commons-cat"
+    ],
+    "see also": [
+      "แม่แบบ:See also",
+      "แม่แบบ:ดูเพิ่มที่2",
+      "แม่แบบ:ดูด้วย",
+      "แม่แบบ:See also2",
+      "แม่แบบ:Seealso",
+      "แม่แบบ:Also",
+      "แม่แบบ:ดูเพิ่มที่"
     ],
     "main": [
       "แม่แบบ:Main",
@@ -4010,6 +4215,11 @@
       "แม่แบบ:บทความหลัก2",
       "แม่แบบ:บทความหลัก",
       "แม่แบบ:Main article"
+    ],
+    "sister project links": [
+      "แม่แบบ:Sisterlinks",
+      "แม่แบบ:Sister project links",
+      "แม่แบบ:Wikimedia"
     ],
     "nihongo": [
       "แม่แบบ:Nihongo",
@@ -4021,12 +4231,19 @@
     "taxobox": [
       "แม่แบบ:อนุกรมภิธาน",
       "แม่แบบ:Taxobox",
-      "แม่แบบ:สัตววิทยา",
-      "แม่แบบ:พฤกษศาสตร์"
+      "แม่แบบ:สัตววิทยา"
     ],
     "flagicon": [
       "แม่แบบ:ธง",
       "แม่แบบ:Flag icon"
+    ],
+    "unreferenced": [
+      "แม่แบบ:Unreferenced",
+      "แม่แบบ:บทความส่วนนี้ต้องการอ้างอิง",
+      "แม่แบบ:รออ้างอิง",
+      "แม่แบบ:ต้องการแหล่งอ้างอิง",
+      "แม่แบบ:ขาดอ้างอิง",
+      "แม่แบบ:Refimprove"
     ],
     "cite journal": [
       "แม่แบบ:Cite paper",
@@ -4042,6 +4259,7 @@
       "แม่แบบ:Cw",
       "แม่แบบ:Citar web",
       "แม่แบบ:Cite blog",
+      "แม่แบบ:อ้างอิงเว็บ",
       "แม่แบบ:Internetquelle"
     ],
     "cite book": [
@@ -4065,7 +4283,8 @@
     ],
     "reflist": [
       "แม่แบบ:Reflist",
-      "แม่แบบ:Refist"
+      "แม่แบบ:Refist",
+      "แม่แบบ:Refs"
     ],
     "start": [
       "แม่แบบ:Release date"
@@ -4074,15 +4293,61 @@
       "แม่แบบ:Cite",
       "แม่แบบ:Harvard reference"
     ],
+    "about": [
+      "แม่แบบ:About",
+      "แม่แบบ:This",
+      "แม่แบบ:บทความอื่น",
+      "แม่แบบ:Otheruses4"
+    ],
     "small": [
       "แม่แบบ:เล็ก",
       "แม่แบบ:Smaller"
     ],
+    "distinguish": [
+      "แม่แบบ:Distinguish",
+      "แม่แบบ:สับสน",
+      "แม่แบบ:Not to be confused with",
+      "แม่แบบ:Confuse"
+    ],
     "sfn": [
       "แม่แบบ:Snf"
     ],
+    "quote box": [
+      "แม่แบบ:Quotebox",
+      "แม่แบบ:Qb"
+    ],
+    "hatnote": [
+      "แม่แบบ:Dablink",
+      "แม่แบบ:Rellink"
+    ],
+    "further": [
+      "แม่แบบ:Details",
+      "แม่แบบ:See",
+      "แม่แบบ:Further",
+      "แม่แบบ:More",
+      "แม่แบบ:Further information"
+    ],
+    "other uses": [
+      "แม่แบบ:Otheruses",
+      "แม่แบบ:ชื่ออื่น",
+      "แม่แบบ:Other uses",
+      "แม่แบบ:Other",
+      "แม่แบบ:Ou"
+    ],
+    "redirect": [
+      "แม่แบบ:Redirect",
+      "แม่แบบ:Redir",
+      "แม่แบบ:Redirects here",
+      "แม่แบบ:Redirects"
+    ],
+    "gallery": [
+      "แม่แบบ:ระเบียงภาพ"
+    ],
     "isbn": [
       "แม่แบบ:Isbn"
+    ],
+    "blockquote": [
+      "แม่แบบ:Quotation"
     ]
   },
   "tr": {
@@ -4098,6 +4363,14 @@
     "isbn": [
       "Şablon:İsbn"
     ],
+    "other uses": [
+      "Şablon:Diğer",
+      "Şablon:Diğer anlam",
+      "Şablon:Diğer anlamlar",
+      "Şablon:Diğer anlamları",
+      "Şablon:Diğer kullanımlar",
+      "Şablon:Other uses"
+    ],
     "taxobox": [
       "Şablon:Taxobox",
       "Şablon:Taksokutu",
@@ -4105,6 +4378,9 @@
     ],
     "ipa": [
       "Şablon:İpa"
+    ],
+    "unreferenced": [
+      "Şablon:Unreferenced"
     ],
     "coord": [
       "Şablon:Coor dms",
@@ -4115,6 +4391,16 @@
       "Şablon:Geobox coor",
       "Şablon:Coord",
       "Şablon:Koor dms"
+    ],
+    "see also": [
+      "Şablon:See also",
+      "Şablon:Bkn",
+      "Şablon:Bakınız",
+      "Şablon:See",
+      "Şablon:Seealso",
+      "Şablon:Also",
+      "Şablon:Ayrıca",
+      "Şablon:Crossref"
     ],
     "main": [
       "Şablon:Anamadde",
@@ -4128,6 +4414,11 @@
       "Şablon:Ana madde",
       "Şablon:Category main article"
     ],
+    "sister project links": [
+      "Şablon:Sisterlinks",
+      "Şablon:Vikiler",
+      "Şablon:Sister project links"
+    ],
     "reflist": [
       "Şablon:Reference",
       "Şablon:Refs",
@@ -4136,6 +4427,9 @@
       "Şablon:Referanslar",
       "Şablon:Kaynak listesi",
       "Şablon:Kaynakca"
+    ],
+    "wide image": [
+      "Şablon:Wide image"
     ],
     "small": [
       "Şablon:Small"
@@ -4149,6 +4443,25 @@
       "Şablon:Birth date and age",
       "Şablon:Doğum-tarihi ve yaşı",
       "Şablon:Bda"
+    ],
+    "quote box": [
+      "Şablon:Quote box2",
+      "Şablon:Quote box"
+    ],
+    "redirect": [
+      "Şablon:Redirect"
+    ],
+    "distinguish": [
+      "Şablon:Distinguish",
+      "Şablon:Confuse",
+      "Şablon:Karıştırmayın"
+    ],
+    "gallery": [
+      "Şablon:Gallery"
+    ],
+    "about": [
+      "Şablon:About",
+      "Şablon:Farklı anlam"
     ],
     "flagicon": [
       "Şablon:Flagicon",
@@ -4178,9 +4491,29 @@
       "Şablon:Kitapkaynağı",
       "Şablon:Cite book"
     ],
+    "further": [
+      "Şablon:Further",
+      "Şablon:Details",
+      "Şablon:Ayrıntılar",
+      "Şablon:Further2",
+      "Şablon:Ayrıntı",
+      "Şablon:Ek okuma",
+      "Şablon:Detaylar"
+    ],
+    "hatnote": [
+      "Şablon:Hatnote",
+      "Şablon:Dablink",
+      "Şablon:Rellink",
+      "Şablon:İlk not",
+      "Şablon:Hat note"
+    ],
     "cite journal": [
       "Şablon:Cite journal",
       "Şablon:Cite science"
+    ],
+    "blockquote": [
+      "Şablon:Quote",
+      "Şablon:Block quote"
     ]
   },
   "uk": {
@@ -4192,6 +4525,13 @@
       "Шаблон:Flag icon",
       "Шаблон:Прапорець країни",
       "Шаблон:Флаг"
+    ],
+    "other uses": [
+      "Шаблон:Інші значення",
+      "Шаблон:Otheruses2",
+      "Шаблон:Значення",
+      "Шаблон:Other uses",
+      "Шаблон:Значення2"
     ],
     "coord": [
       "Шаблон:Координати ГМС",
@@ -4275,6 +4615,19 @@
       "Шаблон:Main article",
       "Шаблон:Главная"
     ],
+    "unreferenced": [
+      "Шаблон:Unref",
+      "Шаблон:БезДжерел",
+      "Шаблон:No sources",
+      "Шаблон:Nosources",
+      "Шаблон:Джерела",
+      "Шаблон:Без посилань",
+      "Шаблон:Sources",
+      "Шаблон:Unreferenced",
+      "Шаблон:Немає джерел",
+      "Шаблон:БД",
+      "Шаблон:Немає посилань"
+    ],
     "reflist": [
       "Шаблон:References",
       "Шаблон:Примітки",
@@ -4283,6 +4636,24 @@
       "Шаблон:Ref-list",
       "Шаблон:Примечания",
       "Шаблон:Przypisy"
+    ],
+    "wide image": [
+      "Шаблон:Wide image",
+      "Шаблон:Wideimage"
+    ],
+    "see also": [
+      "Шаблон:See also",
+      "Шаблон:Дивтакож",
+      "Шаблон:Seealso",
+      "Шаблон:Дивіться також",
+      "Шаблон:Див",
+      "Шаблон:Також",
+      "Шаблон:Also",
+      "Шаблон:Related articles"
+    ],
+    "redirect": [
+      "Шаблон:Редирект",
+      "Шаблон:Redirect"
     ],
     "birth date and age": [
       "Шаблон:Дата рождения"
@@ -4295,6 +4666,37 @@
       "Шаблон:Cite citation",
       "Шаблон:Citazione"
     ],
+    "hatnote": [
+      "Шаблон:Другое значение",
+      "Шаблон:Dablink"
+    ],
+    "sister project links": [
+      "Шаблон:Інші проєкти",
+      "Шаблон:Sisterlinks",
+      "Шаблон:Навігація",
+      "Шаблон:Sister project links",
+      "Шаблон:Вікітека-текст"
+    ],
+    "quote box": [
+      "Шаблон:Quote box2",
+      "Шаблон:Quote box4",
+      "Шаблон:Qb",
+      "Шаблон:Quotebox"
+    ],
+    "distinguish": [
+      "Шаблон:Distinguish",
+      "Шаблон:Confused",
+      "Шаблон:Не плутати з"
+    ],
+    "gallery": [
+      "Шаблон:Галерея"
+    ],
+    "blockquote": [
+      "Шаблон:Quote",
+      "Шаблон:Quotes",
+      "Шаблон:Coquote",
+      "Шаблон:Cita"
+    ],
     "nihongo": [
       "Шаблон:Nihongo",
       "Шаблон:Ніхонго",
@@ -4305,222 +4707,53 @@
     ],
     "sfn": [
       "Шаблон:Odn"
-    ]
-  },
-  "ur": {
-    "portal": [
-      "سانچہ:Portal",
-      "سانچہ:Portal box",
-      "سانچہ:باب 2",
-      "سانچہ:Portalpar",
-      "سانچہ:Portalbox",
-      "سانچہ:Ports",
-      "سانچہ:Portal-2"
     ],
-    "ipa": [
-      "سانچہ:Ipa"
-    ],
-    "flag": [
-      "سانچہ:Flag",
-      "سانچہ:Flagu",
-      "سانچہ:العلم",
-      "سانچہ:Country"
-    ],
-    "flagicon": [
-      "سانچہ:پرچم تصویر"
-    ],
-    "birth date and age": [
-      "سانچہ:Bda",
-      "سانچہ:Birth date and age",
-      "سانچہ:تاریخ-پیدائش اور عمر",
-      "سانچہ:Birth-date and age",
-      "سانچہ:تاريخ الميلاد والعمر",
-      "سانچہ:B-da",
-      "سانچہ:Birth date ad age"
-    ],
-    "cite book": [
-      "سانچہ:حوالہ-کتاب",
-      "سانچہ:Citebook",
-      "سانچہ:Cite کتاب",
-      "سانچہ:یادکرد کتاب",
-      "سانچہ:Cite book",
-      "سانچہ:مرجع كتاب",
-      "سانچہ:استشهاد بكتاب",
-      "سانچہ:Kitap kaynağı"
-    ],
-    "cite web": [
-      "سانچہ:حوالہ جالبین",
-      "سانچہ:حوالہ-جال",
-      "سانچہ:Citeweb",
-      "سانچہ:Cite web",
-      "سانچہ:یادکرد وب",
-      "سانچہ:Lien web",
-      "سانچہ:Cite Web",
-      "سانچہ:فرما:Cite web",
-      "سانچہ:Chú thích web",
-      "سانچہ:Cite blog",
-      "سانچہ:استشهاد ويب",
-      "سانچہ:Cite website",
-      "سانچہ:Web kaynağı",
-      "سانچہ:استشهاد بويب"
-    ],
-    "cite journal": [
-      "سانچہ:Cite paper",
-      "سانچہ:Cite journal",
-      "سانچہ:استشهاد بدورية أكاديمية",
-      "سانچہ:استشهاد بدورية محكمة"
-    ],
-    "reflist": [
-      "سانچہ:Reflist",
-      "سانچہ:Refs",
-      "سانچہ:پانویس",
-      "سانچہ:حوالے",
-      "سانچہ:Reference",
-      "سانچہ:RE",
-      "سانچہ:Listaref",
-      "سانچہ:Ref-list",
-      "سانچہ:FootnotesSmall",
-      "سانچہ:Reference list",
-      "سانچہ:Ref list",
-      "سانچہ:Footnotes",
-      "سانچہ:Footnote",
-      "Reflist",
-      "ویکیپیڈیا:REFLIST",
-      "سانچہ:Referencias",
-      "سانچہ:Références",
-      "سانچہ:RefList",
-      "سانچہ:Ref List",
-      "سانچہ:مراجع",
-      "سانچہ:حوالا جات"
-    ],
-    "taxobox": [
-      "سانچہ:خاعت",
-      "سانچہ:تصنيف كائن",
-      "سانچہ:خانہ معلومات پھل",
-      "سانچہ:صندوق معلومات كائن"
-    ],
-    "coord": [
-      "سانچہ:Coord/conversion",
-      "سانچہ:Coords",
-      "سانچہ:Coordinates",
-      "سانچہ:إحداثيات",
-      "سانچہ:متناسقاتی مقام"
-    ],
-    "commons cat": [
-      "سانچہ:Commonscat",
-      "سانچہ:زمرہ العام",
-      "سانچہ:Commons cat",
-      "سانچہ:Commons category",
-      "سانچہ:ویکی کومنز-زمرہ",
-      "سانچہ:کومنز زمرہ",
-      "سانچہ:انبار-رده",
-      "سانچہ:زمرہ کومنز",
-      "سانچہ:زمرہ ویکی ذخائر"
-    ],
-    "citation": [
-      "سانچہ:Cite"
-    ],
-    "start": [
-      "سانچہ:Release date",
-      "سانچہ:Start-date",
-      "سانچہ:Initial release",
-      "سانچہ:Start date",
-      "سانچہ:Foundation date",
-      "سانچہ:Launch date",
-      "سانچہ:Startdate",
-      "سانچہ:Date start",
-      "سانچہ:Starting date",
-      "سانچہ:Start Date"
-    ],
-    "isbn": [
-      "سانچہ:ISBN",
-      "سانچہ:আইএসবিএন",
-      "سانچہ:Isbn"
-    ],
-    "main": [
-      "سانچہ:مکمل مضمون",
-      "سانچہ:Main",
-      "سانچہ:اصل",
-      "سانچہ:ام",
-      "سانچہ:اصل مقالہ",
-      "سانچہ:اس",
-      "سانچہ:تفصیلی مضمون",
-      "سانچہ:مرکزی مضمون",
-      "سانچہ:Main article",
-      "سانچہ:Article détaillé",
-      "سانچہ:AP",
-      "سانچہ:مین"
-    ],
-    "small": [
-      "سانچہ:چھوٹا",
-      "سانچہ:صغير",
-      "سانچہ:Small"
-    ],
-    "sfn": [
-      "سانچہ:Shortened footnote template",
-      "سانچہ:Sf",
-      "سانچہ:Sfnnb",
-      "سانچہ:Sfn-en"
-    ]
-  },
-  "uz": {
-    "commons cat": [
-      "Andoza:Commons cat",
-      "Andoza:Commons category",
-      "Andoza:Commonscat"
-    ],
-    "birth date and age": [
-      "Andoza:Birth date and age",
-      "Andoza:Bda",
-      "Andoza:Tavallud sanasi va yoshi",
-      "Andoza:Tugilgan sanasi va yoshi"
-    ],
-    "flag": [
-      "Andoza:Flag",
-      "Andoza:Country"
-    ],
-    "cite web": [
-      "Andoza:Citeweb",
-      "Andoza:Cite web",
-      "Andoza:Web manba",
-      "Andoza:Web manbasi",
-      "Andoza:Web cite"
-    ],
-    "cite book": [
-      "Andoza:Cite book"
-    ],
-    "coord": [
-      "Andoza:Koord",
-      "Andoza:Koordinata"
-    ],
-    "main": [
-      "Andoza:Main article",
-      "Andoza:Main",
-      "Andoza:Asosiy maqola"
-    ],
-    "cite journal": [
-      "Andoza:Cite document"
-    ],
-    "citation": [
-      "Andoza:Cite"
-    ],
-    "reflist": [
-      "Andoza:Reflist"
-    ],
-    "nihongo": [
-      "Andoza:Nixonga",
-      "Andoza:Nihongo"
-    ],
-    "isbn": [
-      "Andoza:ISBN2",
-      "Andoza:Isbn",
-      "Andoza:Isbn2"
+    "further": [
+      "Шаблон:Further information",
+      "Шаблон:Детальніша інформація"
     ]
   },
   "vi": {
+    "other uses": [
+      "Bản mẫu:Otheruses",
+      "Bản mẫu:Other uses",
+      "Bản mẫu:Bài cùng tên 2",
+      "Bản mẫu:Other uses2",
+      "Bản mẫu:Other",
+      "Bản mẫu:Other use"
+    ],
     "ipa": [
       "Bản mẫu:Ipa",
       "Bản mẫu:IPA char"
+    ],
+    "redirect": [
+      "Bản mẫu:Redirect",
+      "Bản mẫu:Redisambig",
+      "Bản mẫu:Otheruses2",
+      "Bản mẫu:Đổi hướng tới đây",
+      "Bản mẫu:Chuyển hướng tới đây",
+      "Bản mẫu:Chuyển hướng về đây",
+      "Bản mẫu:Đổi hướng về đây",
+      "Bản mẫu:Đổi hướng đến đây",
+      "Bản mẫu:Redirects here",
+      "Bản mẫu:Redirects"
+    ],
+    "unreferenced": [
+      "Bản mẫu:Unreferenced",
+      "Bản mẫu:Cần nguồn tham khảo",
+      "Bản mẫu:Chưa có nguồn tham khảo",
+      "Bản mẫu:Thiếu nguồn gốc 2",
+      "Bản mẫu:Thiếu nguồn tham khảo",
+      "Bản mẫu:Không có nguồn tham khảo",
+      "Bản mẫu:Không nguồn gốc",
+      "Bản mẫu:Unreferenced stub",
+      "Bản mẫu:Không nguồn",
+      "Bản mẫu:Thiếu nguồn",
+      "Bản mẫu:Unr",
+      "Bản mẫu:Kng",
+      "Bản mẫu:Unsourced",
+      "Bản mẫu:References",
+      "Bản mẫu:Noref"
     ],
     "portal": [
       "Bản mẫu:Portalpar",
@@ -4589,7 +4822,8 @@
       "Bản mẫu:Cite work",
       "Bản mẫu:Cite manual",
       "Bản mẫu:Trích dẫn sách",
-      "Bản mẫu:Cite chapter"
+      "Bản mẫu:Cite chapter",
+      "Bản mẫu:Chú thích chương"
     ],
     "nihongo": [
       "Bản mẫu:Jpn",
@@ -4600,6 +4834,17 @@
       "Bản mẫu:Flag icon",
       "Bản mẫu:Flagicon",
       "Bản mẫu:Lá cờ icon"
+    ],
+    "see also": [
+      "Bản mẫu:See also",
+      "Bản mẫu:Seealso",
+      "Bản mẫu:Also",
+      "Bản mẫu:Cũng xem"
+    ],
+    "about": [
+      "Bản mẫu:About",
+      "Bản mẫu:This",
+      "Bản mẫu:Otheruses4"
     ],
     "birth date and age": [
       "Bản mẫu:Birth date and age",
@@ -4622,6 +4867,10 @@
       "Bản mẫu:Reference",
       "Bản mẫu:Nguồn tham khảo",
       "Bản mẫu:Danh sách tham khảo"
+    ],
+    "wide image": [
+      "Bản mẫu:Wide image",
+      "Bản mẫu:Wide image-2"
     ],
     "coord": [
       "Bản mẫu:Coor dm",
@@ -4669,12 +4918,46 @@
       "Bản mẫu:Css1date",
       "Bản mẫu:Start date"
     ],
+    "further": [
+      "Bản mẫu:Chi tiết",
+      "Bản mẫu:Seesubarticle",
+      "Bản mẫu:Xem",
+      "Bản mẫu:Details",
+      "Bản mẫu:See",
+      "Bản mẫu:Further",
+      "Bản mẫu:Detail",
+      "Bản mẫu:More",
+      "Bản mẫu:Further information",
+      "Bản mẫu:More information",
+      "Bản mẫu:Thêm",
+      "Bản mẫu:Xttt"
+    ],
+    "distinguish": [
+      "Bản mẫu:Confuse",
+      "Bản mẫu:Distinguish",
+      "Bản mẫu:Tránh nhầm",
+      "Bản mẫu:Confused",
+      "Bản mẫu:Đừng nhầm lẫn",
+      "Bản mẫu:Not to be confused",
+      "Bản mẫu:Not to be confused with"
+    ],
     "sfn": [
       "Bản mẫu:Shortened footnote template",
       "Bản mẫu:Shortened footnote",
       "Bản mẫu:Snf",
       "Bản mẫu:Sf",
       "Bản mẫu:Hf"
+    ],
+    "sister project links": [
+      "Bản mẫu:Sisterlinks",
+      "Bản mẫu:Sister project links",
+      "Bản mẫu:Wikimedia"
+    ],
+    "hatnote": [
+      "Bản mẫu:Dablink",
+      "Bản mẫu:Chính 2",
+      "Bản mẫu:Rellink",
+      "Bản mẫu:Hatlink"
     ],
     "cite journal": [
       "Bản mẫu:Cite journal",
@@ -4703,6 +4986,12 @@
       "Template:Cc",
       "Template:Ccat"
     ],
+    "gallery": [
+      "Template:画廊",
+      "Template:图片库",
+      "Template:照片库",
+      "Template:图库"
+    ],
     "portal": [
       "Template:Portalpar",
       "Template:主題",
@@ -4718,6 +5007,12 @@
       "Template:旗幟圖示",
       "Template:旗幟標誌"
     ],
+    "other uses": [
+      "Template:Otheruse",
+      "Template:条目消歧义",
+      "Template:他用",
+      "Template:Otheruses"
+    ],
     "main": [
       "Template:Main articles",
       "Template:主条目",
@@ -4732,6 +5027,99 @@
       "Template:Main article",
       "Template:AP",
       "Template:主條目"
+    ],
+    "redirect": [
+      "Template:重定向至此",
+      "Template:Redirects here",
+      "Template:Redirect to",
+      "Template:Redirect here",
+      "Template:重定向至"
+    ],
+    "unreferenced": [
+      "Template:Unsourced",
+      "Template:缺少來源的條目",
+      "Template:Unref",
+      "Template:Unreference",
+      "Template:缺乏來源",
+      "Template:Reference",
+      "Template:Noreference",
+      "Template:Noreferences",
+      "Template:来源",
+      "Template:沒有來源",
+      "Template:無來源",
+      "Template:沒來源",
+      "Template:缺來源",
+      "Template:缺少來源",
+      "Template:Noref",
+      "Template:No reference",
+      "Template:No references",
+      "Template:需要來源",
+      "Template:出典の明記",
+      "Template:Unr"
+    ],
+    "sister project links": [
+      "Template:Sisterlinks",
+      "Template:Wikimedia"
+    ],
+    "quote box": [
+      "Template:QuoteSidebar",
+      "Template:Quote box2",
+      "Template:Quotebox",
+      "Template:引文"
+    ],
+    "further": [
+      "Template:Details",
+      "Template:See",
+      "Template:More",
+      "Template:相關條目",
+      "Template:Detail",
+      "Template:更多资料",
+      "Template:Further information",
+      "Template:更多资讯",
+      "Template:More information",
+      "Template:更多信息",
+      "Template:相关条目",
+      "Template:更多資料",
+      "Template:更多資訊",
+      "Template:Further info"
+    ],
+    "distinguish": [
+      "Template:不是",
+      "Template:Not",
+      "Template:提示",
+      "Template:混淆",
+      "Template:分別",
+      "Template:區別",
+      "Template:NOT",
+      "Template:本条目的主题不是",
+      "Template:本条目主题不是",
+      "Template:条目主题不是",
+      "Template:主题不是",
+      "Template:Confused",
+      "Template:区分",
+      "Template:Confusion",
+      "Template:Confuse",
+      "Template:RedirectNOT",
+      "Template:Misspelling",
+      "Template:Other uses2",
+      "Template:不同于"
+    ],
+    "see also": [
+      "Template:Seealso",
+      "Template:参看",
+      "Template:参见",
+      "Template:另见",
+      "Template:SeeAlso",
+      "Template:See Also",
+      "Template:Also",
+      "Template:參見",
+      "Template:參看",
+      "Template:另見"
+    ],
+    "wide image": [
+      "Template:宽图",
+      "Template:Wideimage",
+      "Template:Wide Image"
     ],
     "coord": [
       "Template:Coor dms",
@@ -4782,6 +5170,12 @@
       "Template:Date start",
       "Template:Foundation date",
       "Template:Launch date"
+    ],
+    "about": [
+      "Template:Otheruses4",
+      "Template:关于",
+      "Template:關於",
+      "Template:This article is about"
     ],
     "small": [
       "Template:小"
@@ -4841,6 +5235,11 @@
       "Template:生年月日と年齢",
       "Template:Birthdateandage",
       "Template:BDA"
+    ],
+    "hatnote": [
+      "Template:Rellink",
+      "Template:HAT",
+      "Template:顶注"
     ]
   }
 }

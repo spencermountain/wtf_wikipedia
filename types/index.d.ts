@@ -176,6 +176,8 @@ declare class Template {
   links(): LinkCollection
   /** a param as a Block, or the first that exists when given several. positional params are '1', '2', … */
   get(key: string | string[]): Block | undefined
+  /** the positional params '1', '2', … in order */
+  list(): Collection<Block>
   /** a param's text, or null when missing */
   getText(key: string | string[]): string | null
   /** the number the handler parsed, else one read from the text */

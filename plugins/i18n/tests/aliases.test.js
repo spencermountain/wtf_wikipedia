@@ -81,7 +81,7 @@ test('i18n alias metadata', (t) => {
   const tmpl = wtf('{{personendaten|NAME=Smith}}').templates()[0].json()
   t.equal(tmpl.kind, 'persondata', 'kind is the english template')
   t.equal(tmpl.template, 'personendaten', 'template keeps the localized name')
-  t.equal(wtf('{{hauptartikel|Berlin}}').templates()[0].json().kind, 'main', 'main alias kind')
+  t.equal(wtf('{{hauptartikel|Berlin}}').templates()[0].json().kind, 'hatnote', 'main alias kind, as core reports it')
   t.equal(
     wtf('{{Cita libro |url=cool.com |title= citation template }}').references().length,
     1,

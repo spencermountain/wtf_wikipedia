@@ -2,21 +2,27 @@
 // finnish template names → the core template they resolve to
 const aliases = {
   'aloituspäivämäärä': 'start',
-  'commons category': 'commons cat',
-  'commonscat': 'commons cat',
   'coor d': 'coord',
+  'ei pidä sekoittaa': 'distinguish',
+  'ei tule sekoittaa': 'distinguish',
   'japonais': 'nihongo',
+  'katso myös': 'see also',
   'koordinaatit': 'coord',
+  'lähteetön': 'unreferenced',
   'lippu': 'flag',
   'lippukuva': 'flagicon',
+  'lyhyt kuvaus': 'short description',
   'muotoilenro': 'formatnum',
+  'ohjaa tänne': 'redirect',
   'pääartikkeli': 'main',
   'pääartikkelit': 'main',
-  'refs': 'reflist',
+  'panoraama': 'wide image',
+  'sisarprojektit': 'sister project links',
+  'sitaattilaatikko': 'quote box',
   'syntymäaika ja ikä': 'birth date and age',
+  'tämä artikkeli': 'about',
   'teemasivu': 'portal',
   'viitteet': 'reflist',
-  'lyhyt kuvaus': 'short description',
 }
 
 export default aliases

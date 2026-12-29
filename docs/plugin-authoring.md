@@ -91,7 +91,11 @@ wtf.extend((models, templates, infoboxes, i18n) => {
 })
 ```
 
-Overlay entries use the same four registration styles as `templates`.
+Overlay entries use the same four registration styles as `templates`. A function
+handler may declare how it sits on the page with `fn.display = 'block'` (or
+`'inline'`, `'none'`); without one, an entry whose `kind` names a core template takes
+that template's display, and anything else is `'inline'` when it renders text and
+`'none'` when it does not.
 
 Registering infoboxes:
 

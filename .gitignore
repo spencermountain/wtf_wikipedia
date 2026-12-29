@@ -12,3 +12,5 @@ _missing_templates.json
 .vscode/
 .pnpm-store/
 scripts/render/_output
+scripts/inline-block/_output
+scripts/inline-block/_cache

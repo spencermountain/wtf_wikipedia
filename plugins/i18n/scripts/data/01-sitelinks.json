@@ -1,5 +1,5 @@
 {
-  "_fetched": "2026-10-31",
+  "_fetched": "2026-12-29",
   "citation": {
     "items": [
       "Q6925554"
@@ -151,6 +151,9 @@
       ],
       "fo": [
         "Fyrimynd:Citation"
+      ],
+      "fy": [
+        "Berjocht:Citation"
       ],
       "gan": [
         "模板:Citation"
@@ -1284,6 +1287,9 @@
       "ta": [
         "வார்ப்புரு:Coord"
       ],
+      "tcy": [
+        "ಟೆಂಪ್ಲೇಟ್:Coord"
+      ],
       "tdd": [
         "ᥗᥦᥛᥰ ᥙᥣ ᥘᥥᥐᥳ:Coord"
       ],
@@ -2318,6 +2324,9 @@
       "rki": [
         "တမ်းပလိတ်:Flagicon"
       ],
+      "rm": [
+        "Model:Flagicon"
+      ],
       "roa-tara": [
         "Template:Bandiera"
       ],
@@ -2409,7 +2418,7 @@
         "మూస:Flag icon"
       ],
       "tg": [
-        "Шаблон:Flagicon"
+        "Шаблон:Расми парчам"
       ],
       "th": [
         "แม่แบบ:Flagicon"
@@ -3979,7 +3988,7 @@
         "Şablon:Main"
       ],
       "csb": [
-        "Szablóna:Apartny artikel"
+        "Szablóna:Apartny articzel"
       ],
       "cu": [
         "Обраꙁьць:Главьнъ"
@@ -4110,11 +4119,17 @@
       "io": [
         "Shablono:Chefartiklo"
       ],
+      "isv": [
+        "Šablon:Osnovny članok"
+      ],
       "is": [
         "Snið:Aðalgrein"
       ],
       "ja": [
         "Template:Main"
+      ],
+      "jbo": [
+        "termo'a:ralju"
       ],
       "jv": [
         "Cithakan:Main"
@@ -5090,6 +5105,9 @@
       "my": [
         "တမ်းပလိတ်:Portal"
       ],
+      "nap": [
+        "Modello:Purtale"
+      ],
       "nds-nl": [
         "Mal:Portaol"
       ],
@@ -5588,6 +5606,9 @@
       ],
       "igl": [
         "Éwn malábó:Reflist"
+      ],
+      "ig": [
+        "Templeeti:Reflist"
       ],
       "ilo": [
         "Plantilia:Reflist"
@@ -7849,9 +7870,6 @@
       "glk": [
         "قالب:زيبيل/جاندار"
       ],
-      "gl": [
-        "Modelo:Taxobox"
-      ],
       "gn": [
         "Tembiecharã:Ficha de taxón"
       ],
@@ -8100,6 +8118,9 @@
       ],
       "qu": [
         "Plantilla:Taxobox"
+      ],
+      "rm": [
+        "Model:Taxobox"
       ],
       "roa-tara": [
         "Template:Tassobox"
@@ -9037,6 +9058,9 @@
       "ie": [
         "Avise:Cite book"
       ],
+      "ig": [
+        "Templeeti:Cite book"
+      ],
       "ilo": [
         "Plantilia:Cite book"
       ],
@@ -9737,6 +9761,9 @@
       "fr": [
         "Modèle:Article"
       ],
+      "fy": [
+        "Berjocht:Cite journal"
+      ],
       "gan": [
         "模板:Cite journal"
       ],
@@ -9970,6 +9997,9 @@
       ],
       "nah": [
         "Nemachiyōtīlli:Cite journal"
+      ],
+      "nap": [
+        "Modello:Cita pubbrecazzione"
       ],
       "nds": [
         "Vörlaag:Cite journal"
@@ -10637,6 +10667,9 @@
       ],
       "ie": [
         "Avise:Cite web"
+      ],
+      "ig": [
+        "Templeeti:Cite web"
       ],
       "ilo": [
         "Plantilia:Cite web"
@@ -11597,7 +11630,7 @@
         "Xablón:Commonscat"
       ],
       "la": [
-        "Formula:CommuniaCat"
+        "Formula:Categoria apud Communia"
       ],
       "lbe": [
         "Шаблон:Commonscat"
@@ -11825,7 +11858,7 @@
         "ထႅမ်းပလဵတ်ႉ:Commons category"
       ],
       "sh": [
-        "Šablon:Ostava"
+        "Šablon:Kategorija na Wikiostavi"
       ],
       "simple": [
         "Template:Commons category"
@@ -11991,6 +12024,5548 @@
       ],
       "zu": [
         "Template:Commonscat"
+      ]
+    }
+  },
+  "see also": {
+    "items": [
+      "Q5538331"
+    ],
+    "pages": {
+      "abstract": [
+        "Template:See also"
+      ],
+      "ab": [
+        "Ашаблон:Also"
+      ],
+      "af": [
+        "Sjabloon:Sien ook"
+      ],
+      "als": [
+        "Vorlage:Siehe auch"
+      ],
+      "am": [
+        "መለጠፊያ:See also"
+      ],
+      "anp": [
+        "साँचा:इन्हें भी देखें"
+      ],
+      "arc": [
+        "ܩܠܒܐ:See also"
+      ],
+      "ar": [
+        "قالب:طالع أيضا"
+      ],
+      "ary": [
+        "موضيل:شوف تا"
+      ],
+      "arz": [
+        "قالب:See also"
+      ],
+      "ast": [
+        "Plantía:VT"
+      ],
+      "as": [
+        "সাঁচ:See also"
+      ],
+      "av": [
+        "Халип:Балагье гьединго"
+      ],
+      "azb": [
+        "شابلون:آیریجا باخ"
+      ],
+      "az": [
+        "Şablon:Həmçinin bax"
+      ],
+      "ban": [
+        "Mal:Cingak masih"
+      ],
+      "ba": [
+        "Ҡалып:See also"
+      ],
+      "bcl": [
+        "Plantilya:Hilngon man"
+      ],
+      "be-x-old": [
+        "Шаблён:Глядзіце таксама"
+      ],
+      "be": [
+        "Шаблон:Гл. таксама"
+      ],
+      "bg": [
+        "Шаблон:Вижте също"
+      ],
+      "bh": [
+        "टेम्पलेट:See also"
+      ],
+      "bjn": [
+        "Citakan:See also"
+      ],
+      "blk": [
+        "တမ်းပလေက်:See also"
+      ],
+      "bn": [
+        "টেমপ্লেট:আরও দেখুন"
+      ],
+      "bo": [
+        "དཔེ་པང་།:See also"
+      ],
+      "bs": [
+        "Šablon:Također pogledajte"
+      ],
+      "bxr": [
+        "Загбар:See also"
+      ],
+      "ca": [
+        "Plantilla:Vegeu també"
+      ],
+      "cbk-zam": [
+        "Plantilla:VT"
+      ],
+      "cdo": [
+        "模板:再看"
+      ],
+      "ceb": [
+        "Plantilya:Tan-awa usab"
+      ],
+      "ce": [
+        "Кеп:Хьажа иштта"
+      ],
+      "chr": [
+        "Template:Seealso"
+      ],
+      "ckb": [
+        "داڕێژە:ھەروەھا ببینە"
+      ],
+      "crh": [
+        "Şablon:See also"
+      ],
+      "cs": [
+        "Šablona:Viz též"
+      ],
+      "cv": [
+        "Шаблон:Çавăн пекех пăхăр"
+      ],
+      "cy": [
+        "Nodyn:See also"
+      ],
+      "da": [
+        "Skabelon:Se også"
+      ],
+      "de": [
+        "Vorlage:Siehe auch"
+      ],
+      "diq": [
+        "Şablon:Bıvênên"
+      ],
+      "dtp": [
+        "Templat:See also"
+      ],
+      "dty": [
+        "ढाँचा:See also"
+      ],
+      "dv": [
+        "ފަންވަތް:See also"
+      ],
+      "dz": [
+        "Template:See also"
+      ],
+      "ee": [
+        "Template:See also"
+      ],
+      "el": [
+        "Πρότυπο:Δείτε"
+      ],
+      "en": [
+        "Template:See also"
+      ],
+      "eo": [
+        "Ŝablono:Vidu ankaŭ"
+      ],
+      "es": [
+        "Plantilla:VT"
+      ],
+      "et": [
+        "Mall:Vaata ka"
+      ],
+      "eu": [
+        "Txantiloi:Ikus gainera"
+      ],
+      "fat": [
+        "Nhwɛdo:See also"
+      ],
+      "fa": [
+        "الگو:همچنین ببینید"
+      ],
+      "fi": [
+        "Malline:Katso myös"
+      ],
+      "foundation": [
+        "Template:See also"
+      ],
+      "fo": [
+        "Fyrimynd:Sí eisini"
+      ],
+      "frp": [
+        "Modèlo:Articllo liyê"
+      ],
+      "fr": [
+        "Modèle:Article connexe"
+      ],
+      "fy": [
+        "Berjocht:Sjochek"
+      ],
+      "ga": [
+        "Teimpléad:Féach freisin"
+      ],
+      "gd": [
+        "Teamplaid:See also"
+      ],
+      "gl": [
+        "Modelo:Véxase tamén"
+      ],
+      "gom": [
+        "सांचो:See also"
+      ],
+      "gor": [
+        "Templat:See also"
+      ],
+      "gpe": [
+        "Template:See also"
+      ],
+      "gu": [
+        "ઢાંચો:See also"
+      ],
+      "gv": [
+        "Clowan:Jeeagh er neesht"
+      ],
+      "ha": [
+        "Samfuri:See also"
+      ],
+      "he": [
+        "תבנית:ראו גם"
+      ],
+      "hif": [
+        "Template:See also"
+      ],
+      "hi": [
+        "साँचा:इन्हें भी देखें"
+      ],
+      "hr": [
+        "Predložak:Vidi još"
+      ],
+      "ht": [
+        "Modèl:Atik ki gen rapò"
+      ],
+      "hu": [
+        "Sablon:Lásd még"
+      ],
+      "hy": [
+        "Կաղապար:Տես նաև"
+      ],
+      "hyw": [
+        "Կաղապար:Տես նաեւ"
+      ],
+      "iba": [
+        "Templat:See also"
+      ],
+      "id": [
+        "Templat:Lihat pula"
+      ],
+      "ig": [
+        "Templeeti:See also"
+      ],
+      "ilo": [
+        "Plantilia:Kitaen pay"
+      ],
+      "inh": [
+        "Ло:Хьажа иштта"
+      ],
+      "is": [
+        "Snið:Sjá einnig"
+      ],
+      "it": [
+        "Template:Vedi anche"
+      ],
+      "ja": [
+        "Template:See also"
+      ],
+      "jv": [
+        "Cithakan:Uga deleng"
+      ],
+      "kaa": [
+        "Úlgi:Qosımsha qarańız"
+      ],
+      "ka": [
+        "თარგი:იხილეთ აგრეთვე"
+      ],
+      "kbd": [
+        "Шаблон:See also"
+      ],
+      "kcg": [
+        "Ta‌̱mpi‌̱let:Bu nwuan"
+      ],
+      "kk": [
+        "Үлгі:See also"
+      ],
+      "km": [
+        "ទំព័រគំរូ:See also"
+      ],
+      "kn": [
+        "ಟೆಂಪ್ಲೇಟು:See also"
+      ],
+      "ko": [
+        "틀:참고"
+      ],
+      "ks": [
+        "فرما:See also"
+      ],
+      "ku": [
+        "Şablon:Binêre herwiha"
+      ],
+      "ky": [
+        "Калып:Ошондой эле"
+      ],
+      "la": [
+        "Formula:Vide etiam"
+      ],
+      "lez": [
+        "Шаблон:См. также"
+      ],
+      "lg": [
+        "Template:See also"
+      ],
+      "lld": [
+        "Template:Cëla nce"
+      ],
+      "lmo": [
+        "Modell:Varda anca"
+      ],
+      "lo": [
+        "ແມ່ແບບ:ເບິ່ງເພີ່ມເຕີມທີ່"
+      ],
+      "lv": [
+        "Veidne:Skatīt arī"
+      ],
+      "mad": [
+        "Cèṭa'an:See also"
+      ],
+      "mag": [
+        "साँचा:Seealso"
+      ],
+      "mai": [
+        "आकृति:See also"
+      ],
+      "mg": [
+        "Endrika:See also"
+      ],
+      "min": [
+        "Templat:Caliak pulo"
+      ],
+      "mi": [
+        "Template:See also"
+      ],
+      "mk": [
+        "Предлошка:Поврзано"
+      ],
+      "ml": [
+        "ഫലകം:See also"
+      ],
+      "mni": [
+        "ꯇꯦꯝꯄ꯭ꯂꯦꯠ:See also"
+      ],
+      "mn": [
+        "Загвар:Мөн үзэх"
+      ],
+      "mnw": [
+        "ထာမ်ပလိက်:See also"
+      ],
+      "mr": [
+        "साचा:हेसुद्धा पाहा"
+      ],
+      "ms": [
+        "Templat:Lihat juga"
+      ],
+      "mt": [
+        "Mudell:Ara ukoll"
+      ],
+      "mwl": [
+        "Modelo:BT"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Also"
+      ],
+      "mzn": [
+        "شابلون:وابسته"
+      ],
+      "ne": [
+        "ढाँचा:See also"
+      ],
+      "new": [
+        "Template:See also"
+      ],
+      "nl": [
+        "Sjabloon:Zie ook"
+      ],
+      "nn": [
+        "Mal:Sjå også"
+      ],
+      "no": [
+        "Mal:Se også"
+      ],
+      "nv": [
+        "Bee álnééhí:Ałdóʼ"
+      ],
+      "ny": [
+        "Template:See also"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:See also"
+      ],
+      "outreach": [
+        "Template:See also"
+      ],
+      "pam": [
+        "Template:See also"
+      ],
+      "pap": [
+        "Malchi:See also"
+      ],
+      "pa": [
+        "ਫਰਮਾ:See also"
+      ],
+      "pfl": [
+        "Vorlach:Guggsch ah"
+      ],
+      "pl": [
+        "Szablon:Zobacz też"
+      ],
+      "pnb": [
+        "سانچہ:See also"
+      ],
+      "pnt": [
+        "Πρότυπον:Δείτε"
+      ],
+      "ps": [
+        "کينډۍ:داهم وګورئ!"
+      ],
+      "pt": [
+        "Predefinição:VT"
+      ],
+      "rmy": [
+        "Sikavno:Dikhvi"
+      ],
+      "ro": [
+        "Format:Vezi și"
+      ],
+      "rue": [
+        "Шаблона:Поз. тыж"
+      ],
+      "ru": [
+        "Шаблон:См. также"
+      ],
+      "rw": [
+        "Inyandikorugero:See also"
+      ],
+      "sat": [
+        "ᱪᱷᱟᱸᱪ:See also"
+      ],
+      "sa": [
+        "फलकम्:See also"
+      ],
+      "scn": [
+        "Template:Vidipuru"
+      ],
+      "sco": [
+        "Template:Relatit"
+      ],
+      "sd": [
+        "سانچو:پڻ ڏسو"
+      ],
+      "shi": [
+        "Talɣa:Ẓṛ ula"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Also"
+      ],
+      "sh": [
+        "Šablon:Vidi takođe"
+      ],
+      "simple": [
+        "Template:See also"
+      ],
+      "si": [
+        "සැකිල්ල:අමතර අවධානයට"
+      ],
+      "sk": [
+        "Šablóna:Pozri aj"
+      ],
+      "sl": [
+        "Predloga:Glej tudi"
+      ],
+      "so": [
+        "Template:See also"
+      ],
+      "sq": [
+        "Stampa:Shiko gjithashtu"
+      ],
+      "sr": [
+        "Шаблон:Види још"
+      ],
+      "st": [
+        "Template:See also"
+      ],
+      "su": [
+        "Citakan:Tingali ogé"
+      ],
+      "sv": [
+        "Mall:Se även"
+      ],
+      "sw": [
+        "Kigezo:Tazama pia"
+      ],
+      "szy": [
+        "taazihan mitudung:See also"
+      ],
+      "ta": [
+        "வார்ப்புரு:See also"
+      ],
+      "tcy": [
+        "ಟೆಂಪ್ಲೇಟ್:See also"
+      ],
+      "te": [
+        "మూస:See also"
+      ],
+      "tg": [
+        "Шаблон:Ҳамчунин бубинед"
+      ],
+      "th": [
+        "แม่แบบ:ดูเพิ่ม"
+      ],
+      "ti": [
+        "ሞደል:See also"
+      ],
+      "tk": [
+        "Şablon:See also"
+      ],
+      "tl": [
+        "Padron:See also"
+      ],
+      "tn": [
+        "Tempolete:See also"
+      ],
+      "tpi": [
+        "Templet:See also"
+      ],
+      "tr": [
+        "Şablon:Ayrıca bakınız"
+      ],
+      "ts": [
+        "Template:See also"
+      ],
+      "tt": [
+        "Калып:Seealso"
+      ],
+      "tum": [
+        "Template:Wonaniso"
+      ],
+      "tw": [
+        "Nhwɛsoɔ:See also"
+      ],
+      "uk": [
+        "Шаблон:Див. також"
+      ],
+      "ur": [
+        "سانچہ:مزید دیکھیے"
+      ],
+      "uz": [
+        "Andoza:Yana qarang"
+      ],
+      "vep": [
+        "Šablon:Kacu"
+      ],
+      "ve": [
+        "Template:See also"
+      ],
+      "vi": [
+        "Bản mẫu:Xem thêm"
+      ],
+      "war": [
+        "Batakan:See also"
+      ],
+      "wikifunctions": [
+        "Template:Seealso"
+      ],
+      "wikimania": [
+        "Template:See also"
+      ],
+      "wuu": [
+        "Template:See also"
+      ],
+      "xh": [
+        "iThemplethi:See also"
+      ],
+      "xmf": [
+        "თარგი:ქოძირით თაშნეშე"
+      ],
+      "yo": [
+        "Àdàkọ:Bákannáà"
+      ],
+      "zgh": [
+        "ⴰⵍⴱⵓⴹ:ⵥⵕ ⴰⵡⴷ"
+      ],
+      "zh-classical": [
+        "模板:See also"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:See also"
+      ],
+      "zh-yue": [
+        "Template:睇埋"
+      ],
+      "zh": [
+        "Template:See also"
+      ],
+      "zu": [
+        "Template:See also"
+      ]
+    }
+  },
+  "about": {
+    "items": [
+      "Q5766677"
+    ],
+    "pages": {
+      "als": [
+        "Vorlage:Dieser Artikel"
+      ],
+      "ang": [
+        "Bysen:About"
+      ],
+      "ar": [
+        "قالب:عن"
+      ],
+      "arz": [
+        "قالب:About"
+      ],
+      "ast": [
+        "Plantía:Tocante a"
+      ],
+      "as": [
+        "সাঁচ:About"
+      ],
+      "av": [
+        "Халип:About"
+      ],
+      "azb": [
+        "شابلون:About"
+      ],
+      "az": [
+        "Şablon:Haqqında"
+      ],
+      "ban": [
+        "Mal:Indik"
+      ],
+      "bar": [
+        "Vorlog:Dea Artikl"
+      ],
+      "bat-smg": [
+        "Šabluons:Rēšk"
+      ],
+      "bcl": [
+        "Plantilya:About"
+      ],
+      "be-x-old": [
+        "Шаблён:Пра"
+      ],
+      "be": [
+        "Шаблон:Пра"
+      ],
+      "bew": [
+        "Sablonan:Pasal"
+      ],
+      "bg": [
+        "Шаблон:Други значения"
+      ],
+      "bh": [
+        "टेम्पलेट:About"
+      ],
+      "blk": [
+        "တမ်းပလေက်:About"
+      ],
+      "bn": [
+        "টেমপ্লেট:সম্পর্কে"
+      ],
+      "bs": [
+        "Šablon:About"
+      ],
+      "bxr": [
+        "Загбар:About"
+      ],
+      "ca": [
+        "Plantilla:Vegeu"
+      ],
+      "cbk-zam": [
+        "Plantilla:About"
+      ],
+      "ceb": [
+        "Plantilya:About"
+      ],
+      "ce": [
+        "Кеп:About"
+      ],
+      "ckb": [
+        "داڕێژە:سەبارەت بە"
+      ],
+      "co": [
+        "Template:About"
+      ],
+      "cy": [
+        "Nodyn:Ynghylch"
+      ],
+      "da": [
+        "Skabelon:Om"
+      ],
+      "de": [
+        "Vorlage:Dieser Artikel"
+      ],
+      "dsb": [
+        "Pśedłoga:Toś ten nastawk"
+      ],
+      "dtp": [
+        "Templat:About"
+      ],
+      "dty": [
+        "ढाँचा:About"
+      ],
+      "dv": [
+        "ފަންވަތް:Otheruses4"
+      ],
+      "el": [
+        "Πρότυπο:Άλλεςχρήσεις4"
+      ],
+      "en": [
+        "Template:About"
+      ],
+      "eo": [
+        "Ŝablono:Prisupre"
+      ],
+      "et": [
+        "Mall:See Artikkel"
+      ],
+      "fa": [
+        "الگو:درباره"
+      ],
+      "fi": [
+        "Malline:Tämä artikkeli"
+      ],
+      "fj": [
+        "Template:About"
+      ],
+      "fo": [
+        "Fyrimynd:Um"
+      ],
+      "frp": [
+        "Modèlo:Ôtro4"
+      ],
+      "frr": [
+        "Vorlage:Didiar artiikel"
+      ],
+      "fr": [
+        "Modèle:Autre4"
+      ],
+      "gl": [
+        "Modelo:About"
+      ],
+      "gom": [
+        "सांचो:About"
+      ],
+      "gu": [
+        "ઢાંચો:About"
+      ],
+      "gv": [
+        "Clowan:Ymmyd elley"
+      ],
+      "hif": [
+        "Template:About"
+      ],
+      "hi": [
+        "साँचा:About"
+      ],
+      "hr": [
+        "Predložak:Slično"
+      ],
+      "hsb": [
+        "Předłoha:Tutón nastawk"
+      ],
+      "hy": [
+        "Կաղապար:Մասին"
+      ],
+      "id": [
+        "Templat:Tentang"
+      ],
+      "ilo": [
+        "Plantilia:Maipanggep"
+      ],
+      "inh": [
+        "Ло:О"
+      ],
+      "is": [
+        "Snið:Um"
+      ],
+      "jv": [
+        "Cithakan:About"
+      ],
+      "kaa": [
+        "Úlgi:Haqqında"
+      ],
+      "kab": [
+        "Talɣa:About"
+      ],
+      "ka": [
+        "თარგი:მრავალმნიშვნელოვნება"
+      ],
+      "kcg": [
+        "Ta‌̱mpi‌̱let:About"
+      ],
+      "kk": [
+        "Үлгі:Otheruses4"
+      ],
+      "kn": [
+        "ಟೆಂಪ್ಲೇಟು:About"
+      ],
+      "ko": [
+        "틀:관한"
+      ],
+      "ks": [
+        "فرما:About"
+      ],
+      "ku": [
+        "Şablon:Derbar"
+      ],
+      "la": [
+        "Formula:Commentatio de"
+      ],
+      "lb": [
+        "Schabloun:Aner Bedeitungen op Mooss"
+      ],
+      "lld": [
+        "Template:About"
+      ],
+      "ltg": [
+        "Taiss:Cytys zeimeibys"
+      ],
+      "lt": [
+        "Šablonas:Reikšmė"
+      ],
+      "lv": [
+        "Veidne:Citas nozīmes"
+      ],
+      "mag": [
+        "साँचा:विषय"
+      ],
+      "mai": [
+        "आकृति:About"
+      ],
+      "min": [
+        "Templat:Otheruses4"
+      ],
+      "mk": [
+        "Предлошка:Страницава"
+      ],
+      "ml": [
+        "ഫലകം:About"
+      ],
+      "mn": [
+        "Загвар:Тухай"
+      ],
+      "mnw": [
+        "ထာမ်ပလိက်:About"
+      ],
+      "mr": [
+        "साचा:हा लेख"
+      ],
+      "ms": [
+        "Templat:Tentang"
+      ],
+      "my": [
+        "တမ်းပလိတ်:About"
+      ],
+      "mzn": [
+        "شابلون:About"
+      ],
+      "nah": [
+        "Nemachiyōtīlli:Occetlatequitil4"
+      ],
+      "ne": [
+        "ढाँचा:This"
+      ],
+      "nl": [
+        "Sjabloon:Zie artikel"
+      ],
+      "nn": [
+        "Mal:Om"
+      ],
+      "no": [
+        "Mal:Omhandler"
+      ],
+      "oc": [
+        "Modèl:Comentaris"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:About"
+      ],
+      "pam": [
+        "Template:This"
+      ],
+      "pap": [
+        "Malchi:Wak articulo"
+      ],
+      "pa": [
+        "ਫਰਮਾ:ਬਾਰੇ"
+      ],
+      "pfl": [
+        "Vorlach:Dieser Artikel"
+      ],
+      "ps": [
+        "کينډۍ:About"
+      ],
+      "pt": [
+        "Predefinição:About"
+      ],
+      "rm": [
+        "Model:Quest artitgel"
+      ],
+      "ro": [
+        "Format:Altesensuri4"
+      ],
+      "ru": [
+        "Шаблон:О"
+      ],
+      "sa": [
+        "फलकम्:About"
+      ],
+      "sco": [
+        "Template:Aboot"
+      ],
+      "sd": [
+        "سانچو:About"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:About"
+      ],
+      "sh": [
+        "Šablon:O temi"
+      ],
+      "simple": [
+        "Template:About"
+      ],
+      "si": [
+        "සැකිල්ල:පිලිබඳ"
+      ],
+      "sk": [
+        "Šablóna:Pozri"
+      ],
+      "sl": [
+        "Predloga:Drugipomeni4"
+      ],
+      "smn": [
+        "Myenster:Taat artikkâl"
+      ],
+      "sn": [
+        "Template:About"
+      ],
+      "so": [
+        "Template:Ku saabsan"
+      ],
+      "sq": [
+        "Stampa:Ky artikull"
+      ],
+      "sr": [
+        "Шаблон:О страници"
+      ],
+      "su": [
+        "Citakan:Otheruses4"
+      ],
+      "sv": [
+        "Mall:Hänvisning"
+      ],
+      "sw": [
+        "Kigezo:Kuhusu"
+      ],
+      "szl": [
+        "Muster:Main"
+      ],
+      "ta": [
+        "வார்ப்புரு:About"
+      ],
+      "tdd": [
+        "ᥗᥦᥛᥰ ᥙᥣ ᥘᥥᥐᥳ:About"
+      ],
+      "te": [
+        "మూస:About"
+      ],
+      "tg": [
+        "Шаблон:Дар бораи"
+      ],
+      "th": [
+        "แม่แบบ:เกี่ยวกับ"
+      ],
+      "tk": [
+        "Şablon:About"
+      ],
+      "tl": [
+        "Padron:About"
+      ],
+      "tok": [
+        "kipisi:kon ante"
+      ],
+      "tr": [
+        "Şablon:Hakkında"
+      ],
+      "tt": [
+        "Калып:About"
+      ],
+      "udm": [
+        "Шаблон:Сярысь"
+      ],
+      "uk": [
+        "Шаблон:About"
+      ],
+      "ur": [
+        "سانچہ:دیگر"
+      ],
+      "uz": [
+        "Andoza:Haqida"
+      ],
+      "vi": [
+        "Bản mẫu:Về"
+      ],
+      "wikifunctions": [
+        "Template:About"
+      ],
+      "zh-classical": [
+        "模板:About"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:About"
+      ],
+      "zh-yue": [
+        "Template:About"
+      ],
+      "zh": [
+        "Template:About"
+      ]
+    }
+  },
+  "other uses": {
+    "items": [
+      "Q5758947"
+    ],
+    "pages": {
+      "ab": [
+        "Ашаблон:Аҵакырацәара"
+      ],
+      "af": [
+        "Sjabloon:Ondubbelsinnigheid"
+      ],
+      "ang": [
+        "Bysen:Oþþetermenas"
+      ],
+      "ar": [
+        "قالب:استعمالات أخرى"
+      ],
+      "arz": [
+        "قالب:Other uses"
+      ],
+      "ast": [
+        "Plantía:Otros usos"
+      ],
+      "as": [
+        "সাঁচ:Other uses"
+      ],
+      "av": [
+        "Халип:Цогидал магӀнаби"
+      ],
+      "azb": [
+        "شابلون:دیگر ایستیفاده‌لر"
+      ],
+      "az": [
+        "Şablon:Digər məna"
+      ],
+      "ban": [
+        "Mal:Disambig info"
+      ],
+      "bar": [
+        "Vorlog:Begriffsklearungshiweis"
+      ],
+      "bat-smg": [
+        "Šabluons:Da rēšk"
+      ],
+      "ba": [
+        "Ҡалып:Башҡа мәғәнәләре"
+      ],
+      "bcl": [
+        "Plantilya:Iba pan mga gamit"
+      ],
+      "be-x-old": [
+        "Шаблён:Іншыя значэньні"
+      ],
+      "be": [
+        "Шаблон:Іншыя значэнні"
+      ],
+      "bg": [
+        "Шаблон:Към пояснение"
+      ],
+      "bh": [
+        "टेम्पलेट:Other uses"
+      ],
+      "blk": [
+        "တမ်းပလေက်:Other uses"
+      ],
+      "bn": [
+        "টেমপ্লেট:অন্য ব্যবহার"
+      ],
+      "br": [
+        "Patrom:Implijoù all"
+      ],
+      "bs": [
+        "Šablon:Drugo značenje"
+      ],
+      "bxr": [
+        "Загбар:Бусад ашаглалта"
+      ],
+      "ca": [
+        "Plantilla:Altres usos"
+      ],
+      "ce": [
+        "Кеп:Кхин маьӀнаш"
+      ],
+      "ckb": [
+        "داڕێژە:بەکارھێنانەکانی دیکە"
+      ],
+      "co": [
+        "Template:Nota disambigua-supranu"
+      ],
+      "crh": [
+        "Şablon:Başqa añlam"
+      ],
+      "csb": [
+        "Szablóna:Jiné znaczënczi"
+      ],
+      "cs": [
+        "Šablona:Různé významy"
+      ],
+      "cu": [
+        "Обраꙁьць:Дроуꙃи съмꙑсли"
+      ],
+      "cv": [
+        "Шаблон:Урăх пĕлтерĕшсем"
+      ],
+      "cy": [
+        "Nodyn:Defnyddiau eraill"
+      ],
+      "da": [
+        "Skabelon:Harflertydig"
+      ],
+      "de": [
+        "Vorlage:Begriffsklärungshinweis"
+      ],
+      "dsb": [
+        "Pśedłoga:Druge wóznamy"
+      ],
+      "dtp": [
+        "Templat:Other uses"
+      ],
+      "el": [
+        "Πρότυπο:Άλλεςχρήσεις"
+      ],
+      "en": [
+        "Template:Other uses"
+      ],
+      "eo": [
+        "Ŝablono:Aliaj signifoj"
+      ],
+      "es": [
+        "Plantilla:Otros usos"
+      ],
+      "eu": [
+        "Txantiloi:Argitzeko"
+      ],
+      "fa": [
+        "الگو:دیگر کاربردها"
+      ],
+      "fo": [
+        "Fyrimynd:Other uses"
+      ],
+      "frp": [
+        "Modèlo:Vêre homonimos"
+      ],
+      "fr": [
+        "Modèle:Voir homonymes"
+      ],
+      "ga": [
+        "Teimpléad:Úsáidíeile"
+      ],
+      "gd": [
+        "Teamplaid:Seaghan eile"
+      ],
+      "gl": [
+        "Modelo:Outros homónimos"
+      ],
+      "gn": [
+        "Tembiecharã:Otros usos"
+      ],
+      "gu": [
+        "ઢાંચો:Other uses"
+      ],
+      "hak": [
+        "模板:其他"
+      ],
+      "he": [
+        "תבנית:פירוש נוסף"
+      ],
+      "hif": [
+        "Template:Other uses"
+      ],
+      "hi": [
+        "साँचा:Other uses"
+      ],
+      "hr": [
+        "Predložak:Dz"
+      ],
+      "hsb": [
+        "Předłoha:Druhe woznamy"
+      ],
+      "hu": [
+        "Sablon:Egyért3"
+      ],
+      "hy": [
+        "Կաղապար:Այլ"
+      ],
+      "hyw": [
+        "Կաղապար:Այլ"
+      ],
+      "ia": [
+        "Patrono:Altere usos"
+      ],
+      "id": [
+        "Templat:Kegunaan lain"
+      ],
+      "ilo": [
+        "Plantilia:Dadduma nga usar"
+      ],
+      "inh": [
+        "Ло:Кхыдола маӀанаш"
+      ],
+      "is": [
+        "Snið:Önnur notkun"
+      ],
+      "it": [
+        "Template:Nota disambigua"
+      ],
+      "ja": [
+        "Template:Otheruses"
+      ],
+      "jv": [
+        "Cithakan:Other uses"
+      ],
+      "kab": [
+        "Talɣa:Other uses"
+      ],
+      "kbd": [
+        "Шаблон:Other uses"
+      ],
+      "kcg": [
+        "Ta‌̱mpi‌̱let:Other uses"
+      ],
+      "kg": [
+        "Template:Ndoí"
+      ],
+      "kk": [
+        "Үлгі:Otheruses"
+      ],
+      "km": [
+        "ទំព័រគំរូ:អត្ថន័យដទៃទៀត"
+      ],
+      "kn": [
+        "ಟೆಂಪ್ಲೇಟು:Other uses"
+      ],
+      "ko": [
+        "틀:다른 뜻"
+      ],
+      "krc": [
+        "Шаблон:Магъанала"
+      ],
+      "ksh": [
+        "Schablon:Watt ėßß datt"
+      ],
+      "ku": [
+        "Şablon:Maneyên din"
+      ],
+      "ky": [
+        "Калып:Маанилер"
+      ],
+      "la": [
+        "Formula:Vide etiam paginam discretivam"
+      ],
+      "lez": [
+        "Шаблон:Муькуь манаяр"
+      ],
+      "lij": [
+        "Template:Âtri ûxi"
+      ],
+      "lmo": [
+        "Modell:Nota de disambiguazion"
+      ],
+      "ln": [
+        "Modèle:Ndoí"
+      ],
+      "lo": [
+        "ແມ່ແບບ:ຄວາມໝາຍອື່ນ"
+      ],
+      "lt": [
+        "Šablonas:Reikšmės"
+      ],
+      "lv": [
+        "Veidne:Līdzīgs"
+      ],
+      "mad": [
+        "Cèṭa'an:Kaghuna'an laènna"
+      ],
+      "mag": [
+        "साँचा:अन्य प्रयोग"
+      ],
+      "mai": [
+        "आकृति:Other uses"
+      ],
+      "min": [
+        "Templat:Disambiginfo"
+      ],
+      "mk": [
+        "Предлошка:Другизначења"
+      ],
+      "mn": [
+        "Загвар:Ижил нэрийн тайлбар"
+      ],
+      "mr": [
+        "साचा:Other uses"
+      ],
+      "ms": [
+        "Templat:Kegunaan lain"
+      ],
+      "mt": [
+        "Mudell:Użioħra"
+      ],
+      "mwl": [
+        "Modelo:Ber zambiguaçon"
+      ],
+      "myv": [
+        "ЛопаПарцун:Лия смусттне"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Other uses"
+      ],
+      "nah": [
+        "Nemachiyōtīlli:Otros usos"
+      ],
+      "nap": [
+        "Modello:Nota 'e disambiguazzione"
+      ],
+      "nds-nl": [
+        "Mal:Zie dv"
+      ],
+      "nds": [
+        "Vörlaag:Anner Bedüden"
+      ],
+      "ne": [
+        "ढाँचा:Other uses"
+      ],
+      "new": [
+        "Template:Other uses"
+      ],
+      "nl": [
+        "Sjabloon:Zie dp"
+      ],
+      "no": [
+        "Mal:Andre betydninger"
+      ],
+      "oc": [
+        "Modèl:Vejatz omonims"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Other uses"
+      ],
+      "os": [
+        "Хуызæг:Æндæр нысаниуджытæ"
+      ],
+      "pam": [
+        "Template:Otheruses"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Other uses"
+      ],
+      "pfl": [
+        "Vorlach:Begriffsklärungshiwais"
+      ],
+      "pl": [
+        "Szablon:Inne znaczenia"
+      ],
+      "ps": [
+        "کينډۍ:نورې کارونې"
+      ],
+      "pt": [
+        "Predefinição:Ver desambig"
+      ],
+      "roa-tara": [
+        "Template:Note disambigue"
+      ],
+      "ro": [
+        "Format:Altesensuri"
+      ],
+      "rue": [
+        "Шаблона:Вецезначность"
+      ],
+      "ru": [
+        "Шаблон:Другие значения"
+      ],
+      "sah": [
+        "Халыып:Атын суолталара"
+      ],
+      "scn": [
+        "Template:Nota disambigua"
+      ],
+      "sco": [
+        "Template:Ither uises"
+      ],
+      "sc": [
+        "Template:Nota disambìgua"
+      ],
+      "sd": [
+        "سانچو:Other uses"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Other uses"
+      ],
+      "sh": [
+        "Šablon:Ostale upotrebe"
+      ],
+      "simple": [
+        "Template:Other uses"
+      ],
+      "si": [
+        "සැකිල්ල:වෙනත් භාවිතා"
+      ],
+      "sk": [
+        "Šablóna:Iné významy"
+      ],
+      "sl": [
+        "Predloga:Drugipomeni"
+      ],
+      "sq": [
+        "Stampa:Other uses"
+      ],
+      "sr": [
+        "Шаблон:Друга значења"
+      ],
+      "su": [
+        "Citakan:Kagunaan sejen"
+      ],
+      "sv": [
+        "Mall:Olika betydelser"
+      ],
+      "szl": [
+        "Muster:DisambigR"
+      ],
+      "ta": [
+        "வார்ப்புரு:Other uses"
+      ],
+      "tet": [
+        "Template:Artigu seluk"
+      ],
+      "te": [
+        "మూస:ఇతరవాడుకలు"
+      ],
+      "tg": [
+        "Шаблон:Дигар мазмунҳо"
+      ],
+      "th": [
+        "แม่แบบ:ความหมายอื่น"
+      ],
+      "tk": [
+        "Şablon:Other uses"
+      ],
+      "tl": [
+        "Padron:Ibang gamit"
+      ],
+      "tr": [
+        "Şablon:Diğer anlamı"
+      ],
+      "tt": [
+        "Калып:Башка мәгънәләр"
+      ],
+      "tyv": [
+        "Майык:Өске уткалар"
+      ],
+      "udm": [
+        "Шаблон:Мукет валатонъёс"
+      ],
+      "uk": [
+        "Шаблон:Otheruses"
+      ],
+      "ur": [
+        "سانچہ:دیگر استعمال"
+      ],
+      "uz": [
+        "Andoza:Boshqa manolari"
+      ],
+      "vec": [
+        "Modeło:Se te serchi"
+      ],
+      "vep": [
+        "Šablon:Znamoičendad"
+      ],
+      "vi": [
+        "Bản mẫu:Bài cùng tên"
+      ],
+      "vo": [
+        "Samafomot:Gebs votik"
+      ],
+      "war": [
+        "Batakan:Iba nga mga kagamit"
+      ],
+      "wuu": [
+        "Template:Other uses"
+      ],
+      "yi": [
+        "מוסטער:אנדערע באדייטן"
+      ],
+      "zh-classical": [
+        "模板:釋義二"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:Other uses"
+      ],
+      "zh-yue": [
+        "Template:第啲"
+      ],
+      "zh": [
+        "Template:Other uses"
+      ],
+      "zu": [
+        "Template:Other uses"
+      ]
+    }
+  },
+  "distinguish": {
+    "items": [
+      "Q118038211"
+    ],
+    "pages": {
+      "ab": [
+        "Ашаблон:Алкаара"
+      ],
+      "ang": [
+        "Bysen:Gescead"
+      ],
+      "ar": [
+        "قالب:ميز"
+      ],
+      "ary": [
+        "موضيل:ميز"
+      ],
+      "arz": [
+        "قالب:Distinguish"
+      ],
+      "ast": [
+        "Plantía:Distinguir"
+      ],
+      "as": [
+        "সাঁচ:Distinguish"
+      ],
+      "av": [
+        "Халип:БатӀа бахъе"
+      ],
+      "awa": [
+        "खाँचा:Distinguish"
+      ],
+      "azb": [
+        "شابلون:ایشتیباه اولماسین"
+      ],
+      "az": [
+        "Şablon:Səhv salma"
+      ],
+      "ban": [
+        "Mal:Bedakan"
+      ],
+      "ba": [
+        "Ҡалып:Бутамаҫҡа"
+      ],
+      "bcl": [
+        "Plantilya:Distinguish"
+      ],
+      "be-x-old": [
+        "Шаблён:Ня блытаць"
+      ],
+      "be": [
+        "Шаблон:Не блытаць"
+      ],
+      "bg": [
+        "Шаблон:Разграничение"
+      ],
+      "bh": [
+        "टेम्पलेट:Distinguish"
+      ],
+      "blk": [
+        "တမ်းပလေက်:Distinguish"
+      ],
+      "bn": [
+        "টেমপ্লেট:এর সাথে বিভ্রান্ত হবেন না"
+      ],
+      "bpy": [
+        "মডেল:Distinguish"
+      ],
+      "br": [
+        "Patrom:Droukveskañ"
+      ],
+      "bs": [
+        "Šablon:Razlikovati"
+      ],
+      "bxr": [
+        "Загбар:Distinguish"
+      ],
+      "ca": [
+        "Plantilla:Confusió"
+      ],
+      "cbk-zam": [
+        "Plantilla:Distinguish"
+      ],
+      "cdo": [
+        "模板:Distinguish"
+      ],
+      "ceb": [
+        "Plantilya:Libog"
+      ],
+      "ce": [
+        "Кеп:Тардалар"
+      ],
+      "ckb": [
+        "داڕێژە:تێک نەچێ"
+      ],
+      "co": [
+        "Template:Distinguish"
+      ],
+      "cv": [
+        "Шаблон:Ан пăтраштарăр"
+      ],
+      "cy": [
+        "Nodyn:Distinguish"
+      ],
+      "da": [
+        "Skabelon:Forveksles"
+      ],
+      "dga": [
+        "Tɛmpileti:Distinguish"
+      ],
+      "dsb": [
+        "Pśedłoga:Pódobny lema"
+      ],
+      "dty": [
+        "ढाँचा:Distinguish"
+      ],
+      "el": [
+        "Πρότυπο:Distinguish"
+      ],
+      "en": [
+        "Template:Distinguish"
+      ],
+      "eo": [
+        "Ŝablono:Ne konfuzi kun"
+      ],
+      "es": [
+        "Plantilla:Distinguir"
+      ],
+      "et": [
+        "Mall:Mitte segi ajada"
+      ],
+      "eu": [
+        "Txantiloi:Ezberdindu"
+      ],
+      "fa": [
+        "الگو:اشتباه نشود"
+      ],
+      "fi": [
+        "Malline:Ei tule sekoittaa"
+      ],
+      "fo": [
+        "Fyrimynd:Distinguish"
+      ],
+      "frp": [
+        "Modèlo:Confusion"
+      ],
+      "fr": [
+        "Modèle:Confusion"
+      ],
+      "fy": [
+        "Berjocht:Net te betiizjen"
+      ],
+      "gan": [
+        "模板:不係"
+      ],
+      "glk": [
+        "قالب:ساب نۊکۊنيد"
+      ],
+      "gl": [
+        "Modelo:Non confundir"
+      ],
+      "gom": [
+        "सांचो:Distinguish"
+      ],
+      "gor": [
+        "Templat:Bedakan"
+      ],
+      "gu": [
+        "ઢાંચો:Distinguish"
+      ],
+      "guw": [
+        "Ohia:Distinguish"
+      ],
+      "gv": [
+        "Clowan:Distinguish"
+      ],
+      "hak": [
+        "模板:Distinguish"
+      ],
+      "he": [
+        "תבנית:אין לבלבל עם"
+      ],
+      "hi": [
+        "साँचा:Distinguish"
+      ],
+      "hr": [
+        "Predložak:Razlikovati"
+      ],
+      "hsb": [
+        "Předłoha:Podobne hesło"
+      ],
+      "hu": [
+        "Sablon:Más"
+      ],
+      "hy": [
+        "Կաղապար:Չշփոթել"
+      ],
+      "iba": [
+        "Templat:Distinguish"
+      ],
+      "id": [
+        "Templat:Bukan"
+      ],
+      "ilo": [
+        "Plantilia:Ilasin"
+      ],
+      "inh": [
+        "Ло:Тувла ма де"
+      ],
+      "isv": [
+        "Šablon:Ne zaměšivati s"
+      ],
+      "is": [
+        "Snið:Aðgreiningartengill1"
+      ],
+      "ja": [
+        "Template:混同"
+      ],
+      "jv": [
+        "Cithakan:Distinguish"
+      ],
+      "kaa": [
+        "Úlgi:Ǵabırıstırmańız"
+      ],
+      "kab": [
+        "Talɣa:Distinguish"
+      ],
+      "ka": [
+        "თარგი:განსხვავება"
+      ],
+      "kbd": [
+        "Шаблон:Distinguish"
+      ],
+      "kge": [
+        "Templat:Sumangko"
+      ],
+      "kk": [
+        "Үлгі:Шатастырмаңыз"
+      ],
+      "km": [
+        "ទំព័រគំរូ:Distinguish"
+      ],
+      "ko": [
+        "틀:구별"
+      ],
+      "krc": [
+        "Шаблон:Джангылма"
+      ],
+      "ku": [
+        "Şablon:Cuda ji"
+      ],
+      "ky": [
+        "Калып:Адаштырба"
+      ],
+      "la": [
+        "Formula:Cave ne confundas"
+      ],
+      "lg": [
+        "Template:Distinguish"
+      ],
+      "lld": [
+        "Template:Distinguish"
+      ],
+      "lo": [
+        "ແມ່ແບບ:ລະວັງສັບສົນ"
+      ],
+      "lt": [
+        "Šablonas:Nemaišytina"
+      ],
+      "lv": [
+        "Veidne:Nejaukt ar"
+      ],
+      "mag": [
+        "साँचा:Distinguish"
+      ],
+      "mai": [
+        "आकृति:Distinguish"
+      ],
+      "map-bms": [
+        "Cithakan:Bédakna"
+      ],
+      "min": [
+        "Templat:Distinguish"
+      ],
+      "mi": [
+        "Template:Distinguish"
+      ],
+      "mk": [
+        "Предлошка:Разликување"
+      ],
+      "ml": [
+        "ഫലകം:Distinguish"
+      ],
+      "mn": [
+        "Загвар:Distinguish"
+      ],
+      "mnw": [
+        "ထာမ်ပလိက်:Distinguish"
+      ],
+      "mr": [
+        "साचा:गल्लत"
+      ],
+      "ms": [
+        "Templat:Bezakan"
+      ],
+      "mt": [
+        "Mudell:Jiddistingwu"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Distinguish"
+      ],
+      "mzn": [
+        "شابلون:اشتیفا نوو"
+      ],
+      "ne": [
+        "ढाँचा:स्पष्टता"
+      ],
+      "new": [
+        "Template:Distinguish"
+      ],
+      "nl": [
+        "Sjabloon:Niet te verwarren met"
+      ],
+      "nn": [
+        "Mal:Forveksling"
+      ],
+      "no": [
+        "Mal:Forveksles"
+      ],
+      "oc": [
+        "Modèl:Confusion"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Distinguish"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Distinguish"
+      ],
+      "pl": [
+        "Szablon:Nie mylić z"
+      ],
+      "pnb": [
+        "سانچہ:فرق"
+      ],
+      "pnt": [
+        "Πρότυπον:Distinguish"
+      ],
+      "ps": [
+        "کينډۍ:توپير"
+      ],
+      "pt": [
+        "Predefinição:Não confundir com"
+      ],
+      "rki": [
+        "တမ်းပလိတ်:Distinguish"
+      ],
+      "ro": [
+        "Format:Distinge"
+      ],
+      "rue": [
+        "Шаблона:Не поплетьте"
+      ],
+      "ru": [
+        "Шаблон:Не путать"
+      ],
+      "sah": [
+        "Халыып:Булкуйума"
+      ],
+      "sat": [
+        "ᱪᱷᱟᱸᱪ:Distinguish"
+      ],
+      "sa": [
+        "फलकम्:Distinguish"
+      ],
+      "sco": [
+        "Template:Distinguish"
+      ],
+      "sd": [
+        "سانچو:فرق سڃاڻ"
+      ],
+      "shi": [
+        "Talɣa:Distinguish"
+      ],
+      "sh": [
+        "Šablon:Razlikovati"
+      ],
+      "simple": [
+        "Template:Distinguish"
+      ],
+      "si": [
+        "සැකිල්ල:වරදවා වටහා නොගන්න"
+      ],
+      "skr": [
+        "سانچہ:Distinguish"
+      ],
+      "sk": [
+        "Šablóna:Nezamieňať"
+      ],
+      "sl": [
+        "Predloga:Razlikuj"
+      ],
+      "sq": [
+        "Stampa:Dalloje"
+      ],
+      "sr": [
+        "Шаблон:Не поистовећивати са"
+      ],
+      "su": [
+        "Citakan:Bédakeun"
+      ],
+      "sv": [
+        "Mall:Förväxlas"
+      ],
+      "ta": [
+        "வார்ப்புரு:Distinguish"
+      ],
+      "tdd": [
+        "ᥗᥦᥛᥰ ᥙᥣ ᥘᥥᥐᥳ:Distinguish"
+      ],
+      "te": [
+        "మూస:Confuse"
+      ],
+      "tg": [
+        "Шаблон:Иштибоҳ нашавад"
+      ],
+      "th": [
+        "แม่แบบ:ระวังสับสน"
+      ],
+      "ti": [
+        "ሞደል:ክደናገር"
+      ],
+      "tk": [
+        "Şablon:Distinguish"
+      ],
+      "tl": [
+        "Padron:Lito"
+      ],
+      "tr": [
+        "Şablon:Karıştırma"
+      ],
+      "tt": [
+        "Калып:Бутамагыз"
+      ],
+      "udm": [
+        "Шаблон:Сурано ӧвӧл"
+      ],
+      "uk": [
+        "Шаблон:Не плутати"
+      ],
+      "ur": [
+        "سانچہ:امتیاز"
+      ],
+      "uz": [
+        "Andoza:Adashtirmang"
+      ],
+      "vec": [
+        "Modeło:No confòndarse"
+      ],
+      "vi": [
+        "Bản mẫu:Phân biệt"
+      ],
+      "wuu": [
+        "Template:弗是"
+      ],
+      "xmf": [
+        "თარგი:გინორთელობა"
+      ],
+      "yi": [
+        "מוסטער:נישט צעמישן מיט"
+      ],
+      "zh-classical": [
+        "模板:辨"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:Distinguish"
+      ],
+      "zh-yue": [
+        "Template:唔係"
+      ],
+      "zh": [
+        "Template:Distinguish"
+      ]
+    }
+  },
+  "further": {
+    "items": [
+      "Q6215759"
+    ],
+    "pages": {
+      "af": [
+        "Sjabloon:Further"
+      ],
+      "ar": [
+        "قالب:معلومات أكثر"
+      ],
+      "ary": [
+        "موضيل:Further"
+      ],
+      "arz": [
+        "قالب:Further"
+      ],
+      "as": [
+        "সাঁচ:Further"
+      ],
+      "azb": [
+        "شابلون:Further"
+      ],
+      "az": [
+        "Şablon:Ətraflı"
+      ],
+      "ban": [
+        "Mal:Further"
+      ],
+      "bcl": [
+        "Plantilya:Dugang pa"
+      ],
+      "be-x-old": [
+        "Шаблён:Падрабязьней"
+      ],
+      "be": [
+        "Шаблон:Падрабязна"
+      ],
+      "bh": [
+        "टेम्पलेट:Further information"
+      ],
+      "blk": [
+        "တမ်းပလေက်:Further information"
+      ],
+      "bn": [
+        "টেমপ্লেট:অধিকতর"
+      ],
+      "br": [
+        "Patrom:Lenn hiroc'h"
+      ],
+      "bs": [
+        "Šablon:Dodatne informacije"
+      ],
+      "bxr": [
+        "Загбар:Further"
+      ],
+      "cdo": [
+        "模板:更価信息"
+      ],
+      "ceb": [
+        "Plantilya:Further"
+      ],
+      "ce": [
+        "Кеп:Мадарра"
+      ],
+      "chr": [
+        "Template:See"
+      ],
+      "ckb": [
+        "داڕێژە:زیاتر"
+      ],
+      "co": [
+        "Template:Più"
+      ],
+      "cy": [
+        "Nodyn:Further"
+      ],
+      "dag": [
+        "Tɛmplet:Further"
+      ],
+      "da": [
+        "Skabelon:Yderligere"
+      ],
+      "dtp": [
+        "Templat:Further"
+      ],
+      "el": [
+        "Πρότυπο:Further"
+      ],
+      "en": [
+        "Template:Further"
+      ],
+      "et": [
+        "Mall:Lisateave"
+      ],
+      "eu": [
+        "Txantiloi:Sakontzeko"
+      ],
+      "fa": [
+        "الگو:بیشتر"
+      ],
+      "fj": [
+        "Template:Further"
+      ],
+      "fo": [
+        "Fyrimynd:Further"
+      ],
+      "fr": [
+        "Modèle:Lire la suite"
+      ],
+      "ga": [
+        "Teimpléad:Tuilleadh Eolais"
+      ],
+      "gd": [
+        "Teamplaid:Further"
+      ],
+      "gom": [
+        "सांचो:Further"
+      ],
+      "gu": [
+        "ઢાંચો:Further"
+      ],
+      "guw": [
+        "Ohia:Further"
+      ],
+      "gv": [
+        "Clowan:Further"
+      ],
+      "hif": [
+        "Template:Dekho"
+      ],
+      "hi": [
+        "साँचा:Further information"
+      ],
+      "hy": [
+        "Կաղապար:Մանրամասն տեղեկություն"
+      ],
+      "ia": [
+        "Patrono:Further"
+      ],
+      "id": [
+        "Templat:Informasi lebih lanjut"
+      ],
+      "ilo": [
+        "Plantilia:Adu pay"
+      ],
+      "is": [
+        "Snið:Sjá"
+      ],
+      "ja": [
+        "Template:See"
+      ],
+      "jv": [
+        "Cithakan:Further information"
+      ],
+      "kaa": [
+        "Úlgi:Tolıǵıraq"
+      ],
+      "ka": [
+        "თარგი:დამატებითი"
+      ],
+      "kk": [
+        "Үлгі:Толығырақ"
+      ],
+      "km": [
+        "ទំព័រគំរូ:ព័​ត៌​មាន​បន្ថែម"
+      ],
+      "kn": [
+        "ಟೆಂಪ್ಲೇಟು:Further"
+      ],
+      "ko": [
+        "틀:추가 정보"
+      ],
+      "ks": [
+        "فرما:Further"
+      ],
+      "ku": [
+        "Şablon:Agahiyên bêhtir"
+      ],
+      "la": [
+        "Formula:Ad profundiora"
+      ],
+      "lld": [
+        "Template:De plu"
+      ],
+      "lv": [
+        "Veidne:Further"
+      ],
+      "mai": [
+        "आकृति:Further"
+      ],
+      "map-bms": [
+        "Cithakan:Further"
+      ],
+      "min": [
+        "Templat:Informasi labiah lanjuik"
+      ],
+      "mk": [
+        "Предлошка:Повеќе"
+      ],
+      "ml": [
+        "ഫലകം:Further"
+      ],
+      "mn": [
+        "Загвар:Further"
+      ],
+      "mnw": [
+        "ထာမ်ပလိက်:Further"
+      ],
+      "ms": [
+        "Templat:Selanjutnya"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Further"
+      ],
+      "ne": [
+        "ढाँचा:Further"
+      ],
+      "nl": [
+        "Sjabloon:Further"
+      ],
+      "no": [
+        "Mal:Videre informasjon"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Further information"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Further"
+      ],
+      "ps": [
+        "کينډۍ:نور مالومات"
+      ],
+      "pt": [
+        "Predefinição:Mais informações"
+      ],
+      "ro": [
+        "Format:Informații suplimentare"
+      ],
+      "rue": [
+        "Шаблона:Дале"
+      ],
+      "ru": [
+        "Шаблон:Подробно"
+      ],
+      "sat": [
+        "ᱪᱷᱟᱸᱪ:ᱟᱨᱦᱚᱸ"
+      ],
+      "sco": [
+        "Template:Further"
+      ],
+      "sd": [
+        "سانچو:وڌيڪ ڏسو"
+      ],
+      "shi": [
+        "Talɣa:Further"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Further"
+      ],
+      "sh": [
+        "Šablon:Further"
+      ],
+      "simple": [
+        "Template:Further"
+      ],
+      "si": [
+        "සැකිල්ල:වැඩිදුර"
+      ],
+      "sl": [
+        "Predloga:Nadaljnje informacije"
+      ],
+      "sq": [
+        "Stampa:Shih"
+      ],
+      "sr": [
+        "Шаблон:Детаљније"
+      ],
+      "su": [
+        "Citakan:Further"
+      ],
+      "ta": [
+        "வார்ப்புரு:Further"
+      ],
+      "te": [
+        "మూస:See details"
+      ],
+      "tg": [
+        "Шаблон:Бештар"
+      ],
+      "th": [
+        "แม่แบบ:ข้อมูลเพิ่มเติม"
+      ],
+      "tl": [
+        "Padron:Further"
+      ],
+      "tok": [
+        "kipisi:Further"
+      ],
+      "tr": [
+        "Şablon:Daha fazla"
+      ],
+      "uk": [
+        "Шаблон:Further"
+      ],
+      "ur": [
+        "سانچہ:مزید"
+      ],
+      "uz": [
+        "Andoza:See"
+      ],
+      "vi": [
+        "Bản mẫu:Xem thêm thông tin"
+      ],
+      "wikimania": [
+        "Template:Further"
+      ],
+      "wuu": [
+        "Template:Further"
+      ],
+      "xmf": [
+        "თარგი:ქოძირით"
+      ],
+      "zgh": [
+        "ⴰⵍⴱⵓⴹ:Further"
+      ],
+      "zh-classical": [
+        "模板:Further"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:ATC"
+      ],
+      "zh-yue": [
+        "Template:Further"
+      ],
+      "zh": [
+        "Template:Further"
+      ]
+    }
+  },
+  "redirect": {
+    "items": [
+      "Q6042392"
+    ],
+    "pages": {
+      "ab": [
+        "Ашаблон:Аиҭархара"
+      ],
+      "ace": [
+        "Seunaleuëk:Redirect"
+      ],
+      "als": [
+        "Vorlage:Weiterleitungshinweis"
+      ],
+      "ar": [
+        "قالب:تحويل"
+      ],
+      "arz": [
+        "قالب:Redirect"
+      ],
+      "ast": [
+        "Plantía:Redirixe equí"
+      ],
+      "as": [
+        "সাঁচ:Redirect"
+      ],
+      "av": [
+        "Халип:Буссинаби"
+      ],
+      "azb": [
+        "شابلون:یوْللاندیرما"
+      ],
+      "az": [
+        "Şablon:İstiqamətləndirmə"
+      ],
+      "ban": [
+        "Mal:Redirect"
+      ],
+      "bar": [
+        "Vorlog:Weiterleitungshinweis"
+      ],
+      "ba": [
+        "Ҡалып:Redirect"
+      ],
+      "bcl": [
+        "Plantilya:Redirect"
+      ],
+      "be-x-old": [
+        "Шаблён:Перанакіроўваецца сюды"
+      ],
+      "be": [
+        "Шаблон:Перанакіраванне"
+      ],
+      "bg": [
+        "Шаблон:От пренасочване"
+      ],
+      "blk": [
+        "တမ်းပလေက်:Redirect"
+      ],
+      "bn": [
+        "টেমপ্লেট:পুনর্নির্দেশ"
+      ],
+      "bol": [
+        "Tempilet:Redirect"
+      ],
+      "br": [
+        "Patrom:Adkas"
+      ],
+      "bs": [
+        "Šablon:Preusmjerenje"
+      ],
+      "bxr": [
+        "Загбар:Redirect"
+      ],
+      "ca": [
+        "Plantilla:Redirect"
+      ],
+      "cbk-zam": [
+        "Plantilla:Redirige aquí"
+      ],
+      "cdo": [
+        "模板:Redirect"
+      ],
+      "ce": [
+        "Кеп:ДӀасахьажорг"
+      ],
+      "ckb": [
+        "داڕێژە:ڕەوانەکەر"
+      ],
+      "co": [
+        "Template:Redirect"
+      ],
+      "cs": [
+        "Šablona:Přesměrování"
+      ],
+      "cv": [
+        "Шаблон:Redirect"
+      ],
+      "cy": [
+        "Nodyn:Ailgyfeirio"
+      ],
+      "de": [
+        "Vorlage:Weiterleitungshinweis"
+      ],
+      "dv": [
+        "ފަންވަތް:Redirect"
+      ],
+      "el": [
+        "Πρότυπο:Ανακατεύθυνση"
+      ],
+      "en": [
+        "Template:Redirect"
+      ],
+      "eo": [
+        "Ŝablono:Alidirekto"
+      ],
+      "es": [
+        "Plantilla:Redirige aquí"
+      ],
+      "et": [
+        "Mall:Suunamine"
+      ],
+      "eu": [
+        "Txantiloi:Birzuzendua"
+      ],
+      "fa": [
+        "الگو:تغییرمسیر"
+      ],
+      "fi": [
+        "Malline:Ohjaa tänne"
+      ],
+      "fo": [
+        "Fyrimynd:Redirect"
+      ],
+      "fr": [
+        "Modèle:Redirect"
+      ],
+      "gan": [
+        "模板:Redirect"
+      ],
+      "gd": [
+        "Teamplaid:Redirect"
+      ],
+      "gl": [
+        "Modelo:Redirección"
+      ],
+      "gn": [
+        "Tembiecharã:Redirige aquí"
+      ],
+      "gom": [
+        "सांचो:Redirect"
+      ],
+      "gor": [
+        "Templat:Redirect"
+      ],
+      "gu": [
+        "ઢાંચો:Redirect"
+      ],
+      "gv": [
+        "Clowan:Aastiurey"
+      ],
+      "he": [
+        "תבנית:מפנה"
+      ],
+      "hi": [
+        "साँचा:Redirect"
+      ],
+      "hr": [
+        "Predložak:Preusmjerava"
+      ],
+      "hu": [
+        "Sablon:Redir"
+      ],
+      "hy": [
+        "Կաղապար:Redirect"
+      ],
+      "ia": [
+        "Patrono:Redirection"
+      ],
+      "iba": [
+        "Templat:Redirect"
+      ],
+      "id": [
+        "Templat:Pengalihan"
+      ],
+      "ilo": [
+        "Plantilia:Baw-ing"
+      ],
+      "is": [
+        "Snið:Tilvísun"
+      ],
+      "ja": [
+        "Template:Redirect"
+      ],
+      "kaa": [
+        "Úlgi:Jóneltiriw"
+      ],
+      "kab": [
+        "Talɣa:Redirect"
+      ],
+      "ka": [
+        "თარგი:Redirect"
+      ],
+      "kcg": [
+        "Ta‌̱mpi‌̱let:Redirect"
+      ],
+      "kge": [
+        "Citakan:Pangalihan"
+      ],
+      "kk": [
+        "Үлгі:Redirect"
+      ],
+      "kn": [
+        "ಟೆಂಪ್ಲೇಟು:Redirect"
+      ],
+      "ko": [
+        "틀:다른 뜻 넘어옴"
+      ],
+      "ku": [
+        "Şablon:Beralîkirin"
+      ],
+      "kw": [
+        "Skantlyn:Redirect"
+      ],
+      "ky": [
+        "Калып:Багыттама"
+      ],
+      "la": [
+        "Formula:Redirectio discernenda"
+      ],
+      "lg": [
+        "Template:Redirect"
+      ],
+      "lld": [
+        "Template:Redirect"
+      ],
+      "lt": [
+        "Šablonas:Redirect"
+      ],
+      "lv": [
+        "Veidne:Pāradresācija"
+      ],
+      "mag": [
+        "साँचा:Redirect"
+      ],
+      "mai": [
+        "आकृति:Redirect"
+      ],
+      "map-bms": [
+        "Cithakan:Redirect"
+      ],
+      "min": [
+        "Templat:Redirect"
+      ],
+      "mk": [
+        "Предлошка:Пренасочување"
+      ],
+      "ml": [
+        "ഫലകം:Redirect"
+      ],
+      "mn": [
+        "Загвар:Redirect"
+      ],
+      "mnw": [
+        "ထာမ်ပလိက်:Redirect"
+      ],
+      "mr": [
+        "साचा:पुनर्निर्देशन"
+      ],
+      "ms": [
+        "Templat:Lencong"
+      ],
+      "mt": [
+        "Mudell:Rindirizz"
+      ],
+      "mwl": [
+        "Modelo:Redirect"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Redirect"
+      ],
+      "nah": [
+        "Nemachiyōtīlli:Redirige"
+      ],
+      "ne": [
+        "ढाँचा:Redirect"
+      ],
+      "new": [
+        "Template:Redirect"
+      ],
+      "nl": [
+        "Sjabloon:Redirect"
+      ],
+      "nn": [
+        "Mal:Omdirigering"
+      ],
+      "no": [
+        "Mal:Omdirigering"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Redirect"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Redirect"
+      ],
+      "pl": [
+        "Szablon:Przekierowanie"
+      ],
+      "ps": [
+        "کينډۍ:مخګرځ"
+      ],
+      "pt": [
+        "Predefinição:Redirect"
+      ],
+      "rn": [
+        "Ingero:Redirect"
+      ],
+      "ro": [
+        "Format:Trimite"
+      ],
+      "rue": [
+        "Шаблона:Redirect"
+      ],
+      "ru": [
+        "Шаблон:Перенаправление"
+      ],
+      "sa": [
+        "फलकम्:Header"
+      ],
+      "sco": [
+        "Template:Redirect"
+      ],
+      "sd": [
+        "سانچو:Redirect"
+      ],
+      "se": [
+        "Málle:Stivre deike"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Redirect"
+      ],
+      "sh": [
+        "Šablon:Preusmjerenje"
+      ],
+      "simple": [
+        "Template:Redirect"
+      ],
+      "si": [
+        "සැකිල්ල:යළියොමුව"
+      ],
+      "sl": [
+        "Predloga:Preusmeritev"
+      ],
+      "so": [
+        "Template:Redirect"
+      ],
+      "sq": [
+        "Stampa:Redirect"
+      ],
+      "sr": [
+        "Шаблон:Преусмерење"
+      ],
+      "su": [
+        "Citakan:Redirect"
+      ],
+      "sv": [
+        "Mall:Omdirigering"
+      ],
+      "syl": [
+        "ꠐꠦꠝ꠆ꠙꠟꠦꠐ:Redirect"
+      ],
+      "ta": [
+        "வார்ப்புரு:Redirect"
+      ],
+      "tcy": [
+        "ಟೆಂಪ್ಲೇಟ್:Redirect"
+      ],
+      "tdd": [
+        "ᥗᥦᥛᥰ ᥙᥣ ᥘᥥᥐᥳ:Redirect"
+      ],
+      "te": [
+        "మూస:Redirect3"
+      ],
+      "tg": [
+        "Шаблон:Равонакунӣ"
+      ],
+      "th": [
+        "แม่แบบ:เปลี่ยนทาง"
+      ],
+      "tk": [
+        "Şablon:Redirect"
+      ],
+      "tl": [
+        "Padron:Redirect"
+      ],
+      "tpi": [
+        "Templet:Redirect"
+      ],
+      "tr": [
+        "Şablon:Yönlendirme"
+      ],
+      "tt": [
+        "Калып:Redirect"
+      ],
+      "uk": [
+        "Шаблон:Перенаправлено"
+      ],
+      "ur": [
+        "سانچہ:رجوع مکرر"
+      ],
+      "uz": [
+        "Andoza:Yoʻnaltirish"
+      ],
+      "vi": [
+        "Bản mẫu:Đổi hướng"
+      ],
+      "xh": [
+        "iThemplethi:Redirect"
+      ],
+      "xmf": [
+        "თარგი:Redirect"
+      ],
+      "zh-classical": [
+        "模板:Redirect"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:Redirect"
+      ],
+      "zh-yue": [
+        "Template:跳轉"
+      ],
+      "zh": [
+        "Template:Redirect"
+      ]
+    }
+  },
+  "hatnote": {
+    "items": [
+      "Q5625128"
+    ],
+    "pages": {
+      "ab": [
+        "Ашаблон:Hatnote"
+      ],
+      "ace": [
+        "Seunaleuëk:Hatnote"
+      ],
+      "af": [
+        "Sjabloon:Hoednota"
+      ],
+      "ang": [
+        "Bysen:Hatnote"
+      ],
+      "anp": [
+        "साँचा:Hatnote"
+      ],
+      "arc": [
+        "ܩܠܒܐ:Hatnote"
+      ],
+      "ar": [
+        "قالب:ملاحظة علوية"
+      ],
+      "ary": [
+        "موضيل:ميساج فوقاني"
+      ],
+      "arz": [
+        "قالب:ملاحظة علوية"
+      ],
+      "ast": [
+        "Plantía:Hatnote"
+      ],
+      "as": [
+        "সাঁচ:Hatnote"
+      ],
+      "av": [
+        "Халип:Hatnote"
+      ],
+      "azb": [
+        "شابلون:باشلیق"
+      ],
+      "az": [
+        "Şablon:Digər mənalar"
+      ],
+      "ban": [
+        "Mal:Hatnote"
+      ],
+      "ba": [
+        "Ҡалып:Башҡа мәғәнәһе"
+      ],
+      "bbc": [
+        "Templat:Hatnote"
+      ],
+      "bcl": [
+        "Plantilya:Hatnote"
+      ],
+      "bdr": [
+        "Templat:Hatnote"
+      ],
+      "be-x-old": [
+        "Шаблён:Верхняя зноска"
+      ],
+      "be": [
+        "Шаблон:Іншае значэнне"
+      ],
+      "bew": [
+        "Sablonan:Hatnote"
+      ],
+      "bg": [
+        "Шаблон:Връхна бележка"
+      ],
+      "bh": [
+        "टेम्पलेट:Hatnote"
+      ],
+      "bjn": [
+        "Citakan:Arti lain"
+      ],
+      "bn": [
+        "টেমপ্লেট:শিরোটীকা"
+      ],
+      "bo": [
+        "དཔེ་པང་།:Hatnote"
+      ],
+      "bpy": [
+        "মডেল:Hatnote"
+      ],
+      "br": [
+        "Patrom:Hatnote"
+      ],
+      "bs": [
+        "Šablon:Hatnote"
+      ],
+      "btm": [
+        "Templat:Hatnote"
+      ],
+      "bug": [
+        "Accuwang:Hatnote"
+      ],
+      "bxr": [
+        "Загбар:Hatnote"
+      ],
+      "ca": [
+        "Plantilla:Hatnote"
+      ],
+      "cdo": [
+        "模板:Hatnote"
+      ],
+      "ceb": [
+        "Plantilya:Hatnote"
+      ],
+      "ce": [
+        "Кеп:Кхин маьӀна"
+      ],
+      "ch": [
+        "Template:Hatnote"
+      ],
+      "ckb": [
+        "داڕێژە:Hatnote"
+      ],
+      "cs": [
+        "Šablona:Hatnote"
+      ],
+      "cv": [
+        "Шаблон:Урăх пĕлтерĕш"
+      ],
+      "cy": [
+        "Nodyn:Dolengyfeirio"
+      ],
+      "da": [
+        "Skabelon:Hatnote"
+      ],
+      "diq": [
+        "Şablon:Hatnote"
+      ],
+      "dty": [
+        "ढाँचा:Hatnote"
+      ],
+      "dv": [
+        "ފަންވަތް:Hatnote"
+      ],
+      "el": [
+        "Πρότυπο:Hatnote"
+      ],
+      "en": [
+        "Template:Hatnote"
+      ],
+      "es": [
+        "Plantilla:Hatnote"
+      ],
+      "et": [
+        "Mall:Päisemärkus"
+      ],
+      "eu": [
+        "Txantiloi:Hatnote"
+      ],
+      "fa": [
+        "الگو:سرنویس"
+      ],
+      "fi": [
+        "Malline:Hatnote"
+      ],
+      "foundation": [
+        "Template:Hatnote"
+      ],
+      "fo": [
+        "Fyrimynd:Hatnote"
+      ],
+      "fr": [
+        "Modèle:Hatnote"
+      ],
+      "ga": [
+        "Teimpléad:Hatnote"
+      ],
+      "glk": [
+        "قالب:Hatnote"
+      ],
+      "gl": [
+        "Modelo:Libre homónimos"
+      ],
+      "gom": [
+        "सांचो:Hatnote"
+      ],
+      "gur": [
+        "Tɛmpileti:Hatnote"
+      ],
+      "gu": [
+        "ઢાંચો:Hatnote"
+      ],
+      "guw": [
+        "Ohia:Hatnote"
+      ],
+      "gv": [
+        "Clowan:Clowan heose"
+      ],
+      "hak": [
+        "模板:Hatnote"
+      ],
+      "ha": [
+        "Samfuri:Hatnote"
+      ],
+      "haw": [
+        "Anakuhi:Hatnote"
+      ],
+      "hif": [
+        "Template:Hatnote"
+      ],
+      "hi": [
+        "साँचा:Hatnote"
+      ],
+      "hu": [
+        "Sablon:Hatnote"
+      ],
+      "hy": [
+        "Կաղապար:Hatnote"
+      ],
+      "hyw": [
+        "Կաղապար:Hatnote"
+      ],
+      "ia": [
+        "Patrono:Nota cappello"
+      ],
+      "id": [
+        "Templat:Catatan atas"
+      ],
+      "ig": [
+        "Templeeti:Hatnote"
+      ],
+      "ilo": [
+        "Plantilia:Hatnote"
+      ],
+      "inh": [
+        "Ло:Кхыдола маӀан"
+      ],
+      "io": [
+        "Shablono:Hatnote"
+      ],
+      "is": [
+        "Snið:Hatnote"
+      ],
+      "it": [
+        "Template:Avviso permanente"
+      ],
+      "ja": [
+        "Template:Hatnote"
+      ],
+      "jv": [
+        "Cithakan:Hatnote"
+      ],
+      "kai": [
+        "Tampilet:Hatnote"
+      ],
+      "kge": [
+        "Citakan:Hatnote"
+      ],
+      "kg": [
+        "Template:Hatnote"
+      ],
+      "kk": [
+        "Үлгі:Hatnote"
+      ],
+      "km": [
+        "ទំព័រគំរូ:Hatnote"
+      ],
+      "kn": [
+        "ಟೆಂಪ್ಲೇಟು:Hatnote"
+      ],
+      "ko": [
+        "틀:Hatnote"
+      ],
+      "ku": [
+        "Şablon:Hatnote"
+      ],
+      "ky": [
+        "Калып:Hatnote"
+      ],
+      "la": [
+        "Formula:Vitta navigationis"
+      ],
+      "lld": [
+        "Template:Hatnote"
+      ],
+      "ln": [
+        "Modèle:Hatnote"
+      ],
+      "lo": [
+        "ແມ່ແບບ:Hatnote"
+      ],
+      "mad": [
+        "Cèṭa'an:Hatnote"
+      ],
+      "mag": [
+        "साँचा:Hatnote"
+      ],
+      "mai": [
+        "आकृति:Hatnote"
+      ],
+      "map-bms": [
+        "Cithakan:Hatnote"
+      ],
+      "mdf": [
+        "Шаблон:Hatnote"
+      ],
+      "mg": [
+        "Endrika:Hatnote"
+      ],
+      "min": [
+        "Templat:Hatnote"
+      ],
+      "mi": [
+        "Template:Hatnote"
+      ],
+      "mk": [
+        "Предлошка:Известување најгоре"
+      ],
+      "ml": [
+        "ഫലകം:Hatnote"
+      ],
+      "mn": [
+        "Загвар:Hatnote"
+      ],
+      "mnw": [
+        "ထာမ်ပလိက်:Hatnote"
+      ],
+      "mr": [
+        "साचा:Hatnote"
+      ],
+      "ms": [
+        "Templat:Hatnote"
+      ],
+      "mwl": [
+        "Modelo:Hatnote"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Hatnote"
+      ],
+      "ne": [
+        "ढाँचा:Hatnote"
+      ],
+      "new": [
+        "Template:Hatnote"
+      ],
+      "nl": [
+        "Sjabloon:Hatnote"
+      ],
+      "no": [
+        "Mal:Hattnotis"
+      ],
+      "nso": [
+        "Template:Hatnote"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Hatnote"
+      ],
+      "os": [
+        "Хуызæг:Æндæр нысаниуæг"
+      ],
+      "pam": [
+        "Template:Hatnote"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Hatnote"
+      ],
+      "pi": [
+        "पटिरूप:Hatnote"
+      ],
+      "pnb": [
+        "سانچہ:Hatnote"
+      ],
+      "ps": [
+        "کينډۍ:سرليک"
+      ],
+      "pt": [
+        "Predefinição:Nota de cabeçalho"
+      ],
+      "rki": [
+        "တမ်းပလိတ်:Hatnote"
+      ],
+      "rn": [
+        "Ingero:Hatnote"
+      ],
+      "ro": [
+        "Format:Dezlink"
+      ],
+      "rsk": [
+        "Шаблон:Hatnote"
+      ],
+      "rue": [
+        "Шаблона:Hatnote"
+      ],
+      "ru": [
+        "Шаблон:Другое значение"
+      ],
+      "sah": [
+        "Халыып:Атын суолта"
+      ],
+      "sa": [
+        "फलकम्:Hatnote"
+      ],
+      "scn": [
+        "Template:Abbisu pirmanenti"
+      ],
+      "sco": [
+        "Template:Hatnote"
+      ],
+      "sd": [
+        "سانچو:Hatnote"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Hatnote"
+      ],
+      "sh": [
+        "Šablon:Naslovna napomena"
+      ],
+      "simple": [
+        "Template:Hatnote"
+      ],
+      "si": [
+        "සැකිල්ල:Hatnote"
+      ],
+      "sl": [
+        "Predloga:Razpov"
+      ],
+      "smn": [
+        "Myenster:Hatnote"
+      ],
+      "sn": [
+        "Template:Hatnote"
+      ],
+      "so": [
+        "Template:Hatnote"
+      ],
+      "sq": [
+        "Stampa:Hatnote"
+      ],
+      "sr": [
+        "Шаблон:Уводна напомена"
+      ],
+      "su": [
+        "Citakan:Hatnote"
+      ],
+      "syl": [
+        "ꠐꠦꠝ꠆ꠙꠟꠦꠐ:Hatnote"
+      ],
+      "szy": [
+        "taazihan mitudung:Hatnote"
+      ],
+      "ta": [
+        "வார்ப்புரு:Hatnote"
+      ],
+      "tdd": [
+        "ᥗᥦᥛᥰ ᥙᥣ ᥘᥥᥐᥳ:Hatnote"
+      ],
+      "te": [
+        "మూస:Hatnote"
+      ],
+      "tg": [
+        "Шаблон:Сарнавис"
+      ],
+      "th": [
+        "แม่แบบ:Hatnote"
+      ],
+      "tk": [
+        "Şablon:Hatnote"
+      ],
+      "tl": [
+        "Padron:Hatnote"
+      ],
+      "tn": [
+        "Tempolete:Hatnote"
+      ],
+      "tok": [
+        "kipisi:toki poka"
+      ],
+      "tr": [
+        "Şablon:İlknot"
+      ],
+      "tt": [
+        "Калып:Hatnote"
+      ],
+      "tyv": [
+        "Майык:Өске утка"
+      ],
+      "udm": [
+        "Шаблон:Мукет валатон"
+      ],
+      "uk": [
+        "Шаблон:Hatnote"
+      ],
+      "ur": [
+        "سانچہ:سرنامہ"
+      ],
+      "uz": [
+        "Andoza:Hatnote"
+      ],
+      "vi": [
+        "Bản mẫu:Hatnote"
+      ],
+      "vo": [
+        "Samafomot:Hatnote"
+      ],
+      "wikifunctions": [
+        "Template:Hatnote"
+      ],
+      "wikimania": [
+        "Template:Hatnote"
+      ],
+      "wuu": [
+        "Template:Hatnote"
+      ],
+      "xh": [
+        "iThemplethi:Hatnote"
+      ],
+      "xmf": [
+        "თარგი:Hatnote"
+      ],
+      "yo": [
+        "Àdàkọ:Hatnote"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:Hatnote"
+      ],
+      "zh-yue": [
+        "Template:Hatnote"
+      ],
+      "zh": [
+        "Template:Hatnote"
+      ],
+      "zu": [
+        "Template:Hatnote"
+      ]
+    }
+  },
+  "blockquote": {
+    "items": [
+      "Q108784656"
+    ],
+    "pages": {
+      "af": [
+        "Sjabloon:Blockquote"
+      ],
+      "ar": [
+        "قالب:اقتباس فقرة"
+      ],
+      "as": [
+        "সাঁচ:Blockquote"
+      ],
+      "azb": [
+        "شابلون:Blockquote"
+      ],
+      "ban": [
+        "Mal:Blockquote"
+      ],
+      "be": [
+        "Шаблон:Blockquote"
+      ],
+      "blk": [
+        "တမ်းပလေက်:Blockquote"
+      ],
+      "bn": [
+        "টেমপ্লেট:Blockquote"
+      ],
+      "bs": [
+        "Šablon:Blok-citat"
+      ],
+      "cy": [
+        "Nodyn:Blockquote"
+      ],
+      "dtp": [
+        "Templat:Blockquote"
+      ],
+      "en": [
+        "Template:Blockquote"
+      ],
+      "eu": [
+        "Txantiloi:Blockquote"
+      ],
+      "fa": [
+        "الگو:گفتاورد"
+      ],
+      "ga": [
+        "Teimpléad:Blockquote"
+      ],
+      "gu": [
+        "ઢાંચો:Blockquote"
+      ],
+      "gv": [
+        "Clowan:Aaraa"
+      ],
+      "ha": [
+        "Samfuri:Blockquote"
+      ],
+      "hi": [
+        "साँचा:Quote"
+      ],
+      "hr": [
+        "Predložak:Blok-citat"
+      ],
+      "hyw": [
+        "Կաղապար:Blockquote"
+      ],
+      "iba": [
+        "Templat:Blockquote"
+      ],
+      "id": [
+        "Templat:Blockquote"
+      ],
+      "inh": [
+        "Ло:Blockquote"
+      ],
+      "kaa": [
+        "Úlgi:Blockquote"
+      ],
+      "kge": [
+        "Citakan:Blockquote"
+      ],
+      "kn": [
+        "ಟೆಂಪ್ಲೇಟು:Blockquote"
+      ],
+      "ko": [
+        "틀:말인용"
+      ],
+      "ks": [
+        "فرما:Blockquote"
+      ],
+      "lt": [
+        "Šablonas:Blockquote"
+      ],
+      "mai": [
+        "आकृति:Blockquote"
+      ],
+      "ml": [
+        "ഫലകം:Blockquote"
+      ],
+      "mn": [
+        "Загвар:Blockquote"
+      ],
+      "ms": [
+        "Templat:Blockquote"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Blockquote"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Blockquote"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Blockquote"
+      ],
+      "ps": [
+        "کينډۍ:Blockquote"
+      ],
+      "ro": [
+        "Format:Blockquote"
+      ],
+      "rue": [
+        "Шаблона:Цітат"
+      ],
+      "ru": [
+        "Шаблон:Blockquote"
+      ],
+      "sd": [
+        "سانچو:Blockquote"
+      ],
+      "shi": [
+        "Talɣa:Blockquote"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Blockquote"
+      ],
+      "sh": [
+        "Šablon:Blok-citat"
+      ],
+      "simple": [
+        "Template:Blockquote"
+      ],
+      "si": [
+        "සැකිල්ල:Blockquote"
+      ],
+      "sr": [
+        "Шаблон:Цитат-блок"
+      ],
+      "sw": [
+        "Kigezo:Blockquote"
+      ],
+      "tdd": [
+        "ᥗᥦᥛᥰ ᥙᥣ ᥘᥥᥐᥳ:Blockquote"
+      ],
+      "th": [
+        "แม่แบบ:Blockquote"
+      ],
+      "tk": [
+        "Şablon:Blockquote"
+      ],
+      "trv": [
+        "Snluan qcinuh:Blockquote"
+      ],
+      "tr": [
+        "Şablon:Blockquote"
+      ],
+      "tum": [
+        "Template:Blockquote"
+      ],
+      "uk": [
+        "Шаблон:Blockquote"
+      ],
+      "ur": [
+        "سانچہ:اقتباس بند"
+      ],
+      "uz": [
+        "Andoza:Blockquote"
+      ],
+      "vi": [
+        "Bản mẫu:Blockquote"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:Blockquote"
+      ],
+      "zh-yue": [
+        "Template:Blockquote"
+      ],
+      "zh": [
+        "Template:Blockquote"
+      ]
+    }
+  },
+  "quote box": {
+    "items": [
+      "Q5886237"
+    ],
+    "pages": {
+      "af": [
+        "Sjabloon:Aanhalingskas"
+      ],
+      "anp": [
+        "साँचा:Quote box"
+      ],
+      "ar": [
+        "قالب:مربع اقتباس"
+      ],
+      "ary": [
+        "موضيل:Quote box"
+      ],
+      "ast": [
+        "Plantía:Caxa de cita"
+      ],
+      "as": [
+        "সাঁচ:Quote box"
+      ],
+      "av": [
+        "Халип:Quote box"
+      ],
+      "azb": [
+        "شابلون:Quote box"
+      ],
+      "az": [
+        "Şablon:Sitat qutusu"
+      ],
+      "ban": [
+        "Mal:Quote box"
+      ],
+      "ba": [
+        "Ҡалып:Quote box"
+      ],
+      "bbc": [
+        "Templat:Quote box"
+      ],
+      "be-x-old": [
+        "Шаблён:Рамка-цытата"
+      ],
+      "be": [
+        "Шаблон:Quote box"
+      ],
+      "bg": [
+        "Шаблон:Quote box"
+      ],
+      "bh": [
+        "टेम्पलेट:Quote box"
+      ],
+      "blk": [
+        "တမ်းပလေက်:Quote box"
+      ],
+      "bn": [
+        "টেমপ্লেট:উক্তির বাক্স"
+      ],
+      "br": [
+        "Patrom:Boest bomm"
+      ],
+      "bs": [
+        "Šablon:Quote box"
+      ],
+      "ca": [
+        "Plantilla:Caixa de citació"
+      ],
+      "cdo": [
+        "模板:Quote box"
+      ],
+      "ceb": [
+        "Plantilya:Quote box"
+      ],
+      "ckb": [
+        "داڕێژە:سندووقی وتە"
+      ],
+      "co": [
+        "Template:Quote box"
+      ],
+      "cs": [
+        "Šablona:P-citát v rámečku"
+      ],
+      "cy": [
+        "Nodyn:Blwch dyfyniad"
+      ],
+      "da": [
+        "Skabelon:Quote box"
+      ],
+      "diq": [
+        "Şablon:Quote box"
+      ],
+      "dtp": [
+        "Templat:Quote box"
+      ],
+      "el": [
+        "Πρότυπο:Πλαισιωμένο παράθεμα"
+      ],
+      "en": [
+        "Template:Quote box"
+      ],
+      "eo": [
+        "Ŝablono:Citskatolo"
+      ],
+      "es": [
+        "Plantilla:Caja de cita"
+      ],
+      "et": [
+        "Mall:Quote box"
+      ],
+      "eu": [
+        "Txantiloi:Esan-kaxa"
+      ],
+      "fa": [
+        "الگو:جعبه گفتاورد"
+      ],
+      "fi": [
+        "Malline:Sitaattilaatikko"
+      ],
+      "fo": [
+        "Fyrimynd:Quote box"
+      ],
+      "fr": [
+        "Modèle:Encadré texte"
+      ],
+      "gan": [
+        "模板:Quote box"
+      ],
+      "ga": [
+        "Teimpléad:Athfhriotal"
+      ],
+      "gl": [
+        "Modelo:Cadro de citas"
+      ],
+      "gu": [
+        "ઢાંચો:Quote box"
+      ],
+      "ha": [
+        "Samfuri:Quote box"
+      ],
+      "he": [
+        "תבנית:חלונית"
+      ],
+      "hi": [
+        "साँचा:Quote box"
+      ],
+      "hr": [
+        "Predložak:Quote box"
+      ],
+      "hu": [
+        "Sablon:Idézetdoboz"
+      ],
+      "hy": [
+        "Կաղապար:Quote box"
+      ],
+      "hyw": [
+        "Կաղապար:Quote box"
+      ],
+      "ia": [
+        "Patrono:Quote box"
+      ],
+      "iba": [
+        "Templat:Quote box"
+      ],
+      "id": [
+        "Templat:Quote box"
+      ],
+      "ilo": [
+        "Plantilia:Kahon ti inadaw a sasao"
+      ],
+      "it": [
+        "Template:Box citazione"
+      ],
+      "ja": [
+        "Template:Quote box"
+      ],
+      "jv": [
+        "Cithakan:Quote box"
+      ],
+      "ka": [
+        "თარგი:Quote box"
+      ],
+      "kk": [
+        "Үлгі:Quote box"
+      ],
+      "km": [
+        "ទំព័រគំរូ:Quote box"
+      ],
+      "ko": [
+        "틀:인용 상자"
+      ],
+      "ks": [
+        "فرما:Quote box"
+      ],
+      "ku": [
+        "Şablon:Quote box"
+      ],
+      "kw": [
+        "Skantlyn:Kist devyn"
+      ],
+      "lld": [
+        "Template:Quote box"
+      ],
+      "lt": [
+        "Šablonas:Quote box"
+      ],
+      "lv": [
+        "Veidne:Quote box"
+      ],
+      "mag": [
+        "साँचा:Quote box"
+      ],
+      "mk": [
+        "Предлошка:Цитат во кутија"
+      ],
+      "ml": [
+        "ഫലകം:Quote box"
+      ],
+      "mnw": [
+        "ထာမ်ပလိက်:Quote box"
+      ],
+      "mr": [
+        "साचा:Quote box"
+      ],
+      "ms": [
+        "Templat:Kotak petikan"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Quote box"
+      ],
+      "ne": [
+        "ढाँचा:Quote box"
+      ],
+      "new": [
+        "Template:Quote box"
+      ],
+      "nl": [
+        "Sjabloon:Citaatbox"
+      ],
+      "no": [
+        "Mal:Sitatboks"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Quote box"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Quote box"
+      ],
+      "ps": [
+        "کينډۍ:خبرې اترې"
+      ],
+      "pt": [
+        "Predefinição:Caixa de citação"
+      ],
+      "rki": [
+        "တမ်းပလိတ်:Quote box"
+      ],
+      "ro": [
+        "Format:Cutie citat"
+      ],
+      "ru": [
+        "Шаблон:Quote box"
+      ],
+      "sat": [
+        "ᱪᱷᱟᱸᱪ:Quote"
+      ],
+      "sa": [
+        "फलकम्:Quote box"
+      ],
+      "sco": [
+        "Template:Quote box"
+      ],
+      "sd": [
+        "سانچو:Quote box"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Quote box"
+      ],
+      "sh": [
+        "Šablon:Quote box"
+      ],
+      "simple": [
+        "Template:Quote box"
+      ],
+      "si": [
+        "සැකිල්ල:Quote box"
+      ],
+      "sk": [
+        "Šablóna:Citát v rámčeku"
+      ],
+      "sl": [
+        "Predloga:Polje za navedke"
+      ],
+      "sr": [
+        "Шаблон:Цитат у кутији"
+      ],
+      "sv": [
+        "Mall:Citatbox"
+      ],
+      "te": [
+        "మూస:Quote box"
+      ],
+      "th": [
+        "แม่แบบ:Quote box"
+      ],
+      "tok": [
+        "kipisi:poki toki"
+      ],
+      "tr": [
+        "Şablon:Alıntı kutusu"
+      ],
+      "tt": [
+        "Калып:Quote box"
+      ],
+      "uk": [
+        "Шаблон:Quote box"
+      ],
+      "ur": [
+        "سانچہ:خانہ اقتباس"
+      ],
+      "uz": [
+        "Andoza:Quote box"
+      ],
+      "vi": [
+        "Bản mẫu:Quote box"
+      ],
+      "xmf": [
+        "თარგი:Quote box"
+      ],
+      "yo": [
+        "Àdàkọ:Quote box"
+      ],
+      "za": [
+        "模板:Quote box"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:Quote box"
+      ],
+      "zh-yue": [
+        "Template:Quotebox"
+      ],
+      "zh": [
+        "Template:Quote box"
+      ]
+    }
+  },
+  "gallery": {
+    "items": [
+      "Q7030823"
+    ],
+    "pages": {
+      "af": [
+        "Sjabloon:Galery"
+      ],
+      "ar": [
+        "قالب:معرض الصور"
+      ],
+      "arz": [
+        "قالب:Gallery"
+      ],
+      "ast": [
+        "Plantía:Galería d'imáxenes"
+      ],
+      "as": [
+        "সাঁচ:Gallery"
+      ],
+      "av": [
+        "Халип:Галерея"
+      ],
+      "azb": [
+        "شابلون:Gallery"
+      ],
+      "az": [
+        "Şablon:Gallery"
+      ],
+      "ban": [
+        "Mal:Gallery"
+      ],
+      "ba": [
+        "Ҡалып:Галерея файлов"
+      ],
+      "bcl": [
+        "Plantilya:Galerya"
+      ],
+      "bg": [
+        "Шаблон:Галерия"
+      ],
+      "bh": [
+        "टेम्पलेट:Gallery"
+      ],
+      "bn": [
+        "টেমপ্লেট:চিত্রশালা"
+      ],
+      "bs": [
+        "Šablon:Galerija"
+      ],
+      "ca": [
+        "Plantilla:Galeria"
+      ],
+      "cdo": [
+        "模板:Gallery"
+      ],
+      "ce": [
+        "Кеп:Gallery"
+      ],
+      "ckb": [
+        "داڕێژە:Gallery"
+      ],
+      "cs": [
+        "Šablona:Galerie"
+      ],
+      "cy": [
+        "Nodyn:Oriel"
+      ],
+      "da": [
+        "Skabelon:Gallery"
+      ],
+      "diq": [
+        "Şablon:Gallery"
+      ],
+      "el": [
+        "Πρότυπο:Γκαλερί"
+      ],
+      "en": [
+        "Template:Gallery"
+      ],
+      "eo": [
+        "Ŝablono:Bildgalerio"
+      ],
+      "es": [
+        "Plantilla:Galería de imágenes"
+      ],
+      "fa": [
+        "الگو:نگارخانه"
+      ],
+      "fj": [
+        "Template:Gallery"
+      ],
+      "fo": [
+        "Fyrimynd:Gallery"
+      ],
+      "fr": [
+        "Modèle:Gallery"
+      ],
+      "ga": [
+        "Teimpléad:Gailearaí"
+      ],
+      "gl": [
+        "Modelo:Galería"
+      ],
+      "gpe": [
+        "Template:Gallery"
+      ],
+      "gv": [
+        "Clowan:Gallery"
+      ],
+      "hak": [
+        "模板:Gallery"
+      ],
+      "hi": [
+        "साँचा:Gallery"
+      ],
+      "hu": [
+        "Sablon:Galéria"
+      ],
+      "hy": [
+        "Կաղապար:Gallery"
+      ],
+      "hyw": [
+        "Կաղապար:Gallery"
+      ],
+      "iba": [
+        "Templat:Galeri"
+      ],
+      "id": [
+        "Templat:Galeri"
+      ],
+      "ilo": [
+        "Plantilia:Galeria"
+      ],
+      "is": [
+        "Snið:Myndasafn"
+      ],
+      "ja": [
+        "Template:Gallery"
+      ],
+      "jv": [
+        "Cithakan:Gallery"
+      ],
+      "kaa": [
+        "Úlgi:Galereya"
+      ],
+      "ka": [
+        "თარგი:გალერეა"
+      ],
+      "kk": [
+        "Үлгі:Gallery"
+      ],
+      "km": [
+        "ទំព័រគំរូ:Gallery"
+      ],
+      "kn": [
+        "ಟೆಂಪ್ಲೇಟು:Gallery"
+      ],
+      "ko": [
+        "틀:갤러리"
+      ],
+      "ks": [
+        "فرما:تصویٖر خانہٕ"
+      ],
+      "ku": [
+        "Şablon:Gallery"
+      ],
+      "kw": [
+        "Skantlyn:Gallery"
+      ],
+      "la": [
+        "Formula:Pinacotheca"
+      ],
+      "lez": [
+        "Шаблон:Gallery"
+      ],
+      "lld": [
+        "Template:Gallery"
+      ],
+      "lv": [
+        "Veidne:Galerija"
+      ],
+      "mag": [
+        "साँचा:Gallery"
+      ],
+      "mai": [
+        "आकृति:Gallery"
+      ],
+      "mk": [
+        "Предлошка:Галерија"
+      ],
+      "ml": [
+        "ഫലകം:Gallery"
+      ],
+      "mn": [
+        "Загвар:Gallery"
+      ],
+      "mr": [
+        "साचा:चित्र दालन"
+      ],
+      "ms": [
+        "Templat:Galeri"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Gallery"
+      ],
+      "ne": [
+        "ढाँचा:Gallery"
+      ],
+      "nl": [
+        "Sjabloon:Gallery"
+      ],
+      "no": [
+        "Mal:Bildegalleri"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Gallery"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Gallery"
+      ],
+      "pl": [
+        "Szablon:Galeria"
+      ],
+      "ps": [
+        "کينډۍ:انځورتون"
+      ],
+      "pt": [
+        "Predefinição:Galeria"
+      ],
+      "rki": [
+        "တမ်းပလိတ်:Gallery"
+      ],
+      "ro": [
+        "Format:Gallery"
+      ],
+      "ru": [
+        "Шаблон:Centered gallery"
+      ],
+      "sco": [
+        "Template:Gallery"
+      ],
+      "sd": [
+        "سانچو:Gallery"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Gallery"
+      ],
+      "sh": [
+        "Šablon:Galerija"
+      ],
+      "simple": [
+        "Template:Gallery"
+      ],
+      "sl": [
+        "Predloga:Galerija"
+      ],
+      "so": [
+        "Template:Gallery"
+      ],
+      "sq": [
+        "Stampa:Gallery"
+      ],
+      "sr": [
+        "Шаблон:Галерија"
+      ],
+      "sv": [
+        "Mall:Gallery"
+      ],
+      "szl": [
+        "Muster:Galeryjŏ"
+      ],
+      "ta": [
+        "வார்ப்புரு:Gallery"
+      ],
+      "tcy": [
+        "ಟೆಂಪ್ಲೇಟ್:Gallery"
+      ],
+      "te": [
+        "మూస:Image gallery"
+      ],
+      "th": [
+        "แม่แบบ:Gallery"
+      ],
+      "tl": [
+        "Padron:Gallery"
+      ],
+      "tr": [
+        "Şablon:Galeri"
+      ],
+      "tt": [
+        "Калып:Галерея файлов"
+      ],
+      "uk": [
+        "Шаблон:Gallery"
+      ],
+      "ur": [
+        "سانچہ:نگارخانہ"
+      ],
+      "uz": [
+        "Andoza:Galereya"
+      ],
+      "vi": [
+        "Bản mẫu:Gallery"
+      ],
+      "wuu": [
+        "Template:Gallery"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:Gallery"
+      ],
+      "zh-yue": [
+        "Template:Gallery"
+      ],
+      "zh": [
+        "Template:Gallery"
+      ]
+    }
+  },
+  "unreferenced": {
+    "items": [
+      "Q5962027"
+    ],
+    "pages": {
+      "ab": [
+        "Ашаблон:Ахыҵхырҭақәа ыҟам"
+      ],
+      "af": [
+        "Sjabloon:Geen bronne"
+      ],
+      "am": [
+        "መለጠፊያ:ዋቢ"
+      ],
+      "ar": [
+        "قالب:لا مصدر"
+      ],
+      "ary": [
+        "موضيل:مقالة ناقصينها مصادر"
+      ],
+      "arz": [
+        "قالب:ما فيش مصادر"
+      ],
+      "ast": [
+        "Plantía:Referencies"
+      ],
+      "as": [
+        "সাঁচ:Unreferenced"
+      ],
+      "azb": [
+        "شابلون:قایناقسیز"
+      ],
+      "az": [
+        "Şablon:Mənbəsiz"
+      ],
+      "ban": [
+        "Mal:Noref"
+      ],
+      "bar": [
+        "Vorlog:Belege fehlen"
+      ],
+      "ba": [
+        "Ҡалып:Һылтанмалар юҡ"
+      ],
+      "bbc": [
+        "Templat:Tanpa referensi"
+      ],
+      "bcl": [
+        "Plantilya:Daing-Toltolan"
+      ],
+      "be-x-old": [
+        "Шаблён:Няма крыніц"
+      ],
+      "be": [
+        "Шаблон:Няма крыніц"
+      ],
+      "bg": [
+        "Шаблон:Без източници"
+      ],
+      "bh": [
+        "टेम्पलेट:Unreferenced"
+      ],
+      "bjn": [
+        "Citakan:Kadada bahan acuan"
+      ],
+      "blk": [
+        "တမ်းပလေက်:Unreferenced"
+      ],
+      "bn": [
+        "টেমপ্লেট:উৎসহীন"
+      ],
+      "br": [
+        "Patrom:Daveenn ebet"
+      ],
+      "bs": [
+        "Šablon:Nedostaju izvori"
+      ],
+      "ca": [
+        "Plantilla:Falten referències"
+      ],
+      "ceb": [
+        "Plantilya:Unreferenced"
+      ],
+      "ce": [
+        "Кеп:Хьажоргаш йац"
+      ],
+      "ckb": [
+        "داڕێژە:بێسەرچاوە"
+      ],
+      "cs": [
+        "Šablona:Neověřeno"
+      ],
+      "cu": [
+        "Обраꙁьць:Кладѧꙃь нє сѫтъ"
+      ],
+      "cv": [
+        "Шаблон:Каçă çук"
+      ],
+      "cy": [
+        "Nodyn:Dim-ffynonellau"
+      ],
+      "da": [
+        "Skabelon:Ingen kilder"
+      ],
+      "dsb": [
+        "Pśedłoga:Žrědło"
+      ],
+      "el": [
+        "Πρότυπο:Πηγές"
+      ],
+      "en": [
+        "Template:Unreferenced"
+      ],
+      "eo": [
+        "Ŝablono:Sen fontoj"
+      ],
+      "es": [
+        "Plantilla:Referencias"
+      ],
+      "et": [
+        "Mall:Viitamata"
+      ],
+      "eu": [
+        "Txantiloi:Erreferentzia falta"
+      ],
+      "fa": [
+        "الگو:بدون منبع"
+      ],
+      "fi": [
+        "Malline:Lähteetön"
+      ],
+      "fr": [
+        "Modèle:Sans source"
+      ],
+      "gan": [
+        "模板:Unreferenced"
+      ],
+      "glk": [
+        "قالب:پأچ"
+      ],
+      "gl": [
+        "Modelo:Sen referencias"
+      ],
+      "gu": [
+        "ઢાંચો:સંદર્ભ આપો"
+      ],
+      "hif": [
+        "Template:Unsourced"
+      ],
+      "hi": [
+        "साँचा:स्रोतहीन"
+      ],
+      "hr": [
+        "Predložak:Nedostaju izvori"
+      ],
+      "hsb": [
+        "Předłoha:Žórło"
+      ],
+      "ht": [
+        "Modèl:Manke sous"
+      ],
+      "hu": [
+        "Sablon:Nincs forrás"
+      ],
+      "ia": [
+        "Patrono:Sinreferentias"
+      ],
+      "id": [
+        "Templat:Tanpa referensi"
+      ],
+      "io": [
+        "Shablono:Citation needed"
+      ],
+      "is": [
+        "Snið:Heimildir vantar"
+      ],
+      "it": [
+        "Template:F"
+      ],
+      "ja": [
+        "Template:出典の明記"
+      ],
+      "jv": [
+        "Cithakan:Tanpa rujukan"
+      ],
+      "kaa": [
+        "Úlgi:Derek"
+      ],
+      "ka": [
+        "თარგი:წყარო"
+      ],
+      "kbd": [
+        "Шаблон:Unreferenced"
+      ],
+      "kk": [
+        "Үлгі:Дереккөзі жоқ"
+      ],
+      "km": [
+        "ទំព័រគំរូ:ត្រូវការឯកសារយោង"
+      ],
+      "kn": [
+        "ಟೆಂಪ್ಲೇಟು:Unreferenced"
+      ],
+      "ko": [
+        "틀:출처 필요"
+      ],
+      "ks": [
+        "فرما:حَوالہٕ وَرٲے"
+      ],
+      "ku": [
+        "Şablon:Bêçavkanî"
+      ],
+      "lad": [
+        "Xablón:Referensias"
+      ],
+      "la": [
+        "Formula:Pagina fontibus carens"
+      ],
+      "lb": [
+        "Schabloun:Keng Referenzen"
+      ],
+      "lez": [
+        "Шаблон:Чешмеяр авайд туш"
+      ],
+      "lo": [
+        "ແມ່ແບບ:ຕ້ອງການອ້າງອິງ"
+      ],
+      "lt": [
+        "Šablonas:Šaltiniai"
+      ],
+      "lv": [
+        "Veidne:Atsauces+"
+      ],
+      "mag": [
+        "साँचा:स्रोतहीन"
+      ],
+      "mai": [
+        "आकृति:Unreferenced"
+      ],
+      "min": [
+        "Templat:Indak ado rujuakan"
+      ],
+      "mk": [
+        "Предлошка:Без извори"
+      ],
+      "ml": [
+        "ഫലകം:Unreferenced"
+      ],
+      "mn": [
+        "Загвар:Unreferenced"
+      ],
+      "mrj": [
+        "Шаблон:Ажедмӓшвлӓ уке"
+      ],
+      "ms": [
+        "Templat:Tiada rujukan"
+      ],
+      "mwl": [
+        "Modelo:Sem-fontes"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Unreferenced"
+      ],
+      "nah": [
+        "Nemachiyōtīlli:Tlahtolcaquiliztiloni"
+      ],
+      "ne": [
+        "ढाँचा:Unreferenced"
+      ],
+      "new": [
+        "Template:Unreferenced"
+      ],
+      "nia": [
+        "Templat:Umbu"
+      ],
+      "nn": [
+        "Mal:Kjelder manglar"
+      ],
+      "no": [
+        "Mal:Kildeløs"
+      ],
+      "oc": [
+        "Modèl:Mancan Referéncias"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Unreferenced"
+      ],
+      "pag": [
+        "Template:Unreferenced"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Unreferenced"
+      ],
+      "pcm": [
+        "Templet:Unreferenced"
+      ],
+      "pl": [
+        "Szablon:Dopracować/growth/źródła"
+      ],
+      "pnb": [
+        "سانچہ:بے حوالے"
+      ],
+      "ps": [
+        "کينډۍ:ناسرچينه"
+      ],
+      "pt": [
+        "Predefinição:Sem fontes"
+      ],
+      "ro": [
+        "Format:Referințe"
+      ],
+      "rue": [
+        "Шаблона:Непотверджено"
+      ],
+      "ru": [
+        "Шаблон:Нет источников"
+      ],
+      "sah": [
+        "Халыып:Сигэлэрэ суох"
+      ],
+      "sa": [
+        "फलकम्:स्रोतहीनम्"
+      ],
+      "sco": [
+        "Template:Unsoorced"
+      ],
+      "sd": [
+        "سانچو:حوالا ڏيو"
+      ],
+      "se": [
+        "Málle:Gáldut váilot"
+      ],
+      "shi": [
+        "Talɣa:Amnni war tisaɣulin"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Unreferenced"
+      ],
+      "simple": [
+        "Template:No sources"
+      ],
+      "si": [
+        "සැකිල්ල:සමුද්දේශ විරහිත"
+      ],
+      "sk": [
+        "Šablóna:Bez zdroja"
+      ],
+      "sl": [
+        "Predloga:Brez virov"
+      ],
+      "smn": [
+        "Myenster:Käldeeh váiluh"
+      ],
+      "so": [
+        "Template:Caddayn u baahan"
+      ],
+      "sq": [
+        "Stampa:Pa referenca"
+      ],
+      "sr": [
+        "Шаблон:Без извора"
+      ],
+      "su": [
+        "Citakan:Tanpa rujukan"
+      ],
+      "sv": [
+        "Mall:Källor"
+      ],
+      "sw": [
+        "Kigezo:Unreferenced"
+      ],
+      "szl": [
+        "Muster:Zdřudua"
+      ],
+      "ta": [
+        "வார்ப்புரு:Unreferenced"
+      ],
+      "tcy": [
+        "ಟೆಂಪ್ಲೇಟ್:Unreferenced"
+      ],
+      "te": [
+        "మూస:Unreferenced"
+      ],
+      "tg": [
+        "Шаблон:Бидуни пайванд"
+      ],
+      "th": [
+        "แม่แบบ:ต้องการอ้างอิง"
+      ],
+      "tk": [
+        "Şablon:Esassyz"
+      ],
+      "tl": [
+        "Padron:Walang-sanggunian"
+      ],
+      "tok": [
+        "kipisi:tan sona ala"
+      ],
+      "tpi": [
+        "Templet:Unreferenced"
+      ],
+      "tr": [
+        "Şablon:Kaynaksız"
+      ],
+      "tt": [
+        "Калып:Сылтамалар юк"
+      ],
+      "tum": [
+        "Template:Unreferenced"
+      ],
+      "tw": [
+        "Nhwɛsoɔ:Unreferenced"
+      ],
+      "tyv": [
+        "Майык:Шөлүглер чок"
+      ],
+      "uk": [
+        "Шаблон:Без джерел"
+      ],
+      "ur": [
+        "سانچہ:بلا حوالہ"
+      ],
+      "uz": [
+        "Andoza:Manbasiz"
+      ],
+      "vec": [
+        "Modeło:Avixo de Sensa fonti"
+      ],
+      "vi": [
+        "Bản mẫu:Thiếu nguồn gốc"
+      ],
+      "wuu": [
+        "Template:Unreferenced"
+      ],
+      "xmf": [
+        "თარგი:წყუ"
+      ],
+      "yi": [
+        "מוסטער:פעלט מקורות"
+      ],
+      "zgh": [
+        "ⴰⵍⴱⵓⴹ:ⴰⵎⵏⵏⵉ ⵡⴰⵔ ⵉⵙⴰⵖⵓⵍⵏ"
+      ],
+      "zh-classical": [
+        "模板:無據"
+      ],
+      "zh-yue": [
+        "Template:Unreferenced"
+      ],
+      "zh": [
+        "Template:Unreferenced"
+      ]
+    }
+  },
+  "sister project links": {
+    "items": [
+      "Q5830969"
+    ],
+    "pages": {
+      "ab": [
+        "Ашаблон:Еидҳәалоу апроектқәа"
+      ],
+      "af": [
+        "Sjabloon:Skakels na susterprojekte"
+      ],
+      "alt": [
+        "Ӱлекер:Родственные проекты"
+      ],
+      "ar": [
+        "قالب:روابط شقيقة"
+      ],
+      "arz": [
+        "قالب:روابط شقيقه"
+      ],
+      "ast": [
+        "Plantía:Info"
+      ],
+      "as": [
+        "সাঁচ:Sister project links"
+      ],
+      "av": [
+        "Халип:ГӀагарал проектал"
+      ],
+      "azb": [
+        "شابلون:Sister project links"
+      ],
+      "az": [
+        "Şablon:Vikilər"
+      ],
+      "ban": [
+        "Mal:Sister project links"
+      ],
+      "ba": [
+        "Ҡалып:Навигация"
+      ],
+      "bbc": [
+        "Templat:Sisterlinks"
+      ],
+      "be-x-old": [
+        "Шаблён:Навігацыя"
+      ],
+      "be": [
+        "Шаблон:Навігацыя"
+      ],
+      "bh": [
+        "टेम्पलेट:Sister project links"
+      ],
+      "bjn": [
+        "Citakan:Sisterlinks"
+      ],
+      "bn": [
+        "টেমপ্লেট:সহপ্রকল্প সংযোগসমূহ"
+      ],
+      "bs": [
+        "Šablon:WProjekti"
+      ],
+      "ca": [
+        "Plantilla:Projectes germans"
+      ],
+      "ceb": [
+        "Plantilya:Sister project links"
+      ],
+      "ce": [
+        "Кеп:Гергара проекташ"
+      ],
+      "chr": [
+        "Template:Sisterlinks"
+      ],
+      "ckb": [
+        "داڕێژە:بەستەری پرۆژە خوشکەکان"
+      ],
+      "co": [
+        "Template:Sister project links"
+      ],
+      "cv": [
+        "Шаблон:Навигаци"
+      ],
+      "cy": [
+        "Nodyn:Chwaer brosiect"
+      ],
+      "da": [
+        "Skabelon:Søsterlinks"
+      ],
+      "de": [
+        "Vorlage:Schwesterprojekte"
+      ],
+      "dsb": [
+        "Pśedłoga:Projekty"
+      ],
+      "dtp": [
+        "Templat:Sister project links"
+      ],
+      "dty": [
+        "ढाँचा:Sister project links"
+      ],
+      "el": [
+        "Πρότυπο:Sisterlinks"
+      ],
+      "eml": [
+        "Template:Interprogetto"
+      ],
+      "en": [
+        "Template:Sister project links"
+      ],
+      "eo": [
+        "Ŝablono:Projektoj"
+      ],
+      "es": [
+        "Plantilla:Info"
+      ],
+      "fa": [
+        "الگو:جعبه پیوند به پروژه‌های خواهر"
+      ],
+      "fi": [
+        "Malline:Sisarprojektit"
+      ],
+      "frp": [
+        "Modèlo:Ôtros projèts"
+      ],
+      "fr": [
+        "Modèle:Autres projets"
+      ],
+      "gan": [
+        "模板:Sisterlinks"
+      ],
+      "gu": [
+        "ઢાંચો:Sister project links"
+      ],
+      "ha": [
+        "Samfuri:Sister project links"
+      ],
+      "he": [
+        "תבנית:מיזמים"
+      ],
+      "hif": [
+        "Template:Sisterlinks"
+      ],
+      "hi": [
+        "साँचा:बन्धु प्रकल्प"
+      ],
+      "hr": [
+        "Predložak:WProjekti"
+      ],
+      "hsb": [
+        "Předłoha:Projekty"
+      ],
+      "ht": [
+        "Modèl:Lòt pwojè"
+      ],
+      "hu": [
+        "Sablon:Testvérprojektek"
+      ],
+      "hy": [
+        "Կաղապար:Քույրհղումներ"
+      ],
+      "hyw": [
+        "Կաղապար:Քոյր նախագիծերու յղումներ"
+      ],
+      "id": [
+        "Templat:Sisterlinks"
+      ],
+      "inh": [
+        "Ло:Гаргара проекташ"
+      ],
+      "it": [
+        "Template:Interprogetto"
+      ],
+      "ja": [
+        "Template:Sisterlinks"
+      ],
+      "jv": [
+        "Cithakan:Sister project links"
+      ],
+      "kaa": [
+        "Úlgi:Qanalas joybarlarǵa silteme"
+      ],
+      "kab": [
+        "Talɣa:Sister project links"
+      ],
+      "ka": [
+        "თარგი:ბმულები დობილ პროექტებში"
+      ],
+      "kk": [
+        "Үлгі:Sisterlinks"
+      ],
+      "km": [
+        "ទំព័រគំរូ:Sisterlinks"
+      ],
+      "ko": [
+        "틀:자매문서"
+      ],
+      "ku": [
+        "Şablon:Projeyên din"
+      ],
+      "kv": [
+        "Шаблон:Навигация"
+      ],
+      "ky": [
+        "Калып:Багыт"
+      ],
+      "lb": [
+        "Schabloun:Sisterlinks"
+      ],
+      "lez": [
+        "Шаблон:Навигация"
+      ],
+      "lij": [
+        "Template:Interprogetto"
+      ],
+      "lld": [
+        "Template:Interprogetto"
+      ],
+      "lmo": [
+        "Modell:Interprogetto"
+      ],
+      "lo": [
+        "ແມ່ແບບ:ກ່ອງໂຄງການອ້າຍນ້ອງ"
+      ],
+      "mag": [
+        "साँचा:Sister project links"
+      ],
+      "mai": [
+        "आकृति:Sister project links"
+      ],
+      "mhr": [
+        "Кышкар:Навигаций"
+      ],
+      "min": [
+        "Templat:Sisterlinks"
+      ],
+      "mk": [
+        "Предлошка:Братскиврски"
+      ],
+      "ml": [
+        "ഫലകം:Sister project links"
+      ],
+      "mni": [
+        "ꯇꯦꯝꯄ꯭ꯂꯦꯠ:Sisterlinks"
+      ],
+      "mn": [
+        "Загвар:Sister project links"
+      ],
+      "mnw": [
+        "ထာမ်ပလိက်:Sister project links"
+      ],
+      "ms": [
+        "Templat:Sisterlinks"
+      ],
+      "mt": [
+        "Mudell:Proġetti oħra"
+      ],
+      "mwl": [
+        "Modelo:Correlatos"
+      ],
+      "myv": [
+        "ЛопаПарцун:Википроекттнэ"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Sisterlinks"
+      ],
+      "nap": [
+        "Modello:Interprogetto"
+      ],
+      "ne": [
+        "ढाँचा:Sister project links"
+      ],
+      "new": [
+        "Template:Interwiki"
+      ],
+      "nl": [
+        "Sjabloon:Zusterproject klein"
+      ],
+      "no": [
+        "Mal:Søsterlenker"
+      ],
+      "ny": [
+        "Template:Sister project links"
+      ],
+      "oc": [
+        "Modèl:Projèctes connèxes"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Sister project links"
+      ],
+      "os": [
+        "Хуызæг:Хæстæг проекттæ"
+      ],
+      "pam": [
+        "Template:Sisterlinkswp"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Sister project links"
+      ],
+      "pl": [
+        "Szablon:Siostrzane projekty"
+      ],
+      "pms": [
+        "Stamp:Interprogetto"
+      ],
+      "pnt": [
+        "Πρότυπον:Sisterproject"
+      ],
+      "ps": [
+        "کينډۍ:خورلڼې پروژه تړ"
+      ],
+      "pt": [
+        "Predefinição:Correlatos"
+      ],
+      "rn": [
+        "Ingero:Sister project links"
+      ],
+      "roa-tara": [
+        "Template:Interprogetto"
+      ],
+      "ro": [
+        "Format:Sisterlinks"
+      ],
+      "ru": [
+        "Шаблон:Родственные проекты"
+      ],
+      "sah": [
+        "Халыып:Навигация"
+      ],
+      "sa": [
+        "फलकम्:Sisterlinks"
+      ],
+      "sco": [
+        "Template:Sister project links"
+      ],
+      "sd": [
+        "سانچو:Sister project links"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Sisterlinks"
+      ],
+      "sh": [
+        "Šablon:Veze do srodnih projekata"
+      ],
+      "simple": [
+        "Template:Sister project links"
+      ],
+      "si": [
+        "සැකිල්ල:Sisterlinks"
+      ],
+      "sk": [
+        "Šablóna:Projekt"
+      ],
+      "sl": [
+        "Predloga:Povezave v sorodne projekte"
+      ],
+      "so": [
+        "Template:Wikimedia"
+      ],
+      "sq": [
+        "Stampa:Sisterlinks"
+      ],
+      "sr": [
+        "Шаблон:Други пројекти"
+      ],
+      "su": [
+        "Citakan:Sisterlinks"
+      ],
+      "sv": [
+        "Mall:Systerlänkar"
+      ],
+      "ta": [
+        "வார்ப்புரு:Sisterlinks"
+      ],
+      "te": [
+        "మూస:Sisterlinks"
+      ],
+      "tg": [
+        "Шаблон:Пайванд ба лоиҳаҳои хоҳар"
+      ],
+      "th": [
+        "แม่แบบ:กล่องโครงการพี่น้อง"
+      ],
+      "tl": [
+        "Padron:Sisterlinkswp"
+      ],
+      "tr": [
+        "Şablon:Kardeş proje bağlantıları"
+      ],
+      "tt": [
+        "Калып:Навигация"
+      ],
+      "udm": [
+        "Шаблон:Навигация"
+      ],
+      "uk": [
+        "Шаблон:Вікіпосилання"
+      ],
+      "ur": [
+        "سانچہ:Sister project links"
+      ],
+      "uz": [
+        "Andoza:Qardosh loyihaga ishorat"
+      ],
+      "vec": [
+        "Modeło:Interprojeto"
+      ],
+      "vi": [
+        "Bản mẫu:Liên kết tới các dự án khác"
+      ],
+      "vo": [
+        "Samafomot:Sisterlinks"
+      ],
+      "zh-classical": [
+        "模板:Sister project links"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:Sister project links"
+      ],
+      "zh-yue": [
+        "Template:Sister project links"
+      ],
+      "zh": [
+        "Template:Sister project links"
+      ],
+      "zu": [
+        "Template:Sister project links"
+      ]
+    }
+  },
+  "wide image": {
+    "items": [
+      "Q5621405"
+    ],
+    "pages": {
+      "af": [
+        "Sjabloon:Panorama"
+      ],
+      "als": [
+        "Vorlage:Panorama"
+      ],
+      "ar": [
+        "قالب:صورة عريضة"
+      ],
+      "ary": [
+        "موضيل:تصويرة عريضة"
+      ],
+      "arz": [
+        "قالب:صوره عريضه"
+      ],
+      "ast": [
+        "Plantía:Panorama"
+      ],
+      "as": [
+        "সাঁচ:Wide image"
+      ],
+      "av": [
+        "Халип:Панорама"
+      ],
+      "ay": [
+        "Plantilla:Taqi Uñtawi"
+      ],
+      "azb": [
+        "شابلون:Wide image"
+      ],
+      "az": [
+        "Şablon:Panorama şəkil"
+      ],
+      "ban": [
+        "Mal:Wide image"
+      ],
+      "bar": [
+        "Vorlog:Panorama"
+      ],
+      "ba": [
+        "Ҡалып:Панорама"
+      ],
+      "be-x-old": [
+        "Шаблён:Панарама"
+      ],
+      "be": [
+        "Шаблон:Панарама"
+      ],
+      "bg": [
+        "Шаблон:Панорама"
+      ],
+      "bh": [
+        "टेम्पलेट:Wide image"
+      ],
+      "blk": [
+        "တမ်းပလေက်:Wide image"
+      ],
+      "bn": [
+        "টেমপ্লেট:প্রশস্ত চিত্র"
+      ],
+      "br": [
+        "Patrom:Skeudenn ledan"
+      ],
+      "bs": [
+        "Šablon:Široka slika"
+      ],
+      "bxr": [
+        "Загбар:Wide image"
+      ],
+      "ca": [
+        "Plantilla:Panoràmica"
+      ],
+      "cdo": [
+        "模板:Wide image"
+      ],
+      "ce": [
+        "Кеп:Панорама"
+      ],
+      "ckb": [
+        "داڕێژە:Wide image"
+      ],
+      "co": [
+        "Template:Immagine grande"
+      ],
+      "cs": [
+        "Šablona:Panorama"
+      ],
+      "cv": [
+        "Шаблон:Анлă курăм"
+      ],
+      "cy": [
+        "Nodyn:Wide image"
+      ],
+      "da": [
+        "Skabelon:Bredt billede"
+      ],
+      "de": [
+        "Vorlage:Panorama"
+      ],
+      "diq": [
+        "Şablon:Fotrafo Derg"
+      ],
+      "dsb": [
+        "Pśedłoga:Wjeliki wobraz"
+      ],
+      "el": [
+        "Πρότυπο:Wide image"
+      ],
+      "en": [
+        "Template:Wide image"
+      ],
+      "eo": [
+        "Ŝablono:Granda dosiero"
+      ],
+      "es": [
+        "Plantilla:Panorama"
+      ],
+      "et": [
+        "Mall:Panoraam"
+      ],
+      "eu": [
+        "Txantiloi:Irudi zabala"
+      ],
+      "fa": [
+        "الگو:سراسرنما"
+      ],
+      "fi": [
+        "Malline:Panoraama"
+      ],
+      "frr": [
+        "Vorlage:Panoramabil"
+      ],
+      "fr": [
+        "Modèle:Image panoramique"
+      ],
+      "fy": [
+        "Berjocht:Panorama"
+      ],
+      "ga": [
+        "Teimpléad:ÍomháLeathan"
+      ],
+      "gl": [
+        "Modelo:Panorama"
+      ],
+      "gn": [
+        "Tembiecharã:Panorama"
+      ],
+      "gpe": [
+        "Template:Wide image"
+      ],
+      "gu": [
+        "ઢાંચો:Wide image"
+      ],
+      "hak": [
+        "模板:Wide image"
+      ],
+      "ha": [
+        "Samfuri:Wide image"
+      ],
+      "haw": [
+        "Anakuhi:Wide image"
+      ],
+      "he": [
+        "תבנית:תמונה רחבה"
+      ],
+      "hi": [
+        "साँचा:Panorama simple"
+      ],
+      "hr": [
+        "Predložak:Široka slika"
+      ],
+      "hsb": [
+        "Předłoha:Wulki wobraz"
+      ],
+      "hu": [
+        "Sablon:Széles kép"
+      ],
+      "hy": [
+        "Կաղապար:Համայնապատկեր"
+      ],
+      "id": [
+        "Templat:Wide image"
+      ],
+      "ilo": [
+        "Plantilia:Nalawa a ladawan"
+      ],
+      "is": [
+        "Snið:Breið mynd"
+      ],
+      "it": [
+        "Template:Immagine grande"
+      ],
+      "ja": [
+        "Template:Wide image"
+      ],
+      "jv": [
+        "Cithakan:Wide image"
+      ],
+      "kaa": [
+        "Úlgi:Keń súwret"
+      ],
+      "kai": [
+        "Tampilet:Wide image"
+      ],
+      "ka": [
+        "თარგი:პანორამა"
+      ],
+      "kbd": [
+        "Шаблон:Панорамэ"
+      ],
+      "kk": [
+        "Үлгі:Wide image"
+      ],
+      "km": [
+        "ទំព័រគំរូ:Wide image"
+      ],
+      "kn": [
+        "ಟೆಂಪ್ಲೇಟು:Wide image"
+      ],
+      "ko": [
+        "틀:넓은 그림"
+      ],
+      "ku": [
+        "Şablon:Panorama"
+      ],
+      "kw": [
+        "Skantlyn:Wide image"
+      ],
+      "ky": [
+        "Калып:Панорама"
+      ],
+      "la": [
+        "Formula:Imago lata"
+      ],
+      "lez": [
+        "Шаблон:Панорама"
+      ],
+      "lld": [
+        "Template:Wide image"
+      ],
+      "lmo": [
+        "Modell:Immagin Granda"
+      ],
+      "ltg": [
+        "Taiss:Panorama"
+      ],
+      "lt": [
+        "Šablonas:Panorama"
+      ],
+      "lv": [
+        "Veidne:Wide image"
+      ],
+      "mag": [
+        "साँचा:Wide image"
+      ],
+      "mai": [
+        "आकृति:Wide image"
+      ],
+      "mk": [
+        "Предлошка:Панорама"
+      ],
+      "ml": [
+        "ഫലകം:Wide image"
+      ],
+      "mn": [
+        "Загвар:Том зураг"
+      ],
+      "mnw": [
+        "ထာမ်ပလိက်:Wide image"
+      ],
+      "mr": [
+        "साचा:Wide image"
+      ],
+      "ms": [
+        "Templat:Imej lebar"
+      ],
+      "mt": [
+        "Mudell:Stampa kbira"
+      ],
+      "my": [
+        "တမ်းပလိတ်:Wide image"
+      ],
+      "mzn": [
+        "شابلون:Wide image"
+      ],
+      "nap": [
+        "Modello:Panoramica"
+      ],
+      "nds": [
+        "Vörlaag:Panorama"
+      ],
+      "ne": [
+        "ढाँचा:Wide image"
+      ],
+      "new": [
+        "Template:Wide image"
+      ],
+      "nl": [
+        "Sjabloon:Panorama"
+      ],
+      "nn": [
+        "Mal:Panoramabilete"
+      ],
+      "no": [
+        "Mal:Panoramabilde"
+      ],
+      "oc": [
+        "Modèl:Imatge panoramic"
+      ],
+      "or": [
+        "ଛାଞ୍ଚ:Wide image"
+      ],
+      "os": [
+        "Хуызæг:Панорамæ"
+      ],
+      "pa": [
+        "ਫਰਮਾ:Wide image"
+      ],
+      "pl": [
+        "Szablon:Duża grafika"
+      ],
+      "ps": [
+        "کينډۍ:پلن انځور"
+      ],
+      "pt": [
+        "Predefinição:Imagem horizontal"
+      ],
+      "rm": [
+        "Model:Panorama"
+      ],
+      "ro": [
+        "Format:Imagine mare"
+      ],
+      "rue": [
+        "Шаблона:Панорама"
+      ],
+      "ru": [
+        "Шаблон:Горизонтальная прокрутка"
+      ],
+      "rw": [
+        "Inyandikorugero:Wide image"
+      ],
+      "sah": [
+        "Халыып:Wide image"
+      ],
+      "sa": [
+        "फलकम्:Wide image"
+      ],
+      "sco": [
+        "Template:Wide image"
+      ],
+      "sc": [
+        "Template:Illustratzioni manna"
+      ],
+      "sd": [
+        "سانچو:Wide image"
+      ],
+      "se": [
+        "Málle:Panoráma"
+      ],
+      "shn": [
+        "ထႅမ်းပလဵတ်ႉ:Wide image"
+      ],
+      "sh": [
+        "Šablon:Široka slika"
+      ],
+      "simple": [
+        "Template:Wide image"
+      ],
+      "si": [
+        "සැකිල්ල:Wide image"
+      ],
+      "skr": [
+        "سانچہ:Wide image"
+      ],
+      "sk": [
+        "Šablóna:Široký obrázok"
+      ],
+      "sl": [
+        "Predloga:Široka slika"
+      ],
+      "smn": [
+        "Myenster:Panoraam"
+      ],
+      "sq": [
+        "Stampa:Wide image"
+      ],
+      "sr": [
+        "Шаблон:Широка слика"
+      ],
+      "stq": [
+        "Foarloage:Panorama"
+      ],
+      "su": [
+        "Citakan:Wide image"
+      ],
+      "sv": [
+        "Mall:Panorama"
+      ],
+      "sw": [
+        "Kigezo:Wide image"
+      ],
+      "ta": [
+        "வார்ப்புரு:Wide Image"
+      ],
+      "te": [
+        "మూస:Wide image"
+      ],
+      "tg": [
+        "Шаблон:Саросарнамо"
+      ],
+      "th": [
+        "แม่แบบ:Wide image"
+      ],
+      "tk": [
+        "Şablon:Keng tasvir"
+      ],
+      "tl": [
+        "Padron:Wide image"
+      ],
+      "tr": [
+        "Şablon:Geniş resim"
+      ],
+      "tt": [
+        "Калып:Panorama"
+      ],
+      "udm": [
+        "Шаблон:Панорама"
+      ],
+      "uk": [
+        "Шаблон:Панорама"
+      ],
+      "ur": [
+        "سانچہ:وسیع تصویر"
+      ],
+      "uz": [
+        "Andoza:Keng tasvir"
+      ],
+      "vec": [
+        "Modeło:Imàzene granda"
+      ],
+      "vi": [
+        "Bản mẫu:Toàn cảnh"
+      ],
+      "vo": [
+        "Samafomot:Wide image"
+      ],
+      "wuu": [
+        "Template:Wide image"
+      ],
+      "xmf": [
+        "თარგი:პანორამა"
+      ],
+      "yi": [
+        "מוסטער:ברייט בילד"
+      ],
+      "zh-classical": [
+        "模板:Wide image"
+      ],
+      "zh-min-nan": [
+        "Pang-bô͘:Wide image"
+      ],
+      "zh-yue": [
+        "Template:Wide image"
+      ],
+      "zh": [
+        "Template:Wide image"
       ]
     }
   },

@@ -1,14 +1,18 @@
 import misc from './inline/misc.ts'
 import parsers from './inline/dates/_parsers.ts'
+import type { DisplayMode } from '../../types/index.ts'
 
 // The base registry is English Wikipedia. These overlays add the template names other wikis
 // use for the same things, and are applied only when a document's lang/project matches.
 // A plugin writes into them via `wtf.extend((models, templates, infoboxes, i18n) => { i18n.byLang.fr ??= {}; ... })`.
 
-// reuse a base handler under another name, keeping its data 'kind'
-const as = (handler, kind: string) => {
+// reuse a base handler under another name, keeping its data 'kind' - and its display, when the base's does not fit
+const as = (handler, kind: string, display?: DisplayMode) => {
   const fn = (...args) => handler(...args)
   fn.kind = kind
+  if (display) {
+    fn.display = display
+  }
   return fn
 }
 

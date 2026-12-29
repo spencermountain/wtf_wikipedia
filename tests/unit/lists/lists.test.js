@@ -18,6 +18,7 @@ test('list-templates', function (t) {
  * [[sheep]]
  * [[pig]]
  }}`,
+      1, // a block template, kept as data too
     ],
     [
       `bare anchored list`,
@@ -33,7 +34,7 @@ test('list-templates', function (t) {
   arr.forEach((a) => {
     const doc = wtf(a[1])
     const len = doc.templates().length
-    t.equal(len, 0, a[0] + ' count')
+    t.equal(len, a[2] || 0, a[0] + ' count')
     t.notEqual(doc.text(), '', a[0] + ' text exists')
     t.notEqual(doc.text(), a[1], a[0] + ' text changed')
   })

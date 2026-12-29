@@ -4,7 +4,7 @@ import wtf from '../../lib/index.js'
 test('inline-no-data', (t) => {
   const arr = [
     ['plural', '{{plural|1.5|page}}', '1.5 pages'],
-    ['hlist', '{{hlist|Winner|Runner-up|Third place|item_style=color:blue;}}', 'Winner · Runner-up · Third place'],
+    ['hlist', '{{hlist|Winner|Runner-up|Third place|item_style=color:blue;}}', 'Winner · Runner-up · Third place', 1],
     ['lang', '{{lang|fr|Je suis française.}}', 'Je suis française.'],
     ['linum', '{{linum|1|The first ordered list item}}', '1. The first ordered list item'],
     ['lino', '{{lino|1}}', '1'],
@@ -38,7 +38,7 @@ test('inline-no-data', (t) => {
     ['dts', '{{dts|July 1, 1867}}', 'July 1, 1867'],
     ['percentage', '{{Percentage | 1 | 3 | 0 }}', '33%'],
     ['percent done', '{{Percent-done|done=13|total=33}}', '13 (39%) done'],
-    ['plainlist', '{{Plainlist|\n* Example 1\n* Example 2\n* Example 3\n}}', 'Example 1\n\nExample 2\n\nExample 3'],
+    ['plainlist', '{{Plainlist|\n* Example 1\n* Example 2\n* Example 3\n}}', 'Example 1\n\nExample 2\n\nExample 3', 1],
     ['abbrlink', '{{abbrlink|UK|United Kingdom}}', 'UK'],
     [
       'h',
@@ -53,9 +53,10 @@ test('inline-no-data', (t) => {
     ['!bxt', '{{!bxt|inline typeface change}}', 'inline typeface change'],
     ['nobr', '{{nobr}} nobr', 'nobr'],
   ]
-  arr.forEach(([name, input, text]) => {
+  // the last column is the template count, for the few lists that are kept as data
+  arr.forEach(([name, input, text, count = 0]) => {
     const doc = wtf(input)
-    t.equal(doc.templates().length, 0, name + ': template count')
+    t.equal(doc.templates().length, count, name + ': template count')
     t.equal(doc.text(), text, name + ': text')
   })
   t.end()

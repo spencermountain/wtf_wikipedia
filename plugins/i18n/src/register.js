@@ -8,6 +8,8 @@
 //     { template: 'cite web', map: { 'titre': 'title' } } — rename params, parse as a core template
 //     ['lat', 'lon'] / 1 / 'text' / { props, out }        — core-style shortcuts
 //     (tmpl, parse, opts, templates) => { data, replacement } — a custom parser fn
+//     a def may also say how it sits on the page: { template, map, display: 'block' }, or fn.display = 'block'.
+//     without one, a def that stands for a core template takes that template's display
 //   gated     — same definitions, but only applied when a document's lang matches the pack;
 //               for names too generic to claim globally, like fr's {{nb}}
 import { translate, fromShortcut } from './_lib.js'
@@ -17,7 +19,7 @@ const toParser = (def) => {
     return def
   }
   if (def && typeof def === 'object' && Array.isArray(def) === false && def.template) {
-    return translate(def.template, def.map || {})
+    return translate(def.template, def.map || {}, def.display)
   }
   return fromShortcut(def)
 }
@@ -32,6 +34,7 @@ const bridge = (fn, templates) => {
     return replacement
   }
   wrapped.kind = fn.kind
+  wrapped.display = fn.display
   wrapped.template = fn.template
   wrapped.map = fn.map
   return wrapped
@@ -59,7 +62,8 @@ const register = (data, templates, infoboxes = {}, overlay) => {
       }
       return replacement
     }
-    templates[name].kind = /^cite /.test(key) ? 'citation' : key
+    // the same kind core reports for the english name: a hatnote family shares 'hatnote', a cite is a 'citation'
+    templates[name].kind = parser.kind || (/^cite /.test(key) ? 'citation' : key)
     templates[name].i18n = 'alias'
   })
   Object.keys(data.templates || {}).forEach((name) => {

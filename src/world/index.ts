@@ -8,6 +8,7 @@ import * as i18n from './data/i18n/index.ts'
 import compile from './compile.ts'
 import { setDefaultWorld } from './_default.ts'
 import parseNumber from './parsers/number.ts'
+import display from './templates/display.ts'
 import parseDate from './parsers/date.ts'
 import type { WorldData, WorldCache } from '../types/index.ts'
 // import ipac from './data/ipac.ts'
@@ -16,19 +17,7 @@ const makeWorld = function (): WorldData {
   const world: WorldData = {
     templates,
     // how a template sits on the page, by kind or name - a built-in otherwise says so by the folder it ships in
-    display: {
-      infobox: 'block',
-      hatnote: 'block',
-      gallery: 'block',
-      'election box': 'block',
-      'game log section': 'block',
-      'mma record start': 'block',
-      'nba coach statistics': 'block',
-      'nba player statistics': 'block',
-      'nba roster statistics': 'block',
-      // visible, though it renders no text
-      chem: 'inline',
-    },
+    display,
     meta: {
       languages,
       namespaces,

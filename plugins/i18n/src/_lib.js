@@ -13,7 +13,7 @@ const rename = (obj, map) => {
 
 // a core-style parser that renames localized params, then hands off to an existing core parser:
 //   'lien web': translate('cite web', { titre: 'title', auteur: 'author' })
-const translate = (key, map) => {
+const translate = (key, map, display) => {
   const fn = (tmpl, parse, opts, templates) => {
     const localized = (t, order, format) => {
       const obj = parse(t, order, format)
@@ -25,6 +25,9 @@ const translate = (key, map) => {
     return templates[key](tmpl, localized, opts)
   }
   fn.kind = /^cite /.test(key) ? 'citation' : key
+  if (display) {
+    fn.display = display
+  }
   fn.template = key
   fn.map = map // 04-diff.js reads this to compare against live TemplateData
   return fn

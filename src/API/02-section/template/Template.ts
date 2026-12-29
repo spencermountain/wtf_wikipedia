@@ -2,6 +2,7 @@ import Links from '../../03-paragraph/link/Links.ts'
 import templateJson from '../../_lib/templateJson.ts'
 import { isBlock, dataLinks } from '../../_lib/templateData.ts'
 import Block from '../../Block/Block.ts'
+import Blocks from '../../Block/Blocks.ts'
 import type { TemplateData } from '../../../types/index.ts'
 import Link from '../../03-paragraph/link/Link.ts'
 import { normalizeKey } from '../../../_lib/helpers.ts'
@@ -42,6 +43,15 @@ class Template {
       }
     }
     return undefined
+  }
+
+  // the positional params - '1', '2', … in order, as Blocks. integer keys already enumerate in numeric order
+  list() {
+    const data = this.#data.data || {}
+    const values = Object.keys(data)
+      .filter((k) => /^[0-9]+$/.test(k))
+      .flatMap((k) => [data[k]].flat())
+    return Blocks.from(values.filter(isBlock).map((b) => new Block(b)))
   }
 
   // sorta-typed accessors - plain values instead of a Block, null when missing

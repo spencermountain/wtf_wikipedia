@@ -36,6 +36,20 @@ const families = {
     extra: [{ site: 'dewiki', page: 'Vorlage:Internetquelle' }],
   },
   'commons cat': { page: 'Template:Commons category' },
+  // block-level: hatnotes, quotes, galleries and banners - each takes its own line on the page
+  'see also': { page: 'Template:See also' },
+  about: { page: 'Template:About' },
+  'other uses': { page: 'Template:Other uses' },
+  distinguish: { page: 'Template:Distinguish' },
+  further: { page: 'Template:Further' },
+  redirect: { page: 'Template:Redirect' },
+  hatnote: { page: 'Template:Hatnote' },
+  blockquote: { page: 'Template:Blockquote' },
+  'quote box': { page: 'Template:Quote box' },
+  gallery: { page: 'Template:Gallery' },
+  unreferenced: { page: 'Template:Unreferenced' },
+  'sister project links': { page: 'Template:Sister project links' },
+  'wide image': { page: 'Template:Wide image' },
 }
 
 // wikis we also fetch per-wiki redirects + TemplateData from.

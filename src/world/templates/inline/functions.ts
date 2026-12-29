@@ -1,4 +1,5 @@
 import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
+import strip from '../../../parse/templates/parse/toJSON/_strip.ts'
 import { splitItems, shipLink } from '../_lib.ts'
 
 let templates = {
@@ -396,6 +397,23 @@ let templates = {
       data: obj,
       replacement: `GEOnet3 can be found at [[GEOnet Names Server]], at [http://geonames.nga.mil/namesgaz/ this link]`,
     }
+  },
+
+  // a horizontal list: <div class="hlist"> on the page, but it reads as a run of items in the text
+  hlist: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl)
+    obj.list = splitItems(obj.list || [])
+    return { data: obj, replacement: obj.list.join(' · ') }
+  },
+
+  // a newline-based list - https://en.wikipedia.org/wiki/Template:Plainlist
+  // also flatlist and plain list, by alias
+  plainlist: (tmpl) => {
+    tmpl = strip(tmpl)
+    let arr = tmpl.split('|').slice(1) //remove the title
+    arr = arr.join('|').split(/\n ?\* ?/) //split on newline
+    arr = arr.filter((s) => s)
+    return { data: { list: arr }, replacement: arr.join('\n\n') }
   },
 }
 export default templates

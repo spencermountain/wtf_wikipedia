@@ -16,7 +16,8 @@ const displayOf = (kind: string | null, name: string, handler: any, opts: DocInf
   if (handler?.display) {
     return handler.display
   }
-  const folder = folderDisplay(name)
+  // a plugin handler that stands for a core template, like an i18n alias, carries that template as its kind
+  const folder = folderDisplay(name) || (kind ? folderDisplay(kind) : null)
   if (folder) {
     return folder
   }

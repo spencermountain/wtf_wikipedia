@@ -53,6 +53,16 @@ export default {
     'cite aldizkari': 'cite journal',
     'kilde tidsskrift': 'cite journal',
     footnotes: 'reflist',
+    references: 'reflist',
+    referencies: 'reflist',
+    // hatnote family splits
+    ap: 'main',
+    catmore: 'main',
+    more: 'main',
+    'varda anca': 'see also',
+    'vedi anche': 'see also', // italian for see-also, whatever ko's redirect says
+    futher: 'further',
+    further2: 'further',
     // common english names the core registry does not cover
     'cite news': 'citation',
     'cite magazine': 'cite journal',
