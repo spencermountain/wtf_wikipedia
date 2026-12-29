@@ -1,5 +1,7 @@
 import parseBlock from '../block/index.ts'
 import parseLinks from '../block/links/parse.ts'
+import displayOf from './parse/_display.ts'
+import getName from './parse/toJSON/_getName.ts'
 import type { DocInfo, TemplateData } from '../../types/index.ts'
 
 // Keep invocation spelling separate from the parser's normalized interpretation.
@@ -22,9 +24,12 @@ const makeResult = (
   replacement = '',
   opts?: DocInfo
 ): TemplateData => {
+  const template = rawName(wiki)
   const result: TemplateData = {
-    template: rawName(wiki),
+    template,
     kind,
+    // by kind, then by normalized name. the registry path refines this with the alias-resolved name
+    display: displayOf(kind, getName(wiki) || template.toLowerCase(), null, opts),
     wiki,
     text: parseBlock(String(replacement), opts).text,
     data,

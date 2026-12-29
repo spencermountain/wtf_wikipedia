@@ -15,7 +15,7 @@ hello [[cool|cool times]
 }}
 `
 const doc = wtf(str)
-console.log(doc.json('lg').infobox.data)
+console.log(doc.templates().json('lg'))
 // console.log(doc.infobox().json('lg'))
 
 // wtf.fetch('Toronto_Raptors').then((doc) => {

@@ -33,6 +33,7 @@ they interleave on the page:
   infobox: {                      // null when the page has none. the same shape as its entry in templates, at md
     template: 'Infobox artwork',
     kind: 'infobox',
+    display: 'block',
     text: '',
     data: {
       title: { text: 'Dogs Playing Poker' },
@@ -109,12 +110,12 @@ Every section gets its templates and references. The lead section:
   title: '', depth: 0, index: 0,
   order: […], paragraphs: […], lists: [], images: [], tables: [],
   templates: [
-    { template: 'short description', kind: 'short description', text: '',
+    { template: 'short description', kind: 'short description', display: 'none', text: '',
       data: { description: 'Set of paintings by Cassius Marcellus Coolidge' } },
-    { template: 'italic title', kind: null, text: '', data: {} },         // kind is null for unrecognized templates
-    { template: 'redirect', kind: 'redirect', text: '', data: { redirect: 'A Friend in Need', links: [] } },
-    { template: 'Start date', kind: 'date', text: '1894', data: { year: '1894', text: '1894' } },
-    { template: 'Infobox artwork', kind: 'infobox', text: '',
+    { template: 'italic title', kind: null, display: 'inline', text: '', data: {} },   // kind is null for unrecognized templates
+    { template: 'redirect', kind: 'redirect', display: 'none', text: '', data: { redirect: 'A Friend in Need', links: [] } },
+    { template: 'Start date', kind: 'date', display: 'inline', text: '1894', data: { year: '1894', text: '1894' } },
+    { template: 'Infobox artwork', kind: 'infobox', display: 'block', text: '',
       data: { title: { text: 'Dogs Playing Poker' }, artist: { text: 'Cassius Marcellus Coolidge' }, … } },  // no links of its own: each field is a block, and gets its links at lg
     …
   ],

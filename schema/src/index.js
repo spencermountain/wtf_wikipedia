@@ -123,6 +123,7 @@ const template = {
   fields: [
     { name: 'template', type: 'string', note: 'the name, with its wikitext casing' },
     { name: 'kind', type: 'string', nullable: true, note: "the parser that handled it: 'infobox', 'date', 'citation'..." },
+    { name: 'display', type: 'string', note: "'block', 'inline' or 'none' - how it sits on the page" },
     { name: 'text', type: 'string', note: 'what the template renders to, usually empty' },
     { name: 'data', type: { json: { map: 'any' } }, nullable: true, note: "null for the 'html' and 'literal' kinds" },
     { name: 'links', type: { list: { struct: 'link' } }, optional: true },

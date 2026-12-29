@@ -31,6 +31,7 @@ CREATE TABLE pages (
     templates STRUCT(                     -- includes infoboxes, excludes references
       template VARCHAR,                   -- the name, with its wikitext casing
       kind VARCHAR,                       -- the parser that handled it: 'infobox', 'date', 'citation'...
+      display VARCHAR,                    -- 'block', 'inline' or 'none' - how it sits on the page
       text VARCHAR,                       -- what the template renders to, usually empty
       data JSON,                          -- null for the 'html' and 'literal' kinds
       links STRUCT(type VARCHAR, text VARCHAR, page VARCHAR, anchor VARCHAR, site VARCHAR, lang VARCHAR, project VARCHAR, prefix VARCHAR, inline BOOLEAN)[]

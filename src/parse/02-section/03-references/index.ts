@@ -30,7 +30,7 @@ const parseRefs = (section: SectionData, opts: DocInfo = defaults) => {
 
   // we're done with xml now - remove remaining wrappers
   wiki = wiki.replace(/ ?<[ /]?[a-z0-9]{1,8}[a-z0-9=" ]{2,20}[ /]?> ?/g, (found: string) => {
-    section.templates.push({ template: 'html', kind: 'html', text: ' ', data: null, wiki: found })
+    section.templates.push({ template: 'html', kind: 'html', display: 'inline', text: ' ', data: null, wiki: found })
     return ' '
   })
 

@@ -17,6 +17,10 @@ class Template {
   get kind() {
     return this.#data.kind
   }
+  // 'block', 'inline' or 'none' - how the template sits on the page
+  get display() {
+    return this.#data.display
+  }
   text() {
     return this.#data.text
   }
@@ -55,7 +59,7 @@ class Template {
     return this.#data.wiki
   }
   static empty() {
-    return new Template({ template: '', kind: null, wiki: '', text: '', data: {} })
+    return new Template({ template: '', kind: null, display: 'inline', wiki: '', text: '', data: {} })
   }
 }
 

@@ -10,6 +10,7 @@ import parseTextArguments from './toJSON/text.ts'
 import fmtName from './toJSON/_fmtName.ts'
 import makeResult from '../result.ts'
 import toText from './toJSON/toText.ts'
+import displayOf from './_display.ts'
 
 // Handlers supply payload and replacement; only this boundary builds public results.
 const finish = (wiki, kind, payload, opts, replacement = '') => {
@@ -52,7 +53,12 @@ const parseTemplate = (wiki: string, name: string, opts: DocInfo = defaults) => 
   if (payload?.template && payload.template !== name) {
     kind = fmtName(payload.template)
   }
-  return finish(wiki, kind, payload, opts, replacement)
+  // aliases inherit the display of the name they resolve to, and a plugin handler may declare its own
+  const out = finish(wiki, kind, payload, opts, replacement)
+  if (out.result) {
+    out.result.display = displayOf(kind, found.name, handler, opts)
+  }
+  return out
 }
 
 export default parseTemplate

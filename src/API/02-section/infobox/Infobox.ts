@@ -51,6 +51,9 @@ class Infobox {
   get kind() {
     return this.#data.kind
   }
+  get display() {
+    return this.#data.display
+  }
 
   links() {
     return Links.from(this.getAll(Object.keys(this.#data.data)).flatMap((block) => block.links()))

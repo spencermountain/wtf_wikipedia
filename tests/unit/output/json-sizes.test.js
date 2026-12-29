@@ -63,7 +63,7 @@ test('xs - page metadata only', (t) => {
 
 test('sm - infobox fields and parts as text', (t) => {
   const json = wtf(str).json('sm')
-  t.deepEqual(json.infobox, { template: 'Infobox person', kind: 'infobox', text: '', data: { name: { text: 'Jane Doe' }, occupation: { text: 'Writer' } } }, 'infobox fields are text')
+  t.deepEqual(json.infobox, { template: 'Infobox person', kind: 'infobox', display: 'block', text: '', data: { name: { text: 'Jane Doe' }, occupation: { text: 'Writer' } } }, 'infobox fields are text')
   const lead = json.sections[0]
   t.deepEqual(Object.keys(lead).sort(), ['depth', 'images', 'index', 'lists', 'order', 'paragraphs', 'tables', 'title'], 'section keys')
   t.equal(lead.title, '', 'title is a string')

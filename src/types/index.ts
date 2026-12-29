@@ -32,7 +32,11 @@ export interface BlockData {
   italics?: FormattingData[]
 }
 
+// how a template sits on the page: its own line, within the prose, or nowhere
+export type DisplayMode = 'block' | 'inline' | 'none'
+
 export interface TemplateData {
+  display: DisplayMode
   links?: LinkData[]
   template: string
   kind: string | null
@@ -175,6 +179,8 @@ export type NumberParser = (text: string) => number | null
 
 export interface WorldData {
   templates: object
+  // display overrides, by template kind or name: { hatnote: 'block' }
+  display: Record<string, DisplayMode>
   meta: {
     languages: Record<string, [string, string]>
     namespaces: object

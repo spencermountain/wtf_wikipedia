@@ -15,6 +15,15 @@ import type { WorldData, WorldCache } from '../types/index.ts'
 const makeWorld = function (): WorldData {
   const world: WorldData = {
     templates,
+    // how a template sits on the page, by kind or name - a built-in otherwise says so by the folder it ships in
+    display: {
+      infobox: 'block',
+      hatnote: 'block',
+      gallery: 'block',
+      'election box': 'block',
+      'game log section': 'block',
+      'mma record start': 'block',
+    },
     meta: {
       languages,
       namespaces,

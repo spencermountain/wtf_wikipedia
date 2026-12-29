@@ -138,6 +138,8 @@ declare class Section {
 
 declare class Infobox {
   readonly kind: string | null
+  /** 'block', 'inline' or 'none' - how the template sits on the page */
+  readonly display: DisplayMode
   /** The field, or the first field that exists when given several keys */
   get(key: string | string[]): Block | undefined
   getFirst(keys: string[]): Block | undefined
@@ -166,6 +168,8 @@ declare class Infobox {
 declare class Template {
   static empty(): Template
   readonly kind: string | null
+  /** 'block', 'inline' or 'none' - how the template sits on the page */
+  readonly display: DisplayMode
   readonly type: string
   json(size?: JsonSize): TemplateJson
   links(): LinkCollection
@@ -320,11 +324,15 @@ type DocumentOptions = {
   [key: string]: unknown
 }
 
-/** Template identity, recognized parser kind, and parsed payload. */
+/** how a template sits on the page: its own line, within the prose, or nowhere */
+type DisplayMode = 'block' | 'inline' | 'none'
+
+/** Template identity, recognized parser kind, display and parsed payload. */
 type TemplateJson = {
   links?: LinkJson[]
   template: string
   kind: string | null
+  display: DisplayMode
   wiki?: string
   text: string
   data: Record<string, any>
@@ -616,6 +624,7 @@ export type {
   BlockJson,
   InfoboxJson,
   TemplateJson,
+  DisplayMode,
   LinkJson,
   ImageJson,
   PartKind,

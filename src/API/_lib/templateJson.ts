@@ -10,7 +10,7 @@ const infoboxJson = (data: TemplateData, size: string) => {
   Object.entries(data.data || {}).forEach(([k, v]) => {
     fields[k] = Array.isArray(v) ? v.map(toJson) : toJson(v)
   })
-  const json: any = { template: data.template, kind: data.kind, text: data.text, data: fields }
+  const json: any = { template: data.template, kind: data.kind, display: data.display, text: data.text, data: fields }
   if (size === 'xl') {
     json.wiki = data.wiki
   }

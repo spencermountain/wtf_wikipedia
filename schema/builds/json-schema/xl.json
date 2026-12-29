@@ -422,6 +422,10 @@
           ],
           "description": "the parser that handled it: 'infobox', 'date', 'citation'..."
         },
+        "display": {
+          "type": "string",
+          "description": "'block', 'inline' or 'none' - how it sits on the page"
+        },
         "text": {
           "type": "string",
           "description": "what the template renders to, usually empty"
@@ -447,6 +451,7 @@
       "required": [
         "template",
         "kind",
+        "display",
         "text",
         "data",
         "wiki"

@@ -36,7 +36,7 @@ class Reference {
     return templateJson(this.#data, size)
   }
   static empty() {
-    return new Reference({ template: '', kind: 'reference', wiki: '', text: '', data: {} })
+    return new Reference({ template: '', kind: 'reference', display: 'inline', wiki: '', text: '', data: {} })
   }
 }
 

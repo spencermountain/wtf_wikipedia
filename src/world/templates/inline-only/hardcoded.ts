@@ -48,7 +48,6 @@ export default {
   '*': '&#42;',
   asterisk: '&#42;',
   'long dash': '———',
-  clear: '\n\n',
   'h.': 'ḥ',
   profit: '▲',
   // loss: '▼',

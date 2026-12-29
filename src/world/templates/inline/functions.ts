@@ -59,14 +59,6 @@ let templates = {
     return { data: payload, replacement: '❌' }
   },
 
-  // https://en.wikipedia.org/wiki/Template:Ordered_list
-  'ordered list': (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl)
-    obj.list ||= []
-    let lines = obj.list.map((str, i) => `${i + 1}. ${str}`)
-    return { data: obj, replacement: lines.join('\n\n') }
-  },
-
   // https://en.wikipedia.org/wiki/Template:Title_year
   'title year': (tmpl, parse = defaultParse, info) => {
     let obj = parse(tmpl, ['match', 'nomatch', 'page'])
@@ -237,17 +229,6 @@ let templates = {
     return { data: obj, replacement: obj.lt || obj.text || '' }
   },
 
-  //https://en.wikipedia.org/wiki/Template:Columns-list
-  'columns-list': (tmpl, parse = defaultParse) => {
-    let lines = splitItems(parse(tmpl).list)
-    const payload = {
-      template: 'columns-list',
-      list: lines,
-    }
-    lines = lines.map((s) => '• ' + s)
-    return { data: payload, replacement: lines.join('\n\n') }
-  },
-
   //https://en.wikipedia.org/wiki/Template:Height - {{height|ft=6|in=1}}
   height: (tmpl, parse = defaultParse) => {
     let obj = parse(tmpl)
@@ -398,29 +379,6 @@ let templates = {
     let obj = parse(tmpl, ['name', 'id', 'format'])
     return { data: obj, replacement: shipLink('USS', obj.name, obj.id, obj.format) }
   },
-  // https://en.wikipedia.org/wiki/Template:Blockquote
-  blockquote: (tmpl, parse = defaultParse) => {
-    let props = ['text', 'author', 'title', 'source', 'character']
-    let obj = parse(tmpl, props)
-    let txt = obj.text
-    // used first un-named param
-    if (!txt) {
-      obj.list ||= []
-      txt = obj.list[0] || ''
-    }
-    // replace double quotes with singles and put the text inside double quotes
-    let result = txt.replace(/"/g, "'")
-    result = '"' + result + '"'
-    return { data: obj, replacement: result }
-  },
-  // https://en.wikipedia.org/wiki/Template:Quote_box - {{quote box|quote=Words.|author=Huxley}} → "Words.", like blockquote
-  'quote box': (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['text', 'author', 'source'])
-    obj.text = obj.quote || obj.quotetext || obj.content || obj.text || ''
-    let result = '"' + obj.text.replace(/"/g, "'") + '"'
-    return { data: obj, replacement: result }
-  },
-
   // https://de.m.wikipedia.org/wiki/Vorlage:ReptileDatabase
   // {{ReptileDatabase|Blanus|cinereus}} → Blanus cinereus In: The Reptile Database
   reptiledatabase: (tmpl, parse = defaultParse) => {
@@ -438,24 +396,6 @@ let templates = {
       data: obj,
       replacement: `GEOnet3 can be found at [[GEOnet Names Server]], at [http://geonames.nga.mil/namesgaz/ this link]`,
     }
-  },
-  'poem quote': (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl, ['text', 'char', 'sign', 'source', 'title'])
-    let out = obj.text || ''
-    if (obj.char || obj.sign || obj.source || obj.title) {
-      out += '\n\n —'
-      out += obj.char ? ' ' + obj.char : ''
-      out += obj.sign ? ' ' + obj.sign : ''
-      out += obj.source ? ' ' + obj.source : ''
-      out += obj.title ? ' ' + obj.title : ''
-    }
-    return { data: obj, replacement: out }
-  },
-  tweet: (tmpl, parse = defaultParse) => {
-    let obj = parse(tmpl)
-    let out = obj.text || ''
-    out += obj.date ? ' ' + obj.date : ''
-    return { data: obj, replacement: out }
   },
 }
 export default templates

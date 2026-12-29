@@ -19,7 +19,15 @@ type Collection<T extends CollectionItem> = T[] & WrappedMethods<T>
 
 type LinkCollection = Collection<Link>
 type SectionCollection = Section[]
-type TemplateCollection = Collection<Template>
+// a template collection also narrows by display mode
+type TemplateCollection = Collection<Template> & {
+  /** only the templates that sit within the prose */
+  inline(): TemplateCollection
+  /** only the templates that take their own line on the page */
+  block(): TemplateCollection
+  /** only the templates that render nothing */
+  displayNone(): TemplateCollection
+}
 type InfoboxCollection = Collection<Infobox>
 
 export type { Collection, CollectionItem, LinkCollection, SectionCollection, TemplateCollection, InfoboxCollection }

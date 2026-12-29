@@ -4,9 +4,11 @@ import parseShortcut from './_shortcuts.ts'
 import textTmpl from './inline-only/index.ts'
 import dataTmpl from './display-none/index.ts'
 import bothTmpl from './inline/index.ts'
+import blockTmpl from './display-block/index.ts'
 import i18n, { byLang, byProject } from './i18n.ts'
+import type { DisplayMode } from '../../types/index.ts'
 
-let templates = { ...textTmpl, ...dataTmpl, ...bothTmpl }
+let templates = { ...textTmpl, ...dataTmpl, ...bothTmpl, ...blockTmpl }
 
 // Normalize built-in shortcuts before exposing the registry to plugins.
 Object.keys(templates).forEach((key) => {
@@ -51,5 +53,17 @@ const resolve = (name: string, opts: any = {}) => {
   }
   return null
 }
-export { builtins, resolve, i18n }
+// the folder a built-in ships in says how it displays. only the non-inline folders need a set
+const displayNone = new Set(Object.keys(dataTmpl))
+const displayBlock = new Set(Object.keys(blockTmpl))
+const folderDisplay = (name: string): DisplayMode => {
+  if (displayBlock.has(name)) {
+    return 'block'
+  }
+  if (displayNone.has(name)) {
+    return 'none'
+  }
+  return 'inline'
+}
+export { builtins, resolve, i18n, folderDisplay }
 export default templates

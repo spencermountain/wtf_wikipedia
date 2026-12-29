@@ -14,14 +14,10 @@ const cite = function (tmpl, _parser = defaultParse) {
 // but we need these templates for our i18n mappings
 const misc = {
   persondata: generic,
-  taxobox: generic,
   citation: cite,
-  portal: generic,
-  reflist: generic,
   'cite book': cite,
   'cite journal': cite,
   'cite web': cite,
-  'commons cat': generic,
   'election box candidate': generic,
   'election box begin': generic,
 }

@@ -31,7 +31,7 @@ const parseHtml = function (section: SectionData, _opts?: DocInfo) {
 
   const toTemplate = function (match: string, replace: string, kind: string = 'html') {
     if (match) {
-      section.templates.push({ template: 'html', kind, text: '', data: null, wiki: match })
+      section.templates.push({ template: 'html', kind, display: 'inline', text: '', data: null, wiki: match })
     }
     return replace
   }
