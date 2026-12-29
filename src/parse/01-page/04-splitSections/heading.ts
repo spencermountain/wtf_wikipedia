@@ -2,6 +2,7 @@ import type { DocInfo } from '../../../types/index.ts'
 import defaults from '../../../_lib/defaults.ts'
 import parseBlock from '../../block/index.ts'
 import parseTemplates from '../../templates/index.ts'
+import attach from '../../_lib/attach.ts'
 const heading_reg = /^(=+)(.{1,200}?)(=+)$/ //eslint-disable-line
 
 //estimates the depth of a section and normalizes its title
@@ -19,6 +20,8 @@ const parseHeading = function (heading: string, opts: DocInfo = defaults) {
   const { remaining, references } = parseTemplates(title.trim(), opts)
   const block = parseBlock(remaining.trim(), opts)
   block.wiki = heading
+  // a reference in the heading sits in the title
+  references.forEach((ref) => attach(block, ref))
 
   return { block, depth, references }
 }

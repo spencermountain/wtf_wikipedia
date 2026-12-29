@@ -1,9 +1,10 @@
-import type { BlockData } from '../../types/index.ts'
+import type { BlockData, ReferenceData } from '../../types/index.ts'
 import blockJson from '../_lib/blockJson.ts'
 import Link from '../03-paragraph/link/Link.ts'
 import Links from '../03-paragraph/link/Links.ts'
 import Image from '../03-paragraph/image/Image.ts'
 import Images from '../03-paragraph/image/Images.ts'
+import registry from './_records.ts'
 
 class Block {
   #data: BlockData
@@ -18,6 +19,16 @@ class Block {
   images() {
     const items = this.#data.images || []
     return Images.from(items.map((item) => new Image(item)))
+  }
+  // the templates that sit in this text, in order - a sentence's, a list item's, a table cell's, or a field's
+  templates() {
+    const items = (this.#data.templates || []).filter((t) => !t.format)
+    return registry.Templates.from(items.map((item) => new registry.Template(item)))
+  }
+  // the references that sit in this text, in order
+  references() {
+    const items = (this.#data.templates || []).filter((t): t is ReferenceData => Boolean(t.format))
+    return registry.References.from(items.map((item) => new registry.Reference(item)))
   }
   bolds() {
     return this.#data.bolds || []

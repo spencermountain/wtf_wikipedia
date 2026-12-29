@@ -72,6 +72,14 @@ class Template {
   getPageOrText(key: string | string[]) {
     return toPageOrText(this.get(key))
   }
+  // the sentence, list item, table cell, caption or field value this sits in - or null, for one that stands alone
+  sentence() {
+    return this.#data.block ? new Block(this.#data.block) : null
+  }
+  // the parameter of the enclosing template this sits in - positional ones by number - or null at the top level
+  field() {
+    return this.#data.field ?? null
+  }
   json(size = 'lg') {
     return templateJson(this.#data, size)
   }

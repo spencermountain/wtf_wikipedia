@@ -2,6 +2,7 @@ import Links from '../../03-paragraph/link/Links.ts'
 import Link from '../../03-paragraph/link/Link.ts'
 import templateJson from '../../_lib/templateJson.ts'
 import { dataLinks } from '../../_lib/templateData.ts'
+import Block from '../../Block/Block.ts'
 import type { ReferenceData } from '../../../types/index.ts'
 
 //also called 'citations'
@@ -58,6 +59,15 @@ class Reference {
       })
     }
     return this
+  }
+
+  // the sentence, list item, table cell, caption or field value this sits in - or null, for one that stands alone
+  sentence() {
+    return this.#data.block ? new Block(this.#data.block) : null
+  }
+  // the parameter of the enclosing template this sits in - 'coach', say - or null at the top level
+  field() {
+    return this.#data.field ?? null
   }
 
   wikitext() {

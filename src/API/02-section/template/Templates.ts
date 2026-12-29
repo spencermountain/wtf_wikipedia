@@ -1,5 +1,6 @@
 import Template from './Template.ts'
 import { WrapperArray, wrapMethods } from '../../../_lib/plural-wrapper.ts'
+import registry from '../../Block/_records.ts'
 
 // support for .templates().json() etc
 class Templates extends WrapperArray<Template> {
@@ -15,5 +16,8 @@ class Templates extends WrapperArray<Template> {
   }
 }
 wrapMethods(Templates, Template)
+// Block hands these out, and may not import them at load
+registry.Template = Template
+registry.Templates = Templates
 
 export default Templates

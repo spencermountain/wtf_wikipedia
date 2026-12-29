@@ -192,6 +192,10 @@ declare class Template {
   /** the page of the first internal link in this param */
   getPage(key: string | string[]): string | null
   getPageOrText(key: string | string[]): string | null
+  /** the sentence, list item, table cell, caption or field value this sits in - or null, for one that stands alone */
+  sentence(): Block | null
+  /** the parameter of the enclosing template this sits in - positional ones by number - or null at the top level */
+  field(): string | null
   text(): string
   wikitext(): string
 }
@@ -231,6 +235,10 @@ declare class Reference {
   source(): Reference | null
   /** copy the source's fields onto a pointer, keeping the pointer's own, such as its page */
   resolve(): this
+  /** the sentence, list item, table cell, caption or field value this sits in - or null, for one that stands alone */
+  sentence(): Block | null
+  /** the parameter of the enclosing template this sits in - 'coach', say - or null at the top level */
+  field(): string | null
   json(size?: JsonSize): ReferenceJson
   links(): LinkCollection
   text(): string
@@ -283,6 +291,10 @@ declare class Block {
   links(): LinkCollection
   /** inline [[File:..]] images, removed from the text */
   images(): ImageCollection
+  /** the templates that sit in this text, in order */
+  templates(): TemplateCollection
+  /** the references that sit in this text, in order */
+  references(): ReferenceCollection
   /** the value a template handler parsed, or null */
   number(): number | null
   bolds(): FormattingJson[]

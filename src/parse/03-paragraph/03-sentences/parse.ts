@@ -98,18 +98,28 @@ const closesBracket = function (str: string, next: string) {
   return /[.!?]'*\) ?$/.test(str) && /^\s*\p{Lu}/u.test(next)
 }
 
-const sentence_parser = function (text: string, _opts: DocInfo = defaults) {
-  let sentences = []
+// chop a text into sentences, and say where each starts in it. the splits are slices of the text, in
+// order, so a start is where the first piece of a sentence sat
+const splitSentences = function (text: string) {
+  let sentences: string[] = []
+  const starts: number[] = []
   //first do a greedy-split..
   let chunks = []
+  const chunkStart = []
   //ensure it 'smells like' a sentence
   if (!text || typeof text !== 'string' || text.trim().length === 0) {
-    return sentences
+    return { sentences, starts }
   }
   // This was the splitter regex updated to fix quoted punctuation marks.
   // let splits = text.split(/(\S.+?[.\?!])(?=\s+|$|")/g);
   // todo: look for side effects in this regex replacement:
   let splits = naiive_split(text)
+  // where each split sits in the text
+  const splitStart = []
+  splits.reduce((at, s) => {
+    splitStart.push(at)
+    return at + s.length
+  }, 0)
   //filter-out the grap ones
   for (let i = 0; i < splits.length; i++) {
     let s = splits[i]
@@ -125,10 +135,12 @@ const sentence_parser = function (text: string, _opts: DocInfo = defaults) {
       } else if (splits[i + 1]) {
         //add it to the next one
         splits[i + 1] = s + splits[i + 1]
+        splitStart[i + 1] = splitStart[i]
         continue
       }
     }
     chunks.push(s)
+    chunkStart.push(splitStart[i])
   }
 
   // the start of the current chunk is known to have no letters
@@ -172,10 +184,12 @@ const sentence_parser = function (text: string, _opts: DocInfo = defaults) {
       } else {
         chunks[i + 1] = chunks[i] + chunks[i + 1]
       }
+      chunkStart[i + 1] = chunkStart[i]
       chunks[i] = ''
     } else if (chunks[i] && chunks[i].length > 0) {
       //this chunk is a proper sentence..
       sentences.push(chunks[i])
+      starts.push(chunkStart[i])
       chunks[i] = ''
       noLetters = 0
     }
@@ -183,9 +197,16 @@ const sentence_parser = function (text: string, _opts: DocInfo = defaults) {
   //if we never got a sentence, return the given text
   if (sentences.length === 0) {
     sentences = [text]
+    starts.push(0)
   }
   // a line-break inside a sentence renders as a space
-  return sentences.map((str) => str.replace(/\n\s*/g, ' ').replace(/ {2,}/g, ' '))
+  sentences = sentences.map((str) => str.replace(/\n\s*/g, ' ').replace(/ {2,}/g, ' '))
+  return { sentences, starts }
 }
 
+const sentence_parser = function (text: string, _opts: DocInfo = defaults) {
+  return splitSentences(text).sentences
+}
+
+export { splitSentences }
 export default sentence_parser

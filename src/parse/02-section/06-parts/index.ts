@@ -3,6 +3,7 @@ import parseTable from '../05-tables/parse.ts'
 import parseParagraph from '../../03-paragraph/index.ts'
 import { grabList } from '../../03-paragraph/01-lists/parse.ts'
 import parseImgString from '../../03-paragraph/02-images/parse.ts'
+import placeTemplates from './place/index.ts'
 import type { DocInfo, SectionData, PartData, TemplateData } from '../../../types/index.ts'
 
 // a '----' line is kept as a template, like the other literals
@@ -48,20 +49,28 @@ const parseChunk = (chunk: PartChunk, section: SectionData, opts?: DocInfo): Par
 // its own parser. a block template in the sequence is already parsed, and becomes a part as it is.
 const parseParts = function (section: SectionData, opts?: DocInfo) {
   const parts: PartData[] = []
+  // where each part starts in the section's rendered text - null for a block template, which takes no room
+  const starts: (number | null)[] = []
+  let base = 0
   const sequence = section.sequence || [{ text: section.remaining || '' }]
   sequence.forEach((item) => {
     if (item.template) {
       parts.push({ kind: 'template', data: item.template })
+      starts.push(null)
       return
     }
     splitParts(item.text).forEach((chunk) => {
       const part = parseChunk(chunk, section, opts)
       if (part) {
         parts.push(part)
+        starts.push(base + chunk.start)
       }
     })
+    base += item.text.length
   })
   section.parts = parts
+  // the templates and references sit in these parts
+  placeTemplates(section, starts)
   return section
 }
 

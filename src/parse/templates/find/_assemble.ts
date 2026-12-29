@@ -48,11 +48,14 @@ const clamp = (spans: Span[], limit: number) => {
 }
 
 // stamp a node's records with where its text sits, and the template it is nested in
-const place = (records: TemplateData[] | undefined, span: Span, parent?: TemplateData) => {
+const place = (records: TemplateData[] | undefined, span: Span, parent?: TemplateData, field?: string) => {
   ;(records || []).forEach((record) => {
     record.span = { start: span.start, end: span.end }
     if (parent) {
       record.parent = parent
+    }
+    if (field) {
+      record.field = field
     }
   })
 }

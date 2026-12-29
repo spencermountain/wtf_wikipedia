@@ -24,6 +24,7 @@ const parse = function (input: string, opts: DocInfo = {}) {
     section.parts.forEach((part) => {
       if (part.kind === 'paragraph') {
         delete part.data.remaining
+        delete part.data.starts
       }
     })
   })

@@ -209,6 +209,9 @@ their own, so text after a list starts a new paragraph.
 - `.text()` → `string`
 - `.links()` → `LinkCollection`
 - `.bolds()` / `.italics()` → `{ text, start, end }[]` — offsets into `.text()`
+- `.templates()` / `.references()` → the templates and references that sit in
+  this text, in order. A `<ref>` after the period belongs to the sentence before
+  it. The section still lists every one; this says where each sits
 - `.json()` → `{ text, links?, bolds?, italics? }`
 
 ```js
@@ -218,8 +221,15 @@ wtf("Hello '''there''' [[world]].").sentences()[0].json()
 //   bolds: [{ text: 'there', start: 6, end: 11 }] }
 ```
 
-Table cells and list items are the same shape (`Block` in the types): `.text()`,
-`.links()`, `.bolds()`, `.italics()`, `.json()`, `.wikitext()`.
+Table cells, list items, image captions and template fields are the same shape
+(`Block` in the types): `.text()`, `.links()`, `.bolds()`, `.italics()`,
+`.templates()`, `.references()`, `.json()`, `.wikitext()`.
+
+```js
+let doc = wtf('Born in Paris.<ref>{{cite web|title=Birth}}</ref> Died in Rome.')
+doc.sentences()[0].references().title() // ['Birth']
+doc.references()[0].sentence().text() // 'Born in Paris.'
+```
 
 ## Link
 
@@ -300,6 +310,11 @@ wtf('{{coord|43.6|-79.4}}').templates()[0].json()
   `section.parts()` and as `'template'` in `section.order()`. One inside a
   table, a line of prose or another template is not
 - `.text()` → what the template renders inline (often `''`)
+- `.sentence()` → `Block | null` — the sentence, list item, table cell, caption
+  or field value the template sits in. `null` for a block template standing on
+  its own line, or one alone on a line that rendered as nothing
+- `.field()` → `string | null` — for a template inside another, the parameter it
+  sits in: `'coach'`, or `'1'` for a positional one
 - `.links()` → every link in the params, `.wikitext()`
 
 Which templates appear in `.templates()`:
@@ -414,6 +429,11 @@ doc.section('History').text({ headings: 'bare', lists: false })
   the page by the surnames and year both build their anchor from
 - `.resolve()` → `this` — copy the source's fields onto a pointer, keeping the
   pointer's own, such as its page. `doc.references().resolve()` does them all
+- `.sentence()` → `Block | null` — the sentence, list item, table cell, caption
+  or infobox field the reference sits in. A citation inside a `<ref>` sits where
+  the tag was; a bare bibliography bullet, dropped as an empty list item, sits in nothing
+- `.field()` → `string | null` — the parameter it sits in, for one inside a template:
+  `doc.infobox().get('coach').references()` lists the same ones
 - `.json()` → `{ template, kind, format, display, text, data, name?, group? }` — `display` is `'inline'`
 - `.links()`, `.wikitext()`; `.text()` returns `''`
 

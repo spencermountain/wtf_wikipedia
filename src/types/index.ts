@@ -34,6 +34,8 @@ export interface BlockData {
   images?: ImageData[]
   bolds?: FormattingData[]
   italics?: FormattingData[]
+  // the templates and references that sit in this text. a hidden property: an object reference, not in json()
+  templates?: TemplateData[]
 }
 
 // how a template sits on the page: its own line, within the prose, or nowhere
@@ -57,6 +59,10 @@ export interface TemplateData {
   span?: { start: number; end: number }
   // the enclosing template of a nested one. an object reference, not in json()
   parent?: TemplateData
+  // the parameter of the enclosing template it sits in - positional ones by number. not in json()
+  field?: string
+  // the sentence, list item, table cell, caption or field value it sits in. an object reference, not in json()
+  block?: BlockData
   template: string
   kind: string | null
   wiki: string
@@ -87,6 +93,8 @@ export interface ListData {
 export interface ParagraphData {
   wiki: string
   remaining?: string
+  // where each sentence starts in `remaining` - parser scratch, discarded with it
+  starts?: number[]
   sentences: BlockData[]
   images: ImageData[]
 }

@@ -13,7 +13,7 @@ const parseSection = (section: SectionData, opts: DocInfo = defaults) => {
   section = htmlSyntax(section, opts)
   //parse-out all {{templates}} and <ref></ref> tags, in one pass
   section = parseTemplates(section, opts)
-  //chop what's left into ordered tables and paragraphs, and parse each
+  //chop what's left into ordered tables and paragraphs, and parse each, then find the block each template sits in
   section = parseParts(section, opts)
 
   return section

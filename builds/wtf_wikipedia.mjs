@@ -190,7 +190,7 @@ const topInfoboxes = (templates) => {
 };
 
 const sizes = ["xs", "sm", "md", "lg", "xl"];
-const normalize = (size) => {
+const normalize$1 = (size) => {
   if (typeof size === "string") {
     if (sizes.includes(size)) {
       return size;
@@ -199,13 +199,13 @@ const normalize = (size) => {
   }
   return "lg";
 };
-const atLeast = (size, min) => sizes.indexOf(normalize(size)) >= sizes.indexOf(min);
-const partJson = (kind, text, size, data, wiki) => {
-  const json = { kind, text };
+const atLeast = (size, min) => sizes.indexOf(normalize$1(size)) >= sizes.indexOf(min);
+const partJson = (text, size, data, wiki) => {
+  const json = { text };
   if (atLeast(size, "md")) {
-    json.data = data();
+    Object.assign(json, data());
   }
-  if (normalize(size) === "xl") {
+  if (normalize$1(size) === "xl") {
     json.wiki = wiki;
   }
   return json;
@@ -797,48 +797,26 @@ class Links extends WrapperArray {
 }
 wrapMethods(Links, Link);
 
-class Block {
-  #data;
-  constructor(data) {
-    this.#data = data;
-  }
-  links() {
-    const items = this.#data.links || [];
-    return Links.from(items.map((item) => new Link(item)));
-  }
-  bolds() {
-    return this.#data.bolds || [];
-  }
-  italics() {
-    return this.#data.italics || [];
-  }
-  text() {
-    return this.#data.text || "";
-  }
-  json(size = "lg") {
-    const json = structuredClone(this.#data);
-    if (size === "xl") {
-      return json;
-    }
-    if (!atLeast(size, "lg")) {
-      return { text: json.text };
-    }
-    delete json.wiki;
-    json.links?.forEach((link) => {
-      delete link.wiki;
-    });
-    json.bolds?.forEach((span) => {
-      delete span.wiki;
-    });
-    json.italics?.forEach((span) => {
-      delete span.wiki;
-    });
+const blockJson = function(data, size = "lg") {
+  const json = structuredClone(data);
+  if (size === "xl") {
     return json;
   }
-  wikitext() {
-    return this.#data.wiki || "";
+  if (!atLeast(size, "lg")) {
+    return json.number === void 0 ? { text: json.text } : { text: json.text, number: json.number };
   }
-}
+  delete json.wiki;
+  json.links?.forEach((link) => {
+    delete link.wiki;
+  });
+  json.bolds?.forEach((span) => {
+    delete span.wiki;
+  });
+  json.italics?.forEach((span) => {
+    delete span.wiki;
+  });
+  return json;
+};
 
 const isUrl$1 = (str) => /^https?:\/\//i.test(str);
 const fileOf = function(str) {
@@ -952,19 +930,26 @@ class Image {
     }
     return null;
   }
-  // { kind, text, data } - like every section part. data arrives at md
+  // { text, file, url, alt? } from md. the caption is the text - its links and formatting sit beside the file at lg
   json(size = "lg") {
     const data = () => {
       const json = structuredClone(this.#data);
       json.url = this.url();
       delete json.domain;
       delete json.wiki;
-      if (json.caption) {
-        json.caption = new Block(this.#data.caption).json(size);
+      delete json.caption;
+      if (this.#data.caption) {
+        const caption = blockJson(this.#data.caption, size);
+        delete caption.text;
+        delete caption.wiki;
+        if (caption.images && size !== "xl") {
+          caption.images = caption.images.map((img) => new Image(img, { lang: this.#lang }).json(size));
+        }
+        Object.assign(json, caption);
       }
       return json;
     };
-    return partJson("image", this.text(), size, data, this.wikitext());
+    return partJson(this.text(), size, data, this.wikitext());
   }
   // an image reads as its caption
   text() {
@@ -979,10 +964,71 @@ class Images extends WrapperArray {
 }
 wrapMethods(Images, Image);
 
+const registry = {};
+
+class Block {
+  #data;
+  constructor(data) {
+    this.#data = data;
+  }
+  links() {
+    const items = this.#data.links || [];
+    return Links.from(items.map((item) => new Link(item)));
+  }
+  // inline [[File:..]] images, removed from the text. the lang-specific url needs the section's info
+  images() {
+    const items = this.#data.images || [];
+    return Images.from(items.map((item) => new Image(item)));
+  }
+  // the templates that sit in this text, in order - a sentence's, a list item's, a table cell's, or a field's
+  templates() {
+    const items = (this.#data.templates || []).filter((t) => !t.format);
+    return registry.Templates.from(items.map((item) => new registry.Template(item)));
+  }
+  // the references that sit in this text, in order
+  references() {
+    const items = (this.#data.templates || []).filter((t) => Boolean(t.format));
+    return registry.References.from(items.map((item) => new registry.Reference(item)));
+  }
+  bolds() {
+    return this.#data.bolds || [];
+  }
+  italics() {
+    return this.#data.italics || [];
+  }
+  text() {
+    return this.#data.text || "";
+  }
+  // the value a template handler parsed, or null
+  number() {
+    return this.#data.number ?? null;
+  }
+  // links, formatting and images arrive at lg. a parsed number is data, and stays at every size
+  json(size = "lg") {
+    const json = blockJson(this.#data, size);
+    if (json.images && size !== "xl") {
+      json.images = this.images().map((image) => image.json(size));
+    }
+    return json;
+  }
+  wikitext() {
+    return this.#data.wiki || "";
+  }
+}
+
 class Blocks extends WrapperArray {
   links() {
     const links = this.flatMap((item) => item.links());
     return Links.from(links);
+  }
+  images() {
+    return Images.from(this.flatMap((item) => item.images()));
+  }
+  templates() {
+    return registry.Templates.from(this.flatMap((item) => item.templates()));
+  }
+  references() {
+    return registry.References.from(this.flatMap((item) => item.references()));
   }
 }
 wrapMethods(Blocks, Block);
@@ -1769,12 +1815,50 @@ const languages$1 = {
 };
 
 let aliases$3 = {
+  // english names for block templates - hatnotes, banners and boxes - that many wikis mirror
+  also: "see also",
+  otheruses: "other uses",
+  otheruses1: "other uses",
+  otheruse: "other uses",
+  alternateuses: "other uses",
+  other: "other uses",
+  "this article is about": "about",
+  dablink: "hatnote",
+  rellink: "hatnote",
+  hat: "hatnote",
+  "hat note": "hatnote",
+  confuse: "distinguish",
+  confused: "distinguish",
+  confusion: "distinguish",
+  dist: "distinguish",
+  "not to be confused with": "distinguish",
+  "not to be confused": "distinguish",
+  nottobeconfusedwith: "distinguish",
+  detail: "further",
+  "further info": "further",
+  "more information": "further",
+  redirects: "redirect",
+  "redirects here": "redirect",
+  unref: "unreferenced",
+  unr: "unreferenced",
+  noref: "unreferenced",
+  unsourced: "unreferenced",
+  refimprove: "unreferenced",
+  "no references": "unreferenced",
+  "unreferenced stub": "unreferenced",
+  wikimedia: "sister project links",
+  panorama: "wide image",
+  wideimage: "wide image",
+  qb: "quote box",
+  "quote box2": "quote box",
+  "block quote": "blockquote",
   imdb: "imdb name",
   "imdb episodes": "imdb episode",
   localday: "currentday",
   localdayname: "currentdayname",
   localyear: "currentyear",
   "date table sorting": "dts",
+  "-r": "no redirect",
   quotebox: "quote box",
   "end date and age": "start date and age",
   "in language": "in lang",
@@ -1879,6 +1963,10 @@ let aliases$3 = {
   "subatomic particle": "subatomicparticle",
   particle: "subatomicparticle",
   "10": "10^",
+  "x10^": "e",
+  tlit: "transliteration",
+  translit: "transliteration",
+  xlit: "transliteration",
   "str rightc": "str right",
   "str sub": "str mid",
   "str lower": "lc",
@@ -1926,7 +2014,9 @@ let multi = {
   percentage: ["pct"],
   rnd: ["rndfrac", "rndnear"],
   abbr: ["tooltip", "abbrv", "define"],
-  sfn: ["sfnref", "harvid", "harvnb", "snf"],
+  sfn: ["sfnp", "harvnb", "snf"],
+  sfnref: ["harvid"],
+  refn: ["efn", "efn-ua", "efn-lr", "efn-lg", "efn-ur", "efn-ug", "notetag", "note tag"],
   "birth date and age": ["death date and age", "bda", "b-da", "birthdate and age", "birthdateandage"],
   currentmonth: ["localmonth", "currentmonthname", "currentmonthabbrev"],
   coord: ["coor", "coor title dms", "coor title dec", "coor dms", "coor dm", "coor dec", "coordinate", "coordinates", "coords", "coor at dms", "location"],
@@ -2038,7 +2128,8 @@ let multi = {
   portal: ["portal box"],
   "cite journal": ["citejournal", "bibisbn"],
   "cite book": ["book source", "cite manual", "cite work", "citebook", "citebooks"],
-  "cite web": ["cita web", "cite web/german", "cite website", "citeweb", "internetquelle", "web link", "web-cite"],
+  // the german and spanish names live in wtf-plugin-i18n, with their param maps
+  "cite web": ["cite web/german", "cite website", "citeweb", "web link", "web-cite"],
   "start-date": [
     "end-date",
     "birth-date",
@@ -2288,7 +2379,6 @@ var hardcoded = {
   "*": "&#42;",
   asterisk: "&#42;",
   "long dash": "\u2014\u2014\u2014",
-  clear: "\n\n",
   "h.": "\u1E25",
   profit: "\u25B2",
   // loss: '▼',
@@ -2348,8 +2438,10 @@ var hardcoded = {
   spaces: "    ",
   in5: "     ",
   tombstone: "\u25FB",
-  // increase: '▲',
-  // decrease: '▼',
+  // trend arrows in statistics tables - wikipedia draws them as small images
+  increase: "\u25B2",
+  decrease: "\u25BC",
+  steady: "\u25AC",
   "no.": "#",
   "thin space": " ",
   thinspace: " ",
@@ -2393,7 +2485,6 @@ var hardcoded = {
   dprime: "\u2033",
   minus: "\u2212",
   "\u2212": "\u2212",
-  "\xB1": "\xB1",
   pm: "\xB1",
   "sup minus": "\u207B",
   divide: "\xF7",
@@ -2417,7 +2508,8 @@ var hardcoded = {
   "'\"": `'"`,
   "\"'": `"'`,
   '-"': '"',
-  "-'": "'"
+  "-'": "'",
+  "'-": "'"
 };
 
 const defaults$2 = Object.freeze({
@@ -2495,7 +2587,161 @@ function postprocess(line) {
   return line;
 }
 
-const external_link = /\[(https?|news|ftp|mailto|gopher|irc)(:\/\/(?:(?!\[(?:https?|news|ftp|mailto|gopher|irc):\/\/)[^\]| ]){4,1500})([| ](?:(?!\[(?:https?|news|ftp|mailto|gopher|irc):\/\/).){0,2000}?)?\]/g;
+const opener = "[";
+const closer = "]";
+function nested_find(text) {
+  const out = [];
+  let open = 0;
+  let start = -1;
+  let openCount = 0;
+  let closeCount = 0;
+  const len = text.length;
+  for (let i = 0; i < len; i++) {
+    if (start === -1) {
+      i = text.indexOf(opener, i);
+      if (i === -1) {
+        break;
+      }
+    }
+    const c = text[i];
+    if (c === opener) {
+      if (start === -1) {
+        start = i;
+        openCount = 0;
+        closeCount = 0;
+      }
+      open += 1;
+      openCount += 1;
+    } else if (c === closer) {
+      open -= 1;
+      if (open < 0) {
+        open = 0;
+      }
+      closeCount += 1;
+    }
+    if (open === 0 && start !== -1) {
+      let found = text.slice(start, i + 1);
+      if (openCount > closeCount) {
+        found += closer;
+      }
+      out.push(found);
+      start = -1;
+    }
+  }
+  return out;
+}
+
+let world = {};
+const setDefaultWorld = (w) => {
+  world = w;
+};
+const getDefaultWorld = () => world;
+
+const normalizeFile = (file) => {
+  const namespace = getDefaultWorld()._cached.fileNamespaceReg;
+  file = file.trim();
+  if (file.startsWith("[[")) {
+    file = file.slice(2).replace(/^:/, "").split(/[|\]]/, 1)[0].trim();
+  }
+  file = file.replace(namespace, (prefix) => {
+    if (/^(file|image):$/i.test(prefix)) {
+      return prefix;
+    }
+    return "File:";
+  });
+  if (!file) {
+    return "";
+  }
+  if (!/^(image|file):/i.test(file)) {
+    file = `File:${file}`;
+  }
+  file = file.charAt(0).toUpperCase() + file.substring(1);
+  return file.replace(/ /g, "_");
+};
+
+const linkToFile = /^\[\[:/;
+const imgLayouts = {
+  thumb: true,
+  thumbnail: true,
+  frame: true,
+  framed: true,
+  frameless: true,
+  border: true,
+  right: true,
+  left: true,
+  center: true,
+  top: true,
+  bottom: true,
+  none: true,
+  upright: true,
+  baseline: true,
+  middle: true,
+  sub: true,
+  super: true
+};
+const parseImgString = function(wiki, opts = defaults$2) {
+  const source = wiki;
+  wiki = wiki.trim();
+  if (!wiki.startsWith("[[")) {
+    const file2 = normalizeFile(wiki);
+    if (!file2) {
+      return null;
+    }
+    wiki = `[[${file2}]]`;
+  }
+  let m = wiki.slice(0, 500).match(getDefaultWorld()._cached.imageFileReg);
+  if (m === null || !m[2]) {
+    return null;
+  }
+  if (linkToFile.test(wiki)) {
+    return null;
+  }
+  let file = `${m[1]}:${m[2] || ""}`;
+  if (file) {
+    file = normalizeFile(file);
+    let img = {
+      file,
+      wiki: source,
+      domain: opts.domain || defaults$2.domain
+    };
+    wiki = wiki.replace(/^\[\[/, "");
+    wiki = wiki.replace(/\]\]$/, "");
+    let parsed = parseArguments$2(wiki, [], opts);
+    let arr = parsed.list || [];
+    if (parsed.alt) {
+      img.alt = parsed.alt.text;
+    }
+    arr = arr.filter((item) => {
+      let text = item.text.trim();
+      return !Object.hasOwn(imgLayouts, text) && !/^(?:\d+(?:x\d+)?|x\d+)px$/.test(text);
+    });
+    if (arr.at(-1)) {
+      img.caption = arr.at(-1);
+    }
+    return img;
+  }
+  return null;
+};
+
+const parseImages = function(block, opts) {
+  if (!block.text.includes("[[")) {
+    return;
+  }
+  const isFile = getDefaultWorld()._cached.fileReg;
+  nested_find(block.text).forEach((str) => {
+    if (isFile.test(str) === false) {
+      return;
+    }
+    const img = parseImgString(str, opts);
+    if (img) {
+      block.images ||= [];
+      block.images.push(img);
+      block.text = block.text.replace(str, "");
+    }
+  });
+};
+
+const external_link = /\[((?:https?|news|ftp|gopher|irc):\/\/|(?<!\[\[)(?:(?:mailto|news):|\/\/))((?:(?!\[(?:\/\/|(?:https?|news|ftp|mailto|gopher|irc):))[^\]| ]){1,1500})([| ](?:(?!\[(?:\/\/|(?:https?|news|ftp|mailto|gopher|irc):)).){0,2000}?)?\]/g;
 const external_links = function(wiki, _opts = defaults$2) {
   let links = [];
   wiki.replace(external_link, function(match, protocol, link, text) {
@@ -2717,17 +2963,12 @@ const replaceLinks = function(str, links, toText) {
   return done + str;
 };
 
-const fileLink = /\[\[File:((?:(?!\[\[File:).){2,80}?)\|((?:(?!\[\[File:)[^\]])+)\]\](\w{0,5})/g;
-const removeLinks = function(line) {
-  line = line.replace(fileLink, "$1");
-  return line;
-};
 const fromBlock = function(block, opts = defaults$2) {
   let wiki = block.text;
   let links = parse_links(wiki, opts) || [];
   if (links.length > 0) {
     block.links = links;
-    wiki = removeLinks(replaceLinks(wiki, links, (link) => String(link.text)));
+    wiki = replaceLinks(wiki, links, (link) => String(link.text));
     block.text = wiki;
   }
 };
@@ -2807,6 +3048,7 @@ function fromText(str, opts = defaults$2) {
     // bolds: [],
     // italics: [],
   };
+  parseImages(block, opts);
   fromBlock(block, opts);
   block.text = postprocess(block.text);
   block = parseFormatting(block);
@@ -2855,8 +3097,8 @@ const pipeSplitter = function(tmpl) {
   return arr;
 };
 
-const hasKey = /^[\p{Letter}0-9._/\- '()\t]+=/iu;
-const reserved = {
+const hasKey$1 = /^[\p{Letter}0-9._/\- '()\t]+=/iu;
+const reserved$1 = {
   template: true,
   list: true,
   prototype: true
@@ -2866,7 +3108,7 @@ const parseKey = function(str) {
   let key = parts[0] || "";
   key = key.toLowerCase().trim();
   let val = parts.slice(1).join("=");
-  if (Object.hasOwn(reserved, key)) {
+  if (Object.hasOwn(reserved$1, key)) {
     key = "_" + key;
   }
   return {
@@ -2878,7 +3120,7 @@ const keyMaker = function(arr, order) {
   let keyIndex = 0;
   return arr.reduce((h, str = "") => {
     str = str.trim();
-    if (hasKey.test(str) === true) {
+    if (hasKey$1.test(str) === true) {
       let res = parseKey(str);
       if (res.key) {
         if (h[res.key] && !res.val) {
@@ -2961,7 +3203,7 @@ const inline$1 = (position, wiki, _parse, opts) => {
   return { data: null, replacement: args[String(position)]?.wiki || "" };
 };
 
-let templates$e = {
+let templates$f = {
   p1: 0,
   p2: 1,
   p3: 2,
@@ -2987,12 +3229,12 @@ let templates$e = {
   "background color": 1
 };
 let zeros = [
-  "nastaliq,defn,lino,finedetail,nobold,noitalic,nocaps,vanchor,taste,baseball secondary style,nowrap,nobr,big",
+  "nastaliq,nq,defn,lino,finedetail,nobold,noitalic,nocaps,vanchor,taste,baseball secondary style,nowrap,nobr,big",
   "cquote,pull quote,smaller,midsize,larger,kbd,bigger,large,mono,strongbad,stronggood,huge,xt,xt2,!xt,xtn,xtd,dc",
   "dcr,mxt,!mxt,mxtn,mxtd,bxt,!bxt,bxtn,bxtd,pre,var,mvar,pre2,code,char,symb,dabsearch",
   // these should escape certain chars
   "nowiki,nowiki2,unstrip,unstripnowiki,plain text,make code,killmarkers,longitem,longlink,strikethrough,underline",
-  "uuline,not a typo,text,var serif,double underline,ne,left,right,center,centered,justify,smalldiv,bold div",
+  "uuline,text,var serif,double underline,ne,left,right,center,centered,justify,smalldiv,bold div",
   "monodiv,italic div,bigdiv,strikethroughdiv,strikethrough color,video game release/abbr,nobel abbr",
   "overline,overarc,normal,norm,tmath,vec,subst,highlight,tq,subst:nft,subst:nwft,subst:nfa",
   // --- inline formatting wrappers that keep their text
@@ -3002,7 +3244,7 @@ let zeros = [
   // inline-cleanup spans wrap article prose
   "citation needed span,clarify span,dubious span,copyedit span,who span,when span",
   // https://en.wikipedia.org/wiki/Template:Not_a_typo
-  "typo,not typo,proper name,as written,intentionally,visible anchor,usurped",
+  "intentionally,visible anchor,usurped",
   "pagelinks",
   // https://en.wikipedia.org/wiki/Category:Text_color_templates - {{red|text}}
   "aqua,azure,black,blue,brown,burgundy,cyan,dark red,fuchsia,gold,gray,grey,green,lime,magenta,maroon,navy (color)",
@@ -3010,7 +3252,7 @@ let zeros = [
   "text color default"
 ].join(",").split(",");
 zeros.forEach((k) => {
-  templates$e[k] = 0;
+  templates$f[k] = 0;
 });
 const plain = /* @__PURE__ */ new Set(["nowiki", "nowiki2", "unstrip", "unstripnowiki", "plain text", "make code", "killmarkers"]);
 const positions = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
@@ -3018,12 +3260,19 @@ const plainText = (position) => (tmpl, _parse, opts) => {
   const args = parseArguments$2(tmpl, positions, opts);
   return { data: null, replacement: args[String(position)]?.text || "" };
 };
-const handlers = Object.fromEntries(Object.entries(templates$e).map(([name, position]) => {
+const handlers = Object.fromEntries(Object.entries(templates$f).map(([name, position]) => {
   if (plain.has(name)) {
     return [name, plainText(position)];
   }
   return [name, inline$1.bind(null, position)];
 }));
+const bothParts = (tmpl, _parse, opts) => {
+  const args = parseArguments$2(tmpl, ["first", "second"], opts);
+  return { data: null, replacement: (args.first?.wiki || "") + (args.second?.wiki || "") };
+};
+for (const name of ["not a typo", "typo", "not typo", "proper name", "as written"]) {
+  handlers[name] = bothParts;
+}
 
 const simplifyArguments = (args) => {
   const result = {};
@@ -3045,7 +3294,102 @@ const parseTextArguments = (wiki, order = [], opts) => {
   return simplifyArguments(parseArguments$2(wiki, order, opts));
 };
 
-let templates$d = {};
+const percentage = function(obj) {
+  if (!obj.numerator && !obj.denominator) {
+    return null;
+  }
+  let perc = Number(obj.numerator) / Number(obj.denominator);
+  perc *= 100;
+  return parseInt(String(perc), 10);
+};
+const toNumber$1 = function(str = "") {
+  if (typeof str === "number") {
+    return str;
+  }
+  str = str.replace(/,/g, "");
+  str = str.replace(/−/g, "-");
+  let num = Number(str);
+  if (isNaN(num)) {
+    return str;
+  }
+  return num;
+};
+const getLang = function(name) {
+  let lang = name.match(/ipac?-(.+)/);
+  if (lang !== null) {
+    return lang[1];
+  }
+  return null;
+};
+const titlecase = (str) => {
+  return str.charAt(0).toUpperCase() + str.substring(1);
+};
+const toOrdinal = function(i) {
+  let j = i % 10;
+  let k = i % 100;
+  if (j === 1 && k !== 11) {
+    return i + "st";
+  }
+  if (j === 2 && k !== 12) {
+    return i + "nd";
+  }
+  if (j === 3 && k !== 13) {
+    return i + "rd";
+  }
+  return i + "th";
+};
+const sisterProjects = {
+  wikt: "wiktionary",
+  commons: "commons",
+  c: "commons",
+  commonscat: "commonscat",
+  n: "wikinews",
+  q: "wikiquote",
+  s: "wikisource",
+  a: "wikiauthor",
+  b: "wikibooks",
+  voy: "wikivoyage",
+  v: "wikiversity",
+  d: "wikidata",
+  species: "wikispecies",
+  m: "meta",
+  mw: "mediawiki"
+};
+const asLink = (name = "") => {
+  const str = name.trim();
+  if (str.startsWith("[[") && str.endsWith("]]")) {
+    return str;
+  }
+  return str ? `[[${str}]]` : "";
+};
+const splitItems = (arr = []) => {
+  return arr.map((str) => str.split(/\n[ \t]*[*#:]+[ \t]*/)).flat().map((s) => s.trim().replace(/^[*#:]+[ \t]*/, "")).filter((s) => s);
+};
+const shipLink = (prefix = "", name = "", id = "", format = "") => {
+  if (!name) {
+    return "";
+  }
+  const withId = (str) => id ? `${str} (${id})` : str;
+  const page = withId([prefix, name].filter(Boolean).join(" "));
+  const labels = {
+    "1": id,
+    "2": name,
+    "3": withId(name),
+    "5": [prefix, id].filter(Boolean).join(" "),
+    "6": [prefix, name].filter(Boolean).join(" ")
+  };
+  const key = format.replace(/^-/, "");
+  const label = Object.hasOwn(labels, key) && labels[key] || page;
+  if (format.startsWith("-")) {
+    return label;
+  }
+  if (label === page) {
+    return `[[${page}]]`;
+  }
+  return `[[${page}|${label}]]`;
+};
+
+let templates$e = {};
 let arr = [
   // ships
   "mv",
@@ -3120,17 +3464,14 @@ let arr = [
   "usav"
 ];
 arr.forEach((word) => {
-  templates$d[word] = (tmpl, parse = parseTextArguments) => {
-    let { name, id } = parse(tmpl, ["name", "id"]);
-    return {
-      data: null,
-      replacement: id ? `[[${word.toUpperCase()} ${name} (${id})]]` : `[[${word.toUpperCase()} ${name}]]`
-    };
+  templates$e[word] = (tmpl, parse = parseTextArguments) => {
+    let { name, id, format } = parse(tmpl, ["name", "id", "format"]);
+    return { data: null, replacement: shipLink(word.toUpperCase(), name, id, format) };
   };
 });
-let links = ["no redirect", "tl-r", "template link no redirect", "redirect?", "auto link", "bl"];
-links.forEach((word) => {
-  templates$d[word] = (tmpl, parse = parseTextArguments) => {
+let links$1 = ["no redirect", "tl-r", "template link no redirect", "redirect?", "auto link", "bl"];
+links$1.forEach((word) => {
+  templates$e[word] = (tmpl, parse = parseTextArguments) => {
     let data = parse(tmpl, ["page", "text"]);
     if (data.text && data.text !== data.page) {
       return { data: null, replacement: `[[${data.page}|${data.text}]]` };
@@ -3194,78 +3535,6 @@ const mapChars = (table, str) => String(str).split("").map((c) => table[c] || c)
 const superscript = (str = "") => mapChars(sups, str);
 const subscript = (str = "") => mapChars(subs, str);
 
-const percentage = function(obj) {
-  if (!obj.numerator && !obj.denominator) {
-    return null;
-  }
-  let perc = Number(obj.numerator) / Number(obj.denominator);
-  perc *= 100;
-  return parseInt(String(perc), 10);
-};
-const toNumber$1 = function(str = "") {
-  if (typeof str === "number") {
-    return str;
-  }
-  str = str.replace(/,/g, "");
-  str = str.replace(/−/g, "-");
-  let num = Number(str);
-  if (isNaN(num)) {
-    return str;
-  }
-  return num;
-};
-const getLang = function(name) {
-  let lang = name.match(/ipac?-(.+)/);
-  if (lang !== null) {
-    return lang[1];
-  }
-  return null;
-};
-const titlecase = (str) => {
-  return str.charAt(0).toUpperCase() + str.substring(1);
-};
-const toOrdinal = function(i) {
-  let j = i % 10;
-  let k = i % 100;
-  if (j === 1 && k !== 11) {
-    return i + "st";
-  }
-  if (j === 2 && k !== 12) {
-    return i + "nd";
-  }
-  if (j === 3 && k !== 13) {
-    return i + "rd";
-  }
-  return i + "th";
-};
-const sisterProjects = {
-  wikt: "wiktionary",
-  commons: "commons",
-  c: "commons",
-  commonscat: "commonscat",
-  n: "wikinews",
-  q: "wikiquote",
-  s: "wikisource",
-  a: "wikiauthor",
-  b: "wikibooks",
-  voy: "wikivoyage",
-  v: "wikiversity",
-  d: "wikidata",
-  species: "wikispecies",
-  m: "meta",
-  mw: "mediawiki"
-};
-const asLink = (name = "") => {
-  const str = name.trim();
-  if (str.startsWith("[[") && str.endsWith("]]")) {
-    return str;
-  }
-  return str ? `[[${str}]]` : "";
-};
-const splitItems = (arr = []) => {
-  return arr.map((str) => str.split(/\n[ \t]*[*#:]+[ \t]*/)).flat().map((s) => s.trim().replace(/^[*#:]+[ \t]*/, "")).filter((s) => s);
-};
-
 const units = {
   // length
   km: { to: "mi", factor: 0.621371192 },
@@ -3300,6 +3569,16 @@ const units = {
   "m/s": { to: "ft/s", factor: 3.2808399 },
   kn: { to: "km/h", factor: 1.852 }
 };
+const links = {
+  km: { to: "m", factor: 1e3 },
+  m: { to: "cm", factor: 100 },
+  km2: { to: "ha", factor: 100 },
+  ha: { to: "m2", factor: 1e4 },
+  t: { to: "kg", factor: 1e3 },
+  kg: { to: "g", factor: 1e3 },
+  l: { to: "ml", factor: 1e3 },
+  "m/s": { to: "km/h", factor: 3.6 }
+};
 const symbols = {
   km2: "km\xB2",
   m2: "m\xB2",
@@ -3319,7 +3598,7 @@ const symbols = {
   "\xB0C": "\xB0C",
   "\xB0F": "\xB0F"
 };
-const names = {
+const names$1 = {
   km: ["kilometre", "kilometres", "kilometer", "kilometers"],
   mi: ["mile", "miles"],
   m: ["metre", "metres", "meter", "meters"],
@@ -3362,17 +3641,17 @@ const shortYear = (year, after) => {
 };
 const unitSymbol = (unit = "") => symbols[unit] || unit;
 const unitName = (unit = "", value = "", opts = {}) => {
-  let names$1 = names[unit] || names[unit.toLowerCase()];
-  if (!names$1) {
+  let names = names$1[unit] || names$1[unit.toLowerCase()];
+  if (!names) {
     return unitSymbol(unit);
   }
-  const us = opts.sp === "us" && names$1.length === 4;
+  const us = opts.sp === "us" && names.length === 4;
   const plural = opts.adj !== "on" && Number(String(value).replace(/,/g, "")) !== 1;
   let i = plural ? 1 : 0;
   if (us) {
     i += 2;
   }
-  return names$1[i];
+  return names[i];
 };
 const spellInput = (opts = {}) => opts.abbr !== "on" && opts.abbr !== "in" && opts.abbr !== "values";
 const spellOutput = (opts = {}) => opts.abbr === "off" || opts.abbr === "in";
@@ -3382,6 +3661,12 @@ const withCommas = (str) => {
     int = Number(int).toLocaleString("en-US");
   }
   return dec !== void 0 ? `${int}.${dec}` : int;
+};
+const groupDigits = (str) => {
+  if (/\de/i.test(str) && Number.isFinite(Number(str))) {
+    str = String(Number(str));
+  }
+  return withCommas(str);
 };
 const moreExact = { ft: 0.3048, lb: 0.45359237 };
 const defaultPlaces = (value, n, out, to, kelvin) => {
@@ -3430,12 +3715,36 @@ const unitCode = (str = "") => {
     return str;
   }
   const lower = str.toLowerCase();
-  return Object.keys(names).find((code) => names[code].includes(lower)) || str;
+  return Object.keys(names$1).find((code) => names$1[code].includes(lower)) || str;
+};
+const findFactor = (from, to) => {
+  const factors = { [from]: 1 };
+  const add = (unit, factor) => {
+    factors[unit] ??= factor;
+  };
+  const queue = [from];
+  for (const unit of queue) {
+    for (const table of [units, links]) {
+      if (Object.hasOwn(table, unit)) {
+        add(table[unit].to, factors[unit] * table[unit].factor);
+      }
+      Object.keys(table).forEach((key) => {
+        if (table[key].to === unit) {
+          add(key, factors[unit] / table[key].factor);
+        }
+      });
+    }
+    if (Object.hasOwn(factors, to)) {
+      return factors[to];
+    }
+    queue.push(...Object.keys(factors).filter((key) => !queue.includes(key)));
+  }
+  return null;
 };
 const convertUnits = (value, from, to, opts = {}) => {
   from = unitCode(from);
   to = unitCode(to);
-  const outUnit = (unit2, out2) => spellOutput(opts) ? unitName(unit2, out2, opts) : unitSymbol(unit2);
+  const outUnit = (unit2, out2) => spellOutput(opts) || unit2 === "acre" ? unitName(unit2, out2, opts) : unitSymbol(unit2);
   let n = Number(value.replace(/,/g, ""));
   if (!Number.isFinite(n)) {
     return null;
@@ -3466,24 +3775,30 @@ const convertUnits = (value, from, to, opts = {}) => {
     const kelvin = { C: n + 273.15, F: (n - 32) * 5 / 9 + 273.15, K: n }[from];
     return `${format(out2, kelvin)} ${unitSymbol(to)}`;
   }
-  let unit = units[from] || units[from.toLowerCase()];
+  const unitKey = (str) => names$1[str] ? str : str.toLowerCase();
+  let unit = units[unitKey(from)];
   if (!unit) {
     return null;
   }
   to ||= unit.to;
-  let factor = unit.factor;
-  if (to !== unit.to) {
-    let other = units[to] || units[to.toLowerCase()];
-    if (other && other.to === from) {
-      factor = 1 / other.factor;
-    } else {
-      return null;
-    }
+  const factor = to === unit.to ? unit.factor : findFactor(unitKey(from), unitKey(to));
+  if (!factor) {
+    return null;
   }
   const out = format(n * factor);
   return `${out} ${outUnit(to, out)}`;
 };
+const rangeWords = /* @__PURE__ */ new Set(["-", "\u2013", "to", "and", "or", "by", "x", "xx", "\xD7"]);
+const plusMinus = (upper = "", lower = "") => {
+  const [up, low] = [upper, lower].map((str) => str.replace(/^[-+−±]/, ""));
+  return low ? `+${up}\u2212${low}` : `\xB1${up}`;
+};
 var functions = {
+  // https://en.wikipedia.org/wiki/Template:± - {{±|5}} → ±5, {{±|5|3}} → +5−3
+  "\xB1": (tmpl, parse = parseTextArguments) => {
+    const obj = parse(tmpl, ["upper", "lower"]);
+    return { data: null, replacement: plusMinus(obj.upper, obj.lower) };
+  },
   transliteration: (tmpl, parse = parseTextArguments) => {
     let obj = parse(tmpl, ["1", "2", "3"]);
     return { data: null, replacement: obj["3"] ?? obj["2"] ?? "" };
@@ -3610,6 +3925,25 @@ var functions = {
     }
     return { data: null, replacement: str };
   },
+  // https://en.wikipedia.org/wiki/Template:Duration
+  // {{duration|1|2|3}} → 1:02:03, {{duration|m=4|s=5}} → 4:05, {{duration|3:45}} → 3:45
+  duration: (tmpl, parse = parseTextArguments) => {
+    const obj = parse(tmpl, ["h", "m", "s"]);
+    const isText = obj.duration || obj.h && !Number.isFinite(Number(obj.h));
+    if (isText) {
+      return { data: null, replacement: obj.duration || obj.h };
+    }
+    const parts = [obj.m, obj.s];
+    if (obj.h) {
+      parts.unshift(obj.h);
+    }
+    const nums = parts.map((str) => Number(str || 0));
+    if (!nums.every(Number.isFinite) || nums.every((n) => n === 0)) {
+      return { data: null, replacement: "" };
+    }
+    const padded = nums.map((n, i) => i > 0 && n < 10 ? `0${n}` : String(n));
+    return { data: null, replacement: padded.join(":") };
+  },
   // https://en.wikipedia.org/wiki/Template:Key_press
   // {{key press|Ctrl|C}} → Ctrl+C
   "key press": (tmpl, parse = parseTextArguments) => {
@@ -3649,8 +3983,8 @@ var functions = {
   century: (tmpl, parse = parseTextArguments) => {
     let obj = parse(tmpl, ["year"]);
     let year = parseInt(obj.year, 10);
-    year = Math.floor(year / 100) + 1;
-    return { data: null, replacement: `${year}` };
+    let century = Math.floor((year - 1) / 100) + 1 - (year < 1 ? 1 : 0);
+    return { data: null, replacement: `${century}` };
   },
   //https://en.wikipedia.org/wiki/Template:Radic
   radic: (tmpl, parse = parseTextArguments) => {
@@ -3683,11 +4017,6 @@ var functions = {
       attrs = "|" + obj.list.join("|");
     }
     return { data: null, replacement: "{{" + (obj.text || "") + attrs + "}}" };
-  },
-  hlist: (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl);
-    obj.list ||= [];
-    return { data: null, replacement: obj.list.join(" \xB7 ") };
   },
   pagelist: (tmpl, parse = parseTextArguments) => {
     let arr = parse(tmpl).list || [];
@@ -3723,13 +4052,25 @@ var functions = {
     let arr = splitItems(parse(tmpl).list).map((str) => "\u2022 " + str);
     return { data: null, replacement: arr.join("\n\n") };
   },
-  //a strange, newline-based list - https://en.wikipedia.org/wiki/Template:Plainlist
-  plainlist: (tmpl) => {
-    tmpl = strip(tmpl);
-    let arr = tmpl.split("|").slice(1);
-    arr = arr.join("|").split(/\n ?\* ?/);
-    arr = arr.filter((s) => s);
-    return { data: null, replacement: arr.join("\n\n") };
+  // {{portal-inline|Science fiction}} → Science fiction portal
+  "portal-inline": (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl, ["portal"]);
+    return { data: null, replacement: obj.portal ? `${obj.portal} portal` : "" };
+  },
+  // {{EC number|2.6.1.12}} → EC 2.6.1.12
+  "ec number": (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl, ["id"]);
+    return { data: null, replacement: obj.id ? `EC ${obj.id}` : "" };
+  },
+  // https://en.wikipedia.org/wiki/Template:Lookfrom
+  lookfrom: (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl, ["prefix"]);
+    return { data: null, replacement: obj.prefix ? `All pages with titles beginning with ${obj.prefix}` : "" };
+  },
+  // an archive link to a deprecated host - only the title is still shown
+  "deprecated archive": (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl);
+    return { data: null, replacement: obj.title || "" };
   },
   //https://en.wikipedia.org/wiki/Template:Term
   term: (tmpl, parse = parseTextArguments) => {
@@ -3828,11 +4169,13 @@ var functions = {
   //https://www.mediawiki.org/wiki/Help:Magic_words#Formatting
   formatnum: (tmpl, parse = parseTextArguments) => {
     tmpl = tmpl.replace(/:/, "|");
-    let obj = parse(tmpl, ["number"]);
+    let obj = parse(tmpl, ["number", "flag"]);
     let str = obj.number || "";
     str = str.replace(/,/g, "");
-    let num = Number(str);
-    return { data: null, replacement: num.toLocaleString() || "" };
+    if (obj.flag === "R" || obj.flag === "NOSEP") {
+      return { data: null, replacement: str };
+    }
+    return { data: null, replacement: groupDigits(str) };
   },
   //https://en.wikipedia.org/wiki/Template:Frac
   fraction: (tmpl, parse = parseTextArguments) => {
@@ -3848,22 +4191,29 @@ var functions = {
   //https://en.wikipedia.org/wiki/Template:Convert#Ranges_of_values
   // {{convert|37|ft|m}} → 37 feet (11 m) - the input unit is spelled out, the output abbreviated
   convert: (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl, ["num", "two", "three", "four", "five"]);
+    let obj = parse(tmpl, ["num", "two", "three", "four", "five", "six", "seven", "eight", "nine"]);
     if (obj.template === "cvt" && obj.abbr === void 0) {
       obj.abbr = "on";
     }
     const fmtNum = (n = "") => /^-?\d+(\.\d+)?$/.test(n) && obj.comma !== "off" ? withCommas(n) : n;
     const input = (unit = "", value = "") => spellInput(obj) ? unitName(unit, value, obj) : unitSymbol(unit);
-    if (obj.two === "-" || obj.two === "to" || obj.two === "and") {
-      if (obj.four) {
-        let str2 = `${fmtNum(obj.num)} ${obj.two} ${fmtNum(obj.three)} ${input(obj.four, obj.three)}`;
-        const a = obj.five ? convertUnits(obj.num, obj.four, obj.five, { abbr: obj.abbr }) : null;
-        const b = obj.five ? convertUnits(obj.three, obj.four, obj.five, { abbr: obj.abbr }) : null;
-        if (a && b) {
-          str2 += ` (${a.replace(/ [^ ]+$/, "")} ${obj.two} ${b})`;
-        }
-        return { data: null, replacement: str2 };
+    const args = [obj.two, obj.three, obj.four, obj.five, obj.six, obj.seven, obj.eight, obj.nine];
+    const values = [{ sep: "", num: obj.num }];
+    while (rangeWords.has(args[0]) && args[2]) {
+      const [sep, num] = args.splice(0, 2);
+      values.push({ sep: sep === "xx" ? " \xD7 " : ` ${sep} `, num });
+    }
+    if (values.length > 1) {
+      const [from, to2] = args;
+      let str2 = `${values.map((o) => o.sep + fmtNum(o.num)).join("")} ${input(from, values.at(-1).num)}`;
+      const converted2 = values.map((o) => to2 ? convertUnits(o.num, from, to2, { abbr: obj.abbr }) : null);
+      if (converted2.every((c) => c)) {
+        const unit = converted2.at(-1).replace(/^[^ ]+/, "");
+        str2 += ` (${values.map((o, k) => o.sep + converted2[k].split(" ")[0]).join("")}${unit})`;
       }
+      return { data: null, replacement: str2 };
+    }
+    if (obj.two === "-" || obj.two === "to" || obj.two === "and") {
       return { data: null, replacement: `${fmtNum(obj.num)} ${obj.two} ${input(obj.three, obj.num)}` };
     }
     if (obj.three && /^[0-9.]+$/.test(obj.three) && obj.four && /^[a-z]+$/i.test(obj.four)) {
@@ -3876,8 +4226,14 @@ var functions = {
     if (obj.adj === "on") {
       str = `${fmtNum(obj.num)}-${input(obj.two, obj.num)}`;
     }
-    let converted = convertUnits(obj.num || "", obj.two || "", obj.three, {
-      precision: obj.four,
+    let to = obj.three;
+    let precision = obj.four;
+    if (/^-?\d+$/.test(obj.three || "") && !obj.four) {
+      to = void 0;
+      precision = obj.three;
+    }
+    let converted = convertUnits(obj.num || "", obj.two || "", to, {
+      precision,
       sigfig: obj.sigfig,
       abbr: obj.abbr,
       sp: obj.sp
@@ -3993,14 +4349,19 @@ var functions = {
   },
   //https://en.wikipedia.org/wiki/Template:Val
   val: (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl, ["number", "uncertainty"]);
+    let obj = parse(tmpl, ["number", "uncertainty", "lower"]);
     let num = obj.number;
     if (num && Number(num)) {
-      num = Number(num).toLocaleString();
+      num = groupDigits(num);
     }
     let str = num || "";
-    if (obj.uncertainty) {
-      str += `\xB1${obj.uncertainty}`;
+    if (obj.uncertainty?.startsWith("(")) {
+      str += obj.uncertainty;
+    } else if (obj.uncertainty) {
+      str += plusMinus(obj.uncertainty, obj.lower);
+      if (obj.e && !obj.lower) {
+        str = `(${str})`;
+      }
     }
     if (obj.e) {
       str += `\xD710${superscript(obj.e)}`;
@@ -4009,7 +4370,7 @@ var functions = {
       str = obj.p + str;
     }
     if (obj.s) {
-      str = obj.s + str;
+      str += obj.s;
     }
     if (obj.u || obj.ul || obj.upl) {
       str = str + " " + unitSymbol(obj.u || obj.ul || obj.upl);
@@ -4291,13 +4652,10 @@ var functions = {
     return { data: null, replacement: `[[${name} stop|${name}]]` };
   },
   // boats
+  // {{ship|Japanese battleship|Yamato}}, {{ship|HMS|Dreadnought|1906|2}}
   ship: (tmpl, parse = parseTextArguments) => {
-    let { prefix, name, id } = parse(tmpl, ["prefix", "name", "id"]);
-    prefix ||= "";
-    return {
-      data: null,
-      replacement: id ? `[[${prefix.toUpperCase()} ${name}]]` : `[[${prefix.toUpperCase()} ${name}]]`
-    };
+    let { prefix, name, id, format } = parse(tmpl, ["prefix", "name", "id", "format"]);
+    return { data: null, replacement: shipLink(prefix, name, id, format) };
   },
   sclass: (tmpl, parse = parseTextArguments) => {
     let { cl, type } = parse(tmpl, ["cl", "type", "fmt"]);
@@ -4583,7 +4941,7 @@ var functions = {
     let n = Number(data.number) / Number(data.total);
     n *= 100;
     let dec = Number(data.decimals) || 0;
-    return { data: null, replacement: `${n.toFixed(dec)}% (${Number(data.number).toLocaleString()})` };
+    return { data: null, replacement: `${n.toFixed(dec)}% (${groupDigits(String(data.number))})` };
   },
   music: (tmpl, parse = parseTextArguments) => {
     let data = parse(tmpl, ["glyph"]);
@@ -4660,7 +5018,7 @@ let shorthands = [
   ["died-in", "d. "],
   ["married-in", "m. "]
 ];
-let fns$1 = shorthands.reduce((h, a) => {
+let fns$2 = shorthands.reduce((h, a) => {
   let [name, out] = a;
   h[name] = (tmpl, parse = parseTextArguments) => {
     let { first } = parse(tmpl, ["first"]);
@@ -4690,7 +5048,7 @@ let justNames = [
   "his/her"
 ];
 justNames.forEach((str) => {
-  fns$1[str] = str;
+  fns$2[str] = str;
 });
 
 const langText = (code = "", obj = {}, opts = {}) => {
@@ -4824,7 +5182,7 @@ var languages = {
   "post-nominals": postNominals
 };
 
-let templates$c = {};
+let templates$d = {};
 let more = [
   "sr-latn-cyrl",
   //first parameter latin, second cyrillic
@@ -5320,10 +5678,10 @@ let more = [
   // Santali
 ];
 more.forEach((k) => {
-  templates$c["lang-" + k] = langDash;
+  templates$d["lang-" + k] = langDash;
 });
 Object.keys(languages$1).forEach((k) => {
-  templates$c["lang-" + k] = langDash;
+  templates$d["lang-" + k] = langDash;
 });
 
 var flags = [
@@ -5779,7 +6137,7 @@ const findFlag = (code = "") => {
   code = aliases$1[code] || code;
   return flags.find((a) => code === a[1] || code === a[2]);
 };
-let templates$b = {
+let templates$c = {
   //https://en.wikipedia.org/wiki/Template:Flag
   // {{flag|USA}} →  USA
   flag: (tmpl, parse = parseTextArguments) => {
@@ -5870,10 +6228,10 @@ let templates$b = {
   }
 };
 flags.forEach((a) => {
-  if (Object.hasOwn(templates$b, a[1])) {
+  if (Object.hasOwn(templates$c, a[1])) {
     return;
   }
-  templates$b[a[1]] = (tmpl, parse = parseTextArguments) => {
+  templates$c[a[1]] = (tmpl, parse = parseTextArguments) => {
     let obj = parse(tmpl, order);
     if (obj.flag && !/^\d{4}$/.test(obj.flag)) {
       return { data: null, replacement: obj.flag };
@@ -5882,7 +6240,7 @@ flags.forEach((a) => {
   };
 });
 
-let templates$a = {};
+let templates$b = {};
 let cells = [
   "rh",
   "rh2",
@@ -5966,7 +6324,7 @@ let cells = [
   "defunct"
 ];
 cells.forEach((str) => {
-  templates$a[str] = (tmpl, parse = parseTextArguments) => {
+  templates$b[str] = (tmpl, parse = parseTextArguments) => {
     let data = parse(tmpl, ["text"]);
     return { data: null, replacement: data.text || titlecase(data.template) };
   };
@@ -6000,7 +6358,7 @@ let moreCells = [
   //{{WinDL|'''5'''–0 (H)}} keeps its score text
 ];
 moreCells.forEach((a) => {
-  templates$a[a[0]] = (tmpl, parse = parseTextArguments) => {
+  templates$b[a[0]] = (tmpl, parse = parseTextArguments) => {
     let data = parse(tmpl, ["text"]);
     return { data: null, replacement: data.text || a[1] };
   };
@@ -6060,6 +6418,22 @@ const harvnb = (tmpl, parse = parseTextArguments) => {
   }
   return { data: null, replacement: str };
 };
+const harvs = (tmpl, parse = parseTextArguments) => {
+  let obj = parse(tmpl);
+  let arr = (obj.list || []).map((s) => s.trim());
+  let name = obj.last || obj.last1 || obj.author || "";
+  let years = [obj.year, obj.year2, obj.year3, obj.year4, obj.year5].filter((s) => s).join(", ");
+  if (!name || !years) {
+    return { data: null, replacement: name || years };
+  }
+  if (arr.includes("nb")) {
+    return { data: null, replacement: `${name} ${years}` };
+  }
+  if (arr.includes("txt") || obj.txt) {
+    return { data: null, replacement: `${name} (${years})` };
+  }
+  return { data: null, replacement: `(${name} ${years})` };
+};
 const sectionLink = (tmpl, parse = parseTextArguments) => {
   let obj = parse(tmpl);
   let arr = obj.list || [];
@@ -6092,7 +6466,8 @@ const centuryName = (tmpl, parse = parseTextArguments) => {
     return { data: null, replacement: "" };
   }
   const sep = obj.dash ? "-" : " ";
-  return { data: null, replacement: `${toOrdinal(Math.floor(year / 100) + 1)}${sep}century` };
+  const isDecade = /s\s*$/.test(obj.year);
+  return { data: null, replacement: `${toOrdinal(Math.floor((isDecade ? year : year - 1) / 100) + 1)}${sep}century` };
 };
 const crossreference = (tmpl, parse = parseTextArguments) => {
   let obj = parse(tmpl, ["text"]);
@@ -6254,7 +6629,13 @@ const categoryLink = (tmpl, parse = parseTextArguments) => {
   let name = obj.category.replace(/^category:/i, "");
   return { data: null, replacement: `[[:Category:${name}|${obj.text || "Category:" + name}]]` };
 };
+const sfnref = (tmpl, parse = parseTextArguments) => {
+  let obj = parse(tmpl);
+  let arr = (obj.list || []).map((s) => s.trim()).filter((s) => s);
+  return { data: null, replacement: "CITEREF" + arr.join("") };
+};
 var inline = {
+  sfnref,
   "in lang": inLang,
   done,
   "link note": linkNote,
@@ -6264,6 +6645,7 @@ var inline = {
   harv,
   harvtxt,
   "harvard citation no brackets": harvnb,
+  harvs,
   "section link": sectionLink,
   updated,
   "century name from decade or year": centuryName,
@@ -6341,7 +6723,7 @@ const pad = function(num) {
   }
   return String(num);
 };
-const toText$2 = function(date) {
+const toText$1 = function(date) {
   let str = String(date.year || "");
   if (date.month !== void 0 && Object.hasOwn(months$2, date.month) === true) {
     if (date.date === void 0) {
@@ -6388,7 +6770,7 @@ const fmt = function(date, obj = {}) {
   if (isYes(obj.df) && !isYes(obj.mf)) {
     return toTextBritish(date);
   }
-  return toText$2(date);
+  return toText$1(date);
 };
 
 const rawArgs = (tmpl) => {
@@ -6536,7 +6918,7 @@ const isNumeric = (str = "") => {
   return /\d/.test(str) && /^[-+]?[\d.]+(e[-+]?\d+)?$/i.test(str) && str.split(".").length <= 2;
 };
 const sameValue = (a, b) => a === b || isNumeric(a) && isNumeric(b) && Number(a) === Number(b);
-const templates$9 = {
+const templates$a = {
   // {{#expr: 1 + 2 }} → 3
   "#expr": (tmpl) => {
     let [str = ""] = rawArgs(tmpl);
@@ -6639,11 +7021,11 @@ const templates$9 = {
       d = ymd([now.getFullYear(), now.getMonth() + 1, now.getDate()]);
     }
     const pad = (n) => String(n).padStart(2, "0");
-    const months = toText$2({ year: 2e3, month: d.month, date: 1 }).replace(/ 1, 2000$/, "");
+    const months = toText$1({ year: 2e3, month: d.month, date: 1 }).replace(/ 1, 2000$/, "");
     const known = {
       "Y-m-d": `${d.year}-${pad(d.month)}-${pad(d.date)}`,
       "j F Y": toTextBritish(d),
-      "F j, Y": toText$2(d),
+      "F j, Y": toText$1(d),
       "d F Y": `${pad(d.date)} ${months} ${d.year}`,
       "F Y": `${months} ${d.year}`,
       Y: String(d.year),
@@ -6934,7 +7316,28 @@ const removeFirstWord = (tmpl, parse = parseTextArguments) => {
   let arr = (obj.text || "").trim().split(/\s+/);
   return { data: null, replacement: arr.slice(1).join(" ") };
 };
+const commas = (digits) => {
+  let out = "";
+  for (let i = 0; i < digits.length; i += 1) {
+    if (i > 0 && (digits.length - i) % 3 === 0) {
+      out += ",";
+    }
+    out += digits[i];
+  }
+  return out;
+};
+const inflation = (tmpl, parse = parseTextArguments) => {
+  let obj = parse(tmpl, ["index", "value", "start_year", "end_year"]);
+  let value = String(obj.value || "").trim();
+  let sign = obj.cursign || "";
+  let m = value.match(/^(-?)(\d+)(\.\d+)?$/);
+  if (!m) {
+    return { data: null, replacement: value ? sign + value : "" };
+  }
+  return { data: null, replacement: sign + m[1] + commas(m[2]) + (m[3] || "") };
+};
 var numbers = {
+  inflation,
   roman,
   binary,
   nts,
@@ -7017,9 +7420,9 @@ const makeTeam = (name, info) => {
     return { data: null, replacement: `${found[0]} ${link}` };
   };
 };
-let templates$8 = {};
+let templates$9 = {};
 Object.keys(teams).forEach((name) => {
-  templates$8[name] = makeTeam(name, teams[name]);
+  templates$9[name] = makeTeam(name, teams[name]);
 });
 const games = (obj) => {
   let str = (obj.games || "").trim();
@@ -7064,7 +7467,7 @@ const noflag = (tmpl, parse = parseTextArguments) => {
   let obj = parse(tmpl, ["name"]);
   return { data: null, replacement: obj.name || "" };
 };
-Object.assign(templates$8, {
+Object.assign(templates$9, {
   flagioc: flagIOC,
   flagioc2: flagIOC,
   flagiocteam: flagIOC,
@@ -7078,7 +7481,7 @@ const seasonLink = (series) => (tmpl, parse = parseTextArguments) => {
   let { year } = parse(tmpl, ["year"]);
   return { data: null, replacement: year ? `[[${year} ${series}|${year}]]` : "" };
 };
-Object.assign(templates$8, {
+Object.assign(templates$9, {
   wsy: seasonLink("World Series"),
   alcsy: seasonLink("American League Championship Series"),
   nlcsy: seasonLink("National League Championship Series"),
@@ -7169,118 +7572,26 @@ const nox = (tmpl, parse = parseTextArguments) => {
   const formula = "NO" + subscript(x);
   return { data: { formula }, replacement: obj.link ? `[[NO${x}|${formula}]]` : formula };
 };
-const templates$7 = { chem, chem2, nox };
+const templates$8 = { chem, chem2, nox };
 Object.keys(pages).forEach((k) => {
-  templates$7[k] = compound;
+  templates$8[k] = compound;
 });
-templates$7["h2o-nl"] = compound;
+templates$8["h2o-nl"] = compound;
 
 var textTmpl = {
-  ...templates$b,
   ...templates$c,
+  ...templates$d,
   ...hardcoded,
   ...handlers,
-  ...templates$d,
+  ...templates$e,
   ...functions,
-  ...fns$1,
-  ...templates$a,
+  ...fns$2,
+  ...templates$b,
   ...inline,
-  ...templates$9,
+  ...templates$a,
   ...numbers,
-  ...templates$8,
-  ...templates$7
-};
-
-let world = {};
-const setDefaultWorld = (w) => {
-  world = w;
-};
-const getDefaultWorld = () => world;
-
-const normalizeFile = (file) => {
-  const namespace = getDefaultWorld()._cached.fileNamespaceReg;
-  file = file.trim();
-  if (file.startsWith("[[")) {
-    file = file.slice(2).replace(/^:/, "").split(/[|\]]/, 1)[0].trim();
-  }
-  file = file.replace(namespace, (prefix) => {
-    if (/^(file|image):$/i.test(prefix)) {
-      return prefix;
-    }
-    return "File:";
-  });
-  if (!file) {
-    return "";
-  }
-  if (!/^(image|file):/i.test(file)) {
-    file = `File:${file}`;
-  }
-  file = file.charAt(0).toUpperCase() + file.substring(1);
-  return file.replace(/ /g, "_");
-};
-
-const linkToFile = /^\[\[:/;
-const imgLayouts = {
-  thumb: true,
-  thumbnail: true,
-  frame: true,
-  framed: true,
-  frameless: true,
-  border: true,
-  right: true,
-  left: true,
-  center: true,
-  top: true,
-  bottom: true,
-  none: true,
-  upright: true,
-  baseline: true,
-  middle: true,
-  sub: true,
-  super: true
-};
-const parseImgString = function(wiki, opts = defaults$2) {
-  const source = wiki;
-  wiki = wiki.trim();
-  if (!wiki.startsWith("[[")) {
-    const file2 = normalizeFile(wiki);
-    if (!file2) {
-      return null;
-    }
-    wiki = `[[${file2}]]`;
-  }
-  let m = wiki.slice(0, 500).match(getDefaultWorld()._cached.imageFileReg);
-  if (m === null || !m[2]) {
-    return null;
-  }
-  if (linkToFile.test(wiki)) {
-    return null;
-  }
-  let file = `${m[1]}:${m[2] || ""}`;
-  if (file) {
-    file = normalizeFile(file);
-    let img = {
-      file,
-      wiki: source,
-      domain: opts.domain || defaults$2.domain
-    };
-    wiki = wiki.replace(/^\[\[/, "");
-    wiki = wiki.replace(/\]\]$/, "");
-    let parsed = parseArguments$2(wiki, [], opts);
-    let arr = parsed.list || [];
-    if (parsed.alt) {
-      img.alt = parsed.alt.text;
-    }
-    arr = arr.filter((item) => {
-      let text = item.text.trim();
-      return !Object.hasOwn(imgLayouts, text) && !/^(?:\d+(?:x\d+)?|x\d+)px$/.test(text);
-    });
-    if (arr.at(-1)) {
-      img.caption = arr.at(-1);
-    }
-    return img;
-  }
-  return null;
+  ...templates$9,
+  ...templates$8
 };
 
 const keys$1 = {
@@ -7356,7 +7667,7 @@ const keys$1 = {
 };
 const labels = /* @__PURE__ */ new Set(["pron", "lang", "local", "uk", "us", "ukus", "usuk", "also", "alt", "ipa", "wasm", "pronunciation", "english"]);
 
-var fns = {
+var fns$1 = {
   // just parse it and do nothing
   "citation needed": (tmpl, parse = parseTextArguments) => {
     const payload = parse(tmpl);
@@ -7391,28 +7702,11 @@ var fns = {
     obj.template = "ipac";
     return { data: obj, replacement: "" };
   },
-  quote: (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl, ["text", "author"]);
-    if (obj.text) {
-      let str = `"${obj.text}"`;
-      if (obj.author) {
-        str += "\n\n";
-        str += `    - ${obj.author}`;
-      }
-      return { data: obj, replacement: str + "\n" };
-    }
-    return { data: obj, replacement: "" };
-  },
   //this one sucks - https://en.wikipedia.org/wiki/Template:GNIS
   "cite gnis": (tmpl, parse = parseTextArguments) => {
     let obj = parse(tmpl, ["id", "name", "type"]);
     obj.type = "gnis";
     obj.template = "citation";
-    return { data: obj, replacement: "" };
-  },
-  "spoken wikipedia": (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl, ["file", "date"]);
-    obj.template = "audio";
     return { data: obj, replacement: "" };
   },
   //yellow card
@@ -7438,77 +7732,24 @@ var fns = {
     return { data: obj, replacement: "" };
   },
   //https://en.wikipedia.org/wiki/Template:Sfn
+  // {{sfn|Smith|Jones|2001|p=4}} - up to four surnames, then the year
   sfn: (tmpl, parser = parseTextArguments) => {
-    let obj = parser(tmpl, ["author", "year", "location"]);
-    return { data: obj, replacement: "" };
-  },
-  //https://en.wikipedia.org/wiki/Template:Redirect
-  redirect: (tmpl, parse = parseTextArguments) => {
-    let data = parse(tmpl, ["redirect"]);
-    let lines = data.list || [];
-    let links = [];
-    for (let i = 0; i < lines.length; i += 2) {
-      links.push({
-        page: lines[i + 1],
-        desc: lines[i]
-      });
+    let obj = parser(tmpl);
+    const list = (obj.list || []).map((s) => s.trim()).filter((s) => s);
+    delete obj.list;
+    if (list.length > 1 && (/^[0-9]{4}[a-z]?$|^n\.d\.$/i.test(list.at(-1)) || list.length > 4)) {
+      obj.year = list.pop();
     }
-    let obj = {
-      template: "redirect",
-      redirect: data.redirect,
-      links
-    };
-    return { data: obj, replacement: "" };
-  },
-  //https://en.wikipedia.org/wiki/Template:Sister_project_links
-  "sister project links": (tmpl, parse = parseTextArguments) => {
-    let data = parse(tmpl);
-    let links = {};
-    Object.keys(sisterProjects).forEach((k) => {
-      if (Object.hasOwn(data, k) === true) {
-        links[sisterProjects[k]] = data[k];
-      }
+    list.slice(0, 4).forEach((name, i) => {
+      obj[i === 0 ? "author" : "author" + (i + 1)] = name;
     });
-    let obj = {
-      template: "sister project links",
-      links
-    };
     return { data: obj, replacement: "" };
   },
-  //https://en.wikipedia.org/wiki/Template:Subject_bar
-  "subject bar": (tmpl, parse = parseTextArguments) => {
-    let data = parse(tmpl);
-    Object.keys(data).forEach((k) => {
-      if (Object.hasOwn(sisterProjects, k)) {
-        data[sisterProjects[k]] = data[k];
-        delete data[k];
-      }
-    });
-    let obj = {
-      template: "subject bar",
-      links: data
-    };
+  //https://en.wikipedia.org/wiki/Template:Refn
+  // an explanatory footnote - its text is the reference, like a bare <ref>
+  refn: (tmpl, parser = parseTextArguments) => {
+    let obj = parser(tmpl, ["inline"]);
     return { data: obj, replacement: "" };
-  },
-  //amazingly, this one does not obey any known patterns
-  //https://en.wikipedia.org/wiki/Template:Gallery
-  gallery: (tmpl, _parse = parseTextArguments, opts) => {
-    const args = parseArguments$2(tmpl, [], opts);
-    const items = args.list || [];
-    const images = [];
-    for (let i = 0; i < items.length; i += 2) {
-      const file = items[i].wiki.trim();
-      const caption = items[i + 1]?.wiki || "";
-      const image = parseImgString(`[[${file}|${caption}]]`, opts);
-      if (image) {
-        const alt = args[`alt${i / 2 + 1}`];
-        if (alt) {
-          image.alt = alt.text;
-        }
-        images.push(image);
-      }
-    }
-    return { data: { images }, replacement: "" };
   },
   //https://en.wikipedia.org/wiki/Template:Sky
   sky: (tmpl, parse = parseTextArguments) => {
@@ -7539,190 +7780,6 @@ var fns = {
     };
     return { data: template, replacement: "" };
   },
-  // Parse https://en.wikipedia.org/wiki/Template:Medical_cases_chart -- see
-  // https://en.wikipedia.org/wiki/Module:Medical_cases_chart for the original
-  // parsing code.
-  "medical cases chart": (tmpl, parse = parseTextArguments) => {
-    let order = [
-      "date",
-      "deathsExpr",
-      "recoveriesExpr",
-      "casesExpr",
-      "4thExpr",
-      "5thExpr",
-      "col1",
-      "col1Change",
-      "col2",
-      "col2Change"
-    ];
-    let obj = parse(tmpl);
-    obj.data ||= "";
-    let rows = obj.data.split("\n");
-    let dataArray = rows.map((row) => {
-      let parameters = row.split(";");
-      let rowObject = {
-        options: /* @__PURE__ */ new Map()
-      };
-      let positionalIndex = 0;
-      for (let i = 0; i < parameters.length; i++) {
-        let parameter = parameters[i].trim();
-        if (parameter.match(/^[a-z_]/i)) {
-          let [key, value] = parameter.split("=");
-          if (value === void 0) {
-            value = null;
-          }
-          rowObject.options.set(key, value);
-        } else {
-          if (positionalIndex < order.length) {
-            rowObject[order[positionalIndex]] = parameter;
-          }
-          positionalIndex++;
-        }
-      }
-      for (; positionalIndex < order.length; positionalIndex++) {
-        rowObject[order[positionalIndex]] = null;
-      }
-      return rowObject;
-    });
-    obj.data = dataArray;
-    return { data: obj, replacement: "" };
-  },
-  graph: (tmpl, parse = parseTextArguments) => {
-    let data = parse(tmpl);
-    if (data.x) {
-      data.x = data.x.split(",").map((str) => str.trim());
-    }
-    if (data.y) {
-      data.y = data.y.split(",").map((str) => str.trim());
-    }
-    let y = 1;
-    while (data["y" + y]) {
-      data["y" + y] = data["y" + y].split(",").map((str) => str.trim());
-      y += 1;
-    }
-    return { data, replacement: "" };
-  },
-  //https://en.wikipedia.org/wiki/Template:Historical_populations
-  "historical populations": (tmpl, parse = parseTextArguments) => {
-    let data = parse(tmpl);
-    data.list ||= [];
-    let years = [];
-    for (let i = 0; i < data.list.length; i += 2) {
-      let num = data.list[i + 1];
-      years.push({
-        year: data.list[i],
-        val: Number(num) || num
-      });
-    }
-    data.data = years;
-    delete data.list;
-    return { data, replacement: "" };
-  },
-  // this one is a handful!
-  //https://en.wikipedia.org/wiki/Template:Weather_box
-  "weather box": (tmpl, parse = parseTextArguments) => {
-    const hasMonth = /^jan /i;
-    const isYear = /^year /i;
-    let obj = parse(tmpl);
-    const monthList = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-    let byMonth = {};
-    let properties = Object.keys(obj).filter((k) => hasMonth.test(k));
-    properties = properties.map((k) => k.replace(hasMonth, ""));
-    properties.forEach((prop) => {
-      byMonth[prop] = [];
-      monthList.forEach((m) => {
-        let key = `${m} ${prop}`;
-        if (Object.hasOwn(obj, key)) {
-          let num = toNumber$1(obj[key]);
-          delete obj[key];
-          byMonth[prop].push(num);
-        }
-      });
-    });
-    obj.byMonth = byMonth;
-    let byYear = {};
-    Object.keys(obj).forEach((k) => {
-      if (isYear.test(k)) {
-        let prop = k.replace(isYear, "");
-        byYear[prop] = obj[k];
-        delete obj[k];
-      }
-    });
-    obj.byYear = byYear;
-    return { data: obj, replacement: "" };
-  },
-  //The 36 parameters are: 12 monthly highs (C), 12 lows (total 24) plus an optional 12 monthly rain/precipitation
-  //https://en.wikipedia.org/wiki/Template:Weather_box/concise_C
-  "weather box/concise c": (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl);
-    obj.list = (obj.list || []).map((s) => toNumber$1(s));
-    obj.byMonth = {
-      "high c": obj.list.slice(0, 12),
-      "low c": obj.list.slice(12, 24),
-      "rain mm": obj.list.slice(24, 36)
-    };
-    delete obj.list;
-    obj.template = "weather box";
-    return { data: obj, replacement: "" };
-  },
-  "weather box/concise f": (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl);
-    obj.list = (obj.list || []).map((s) => toNumber$1(s));
-    obj.byMonth = {
-      "high f": obj.list.slice(0, 12),
-      "low f": obj.list.slice(12, 24),
-      "rain inch": obj.list.slice(24, 36)
-    };
-    delete obj.list;
-    obj.template = "weather box";
-    return { data: obj, replacement: "" };
-  },
-  //https://en.wikipedia.org/wiki/Template:Climate_chart
-  "climate chart": (tmpl, parse = parseTextArguments) => {
-    let lines = parse(tmpl).list || [];
-    let title = lines[0];
-    let source = lines[38];
-    lines = lines.slice(1);
-    lines = lines.map((str) => {
-      if (str && str[0] === "\u2212") {
-        str = str.replace(/−/, "-");
-      }
-      return str;
-    });
-    let months = [];
-    for (let i = 0; i < 36; i += 3) {
-      months.push({
-        low: toNumber$1(lines[i]),
-        high: toNumber$1(lines[i + 1]),
-        precip: toNumber$1(lines[i + 2])
-      });
-    }
-    let obj = {
-      template: "climate chart",
-      title,
-      source,
-      months
-    };
-    return { data: obj, replacement: "" };
-  },
-  //https://en.wikipedia.org/wiki/Template:MedalCount
-  medalcount: (tmpl, parse = parseTextArguments) => {
-    let all = parse(tmpl).list || [];
-    let lines = [];
-    for (let i = 0; i < all.length; i += 4) {
-      lines.push({
-        name: all[i],
-        "1st": Number(all[i + 1]),
-        "2nd": Number(all[i + 2]),
-        "3rd": Number(all[i + 3])
-      });
-    }
-    let obj = {
-      template: "medalcount",
-      list: lines
-    };
-    return { data: obj, replacement: "" };
-  },
   r: (tmpl, parse = parseTextArguments) => {
     let obj = parse(tmpl, ["name"]);
     obj.template = "citation";
@@ -7730,91 +7787,19 @@ var fns = {
   }
 };
 
-const pageList = [
-  "main",
-  "main article",
-  "see also",
-  "seealso",
-  "further",
-  "further information",
-  "details",
-  "broader",
-  "main list",
-  "see",
-  "excerpt",
-  "category see also",
-  "cat main",
-  "main category",
-  "wikipedia books"
-];
-const aboutList = [
-  "about",
-  "for",
-  "other uses",
-  "other uses of",
-  "other people",
-  "other places",
-  "other ships",
-  "redirect-distinguish",
-  "distinguish",
-  "self reference",
-  "selfref"
-];
-let templates$6 = {};
-pageList.forEach((name) => {
-  templates$6[name] = (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl);
-    let pages = (obj.list || []).filter((s) => s);
-    let data = { type: name, pages, list: pages };
-    Object.keys(obj).forEach((k) => {
-      if (/^l\d+$/.test(k)) {
-        data.labels ||= {};
-        data.labels[k] = obj[k];
-      }
-    });
-    return { data, replacement: "" };
-  };
-  templates$6[name].kind = "hatnote";
-});
-aboutList.forEach((name) => {
-  templates$6[name] = (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl);
-    let list = (obj.list || []).filter((s) => s);
-    let data = { type: name, list };
-    if (name === "about") {
-      data.pages = list.filter((s, i) => i > 0 && i % 2 === 0);
-    } else if (name === "for") {
-      data.pages = list.slice(1);
-    } else {
-      data.pages = list;
-    }
-    return { data, replacement: "" };
-  };
-  templates$6[name].kind = "hatnote";
-});
-templates$6.hatnote = (tmpl, parse = parseTextArguments) => {
-  let obj = parse(tmpl, ["text"]);
-  return { data: { type: "hatnote", text: obj.text || "" }, replacement: "" };
-};
-templates$6.hatnote.kind = "hatnote";
-
-let templates$5 = {
+let templates$7 = {
   //https://en.wikipedia.org/wiki/Category:External_link_templates
   "hollywood walk of fame": ["name"],
-  "wide image": ["file", "width", "caption"],
   rp: ["page"],
   "short description": ["description", "noreplace"],
   "coord missing": ["region"],
-  unreferenced: ["date"],
   "taxon info": ["taxon", "item"],
   //https://en.wikipedia.org/wiki/Template:Taxon_info
-  "portuguese name": ["first", "second", "suffix"],
-  // https://en.wikipedia.org/wiki/Template:Portuguese_name
   geo: ["lat", "lon", "zoom"]
   //https://en.wikivoyage.org/wiki/Template:Geo
 };
-templates$5 = Object.assign(templates$5, templates$6, fns);
-var dataTmpl = templates$5;
+templates$7 = Object.assign(templates$7, fns$1);
+var dataTmpl = templates$7;
 
 const mlbplayer = {
   props: ["number", "name", "il"],
@@ -7849,7 +7834,7 @@ var shorthand = {
   abbr
 };
 
-let templates$4 = {
+let templates$6 = {
   // https://en.wikipedia.org/wiki/Template:Math
   math: (tmpl, parse = parseTextArguments) => {
     let obj = parse(tmpl, ["formula"]);
@@ -7896,13 +7881,6 @@ let templates$4 = {
       template: "penmiss"
     };
     return { data: payload, replacement: "\u274C" };
-  },
-  // https://en.wikipedia.org/wiki/Template:Ordered_list
-  "ordered list": (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl);
-    obj.list ||= [];
-    let lines = obj.list.map((str, i) => `${i + 1}. ${str}`);
-    return { data: obj, replacement: lines.join("\n\n") };
   },
   // https://en.wikipedia.org/wiki/Template:Title_year
   "title year": (tmpl, parse = parseTextArguments, info) => {
@@ -8059,16 +8037,6 @@ let templates$4 = {
     let obj = parse(tmpl, ["text", "lan1", "text1", "lan2", "text2"]);
     return { data: obj, replacement: obj.lt || obj.text || "" };
   },
-  //https://en.wikipedia.org/wiki/Template:Columns-list
-  "columns-list": (tmpl, parse = parseTextArguments) => {
-    let lines = splitItems(parse(tmpl).list);
-    const payload = {
-      template: "columns-list",
-      list: lines
-    };
-    lines = lines.map((s) => "\u2022 " + s);
-    return { data: payload, replacement: lines.join("\n\n") };
-  },
   //https://en.wikipedia.org/wiki/Template:Height - {{height|ft=6|in=1}}
   height: (tmpl, parse = parseTextArguments) => {
     let obj = parse(tmpl);
@@ -8206,31 +8174,8 @@ let templates$4 = {
   },
   // https://en.m.wikipedia.org/wiki/Template:USS
   uss: (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl, ["name", "id"]);
-    if (obj.id) {
-      return { data: obj, replacement: `[[USS ${obj.name} (${obj.id})|USS ''${obj.name}'' (${obj.id})]]` };
-    }
-    return { data: obj, replacement: `[[USS ${obj.name}|USS ''${obj.name}'']]` };
-  },
-  // https://en.wikipedia.org/wiki/Template:Blockquote
-  blockquote: (tmpl, parse = parseTextArguments) => {
-    let props = ["text", "author", "title", "source", "character"];
-    let obj = parse(tmpl, props);
-    let txt = obj.text;
-    if (!txt) {
-      obj.list ||= [];
-      txt = obj.list[0] || "";
-    }
-    let result = txt.replace(/"/g, "'");
-    result = '"' + result + '"';
-    return { data: obj, replacement: result };
-  },
-  // https://en.wikipedia.org/wiki/Template:Quote_box - {{quote box|quote=Words.|author=Huxley}} → "Words.", like blockquote
-  "quote box": (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl, ["text", "author", "source"]);
-    obj.text = obj.quote || obj.quotetext || obj.content || obj.text || "";
-    let result = '"' + obj.text.replace(/"/g, "'") + '"';
-    return { data: obj, replacement: result };
+    let obj = parse(tmpl, ["name", "id", "format"]);
+    return { data: obj, replacement: shipLink("USS", obj.name, obj.id, obj.format) };
   },
   // https://de.m.wikipedia.org/wiki/Vorlage:ReptileDatabase
   // {{ReptileDatabase|Blanus|cinereus}} → Blanus cinereus In: The Reptile Database
@@ -8250,23 +8195,20 @@ let templates$4 = {
       replacement: `GEOnet3 can be found at [[GEOnet Names Server]], at [http://geonames.nga.mil/namesgaz/ this link]`
     };
   },
-  "poem quote": (tmpl, parse = parseTextArguments) => {
-    let obj = parse(tmpl, ["text", "char", "sign", "source", "title"]);
-    let out = obj.text || "";
-    if (obj.char || obj.sign || obj.source || obj.title) {
-      out += "\n\n \u2014";
-      out += obj.char ? " " + obj.char : "";
-      out += obj.sign ? " " + obj.sign : "";
-      out += obj.source ? " " + obj.source : "";
-      out += obj.title ? " " + obj.title : "";
-    }
-    return { data: obj, replacement: out };
-  },
-  tweet: (tmpl, parse = parseTextArguments) => {
+  // a horizontal list: <div class="hlist"> on the page, but it reads as a run of items in the text
+  hlist: (tmpl, parse = parseTextArguments) => {
     let obj = parse(tmpl);
-    let out = obj.text || "";
-    out += obj.date ? " " + obj.date : "";
-    return { data: obj, replacement: out };
+    obj.list = splitItems(obj.list || []);
+    return { data: obj, replacement: obj.list.join(" \xB7 ") };
+  },
+  // a newline-based list - https://en.wikipedia.org/wiki/Template:Plainlist
+  // also flatlist and plain list, by alias
+  plainlist: (tmpl) => {
+    tmpl = strip(tmpl);
+    let arr = tmpl.split("|").slice(1);
+    arr = arr.join("|").split(/\n ?\* ?/);
+    arr = arr.filter((s) => s);
+    return { data: { list: arr }, replacement: arr.join("\n\n") };
   }
 };
 
@@ -8432,11 +8374,11 @@ const parseCurrency = (tmpl, parse = parseTextArguments) => {
   }
   return { data: o, replacement: str };
 };
-let templates$3 = {
+let templates$5 = {
   currency: parseCurrency
 };
 Object.keys(codes$1).forEach((k) => {
-  templates$3[k] = parseCurrency;
+  templates$5[k] = parseCurrency;
 });
 
 const months$1 = [
@@ -8560,7 +8502,7 @@ const timeSince = function(str) {
 };
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-const template = (date) => {
+const template$1 = (date) => {
   return { ...date, template: "date" };
 };
 const getBoth = function(tmpl) {
@@ -8605,7 +8547,7 @@ const parsers = {
       }
     }
     if (obj.text) {
-      payload = template(obj);
+      payload = template$1(obj);
     }
     return { data: payload, replacement: obj.text };
   },
@@ -8614,14 +8556,14 @@ const parsers = {
     let obj = parse(tmpl, ["text"]);
     let str = obj.text || "";
     const date = parseDate(str) || {};
-    const payload = template(date);
+    const payload = template$1(date);
     return { data: payload, replacement: str.trim() };
   },
   //just grab the first value, and assume it's a year
   one_year: (tmpl, parse = parseTextArguments) => {
     let obj = parse(tmpl, ["year"]);
     let year = Number(obj.year);
-    const payload = template({ year });
+    const payload = template$1({ year });
     return { data: payload, replacement: String(year) };
   },
   //assume 'y|m|d' | 'y|m|d' // {{BirthDeathAge|B|1976|6|6|1990|8|8}}
@@ -8630,10 +8572,10 @@ const parsers = {
     let obj = parse(tmpl, order);
     if (obj.b && obj.b.toLowerCase() === "b") {
       let date2 = ymd([obj.birth_year, obj.birth_month, obj.birth_date]);
-      return { data: template(date2), replacement: toText$2(date2) };
+      return { data: template$1(date2), replacement: toText$1(date2) };
     }
     let date = ymd([obj.death_year, obj.death_month, obj.death_date]);
-    return { data: template(date), replacement: toText$2(date) };
+    return { data: template$1(date), replacement: toText$1(date) };
   },
   age: (tmpl) => {
     let d = getBoth(tmpl);
@@ -8829,7 +8771,7 @@ var dates = {
       age -= 1;
     }
     obj = ymd([obj.birth_year, obj.birth_month]);
-    let str = toText$2(obj);
+    let str = toText$1(obj);
     if (age) {
       str += ` (age ${range}${age})`;
     }
@@ -8842,7 +8784,7 @@ var dates = {
     }
     const payload = obj;
     obj = ymd([obj.death_year, obj.death_month]);
-    return { data: payload, replacement: toText$2(obj) };
+    return { data: payload, replacement: toText$1(obj) };
   },
   //https://en.wikipedia.org/wiki/Template:Birth_date_and_age2
   "birth date and age2": (tmpl, parse = parseTextArguments) => {
@@ -8934,6 +8876,15 @@ var dates = {
       }
       return { data: null, replacement: year };
     }
+    if (obj.month) {
+      let date = ymd([0, obj.month, obj.date]);
+      let name = months[date.month - 1];
+      if (name) {
+        let day = date.date ? String(date.date) : "";
+        let str = isYes(obj.df) ? `${day} ${name}` : `${name} ${day}`;
+        return { data: null, replacement: str.trim() };
+      }
+    }
     return { data: null, replacement: "" };
   },
   //we can't do timezones, so fake this one a little bit
@@ -8941,7 +8892,7 @@ var dates = {
   time: () => {
     let d = /* @__PURE__ */ new Date();
     let obj = ymd([d.getFullYear(), d.getMonth() + 1, d.getDate()]);
-    return { data: null, replacement: toText$2(obj) };
+    return { data: null, replacement: toText$1(obj) };
   },
   // https://en.wikipedia.org/wiki/Template:MILLENNIUM
   millennium: (tmpl, parse = parseTextArguments) => {
@@ -8969,7 +8920,7 @@ var dates = {
       return { data: null, replacement: String(date.year) };
     }
     if (format === "mdy") {
-      return { data: null, replacement: toText$2(date) };
+      return { data: null, replacement: toText$1(date) };
     }
     return { data: null, replacement: toTextBritish(date) };
   },
@@ -9014,7 +8965,7 @@ var dates = {
     }
     let format = toTextBritish;
     if (obj.df == "US") {
-      format = toText$2;
+      format = toText$1;
     }
     let dateObj = ymd([obj.year, obj.month, obj.date]);
     out += format(dateObj);
@@ -9142,7 +9093,7 @@ const parseCoor = function(tmpl, parse = parseTextArguments) {
   return obj;
 };
 
-const toText$1 = function(obj) {
+const toText = function(obj) {
   if (typeof obj.lat !== "number" || typeof obj.lon !== "number") {
     return "";
   }
@@ -9170,11 +9121,11 @@ const dmsText = function(tmpl, parser) {
   };
   return `${fmt(list.slice(0, ns), list[ns])} ${fmt(list.slice(ns + 1, ew), list[ew])}`;
 };
-const templates$2 = {
+const templates$4 = {
   coord: (tmpl, parser) => {
     let obj = parseCoor(tmpl, parser);
     if (!obj.display || obj.display.indexOf("inline") !== -1) {
-      return { data: obj, replacement: dmsText(tmpl, parser) || toText$1(obj) };
+      return { data: obj, replacement: dmsText(tmpl, parser) || toText(obj) };
     }
     return { data: obj, replacement: "" };
   }
@@ -9253,14 +9204,10 @@ const cite = function(tmpl, _parser = parseTextArguments) {
 };
 const misc = {
   persondata: generic,
-  taxobox: generic,
   citation: cite,
-  portal: generic,
-  reflist: generic,
   "cite book": cite,
   "cite journal": cite,
   "cite web": cite,
-  "commons cat": generic,
   "election box candidate": generic,
   "election box begin": generic
 };
@@ -9489,7 +9436,7 @@ Object.keys(codes).forEach((k) => {
 });
 
 const enc = (str = "") => encodeURIComponent(str).replace(/%2F/g, "/").replace(/%3A/g, ":");
-const first = (str = "") => str.charAt(0).toLowerCase();
+const first$1 = (str = "") => str.charAt(0).toLowerCase();
 const displayUrl = (url = "") => url.replace(/^[a-z]+:\/\//i, "").replace(/\/$/, "");
 const withScheme = (url = "") => /^[a-z]+:\/\//i.test(url) ? url : `https://${url}`;
 const underscore = (str = "") => enc(str.replace(/ /g, "_"));
@@ -9686,22 +9633,22 @@ const entries = {
   "fifa player": { order: idName, url: () => null, site: "FIFA" },
   "baseball-reference": {
     order: idName,
-    url: (d) => `https://www.baseball-reference.com/players/${first(d.id)}/${enc(d.id)}.shtml`,
+    url: (d) => `https://www.baseball-reference.com/players/${first$1(d.id)}/${enc(d.id)}.shtml`,
     site: "Baseball-Reference.com"
   },
   "basketball-reference": {
     order: idName,
-    url: (d) => `https://www.basketball-reference.com/players/${first(d.id)}/${enc(d.id)}.html`,
+    url: (d) => `https://www.basketball-reference.com/players/${first$1(d.id)}/${enc(d.id)}.html`,
     site: "Basketball-Reference.com"
   },
   "pro-football-reference": {
     order: idName,
-    url: (d) => `https://www.pro-football-reference.com/players/${first(d.id).toUpperCase()}/${enc(d.id)}.htm`,
+    url: (d) => `https://www.pro-football-reference.com/players/${first$1(d.id).toUpperCase()}/${enc(d.id)}.htm`,
     site: "Pro-Football-Reference.com"
   },
   "hockey-reference": {
     order: idName,
-    url: (d) => `https://www.hockey-reference.com/players/${first(d.id)}/${enc(d.id)}.html`,
+    url: (d) => `https://www.hockey-reference.com/players/${first$1(d.id)}/${enc(d.id)}.html`,
     site: "Hockey-Reference.com"
   },
   // --- link wrappers ---
@@ -9757,6 +9704,33 @@ const entries = {
     site: "Wikiquote"
   }
 };
+entries["in our time"] = {
+  order: ["title", "id"],
+  url: (d) => `https://www.bbc.co.uk/programmes/${enc(d.id)}`,
+  label: (d, title) => d.title || title,
+  site: "In Our Time at the BBC",
+  joiner: "on"
+};
+entries.wikiatlas = {
+  order: ["name"],
+  url: (d, title) => `https://commons.wikimedia.org/wiki/Atlas_of_${underscore(d.name || title)}`,
+  label: (d, title) => `Wikimedia Atlas of ${d.name || title}`
+};
+entries["osmrelation-inline"] = {
+  order: ["id"],
+  url: (d) => `https://www.openstreetmap.org/relation/${enc(d.id)}`,
+  label: (d, title) => d.name || title,
+  prefix: "Geographic data related to",
+  site: "OpenStreetMap"
+};
+const billboardUrl = (d) => {
+  if (!d.artist) {
+    return "";
+  }
+  const chart = d.chart && d.chart !== "all" ? enc(d.chart.toLowerCase().replace(/ /g, "-")) : "";
+  return `https://www.billboard.com/artist/${enc(d.artist)}/chart-history/${chart}`;
+};
+entries.billboardurlbyname = { order: [], url: billboardUrl, label: billboardUrl };
 const byIdName = {
   nobelprize: ["https://www.nobelprize.org/laureate/{id}", "NobelPrize.org", "on"],
   gnis: ["https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/{id}", "GNIS"],
@@ -9791,7 +9765,12 @@ const byIdTitle = {
   "discogs label": ["https://www.discogs.com/label/{id}", "Discogs"],
   "discogs release": ["https://www.discogs.com/release/{id}", "Discogs"],
   "discogs master": ["https://www.discogs.com/master/{id}", "Discogs"],
-  "goodreads book": ["https://www.goodreads.com/book/show/{id}", "Goodreads"]
+  "goodreads book": ["https://www.goodreads.com/book/show/{id}", "Goodreads"],
+  "afdb name": ["https://www.adultfilmdatabase.com/actor.cfm?actorid={id}", "the Adult Film Database"],
+  "iafd name": ["https://www.iafd.com/person.rme/perfid={id}", "the Internet Adult Film Database"],
+  "iaaf name": ["https://www.worldathletics.org/en/athletes/{id}", "World Athletics"],
+  fide: ["https://ratings.fide.com/profile/{id}", "FIDE"],
+  "chessgames player": ["https://www.chessgames.com/perl/chessplayer?pid={id}", "Chessgames.com"]
 };
 const fromTable = (order, tbl) => {
   Object.entries(tbl).forEach(([name, [url, site, joiner]]) => {
@@ -9836,6 +9815,27 @@ const pdb = (tmpl, parse = parseTextArguments) => {
   }
   let links = ids.map((id) => `[https://www.rcsb.org/structure/${encodeURIComponent(id)} ${id}]`);
   return { data: { ids }, replacement: `PDB: ${links.join(", ")}` };
+};
+const googleBooks = (tmpl, parse = parseTextArguments, opts = {}) => {
+  let obj = parse(tmpl, ["id", "title"]);
+  let id = (obj.id || "").trim();
+  if (!id) {
+    return { data: obj, replacement: "" };
+  }
+  let page = obj.page || obj.pg || obj.p || "";
+  let url = `https://books.google.com/books?id=${encodeURIComponent(id)}`;
+  if (page) {
+    url += `&pg=PA${encodeURIComponent(page)}`;
+  }
+  if (isYes(obj.plainurl) || isYes(obj["plain-url"])) {
+    return { data: obj, replacement: url };
+  }
+  let title = obj.title || opts.title || "Google Books";
+  let str = `[${url} ${title}]`;
+  if (page) {
+    str += `, p. ${page},`;
+  }
+  return { data: obj, replacement: `${str} at Google Books` };
 };
 const makeHandler = (name, entry) => {
   return (tmpl, parse = parseTextArguments, opts = {}) => {
@@ -9885,9 +9885,9 @@ const makeHandler = (name, entry) => {
     return { data: obj, replacement: str };
   };
 };
-let templates$1 = { bibleverse, pdb };
+let templates$3 = { bibleverse, pdb, "google books": googleBooks };
 Object.keys(entries).forEach((name) => {
-  templates$1[name] = makeHandler(name, entries[name]);
+  templates$3[name] = makeHandler(name, entries[name]);
 });
 
 const zeroPad = function(num) {
@@ -10083,19 +10083,429 @@ let sports = {
 
 var bothTmpl = {
   ...shorthand,
-  ...templates$4,
-  ...templates$3,
+  ...templates$6,
+  ...templates$5,
   ...dates,
-  ...templates$2,
+  ...templates$4,
   ...misc,
   ...exchanges,
   ...languages,
-  ...templates$1,
+  ...templates$3,
   ...playoffBracket,
   ...sports
 };
 
-const as = (handler, kind) => {
+var fns = {
+  quote: (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl, ["text", "author"]);
+    if (obj.text) {
+      let str = `"${obj.text}"`;
+      if (obj.author) {
+        str += "\n\n";
+        str += `    - ${obj.author}`;
+      }
+      return { data: obj, replacement: str + "\n" };
+    }
+    return { data: obj, replacement: "" };
+  },
+  "spoken wikipedia": (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl, ["file", "date"]);
+    obj.template = "audio";
+    return { data: obj, replacement: "" };
+  },
+  //https://en.wikipedia.org/wiki/Template:Redirect
+  redirect: (tmpl, parse = parseTextArguments) => {
+    let data = parse(tmpl, ["redirect"]);
+    let lines = data.list || [];
+    let links = [];
+    for (let i = 0; i < lines.length; i += 2) {
+      links.push({
+        page: lines[i + 1],
+        desc: lines[i]
+      });
+    }
+    let obj = {
+      template: "redirect",
+      redirect: data.redirect,
+      links
+    };
+    return { data: obj, replacement: "" };
+  },
+  //https://en.wikipedia.org/wiki/Template:Sister_project_links
+  "sister project links": (tmpl, parse = parseTextArguments) => {
+    let data = parse(tmpl);
+    let links = {};
+    Object.keys(sisterProjects).forEach((k) => {
+      if (Object.hasOwn(data, k) === true) {
+        links[sisterProjects[k]] = data[k];
+      }
+    });
+    let obj = {
+      template: "sister project links",
+      links
+    };
+    return { data: obj, replacement: "" };
+  },
+  //https://en.wikipedia.org/wiki/Template:Subject_bar
+  "subject bar": (tmpl, parse = parseTextArguments) => {
+    let data = parse(tmpl);
+    Object.keys(data).forEach((k) => {
+      if (Object.hasOwn(sisterProjects, k)) {
+        data[sisterProjects[k]] = data[k];
+        delete data[k];
+      }
+    });
+    let obj = {
+      template: "subject bar",
+      links: data
+    };
+    return { data: obj, replacement: "" };
+  },
+  //amazingly, this one does not obey any known patterns
+  //https://en.wikipedia.org/wiki/Template:Gallery
+  gallery: (tmpl, _parse = parseTextArguments, opts) => {
+    const args = parseArguments$2(tmpl, [], opts);
+    const items = args.list || [];
+    const images = [];
+    for (let i = 0; i < items.length; i += 2) {
+      const file = items[i].wiki.trim();
+      const caption = items[i + 1]?.wiki || "";
+      const image = parseImgString(`[[${file}|${caption}]]`, opts);
+      if (image) {
+        const alt = args[`alt${i / 2 + 1}`];
+        if (alt) {
+          image.alt = alt.text;
+        }
+        images.push(image);
+      }
+    }
+    return { data: { images }, replacement: "" };
+  },
+  // Parse https://en.wikipedia.org/wiki/Template:Medical_cases_chart -- see
+  // https://en.wikipedia.org/wiki/Module:Medical_cases_chart for the original
+  // parsing code.
+  "medical cases chart": (tmpl, parse = parseTextArguments) => {
+    let order = [
+      "date",
+      "deathsExpr",
+      "recoveriesExpr",
+      "casesExpr",
+      "4thExpr",
+      "5thExpr",
+      "col1",
+      "col1Change",
+      "col2",
+      "col2Change"
+    ];
+    let obj = parse(tmpl);
+    obj.data ||= "";
+    let rows = obj.data.split("\n");
+    let dataArray = rows.map((row) => {
+      let parameters = row.split(";");
+      let rowObject = {
+        options: /* @__PURE__ */ new Map()
+      };
+      let positionalIndex = 0;
+      for (let i = 0; i < parameters.length; i++) {
+        let parameter = parameters[i].trim();
+        if (parameter.match(/^[a-z_]/i)) {
+          let [key, value] = parameter.split("=");
+          if (value === void 0) {
+            value = null;
+          }
+          rowObject.options.set(key, value);
+        } else {
+          if (positionalIndex < order.length) {
+            rowObject[order[positionalIndex]] = parameter;
+          }
+          positionalIndex++;
+        }
+      }
+      for (; positionalIndex < order.length; positionalIndex++) {
+        rowObject[order[positionalIndex]] = null;
+      }
+      return rowObject;
+    });
+    obj.data = dataArray;
+    return { data: obj, replacement: "" };
+  },
+  graph: (tmpl, parse = parseTextArguments) => {
+    let data = parse(tmpl);
+    if (data.x) {
+      data.x = data.x.split(",").map((str) => str.trim());
+    }
+    if (data.y) {
+      data.y = data.y.split(",").map((str) => str.trim());
+    }
+    let y = 1;
+    while (data["y" + y]) {
+      data["y" + y] = data["y" + y].split(",").map((str) => str.trim());
+      y += 1;
+    }
+    return { data, replacement: "" };
+  },
+  //https://en.wikipedia.org/wiki/Template:Historical_populations
+  "historical populations": (tmpl, parse = parseTextArguments) => {
+    let data = parse(tmpl);
+    data.list ||= [];
+    let years = [];
+    for (let i = 0; i < data.list.length; i += 2) {
+      let num = data.list[i + 1];
+      years.push({
+        year: data.list[i],
+        val: Number(num) || num
+      });
+    }
+    data.data = years;
+    delete data.list;
+    return { data, replacement: "" };
+  },
+  // this one is a handful!
+  //https://en.wikipedia.org/wiki/Template:Weather_box
+  "weather box": (tmpl, parse = parseTextArguments) => {
+    const hasMonth = /^jan /i;
+    const isYear = /^year /i;
+    let obj = parse(tmpl);
+    const monthList = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    let byMonth = {};
+    let properties = Object.keys(obj).filter((k) => hasMonth.test(k));
+    properties = properties.map((k) => k.replace(hasMonth, ""));
+    properties.forEach((prop) => {
+      byMonth[prop] = [];
+      monthList.forEach((m) => {
+        let key = `${m} ${prop}`;
+        if (Object.hasOwn(obj, key)) {
+          let num = toNumber$1(obj[key]);
+          delete obj[key];
+          byMonth[prop].push(num);
+        }
+      });
+    });
+    obj.byMonth = byMonth;
+    let byYear = {};
+    Object.keys(obj).forEach((k) => {
+      if (isYear.test(k)) {
+        let prop = k.replace(isYear, "");
+        byYear[prop] = obj[k];
+        delete obj[k];
+      }
+    });
+    obj.byYear = byYear;
+    return { data: obj, replacement: "" };
+  },
+  //The 36 parameters are: 12 monthly highs (C), 12 lows (total 24) plus an optional 12 monthly rain/precipitation
+  //https://en.wikipedia.org/wiki/Template:Weather_box/concise_C
+  "weather box/concise c": (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl);
+    obj.list = (obj.list || []).map((s) => toNumber$1(s));
+    obj.byMonth = {
+      "high c": obj.list.slice(0, 12),
+      "low c": obj.list.slice(12, 24),
+      "rain mm": obj.list.slice(24, 36)
+    };
+    delete obj.list;
+    obj.template = "weather box";
+    return { data: obj, replacement: "" };
+  },
+  "weather box/concise f": (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl);
+    obj.list = (obj.list || []).map((s) => toNumber$1(s));
+    obj.byMonth = {
+      "high f": obj.list.slice(0, 12),
+      "low f": obj.list.slice(12, 24),
+      "rain inch": obj.list.slice(24, 36)
+    };
+    delete obj.list;
+    obj.template = "weather box";
+    return { data: obj, replacement: "" };
+  },
+  //https://en.wikipedia.org/wiki/Template:Climate_chart
+  "climate chart": (tmpl, parse = parseTextArguments) => {
+    let lines = parse(tmpl).list || [];
+    let title = lines[0];
+    let source = lines[38];
+    lines = lines.slice(1);
+    lines = lines.map((str) => {
+      if (str && str[0] === "\u2212") {
+        str = str.replace(/−/, "-");
+      }
+      return str;
+    });
+    let months = [];
+    for (let i = 0; i < 36; i += 3) {
+      months.push({
+        low: toNumber$1(lines[i]),
+        high: toNumber$1(lines[i + 1]),
+        precip: toNumber$1(lines[i + 2])
+      });
+    }
+    let obj = {
+      template: "climate chart",
+      title,
+      source,
+      months
+    };
+    return { data: obj, replacement: "" };
+  },
+  //https://en.wikipedia.org/wiki/Template:MedalCount
+  medalcount: (tmpl, parse = parseTextArguments) => {
+    let all = parse(tmpl).list || [];
+    let lines = [];
+    for (let i = 0; i < all.length; i += 4) {
+      lines.push({
+        name: all[i],
+        "1st": Number(all[i + 1]),
+        "2nd": Number(all[i + 2]),
+        "3rd": Number(all[i + 3])
+      });
+    }
+    let obj = {
+      template: "medalcount",
+      list: lines
+    };
+    return { data: obj, replacement: "" };
+  },
+  // https://en.wikipedia.org/wiki/Template:Ordered_list
+  "ordered list": (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl);
+    obj.list ||= [];
+    let lines = obj.list.map((str, i) => `${i + 1}. ${str}`);
+    return { data: obj, replacement: lines.join("\n\n") };
+  },
+  //https://en.wikipedia.org/wiki/Template:Columns-list
+  "columns-list": (tmpl, parse = parseTextArguments) => {
+    let lines = splitItems(parse(tmpl).list);
+    const payload = {
+      template: "columns-list",
+      list: lines
+    };
+    lines = lines.map((s) => "\u2022 " + s);
+    return { data: payload, replacement: lines.join("\n\n") };
+  },
+  // https://en.wikipedia.org/wiki/Template:Blockquote
+  blockquote: (tmpl, parse = parseTextArguments) => {
+    let props = ["text", "author", "title", "source", "character"];
+    let obj = parse(tmpl, props);
+    let txt = obj.text;
+    if (!txt) {
+      obj.list ||= [];
+      txt = obj.list[0] || "";
+    }
+    let result = txt.replace(/"/g, "'");
+    result = '"' + result + '"';
+    return { data: obj, replacement: result };
+  },
+  // https://en.wikipedia.org/wiki/Template:Quote_box - {{quote box|quote=Words.|author=Huxley}} → "Words.", like blockquote
+  "quote box": (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl, ["text", "author", "source"]);
+    obj.text = obj.quote || obj.quotetext || obj.content || obj.text || "";
+    let result = '"' + obj.text.replace(/"/g, "'") + '"';
+    return { data: obj, replacement: result };
+  },
+  "poem quote": (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl, ["text", "char", "sign", "source", "title"]);
+    let out = obj.text || "";
+    if (obj.char || obj.sign || obj.source || obj.title) {
+      out += "\n\n \u2014";
+      out += obj.char ? " " + obj.char : "";
+      out += obj.sign ? " " + obj.sign : "";
+      out += obj.source ? " " + obj.source : "";
+      out += obj.title ? " " + obj.title : "";
+    }
+    return { data: obj, replacement: out };
+  },
+  tweet: (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl);
+    let out = obj.text || "";
+    out += obj.date ? " " + obj.date : "";
+    return { data: obj, replacement: out };
+  }
+};
+
+const pageList = [
+  "main",
+  "main article",
+  "see also",
+  "seealso",
+  "further",
+  "further information",
+  "details",
+  "broader",
+  "main list",
+  "see",
+  "excerpt",
+  "category see also",
+  "cat main",
+  "main category",
+  "wikipedia books"
+];
+const aboutList = [
+  "about",
+  "for",
+  "other uses",
+  "other uses of",
+  "other people",
+  "other places",
+  "other ships",
+  "redirect-distinguish",
+  "distinguish",
+  "self reference",
+  "selfref"
+];
+let templates$2 = {};
+pageList.forEach((name) => {
+  templates$2[name] = (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl);
+    let pages = (obj.list || []).filter((s) => s);
+    let data = { type: name, pages, list: pages };
+    Object.keys(obj).forEach((k) => {
+      if (/^l\d+$/.test(k)) {
+        data.labels ||= {};
+        data.labels[k] = obj[k];
+      }
+    });
+    return { data, replacement: "" };
+  };
+  templates$2[name].kind = "hatnote";
+});
+aboutList.forEach((name) => {
+  templates$2[name] = (tmpl, parse = parseTextArguments) => {
+    let obj = parse(tmpl);
+    let list = (obj.list || []).filter((s) => s);
+    let data = { type: name, list };
+    if (name === "about") {
+      data.pages = list.filter((s, i) => i > 0 && i % 2 === 0);
+    } else if (name === "for") {
+      data.pages = list.slice(1);
+    } else {
+      data.pages = list;
+    }
+    return { data, replacement: "" };
+  };
+  templates$2[name].kind = "hatnote";
+});
+templates$2.hatnote = (tmpl, parse = parseTextArguments) => {
+  let obj = parse(tmpl, ["text"]);
+  return { data: { type: "hatnote", text: obj.text || "" }, replacement: "" };
+};
+templates$2.hatnote.kind = "hatnote";
+
+let templates$1 = {
+  "wide image": ["file", "width", "caption"],
+  unreferenced: ["date"],
+  "portuguese name": ["first", "second", "suffix"],
+  // https://en.wikipedia.org/wiki/Template:Portuguese_name
+  clear: "\n\n",
+  // kept as data only
+  taxobox: [],
+  portal: [],
+  reflist: [],
+  "commons cat": []
+};
+templates$1 = Object.assign(templates$1, templates$2, fns);
+var blockTmpl = templates$1;
+
+const as = (handler, kind, display) => {
   const fn = (...args) => handler(...args);
   fn.kind = kind;
   return fn;
@@ -10112,7 +10522,7 @@ const byProject = {
 };
 var i18n = { byLang, byProject };
 
-let templates = { ...textTmpl, ...dataTmpl, ...bothTmpl };
+let templates = { ...textTmpl, ...dataTmpl, ...bothTmpl, ...blockTmpl };
 Object.keys(templates).forEach((key) => {
   if (typeof templates[key] !== "function") {
     templates[key] = parseShortcut.bind(null, templates[key]);
@@ -10147,6 +10557,20 @@ const resolve = (name, opts = {}) => {
   }
   return null;
 };
+const displayNone = new Set(Object.keys(dataTmpl));
+const displayBlock = new Set(Object.keys(blockTmpl));
+const folderDisplay = (name) => {
+  if (displayBlock.has(name)) {
+    return "block";
+  }
+  if (displayNone.has(name)) {
+    return "none";
+  }
+  if (Object.hasOwn(textTmpl, name) || Object.hasOwn(bothTmpl, name)) {
+    return "inline";
+  }
+  return null;
+};
 
 var infoboxes$1 = {
   "gnf protein box": true,
@@ -10165,6 +10589,8 @@ var infoboxes$1 = {
   subspeciesbox: true,
   "starbox short": true,
   taxobox: true,
+  enzyme: true,
+  "motogp race report": true,
   \u751F\u7269\u5206\u985E\u8868: true,
   //ja taxobox
   nhlteamseason: true,
@@ -11293,9 +11719,83 @@ const parseNumber = (text = "") => {
   return Number.isFinite(num) ? num : null;
 };
 
+const display = {
+  infobox: "block",
+  hatnote: "block",
+  gallery: "block",
+  "election box": "block",
+  "game log section": "block",
+  "mma record start": "block",
+  "nba coach statistics": "block",
+  "nba player statistics": "block",
+  "nba roster statistics": "block",
+  // lists that render as a <div> - collapsible list also covers ubl and ublist, plainlist covers flatlist
+  "collapsible list": "block",
+  plainlist: "block",
+  hlist: "block",
+  // boxes we do not parse, confirmed by scripts/inline-block against Wikipedia's rendering
+  "authority control": "block",
+  navbox: "block",
+  navboxes: "block",
+  refbegin: "block",
+  listen: "block",
+  "chess diagram": "block",
+  "image label small": "block",
+  // maintenance and message boxes
+  "more citations needed": "block",
+  "multiple issues": "block",
+  notability: "block",
+  "original research": "block",
+  "primary sources": "block",
+  "unreliable sources": "block",
+  "external links": "block",
+  "expand list": "block",
+  disambiguation: "block",
+  tmbox: "block",
+  imbox: "block",
+  "redirect shell": "block",
+  "rcat shell": "block",
+  // hatnotes we have no handler for
+  further2: "block",
+  redirect2: "block",
+  "about-distinguish2": "block",
+  "category main article": "block",
+  "category explanation": "block",
+  // sister-project and identifier boxes
+  wikiquote: "block",
+  wikivoyage: "block",
+  wiktionary: "block",
+  "portal bar": "block",
+  taxonbar: "block",
+  "related articles": "block",
+  // layout - center and align are text-only handlers, so they are not here
+  "col-begin": "block",
+  "horizontal list": "block",
+  "hidden begin": "block",
+  "paragraph break": "block",
+  pb: "block",
+  sidebar: "block",
+  "toc right": "block",
+  "multiple image": "block",
+  "image frame": "block",
+  "image label begin": "block",
+  "map caption": "block",
+  "succession box": "block",
+  tracklist: "block",
+  notelist: "block",
+  "chess notation": "block",
+  "clear left": "block",
+  "geographic location": "block",
+  "us census population": "block",
+  // visible, though it renders no text
+  chem: "inline"
+};
+
 const makeWorld = function() {
   const world = {
     templates,
+    // how a template sits on the page, by kind or name - a built-in otherwise says so by the folder it ships in
+    display,
     meta: {
       languages: languages$1,
       namespaces: namespaceNames,
@@ -11352,6 +11852,52 @@ const isInfobox = function(name) {
 const infoboxType = (name) => {
   const normalized = fmtName(name);
   return normalized.replace(defaultWorld._cached.infoboxReg, "").trim();
+};
+
+const isBlock$1 = (value) => value !== null && typeof value === "object" && !Array.isArray(value) && typeof value.wiki === "string";
+const dataJson = (value, size) => {
+  if (Array.isArray(value)) {
+    return value.map((v) => dataJson(v, size));
+  }
+  if (isBlock$1(value)) {
+    return new Block(value).json(size);
+  }
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, dataJson(v, size)]));
+  }
+  return value;
+};
+const dataLinks = (value) => {
+  if (Array.isArray(value)) {
+    return value.flatMap(dataLinks);
+  }
+  if (isBlock$1(value)) {
+    return value.links || [];
+  }
+  if (value && typeof value === "object") {
+    return Object.values(value).flatMap(dataLinks);
+  }
+  return [];
+};
+
+const templateJson = (data, size) => {
+  const json = { template: data.template, kind: data.kind };
+  if ("format" in data && data.format) {
+    json.format = data.format;
+  }
+  json.display = data.display;
+  if ("name" in data && data.name !== void 0) {
+    json.name = data.name;
+  }
+  if ("group" in data && data.group !== void 0) {
+    json.group = data.group;
+  }
+  json.text = data.text;
+  json.data = data.data === null || data.data === void 0 ? data.data : dataJson(data.data, size);
+  if (size === "xl") {
+    json.wiki = data.wiki;
+  }
+  return json;
 };
 
 const readCoordinate = (box, prefix, directions, limit, separator) => {
@@ -11416,6 +11962,11 @@ const imgProperties = [
   "image_map",
   "image_map2"
 ];
+const splitFiles = function(wiki) {
+  const namespace = defaultWorld._cached.fileNamespaceReg;
+  const files = nested_find(wiki).filter((str) => namespace.test(str.replace(/^\[\[\s*/, "")));
+  return files.length > 0 ? files : [wiki];
+};
 class Infobox {
   #data;
   #info;
@@ -11428,6 +11979,9 @@ class Infobox {
   }
   get kind() {
     return this.#data.kind;
+  }
+  get display() {
+    return this.#data.display;
   }
   links() {
     return Links.from(this.getAll(Object.keys(this.#data.data)).flatMap((block) => block.links()));
@@ -11467,10 +12021,12 @@ class Infobox {
   }
   images() {
     const properties = imgProperties.filter((key) => this.get(key));
-    const images = properties.map((key) => {
-      const item = this.get(key);
+    const images = properties.flatMap((key) => {
+      const files = splitFiles(this.get(key)?.wikitext() || "");
+      return files.map((wiki) => [key, wiki]);
+    }).map(([key, wiki]) => {
       const caption = this.get(key === "image2" ? "caption2" : "caption");
-      const image = parseImgString(item?.wikitext() || "", this.#info);
+      const image = parseImgString(wiki, this.#info);
       if (!image) {
         return null;
       }
@@ -11488,21 +12044,7 @@ class Infobox {
     return "";
   }
   json(size = "lg") {
-    const json = structuredClone(this.#data);
-    if (size === "xl") {
-      return json;
-    }
-    delete json.wiki;
-    json.links?.forEach((link) => {
-      delete link.wiki;
-    });
-    const toJson = (b) => new Block(b).json(size);
-    const data = {};
-    Object.entries(this.#data.data).forEach(([k, v]) => {
-      data[k] = Array.isArray(v) ? v.map(toJson) : toJson(v);
-    });
-    json.data = data;
-    return json;
+    return templateJson(this.#data, size);
   }
   wikitext() {
     return this.#data.wiki || "";
@@ -11591,6 +12133,10 @@ class List {
   links() {
     return Links.from(this.items().flatMap((block) => block.links()));
   }
+  // images inside the items - see Section.images() for the lang-aware form
+  images() {
+    return Images.from(this.items().flatMap((block) => block.images()));
+  }
   // sorta-typed accessors - one plain value per item, null where an item has none
   getText() {
     return this.items().map((b) => b.text());
@@ -11607,14 +12153,14 @@ class List {
   getPageOrText() {
     return this.items().map((b) => toPageOrText(b));
   }
-  // { kind, text, data } - like every section part. data arrives at md
+  // { text, items } - items arrive at md
   json(size = "lg") {
     const data = () => ({ items: this.items().map((b) => b.json(size)) });
-    return partJson("list", this.text(), size, data, this.wikitext());
+    return partJson(this.text(), size, data, this.wikitext());
   }
   // 'bare' is one item per line, 'full' keeps the bullets and numbering
   text(options) {
-    const items = this.#data.items;
+    const items = this.#data.items.filter((s) => s.text !== "");
     if (normalizeText(options).lists === "bare") {
       return items.map((s) => s.text.replace(/^\d+\) /, "")).join("\n");
     }
@@ -11634,59 +12180,82 @@ class Lists extends WrapperArray {
 }
 wrapMethods(Lists, List);
 
-const stripWiki = (obj) => {
-  if (Array.isArray(obj)) {
-    obj.forEach(stripWiki);
-    return obj;
-  }
-  if (obj && typeof obj === "object") {
-    delete obj.wiki;
-    Object.values(obj).forEach(stripWiki);
-  }
-  return obj;
-};
-
 class Reference {
   #data;
   constructor(data) {
     this.#data = data;
   }
+  // the template that made it - 'cite web', 'sfn' - or null for a bare <ref>
   get kind() {
     return this.#data.kind;
   }
+  // what the reference is: 'template', 'pointer' or 'text'
+  get format() {
+    return this.#data.format;
+  }
+  // every link in the citation's fields, or in a bare reference's inline text
   links() {
-    const items = this.#data.links || this.#data.data.inline?.links || [];
-    return Links.from(items.map((item) => new Link(item)));
+    return Links.from(dataLinks(this.#data.data).map((item) => new Link(item)));
   }
   text() {
     return "";
   }
+  // a citation's title; a pointer's author and year, until it is resolved; the text of a text reference
   title() {
-    return this.#data.data.title || "";
+    const data = this.#data.data || {};
+    if (this.#data.format === "text") {
+      return data.inline?.text || "";
+    }
+    if (this.#data.format === "pointer" && !data.title) {
+      return [data.author?.text, data.year?.text].filter((s) => s).join(" ");
+    }
+    return data.title?.text || "";
+  }
+  // the full citation a pointer refers to, found on the page by its surnames and year - or null
+  source() {
+    return this.#data.source ? new Reference(this.#data.source) : null;
+  }
+  // copy the source's fields onto a pointer, keeping the pointer's own (its page, say)
+  resolve() {
+    const source = this.#data.source;
+    if (source && source.data) {
+      Object.keys(source.data).forEach((key) => {
+        if (this.#data.data[key] === void 0) {
+          this.#data.data[key] = source.data[key];
+        }
+      });
+    }
+    return this;
+  }
+  // the sentence, list item, table cell, caption or field value this sits in - or null, for one that stands alone
+  sentence() {
+    return this.#data.block ? new Block(this.#data.block) : null;
+  }
+  // the parameter of the enclosing template this sits in - 'coach', say - or null at the top level
+  field() {
+    return this.#data.field ?? null;
   }
   wikitext() {
     return this.#data.wiki || "";
   }
   json(size = "lg") {
-    const json = structuredClone(this.#data);
-    if (size === "xl") {
-      return json;
-    }
-    delete json.wiki;
-    json.links?.forEach((link) => {
-      delete link.wiki;
-    });
-    stripWiki(json.data);
-    return json;
+    return templateJson(this.#data, size);
   }
   static empty() {
-    return new Reference({ template: "", kind: "reference", wiki: "", text: "", data: {} });
+    return new Reference({ template: "ref", kind: null, format: "text", display: "inline", wiki: "", text: "", data: {} });
   }
 }
 
 class References extends WrapperArray {
+  // resolve every pointer from its source, in place
+  resolve() {
+    this.forEach((ref) => ref.resolve());
+    return this;
+  }
 }
 wrapMethods(References, Reference);
+registry.Reference = Reference;
+registry.References = References;
 
 class Paragraph {
   #data;
@@ -11721,7 +12290,7 @@ class Paragraph {
   text() {
     return joinSentences(this.sentences().map((s) => s.text()));
   }
-  // { kind, text, data } - like every section part. sentences and inline images arrive at lg
+  // { text, sentences, images } - sentences and inline images arrive at lg
   json(size = "lg") {
     const data = () => {
       if (!atLeast(size, "lg")) {
@@ -11732,7 +12301,7 @@ class Paragraph {
         images: this.images().map((image) => image.json(size))
       };
     };
-    return partJson("paragraph", this.text(), size, data, this.wikitext());
+    return partJson(this.text(), size, data, this.wikitext());
   }
   wikitext() {
     return this.#data.wiki;
@@ -11759,6 +12328,9 @@ class Table {
   }
   links() {
     return Links.from(this.cells().flatMap((block) => block.links()));
+  }
+  images() {
+    return Images.from(this.cells().flatMap((block) => block.images()));
   }
   cols() {
     const row = this.#data.rows[0];
@@ -11832,7 +12404,7 @@ class Table {
     }
     return [];
   }
-  // { kind, text, data } - like every section part. data arrives at md
+  // { text, rows, headers } - rows and headers arrive at md
   json(size = "lg") {
     const data = () => {
       const toJson = (b) => new Block(b).json(size);
@@ -11845,7 +12417,7 @@ class Table {
       });
       return { rows, headers: this.#data.headers.map(toJson) };
     };
-    return partJson("table", this.text(), size, data, this.wikitext());
+    return partJson(this.text(), size, data, this.wikitext());
   }
   // header row, then one tab-separated line per row
   text() {
@@ -11876,61 +12448,113 @@ class Template {
   get kind() {
     return this.#data.kind;
   }
+  // 'block', 'inline' or 'none' - how the template sits on the page
+  get display() {
+    return this.#data.display;
+  }
   text() {
     return this.#data.text;
   }
+  // every link in the template's params
   links() {
-    return Links.from((this.#data.links || []).map((link) => new Link(link)));
+    return Links.from(dataLinks(this.#data.data).map((link) => new Link(link)));
   }
-  // sorta-typed accessors over parsed template params - strings only, null when missing
-  getText(key) {
+  // a param as a Block - the first key that exists, when given several. positional params are '1', '2', ...
+  get(key) {
     const data = this.#data.data || {};
-    const found = [key].flat().find((k) => typeof data[k] === "string" || typeof data[normalizeKey(k)] === "string");
-    if (found === void 0) {
-      return null;
+    for (const k of [key].flat()) {
+      const value = data[k] ?? data[normalizeKey(k)];
+      const block = Array.isArray(value) ? value[0] : value;
+      if (isBlock$1(block)) {
+        return new Block(block);
+      }
     }
-    return data[found] ?? data[normalizeKey(found)];
+    return void 0;
   }
+  // the positional params - '1', '2', … in order, as Blocks. integer keys already enumerate in numeric order
+  list() {
+    const data = this.#data.data || {};
+    const values = Object.keys(data).filter((k) => /^[0-9]+$/.test(k)).flatMap((k) => [data[k]].flat());
+    return Blocks.from(values.filter(isBlock$1).map((b) => new Block(b)));
+  }
+  // sorta-typed accessors - plain values instead of a Block, null when missing
+  getText(key) {
+    return this.get(key)?.text() ?? null;
+  }
+  // the number the handler parsed, else one read from the text
   getNumber(key) {
-    return toNumber(this.getText(key) || "");
+    const block = this.get(key);
+    return block?.number() ?? toNumber(block?.text() || "");
   }
   getDate(key) {
     return toDate(this.getText(key) || "");
   }
-  // template params are plain strings, so match the param against the template's links
   getPage(key) {
-    const text = this.getText(key);
-    const link = this.links().find((l) => l.type() === "internal" && l.text() === text);
-    return link ? link.page() : null;
+    return toPage(this.get(key));
   }
   getPageOrText(key) {
-    return this.getPage(key) ?? this.getText(key);
+    return toPageOrText(this.get(key));
+  }
+  // the sentence, list item, table cell, caption or field value this sits in - or null, for one that stands alone
+  sentence() {
+    return this.#data.block ? new Block(this.#data.block) : null;
+  }
+  // the parameter of the enclosing template this sits in - positional ones by number - or null at the top level
+  field() {
+    return this.#data.field ?? null;
   }
   json(size = "lg") {
-    const json = structuredClone(this.#data);
-    if (size === "xl") {
-      return json;
-    }
-    delete json.wiki;
-    json.links?.forEach((link) => {
-      delete link.wiki;
-    });
-    stripWiki(json.data);
-    return json;
+    return templateJson(this.#data, size);
   }
   wikitext() {
     return this.#data.wiki;
   }
   static empty() {
-    return new Template({ template: "", kind: null, wiki: "", text: "", data: {} });
+    return new Template({ template: "", kind: null, display: "inline", wiki: "", text: "", data: {} });
   }
 }
 
 class Templates extends WrapperArray {
+  // narrow by display mode, keeping the collection so .json() etc still chain
+  inline() {
+    return Templates.from(this.filter((t) => t.display === "inline"));
+  }
+  block() {
+    return Templates.from(this.filter((t) => t.display === "block"));
+  }
+  displayNone() {
+    return Templates.from(this.filter((t) => t.display === "none"));
+  }
 }
 wrapMethods(Templates, Template);
+registry.Template = Template;
+registry.Templates = Templates;
 
 const ofKind = (parts, kind) => parts.filter((p) => p.kind === kind);
+const withOrder = (json, n) => {
+  const { text, ...rest } = json;
+  return { text, order: n, ...rest };
+};
+const templateOrder = (json, n) => {
+  const { template, kind, display, ...rest } = json;
+  return { template, kind, display, order: n, ...rest };
+};
+const blockText = (str) => str.replace(/^[ \t]+/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+const toPart = (part, info) => {
+  if (part.kind === "table") {
+    return new Table(part.data);
+  }
+  if (part.kind === "list") {
+    return new List(part.data);
+  }
+  if (part.kind === "image") {
+    return new Image(part.data, info);
+  }
+  if (part.kind === "template") {
+    return part.data.kind === "infobox" ? new Infobox(part.data, info) : new Template(part.data);
+  }
+  return new Paragraph(part.data, info);
+};
 class Section {
   #data;
   #info;
@@ -11950,20 +12574,9 @@ class Section {
   sentences() {
     return Blocks.from(this.paragraphs().flatMap((p) => p.sentences()));
   }
-  // every block-level piece of the section, in page order
+  // every block-level piece of the section, in page order. a block template is one, as a Template or Infobox
   parts() {
-    return (this.#data.parts || []).map((part) => {
-      if (part.kind === "table") {
-        return new Table(part.data);
-      }
-      if (part.kind === "list") {
-        return new List(part.data);
-      }
-      if (part.kind === "image") {
-        return new Image(part.data, this.#info);
-      }
-      return new Paragraph(part.data, this.#info);
-    });
+    return (this.#data.parts || []).map((part) => toPart(part, this.#info));
   }
   paragraphs() {
     return ofKind(this.#data.parts || [], "paragraph").map((p) => new Paragraph(p.data, this.#info));
@@ -11986,14 +12599,14 @@ class Section {
       arr.push(s.links());
     });
     this.#data.templates.filter((t) => !boxes.includes(t)).forEach((t) => {
-      arr.push(new Template(t).links());
+      arr.push((t.links || []).map((l) => new Link(l)));
     });
     this.tables().forEach((t) => {
       arr.push(t.links());
     });
-    this.parts().forEach((part) => {
-      if (part.kind !== "table") {
-        arr.push(part.links());
+    (this.#data.parts || []).forEach((part) => {
+      if (part.kind !== "table" && part.kind !== "template") {
+        arr.push(toPart(part, this.#info).links());
       }
     });
     arr = arr.flat().filter((val) => val !== void 0);
@@ -12011,7 +12624,16 @@ class Section {
   }
   coordinates() {
     let arr = this.templates("coord");
-    let list = arr.map((tmpl) => ({ ...tmpl.json().data, wiki: tmpl.wikitext() }));
+    const plain = (value) => {
+      if (typeof value?.text === "string") {
+        return value.number ?? value.text;
+      }
+      if (value && typeof value === "object") {
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, plain(v)]));
+      }
+      return value;
+    };
+    let list = arr.map((tmpl) => ({ ...plain(tmpl.json().data), wiki: tmpl.wikitext() }));
     const box = topInfoboxes(this.#data.templates)[0];
     const coordinates = box ? new Infobox(box, this.#info).coordinates() : null;
     if (coordinates) {
@@ -12022,14 +12644,24 @@ class Section {
   lists() {
     return Lists.from(ofKind(this.#data.parts || [], "list").map((l) => new List(l.data)));
   }
-  // standalone images and inline images, in page order
+  // standalone images, inline images, and those inside list items and table cells, in page order
   images() {
-    const arr = this.parts().flatMap((part) => {
+    const fromBlocks = (blocks) => {
+      return blocks.flatMap((b) => (b.images || []).map((img) => new Image(img, this.#info)));
+    };
+    const arr = (this.#data.parts || []).flatMap((part) => {
       if (part.kind === "image") {
-        return [part];
+        return [new Image(part.data, this.#info)];
       }
       if (part.kind === "paragraph") {
-        return part.images();
+        return new Paragraph(part.data, this.#info).images();
+      }
+      if (part.kind === "list") {
+        return fromBlocks(part.data.items);
+      }
+      if (part.kind === "table") {
+        const cells = part.data.rows.flatMap((row) => Object.values(row));
+        return fromBlocks([...part.data.headers, ...cells]);
       }
       return [];
     });
@@ -12040,19 +12672,26 @@ class Section {
     return References.from(arr.map((r) => new Reference(r)));
   }
   //outputs
-  // paragraphs and lists in page order - a list directly after its paragraph sits one line below it
+  // paragraphs, lists and block templates in page order - a list directly after its paragraph sits one line below it
   text(options) {
     const opts = normalizeText(options);
     let out = "";
     let prev = null;
-    this.parts().forEach((part) => {
-      if (part.kind !== "paragraph" && part.kind !== "list") {
+    (this.#data.parts || []).forEach((part) => {
+      if (part.kind === "table" || part.kind === "image") {
         return;
       }
       if (part.kind === "list" && opts.lists === "none") {
         return;
       }
-      const str = part.kind === "list" ? part.text(opts) : part.text();
+      let str = "";
+      if (part.kind === "list") {
+        str = new List(part.data).text(opts);
+      } else if (part.kind === "paragraph") {
+        str = new Paragraph(part.data, this.#info).text();
+      } else {
+        str = blockText(part.data.text);
+      }
       if (str === "") {
         return;
       }
@@ -12068,18 +12707,47 @@ class Section {
     }
     return heading + "\n" + out;
   }
-  // sm: title and parts as text. md: parts gain data, plus templates and references. xl: wikitext
+  // the kind of every part, in page order - the nth 'table' here is tables()[n]
+  order() {
+    return (this.#data.parts || []).map((part) => part.kind);
+  }
+  // sm: title, and each kind of part as { text, order } - order being its place among all the section's parts.
+  // md: parts gain structure, plus templates and references; a template that is a part carries its order. xl: wikitext
   json(size = "lg") {
+    const paragraphs = [];
+    const lists = [];
+    const images = [];
+    const tables = [];
+    const partOf = /* @__PURE__ */ new Map();
+    (this.#data.parts || []).forEach((part, n) => {
+      if (part.kind === "paragraph") {
+        paragraphs.push(withOrder(new Paragraph(part.data, this.#info).json(size), n));
+      } else if (part.kind === "list") {
+        lists.push(withOrder(new List(part.data).json(size), n));
+      } else if (part.kind === "image") {
+        images.push(withOrder(new Image(part.data, this.#info).json(size), n));
+      } else if (part.kind === "table") {
+        tables.push(withOrder(new Table(part.data).json(size), n));
+      } else {
+        partOf.set(part.data, n);
+      }
+    });
     const data = {
       title: this.title(),
       depth: this.depth(),
-      index: this.#data.index
+      index: this.#data.index,
+      paragraphs,
+      lists,
+      images,
+      tables
     };
     if (atLeast(size, "md")) {
-      data.templates = this.templates().map((t) => t.json(size));
+      data.templates = this.#data.templates.map((t) => {
+        const json = new Template(t).json(size);
+        return partOf.has(t) ? templateOrder(json, partOf.get(t)) : json;
+      });
       data.references = this.references().map((r) => r.json(size));
     }
-    data.parts = this.parts().map((part) => part.json(size));
     if (size === "xl") {
       data.wiki = this.wikitext();
     }
@@ -12261,17 +12929,6 @@ const redirectPage = (link) => {
     return null;
   }
   return link.anchor ? `${link.page}#${link.anchor}` : link.page;
-};
-const flatInfobox = (box) => {
-  if (!box) {
-    return null;
-  }
-  const json = box.json();
-  const data = {};
-  Object.entries(json.data).forEach(([k, v]) => {
-    data[k] = Array.isArray(v) ? v.map((b) => b.text) : v.text;
-  });
-  return { template: json.template, data };
 };
 class Document {
   #data;
@@ -12528,13 +13185,12 @@ class Document {
     const arr = this.sections().map((sec) => sec.text(opts)).filter((str) => str !== "");
     return arr.join("\n\n");
   }
-  // xs: page metadata. sm: the main infobox and sections. xl: wikitext
+  // xs: page metadata. sm: the main infobox and sections, each sized like its parts. xl: wikitext
   json(size = "lg") {
-    size = normalize(size);
+    size = normalize$1(size);
     const data = {
       title: this.title,
       pageID: this.pageID,
-      wikidata: this.wikidata,
       description: this.description,
       intro: this.intro(),
       image: this.pageImage || this.images()[0]?.url() || null,
@@ -12544,7 +13200,7 @@ class Document {
       isStub: this.isStub()
     };
     if (atLeast(size, "sm")) {
-      data.infobox = flatInfobox(this.infobox());
+      data.infobox = this.infobox()?.json(size) ?? null;
       data.sections = this.sections().map((i) => i.json(size));
     }
     if (size === "xl") {
@@ -12621,11 +13277,10 @@ const parse_categories = function(page) {
   return page;
 };
 
-const referenceKinds = /* @__PURE__ */ new Set(["citation", "refn", "sfn", "harvnb", "source"]);
 const sortOut = (templates) => {
   const res = { references: [], others: [] };
   templates.forEach((obj) => {
-    if (referenceKinds.has(obj.kind)) {
+    if (obj.format) {
       res.references.push(obj);
     } else {
       res.others.push(obj);
@@ -12636,7 +13291,7 @@ const sortOut = (templates) => {
 
 const open$1 = "{";
 const close$1 = "}";
-const findFlat = (wiki) => {
+const findSpans = (wiki) => {
   let depth = 0;
   const list = [];
   let start = -1;
@@ -12659,7 +13314,7 @@ const findFlat = (wiki) => {
         if (depth === 0) {
           const tmpl = wiki.slice(start, i + 1);
           if (tmpl.includes("{{") && tmpl.includes("}}")) {
-            list.push(tmpl);
+            list.push({ start, end: i + 1 });
           }
           continue;
         }
@@ -12671,6 +13326,37 @@ const findFlat = (wiki) => {
     }
   }
   return list;
+};
+
+const refReg = /<ref\b(?:>((?:[^<]|<(?!\/?ref\b)){0,4000})<\/ref>|[^<>]{0,200}?\/>|[^<>]{0,200}>((?:[^<]|<(?!\/?ref\b)){0,4000})<\/ref>)/gi;
+const orphanReg = /<\/?ref\b[^<>]{0,200}>/gi;
+const nameReg = /\bname\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))/i;
+const groupReg = /\bgroup\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))/i;
+const attribute = (tag, reg) => {
+  const m = tag.match(reg);
+  return m?.[1] ?? m?.[2] ?? m?.[3] ?? "";
+};
+const findRefs = (wiki) => {
+  const spans = [];
+  for (const m of wiki.matchAll(refReg)) {
+    const tag = m[0];
+    const opening = tag.slice(0, tag.indexOf(">") + 1);
+    spans.push({
+      start: m.index,
+      end: m.index + m[0].length,
+      wiki: tag,
+      body: m[1] ?? m[2] ?? null,
+      name: attribute(opening, nameReg),
+      group: attribute(opening, groupReg)
+    });
+  }
+  for (const m of wiki.matchAll(orphanReg)) {
+    const inside = spans.some((s) => m.index >= s.start && m.index < s.end);
+    if (!inside) {
+      spans.push({ start: m.index, end: m.index + m[0].length, wiki: m[0], body: null, name: "", group: "" });
+    }
+  }
+  return spans.sort((a, b) => a.start - b.start);
 };
 
 const getName = function(tmpl) {
@@ -12689,39 +13375,56 @@ const getName = function(tmpl) {
   return name || null;
 };
 
-const hasTemplate = /\{\{/;
-const maxDepth = 40;
-const createNode = (tmpl) => {
-  return {
-    wiki: tmpl,
-    body: tmpl,
-    parserName: getName(tmpl),
-    children: []
-  };
-};
-const findChildren = (obj, depth = 1) => {
-  let wiki = obj.body.slice(2);
-  wiki = wiki.replace(/\}\}$/, "");
-  const list = findFlat(wiki);
-  obj.children = list.map(createNode);
-  if (obj.children.length === 0 || depth >= maxDepth) {
-    return obj;
-  }
-  for (let i = 0; i < obj.children.length; i += 1) {
-    const child = obj.children[i];
-    const inside = child.body.slice(2);
-    if (hasTemplate.test(inside)) {
-      findChildren(child, depth + 1);
+const hasMore = /\{\{|<ref\b/i;
+const maxDepth$1 = 40;
+const findNodes = (str, offset = 0) => {
+  const refs = findRefs(str);
+  const spans = [
+    ...findSpans(str).map((s) => ({ kind: "template", start: s.start, end: s.end })),
+    ...refs.map((r) => ({ kind: "ref", start: r.start, end: r.end }))
+  ].sort((a, b) => a.start - b.start);
+  const nodes = [];
+  spans.forEach((span) => {
+    const last = nodes[nodes.length - 1];
+    if (last && span.start + offset < last.end) {
+      if (span.end + offset <= last.end || span.kind !== "ref") {
+        return;
+      }
+      nodes.pop();
     }
+    if (span.kind === "ref") {
+      const ref = refs.find((r) => r.start === span.start);
+      nodes.push({
+        kind: "ref",
+        wiki: ref.wiki,
+        body: ref.body ?? "",
+        reuse: ref.body === null,
+        name: ref.name,
+        group: ref.group,
+        parserName: null,
+        children: [],
+        start: span.start + offset,
+        end: span.end + offset
+      });
+      return;
+    }
+    const wiki = str.slice(span.start, span.end);
+    nodes.push({ kind: "template", wiki, body: wiki, parserName: getName(wiki), children: [], start: span.start + offset, end: span.end + offset });
+  });
+  return nodes;
+};
+const findChildren = (node, depth = 1) => {
+  const inner = node.kind === "template" ? node.body.slice(2).replace(/\}\}$/, "") : node.body;
+  if (!hasMore.test(inner)) {
+    return node;
   }
-  return obj;
+  node.children = findNodes(inner, node.kind === "template" ? 2 : 0);
+  if (depth < maxDepth$1) {
+    node.children.forEach((child) => findChildren(child, depth + 1));
+  }
+  return node;
 };
-const findTemplates = (wiki) => {
-  let list = findFlat(wiki);
-  list = list.map(createNode);
-  list = list.map((node) => findChildren(node));
-  return list;
-};
+const findTemplates = (wiki) => findNodes(wiki).map((node) => findChildren(node));
 
 const list = [
   //https://en.wikipedia.org/wiki/category:templates_with_no_visible_output
@@ -12786,6 +13489,56 @@ const runParser = (handler, wiki, opts) => {
   return { data: result.data ?? null, replacement: tooBig ? "" : replacement };
 };
 
+const displayOf = (kind, name, handler, opts = {}, text = "") => {
+  const map = (opts.world || getDefaultWorld()).display || {};
+  if (kind && Object.hasOwn(map, kind)) {
+    return map[kind];
+  }
+  if (Object.hasOwn(map, name)) {
+    return map[name];
+  }
+  if (handler?.display) {
+    return handler.display;
+  }
+  const folder = folderDisplay(name) || (kind ? folderDisplay(kind) : null);
+  if (folder) {
+    return folder;
+  }
+  return text === "" ? "none" : "inline";
+};
+
+const template = /^cite [a-z]|^citation$/;
+const pointers = /* @__PURE__ */ new Set([
+  "sfn",
+  "sfnp",
+  "sfnm",
+  "snf",
+  "harvnb",
+  "harv",
+  "harvp",
+  "harvs",
+  "harvtxt",
+  "harvcol",
+  "harvcolnb",
+  "harvcoltxt",
+  "harvard citation",
+  "harvard citation no brackets",
+  "harvard citation text"
+]);
+const footnotes = /* @__PURE__ */ new Set(["refn", "efn", "efn-ua", "efn-lr", "efn-lg", "efn-ur", "efn-ug", "notetag", "note tag"]);
+const formatOf = (name, kind) => {
+  if (template.test(name) || kind !== null && template.test(kind)) {
+    return "template";
+  }
+  if (pointers.has(name) || kind !== null && pointers.has(kind)) {
+    return "pointer";
+  }
+  if (footnotes.has(name) || kind !== null && footnotes.has(kind)) {
+    return "text";
+  }
+  return null;
+};
+
 const rawName = (wiki) => {
   wiki = wiki.trim();
   const tag = wiki.match(/^<([a-z]+)/i);
@@ -12795,13 +13548,30 @@ const rawName = (wiki) => {
   return wiki.replace(/^\{\{/, "").split(/[|}\n]/, 1)[0].trim();
 };
 const makeResult = (wiki, kind, data, replacement = "", opts) => {
+  const template = rawName(wiki);
+  const name = getName(wiki) || template.toLowerCase();
   const result = {
-    template: rawName(wiki),
+    template,
     kind,
+    // by kind, then by normalized name. the registry path refines this with the alias-resolved name
+    display: displayOf(kind, name, null, opts, String(replacement)),
     wiki,
     text: fromText(String(replacement), opts).text,
     data
   };
+  const format = formatOf(name, kind);
+  if (format) {
+    result.format = format;
+    result.display = "inline";
+  }
+  if (format === "text" && data) {
+    ["name", "group"].forEach((key) => {
+      if (data[key]?.text !== void 0) {
+        result[key] = data[key].text;
+        delete data[key];
+      }
+    });
+  }
   let remaining = wiki;
   const renderedLinks = parse_links(String(replacement), opts) || [];
   renderedLinks.forEach((link) => {
@@ -12814,17 +13584,31 @@ const makeResult = (wiki, kind, data, replacement = "", opts) => {
   return result;
 };
 
-const toText = (value, opts) => {
+const toBlock = (value, opts) => {
   if (typeof value === "string") {
-    return fromText(value, opts).text;
+    return fromText(value, opts);
+  }
+  if (typeof value === "number") {
+    return { text: String(value), wiki: String(value), number: value };
   }
   if (Array.isArray(value)) {
-    return value.map((v) => toText(v, opts));
+    return value.map((v) => toBlock(v, opts));
   }
   if (value && typeof value === "object" && !Object.hasOwn(value, "wiki")) {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, toText(v, opts)]));
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, toBlock(v, opts)]));
   }
   return value;
+};
+const numberPositional = (data) => {
+  if (!Array.isArray(data.list)) {
+    return data;
+  }
+  const { list, ...rest } = data;
+  const numbered = {};
+  list.forEach((value, i) => {
+    numbered[String(i + 1)] = value;
+  });
+  return { ...numbered, ...rest };
 };
 
 const finish = (wiki, kind, payload, opts, replacement = "") => {
@@ -12832,7 +13616,7 @@ const finish = (wiki, kind, payload, opts, replacement = "") => {
     return { replacement, result: null };
   }
   const { template: _template, ...data } = payload;
-  const clean = kind === "infobox" ? data : toText(data, opts);
+  const clean = toBlock(numberPositional(data), opts);
   return { replacement, result: makeResult(wiki, kind, clean, replacement, opts) };
 };
 const parseTemplate = (wiki, name, opts = defaults$2) => {
@@ -12847,7 +13631,8 @@ const parseTemplate = (wiki, name, opts = defaults$2) => {
   if (/^cite [a-z]/.test(name)) {
     const cite = resolve(name, opts);
     const payload2 = cite?.handler != null ? runParser(cite.handler, wiki, opts).data : parseTextArguments(wiki, [], opts);
-    return finish(wiki, "citation", payload2, opts);
+    const kind2 = payload2?.template && payload2.template !== name ? fmtName(payload2.template) : name;
+    return finish(wiki, kind2, normalizeCite(payload2), opts);
   }
   const found = resolve(name, opts);
   if (!found || found.handler === null || found.handler === void 0) {
@@ -12860,7 +13645,52 @@ const parseTemplate = (wiki, name, opts = defaults$2) => {
   if (payload?.template && payload.template !== name) {
     kind = fmtName(payload.template);
   }
-  return finish(wiki, kind, payload, opts, replacement);
+  const out = finish(wiki, kind, payload, opts, replacement);
+  if (out.result && !out.result.format) {
+    out.result.display = displayOf(kind, found.name, handler, opts, replacement);
+  }
+  return out;
+};
+
+const stamp = (ref, node) => {
+  ref.wiki = node.wiki;
+  if (node.name) {
+    ref.name = node.name;
+  }
+  if (node.group) {
+    ref.group = node.group;
+  }
+};
+const evaluateRef = (node, state, from, opts) => {
+  node.results = node.children.flatMap((child) => child.results || []);
+  if (node.reuse) {
+    return " ";
+  }
+  if (node.name) {
+    const key = JSON.stringify([node.group, node.name]);
+    if (state.named.has(key)) {
+      state.templates.length = from;
+      node.results = [];
+      return " ";
+    }
+    state.named.add(key);
+  }
+  const citations = state.templates.slice(from).filter((t) => t.format);
+  const inline = fromText(node.body, opts);
+  if (citations.length > 0) {
+    citations.forEach((ref) => stamp(ref, node));
+    if (inline.text.trim() !== "" && citations[0].data) {
+      citations[0].data.inline = inline;
+    }
+    return " ";
+  }
+  const result = makeResult(node.wiki, null, { inline }, "", opts);
+  result.format = "text";
+  result.display = "inline";
+  stamp(result, node);
+  state.templates.push(result);
+  node.results.push(result);
+  return " ";
 };
 
 const sep = "[,;:\uFF0C\u3001\uFF1B\uFF1A]";
@@ -12882,10 +13712,10 @@ const trimEnd = (str) => {
   }
   return str.slice(0, end);
 };
-const window = 80;
+const window$1 = 80;
 const trimResidue = (before, after) => {
-  const head = after.slice(0, window);
-  const tail = before.slice(-window);
+  const head = after.slice(0, window$1);
+  const tail = before.slice(-window$1);
   const m = tail.match(leadIn);
   const found = m && (m[1] !== "" || tail.length === before.length);
   let skip = 0;
@@ -12917,26 +13747,138 @@ const trimResidue = (before, after) => {
   return { before, skip };
 };
 
-const evaluateNode = (node, state, opts) => {
-  let body = "";
-  let cursor = 0;
-  node.children.forEach((child) => {
-    const at = node.body.indexOf(child.wiki, cursor);
-    const replacement2 = evaluateNode(child, state, opts).replace(/=/g, "&#61;");
-    let before = body + node.body.slice(cursor, at);
-    cursor = at + child.wiki.length;
-    if (replacement2 === "") {
-      const trimmed = trimResidue(before, node.body.slice(cursor, cursor + 100));
-      before = trimmed.before;
-      cursor += trimmed.skip;
+const leftOf = /[^\s([{（［]$/u;
+const rightOf = /^[^\s,;:.)\]}，、；：）］]/u;
+const window = 100;
+const lookahead = (body, children, replacements, i) => {
+  let str = "";
+  for (let j = i; j < children.length && str.length < window; j += 1) {
+    const next = children[j + 1];
+    str += body.slice(children[j].end, next ? next.start : body.length);
+    if (next) {
+      str += replacements[j + 1];
     }
-    body = before + replacement2;
+  }
+  return str.slice(0, window);
+};
+const glue = (before, replacement, after, gap) => {
+  if (replacement !== "" && replacement !== " ") {
+    return { before, replacement, skip: 0 };
+  }
+  const trimmed = trimResidue(before, after);
+  const skip = Math.min(trimmed.skip, gap);
+  const spaced = replacement === " " && leftOf.test(trimmed.before) && rightOf.test(after.slice(skip));
+  return { before: trimmed.before, replacement: spaced ? " " : "", skip };
+};
+const clamp = (spans, limit) => {
+  for (let i = spans.length - 1; i >= 0 && spans[i].end > limit; i -= 1) {
+    spans[i].start = Math.min(spans[i].start, limit);
+    spans[i].end = limit;
+  }
+};
+const place = (records, span, parent, field) => {
+  (records || []).forEach((record) => {
+    record.span = { start: span.start, end: span.end };
+    if (parent) {
+      record.parent = parent;
+    }
+    if (field) {
+      record.field = field;
+    }
   });
-  node.body = body + node.body.slice(cursor);
+};
+const assemble = (body, children, replacements) => {
+  const spans = [];
+  if (children.length === 0) {
+    return { body, spans };
+  }
+  let out = "";
+  let cursor = 0;
+  children.forEach((child, i) => {
+    const gap = (children[i + 1]?.start ?? body.length) - child.end;
+    const before = out + body.slice(cursor, child.start);
+    const fixed = glue(before, replacements[i], lookahead(body, children, replacements, i), gap);
+    if (fixed.before.length < before.length) {
+      clamp(spans, fixed.before.length);
+    }
+    spans.push({ start: fixed.before.length, end: fixed.before.length + fixed.replacement.length });
+    cursor = child.end + fixed.skip;
+    out = fixed.before + fixed.replacement;
+  });
+  return { body: out + body.slice(cursor), spans };
+};
+
+const hasKey = /^[\p{Letter}0-9._/\- '()\t]+=/iu;
+const reserved = /* @__PURE__ */ new Set(["template", "list", "prototype"]);
+const keyOf = (arg, n) => {
+  if (hasKey.test(arg)) {
+    const key = arg.split("=")[0].toLowerCase().trim();
+    return reserved.has(key) ? "_" + key : key;
+  }
+  return String(n);
+};
+const topPipes = (body) => {
+  const pipes = [];
+  let depth = 0;
+  for (let i = 0; i < body.length; i += 1) {
+    const c = body[i];
+    if ((c === "[" || c === "{") && body[i + 1] === c) {
+      depth += 1;
+      i += 1;
+    } else if ((c === "]" || c === "}") && body[i + 1] === c) {
+      depth -= 1;
+      i += 1;
+    } else if (c === "|" && depth === 0) {
+      pipes.push(i);
+    }
+  }
+  return pipes;
+};
+const argSpans = (body) => {
+  const inner = body.replace(/\}\}$/, "");
+  const pipes = topPipes(inner.replace(/^\{\{/, "  "));
+  let n = 0;
+  return pipes.map((at, i) => {
+    const end = i + 1 < pipes.length ? pipes[i + 1] : inner.length;
+    const arg = inner.slice(at + 1, end).trim();
+    if (!hasKey.test(arg)) {
+      n += 1;
+    }
+    return { key: keyOf(arg, n), start: at + 1, end };
+  });
+};
+const fieldAt = (fields, offset) => {
+  let lo = 0;
+  let hi = fields.length;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (fields[mid].start <= offset) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
+    }
+  }
+  return lo > 0 ? fields[lo - 1].key : void 0;
+};
+
+const evaluateNode = (node, state, opts) => {
+  const from = state.templates.length;
+  const replacements = node.children.map((child) => evaluateNode(child, state, opts).replace(/=/g, "&#61;"));
+  const { body, spans } = assemble(node.body, node.children, replacements);
+  node.body = body;
+  if (node.kind === "ref") {
+    return evaluateRef(node, state, from, opts);
+  }
   const { replacement, result } = parseTemplate(node.body, node.parserName, opts);
+  node.result = result;
   if (result) {
     result.wiki = node.wiki;
     state.templates.push(result);
+    const fields = node.children.length > 0 ? argSpans(node.body) : [];
+    node.children.forEach((child, i) => place(child.results, spans[i], result, fieldAt(fields, spans[i].start)));
+    node.results = [result];
+  } else {
+    node.results = node.children.flatMap((child) => child.results || []);
   }
   const output = String(replacement);
   const grown = output.length - node.body.length;
@@ -12947,109 +13889,91 @@ const evaluateNode = (node, state, opts) => {
   return output;
 };
 
+const ownLine = (wiki, start, end) => {
+  const lineStart = wiki.lastIndexOf("\n", start - 1) + 1;
+  let lineEnd = wiki.indexOf("\n", end);
+  if (lineEnd === -1) {
+    lineEnd = wiki.length;
+  }
+  return wiki.slice(lineStart, start).trim() === "" && wiki.slice(end, lineEnd).trim() === "";
+};
+const tableDepth = (str) => (str.match(/^[ \t]*\{\|/gm) || []).length - (str.match(/^[ \t]*\|\}/gm) || []).length;
+const isPart = (result, wiki, at, end, depth) => {
+  return result?.display === "block" && depth <= 0 && ownLine(wiki, at, end);
+};
 const allTemplates = (wiki, opts) => {
   const roots = findTemplates(wiki);
-  const state = { templates: [], remaining: wiki, room: wiki.length * 4 + 1e4 };
+  const sequence = [];
+  const state = { templates: [], named: /* @__PURE__ */ new Set(), room: wiki.length * 4 + 1e4 };
+  let base = 0;
+  const pushText = (str) => {
+    if (str !== "") {
+      sequence.push({ text: str });
+      base += str.length;
+    }
+  };
+  const replacements = roots.map((root) => evaluateNode(root, state, opts));
+  if (roots.length === 0) {
+    pushText(wiki);
+    return { templates: state.templates, sequence };
+  }
+  const spans = [];
   let out = "";
   let cursor = 0;
+  let depth = 0;
   for (let i = 0; i < roots.length; i += 1) {
-    const at = wiki.indexOf(roots[i].wiki, cursor);
-    const replacement = evaluateNode(roots[i], state, opts);
-    let before = out + wiki.slice(cursor, at);
-    cursor = at + roots[i].wiki.length;
-    if (replacement === "") {
-      const trimmed = trimResidue(before, wiki.slice(cursor, cursor + 100));
-      before = trimmed.before;
-      cursor += trimmed.skip;
+    const at = roots[i].start;
+    const end = roots[i].end;
+    const between = wiki.slice(cursor, at);
+    depth += tableDepth(between);
+    const replacement = replacements[i];
+    cursor = end;
+    if (isPart(roots[i].result, wiki, at, end, depth)) {
+      pushText(out + between);
+      const result = roots[i].result;
+      const rendered = parse_links(String(replacement), opts) || [];
+      if (rendered.length > 0) {
+        result.links = [...result.links || [], ...rendered];
+      }
+      sequence.push({ template: result });
+      spans.push({ start: base, end: base });
+      out = "";
+      continue;
     }
-    out = before + replacement;
+    const gap = (roots[i + 1]?.start ?? wiki.length) - end;
+    const before = out + between;
+    const fixed = glue(before, replacement, lookahead(wiki, roots, replacements, i), gap);
+    if (fixed.before.length < before.length) {
+      clamp(spans, base + fixed.before.length);
+    }
+    const start = base + fixed.before.length;
+    spans.push({ start, end: start + fixed.replacement.length });
+    cursor += fixed.skip;
+    out = fixed.before + fixed.replacement;
   }
-  state.remaining = out + wiki.slice(cursor);
-  return state;
+  pushText(out + wiki.slice(cursor));
+  roots.forEach((root, i) => place(root.results, spans[i]));
+  return { templates: state.templates, sequence };
 };
 
 const process$1 = (wiki, opts = defaults$2) => {
-  const { templates, remaining } = allTemplates(wiki, opts);
+  const { templates, sequence } = allTemplates(wiki, opts);
   const { references, others } = sortOut(templates);
   return {
     references,
     templates: others,
-    remaining
+    sequence,
+    // the rendered text, for callers with no parts to split - a heading, say
+    remaining: sequence.map((item) => item.text || "").join("")
   };
 };
 
-const referencePattern = / ?<ref\b(?:>((?:[^<]|<(?!\/?ref\b)){0,4000})<\/ref>|[^<>]{0,200}?\/>|[^<>]{0,200}>((?:[^<]|<(?!\/?ref\b)){0,1800})<\/ref>) ?/gi;
-const namePattern = /\bname\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))/i;
-const groupPattern = /\bgroup\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))/i;
-const attribute = (tag, pattern) => {
-  const match = tag.match(pattern);
-  return match?.[1] ?? match?.[2] ?? match?.[3] ?? "";
-};
-const nameReg = /^ *\{\{ *([^|}\n]+)/;
-const isCitationName = (str, opts) => {
-  const name = str.match(nameReg)?.[1].trim().toLowerCase() || "";
-  if (/^(cite|citation)/.test(name)) {
-    return true;
+const attach = (block, record) => {
+  record.block = block;
+  if (!Object.hasOwn(block, "templates")) {
+    Object.defineProperty(block, "templates", { value: [], enumerable: false, writable: true, configurable: true });
   }
-  const found = resolve(name, opts);
-  return found !== null && (/^(cite|citation)/.test(found.name) || found.handler?.kind === "citation");
-};
-const hasCitation = (str, opts) => {
-  return isCitationName(str, opts) && /\}\} *$/.test(str) && /citation needed/i.test(str) === false;
-};
-const parseBody = (text, wiki, opts = defaults$2) => {
-  let prose = text;
-  const references = findFlat(text).filter((template) => hasCitation(template, opts)).map((template) => {
-    prose = prose.replace(template, "");
-    const name = template.match(nameReg)?.[1].trim().toLowerCase() || "";
-    const found = resolve(name, opts);
-    const payload = found && found.handler ? runParser(found.handler, template, opts).data : parseTextArguments(template, [], opts);
-    const { template: _template, ...data } = toText(normalizeCite(payload) || {}, opts);
-    const result = makeResult(template, "citation", data, "", opts);
-    result.wiki = wiki;
-    return result;
-  });
-  if (references.length === 0) {
-    references.push(makeResult(wiki, "reference", { inline: fromText(text, opts) }, "", opts));
-  } else {
-    const links = parse_links(prose, opts) || [];
-    if (links.length) {
-      references[0].links = [...references[0].links || [], ...links];
-    }
-  }
-  return references;
-};
-const extractReferences = (source, opts = defaults$2) => {
-  const citations = [];
-  const named = /* @__PURE__ */ new Map();
-  const wiki = source.replace(referencePattern, (tag, plain, attributed) => {
-    const opening = tag.slice(0, tag.indexOf(">") + 1);
-    const name = attribute(opening, namePattern);
-    const group = attribute(opening, groupPattern);
-    const key = JSON.stringify([group, name]);
-    const body = plain ?? attributed;
-    const reuse = body === void 0;
-    const references = reuse ? [] : parseBody(body, tag, opts);
-    references.forEach((ref) => {
-      if (name) {
-        ref.name = name;
-      }
-      if (group) {
-        ref.group = group;
-      }
-    });
-    if (name && !reuse) {
-      named.set(key, references);
-    }
-    citations.push({ references, key, name, reuse, plain: plain !== void 0 });
-    return " ";
-  });
-  citations.forEach((citation) => {
-    if (citation.name && citation.reuse) {
-      citation.references = named.get(citation.key) || [];
-    }
-  });
-  return { wiki, citations };
+  block.templates.push(record);
 };
 
 const heading_reg = /^(=+)(.{1,200}?)(=+)$/;
@@ -13061,11 +13985,10 @@ const parseHeading = function(heading, opts = defaults$2) {
   const level = Math.min(prefix.length, suffix.length, 6);
   title = "=".repeat(prefix.length - level) + title + "=".repeat(suffix.length - level);
   let depth = Math.max(level - 2, 0);
-  const { wiki, citations } = extractReferences(title.trim(), opts);
-  const references = citations.filter((c) => !c.reuse).flatMap((c) => c.references);
-  const { remaining } = process$1(wiki.trim(), opts);
+  const { remaining, references } = process$1(title.trim(), opts);
   const block = fromText(remaining.trim(), opts);
   block.wiki = heading;
+  references.forEach((ref) => attach(block, ref));
   return { block, depth, references };
 };
 
@@ -13703,11 +14626,21 @@ const openTag = `< ?(${ignore.join("|")}) ?[^>]{0,200}>`;
 const closeTag = `< ?/ ?(${ignore.join("|")}) ?>`;
 const anyChar = "\\s\\S";
 const noThanks = new RegExp(`${openTag}(?:(?!< ?\\1)[${anyChar}]){0,40000}?${closeTag}`, "gi");
+const strayTag = / ?<[ /]?(?!ref\b)[a-z0-9]{1,8}[a-z0-9=" ]{2,20}[ /]?> ?/g;
+const outsideRefs = (wiki, fn) => {
+  let out = "";
+  let cursor = 0;
+  findRefs(wiki).forEach((span) => {
+    out += fn(wiki.slice(cursor, span.start)) + wiki.slice(span.start, span.end);
+    cursor = span.end;
+  });
+  return out + fn(wiki.slice(cursor));
+};
 const parseHtml = function(section, _opts) {
   let wiki = section.remaining;
   const toTemplate = function(match, replace, kind = "html") {
     if (match) {
-      section.templates.push({ template: "html", kind, text: "", data: null, wiki: match });
+      section.templates.push({ template: "html", kind, display: "inline", text: "", data: null, wiki: match });
     }
     return replace;
   };
@@ -13737,48 +14670,20 @@ const parseHtml = function(section, _opts) {
   );
   wiki = wiki.replace(/ ?<[ /]?h[0-9][ /]?> ?/g, (m) => toTemplate(m, " "));
   wiki = wiki.replace(/ ?< ?br ?\/> ?/g, (m) => toTemplate(m, "\n"));
-  section.remaining = wiki.trim();
-  return section;
-};
-
-const parseRefs = (section, opts = defaults$2) => {
-  let { wiki, citations } = extractReferences(section.remaining, opts);
-  const seen = /* @__PURE__ */ new Set();
-  const definitions = citations.filter((citation) => {
-    if (citation.reuse) {
-      return false;
-    }
-    if (citation.name) {
-      if (seen.has(citation.key)) {
-        return false;
-      }
-      seen.add(citation.key);
-    }
-    return true;
-  });
-  definitions.sort((a, b) => Number(b.plain) - Number(a.plain));
-  section.references = [...section.references, ...definitions.flatMap((citation) => citation.references)];
   wiki = wiki.replace(/<\/?references\b[^<>]*>/gi, "");
-  wiki = wiki.replace(/ ?<[ /]?[a-z0-9]{1,8}[a-z0-9=" ]{2,20}[ /]?> ?/g, (found) => {
-    section.templates.push({ template: "html", kind: "html", text: " ", data: null, wiki: found });
-    return " ";
-  });
-  section.remaining = wiki;
+  wiki = outsideRefs(wiki, (str) => str.replace(strayTag, (found) => toTemplate(found, " ")));
+  section.remaining = wiki.trim();
   return section;
 };
 
 const parseLiterals = (section) => {
   let wiki = section.remaining;
   wiki = wiki.replace(/__(NOTOC|NOEDITSECTION|FORCETOC|TOC)__/gi, function(match) {
-    section.templates.push({ template: match, kind: "literal", text: "", data: null, wiki: match });
+    section.templates.push({ template: match, kind: "literal", display: "none", text: "", data: null, wiki: match });
     return "";
   });
   wiki = wiki.replace(/~{2,3}/g, function(match) {
-    section.templates.push({ template: "signature", kind: "literal", text: "", data: null, wiki: match });
-    return "";
-  });
-  wiki = wiki.replaceAll("----", function(match) {
-    section.templates.push({ template: "horizontal-rule", kind: "literal", text: "", data: null, wiki: match });
+    section.templates.push({ template: "signature", kind: "literal", display: "inline", text: "", data: null, wiki: match });
     return "";
   });
   section.remaining = wiki;
@@ -13787,9 +14692,10 @@ const parseLiterals = (section) => {
 
 const sectionTemplates = (section, opts = defaults$2) => {
   section = parseLiterals(section);
-  const { references, templates, remaining } = process$1(section.remaining, opts);
+  const { references, templates, sequence, remaining } = process$1(section.remaining, opts);
   references.forEach((ref) => section.references.push(ref));
   templates.forEach((tmpl) => section.templates.push(tmpl));
+  section.sequence = sequence;
   section.remaining = remaining;
   return section;
 };
@@ -13839,53 +14745,10 @@ const grabList = function(lines, i, opts = defaults$2) {
   return cleanList(subset, opts);
 };
 
-const opener = "[";
-const closer = "]";
-function nested_find(text) {
-  const out = [];
-  let open = 0;
-  let start = -1;
-  let openCount = 0;
-  let closeCount = 0;
-  const len = text.length;
-  for (let i = 0; i < len; i++) {
-    if (start === -1) {
-      i = text.indexOf(opener, i);
-      if (i === -1) {
-        break;
-      }
-    }
-    const c = text[i];
-    if (c === opener) {
-      if (start === -1) {
-        start = i;
-        openCount = 0;
-        closeCount = 0;
-      }
-      open += 1;
-      openCount += 1;
-    } else if (c === closer) {
-      open -= 1;
-      if (open < 0) {
-        open = 0;
-      }
-      closeCount += 1;
-    }
-    if (open === 0 && start !== -1) {
-      let found = text.slice(start, i + 1);
-      if (openCount > closeCount) {
-        found += closer;
-      }
-      out.push(found);
-      start = -1;
-    }
-  }
-  return out;
-}
-
 const tableOpen = /^\s*\{\|/;
 const tableClose = /^\s*\|\}/;
 const blank = /^[ \t]*\r?$/;
+const rule = /^-{4,}[ \t]*\r?$/;
 const maxTables = 500;
 const maxImageLines = 20;
 const matchTables = function(lines) {
@@ -13921,39 +14784,51 @@ const splitParts = function(wiki) {
   const lines = wiki.split("\n");
   const { opens, closes } = matchTables(lines);
   const imgStart = new RegExp("^\\s*\\[\\[\\s*" + defaultWorld._cached.fileReg.source, "i");
+  const lineStart = [];
+  lines.reduce((at, line) => {
+    lineStart.push(at);
+    return at + line.length + 1;
+  }, 0);
   let block = [];
+  let blockAt = 0;
   let depth = 0;
   let tables = [];
   let found = 0;
   const flushBlock = () => {
     const str = block.join("\n");
     if (str.trim() !== "") {
-      parts.push({ kind: "paragraph", wiki: str });
+      parts.push({ kind: "paragraph", wiki: str, start: blockAt });
     }
     block = [];
     depth = 0;
   };
-  const pushLine = (line) => {
+  const pushLine = (line, i) => {
+    if (block.length === 0) {
+      blockAt = lineStart[i];
+    }
     block.push(line);
     depth += (line.match(/\[\[/g) || []).length - (line.match(/\]\]/g) || []).length;
   };
-  const addTable = (tableLines) => {
+  const addTable = (table) => {
     if (found < maxTables) {
-      parts.push({ kind: "table", wiki: tableLines.join("\n") });
+      parts.push({ kind: "table", wiki: table.lines.join("\n"), start: table.at });
       found += 1;
       return;
     }
-    block.push(...tableLines);
+    if (block.length === 0) {
+      blockAt = table.at;
+    }
+    block.push(...table.lines);
   };
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
     if (opens.has(i)) {
       flushBlock();
-      tables.push([line]);
+      tables.push({ lines: [line], at: lineStart[i] });
       continue;
     }
     if (tables.length > 0) {
-      tables[tables.length - 1].push(line);
+      tables[tables.length - 1].lines.push(line);
       if (closes.has(i)) {
         addTable(tables.pop());
       }
@@ -13961,10 +14836,15 @@ const splitParts = function(wiki) {
     }
     if (blank.test(line)) {
       if (depth > 0 && block.length < maxImageLines) {
-        pushLine(line);
+        pushLine(line, i);
         continue;
       }
       flushBlock();
+      continue;
+    }
+    if (rule.test(line)) {
+      flushBlock();
+      parts.push({ kind: "rule", wiki: line, start: lineStart[i] });
       continue;
     }
     if (isList(line)) {
@@ -13973,18 +14853,18 @@ const splitParts = function(wiki) {
       while (end < lines.length && isList(lines[end])) {
         end += 1;
       }
-      parts.push({ kind: "list", wiki: lines.slice(i, end).join("\n") });
+      parts.push({ kind: "list", wiki: lines.slice(i, end).join("\n"), start: lineStart[i] });
       i = end - 1;
       continue;
     }
     const imgLines = grabImage(lines, i, imgStart);
     if (imgLines > 0) {
       flushBlock();
-      parts.push({ kind: "image", wiki: lines.slice(i, i + imgLines).join("\n") });
+      parts.push({ kind: "image", wiki: lines.slice(i, i + imgLines).join("\n"), start: lineStart[i] });
       i += imgLines - 1;
       continue;
     }
-    pushLine(line);
+    pushLine(line, i);
   }
   flushBlock();
   return parts;
@@ -14293,13 +15173,20 @@ const isBalanced = function(str) {
 const closesBracket = function(str, next) {
   return /[.!?]'*\) ?$/.test(str) && /^\s*\p{Lu}/u.test(next);
 };
-const sentence_parser = function(text, _opts = defaults$2) {
+const splitSentences = function(text) {
   let sentences = [];
+  const starts = [];
   let chunks = [];
+  const chunkStart = [];
   if (!text || typeof text !== "string" || text.trim().length === 0) {
-    return sentences;
+    return { sentences, starts };
   }
   let splits = naiive_split(text);
+  const splitStart = [];
+  splits.reduce((at, s) => {
+    splitStart.push(at);
+    return at + s.length;
+  }, 0);
   for (let i = 0; i < splits.length; i++) {
     let s = splits[i];
     if (!s || s === "") {
@@ -14311,10 +15198,12 @@ const sentence_parser = function(text, _opts = defaults$2) {
         continue;
       } else if (splits[i + 1]) {
         splits[i + 1] = s + splits[i + 1];
+        splitStart[i + 1] = splitStart[i];
         continue;
       }
     }
     chunks.push(s);
+    chunkStart.push(splitStart[i]);
   }
   let noLetters = 0;
   const isSentence = function(hmm) {
@@ -14338,26 +15227,32 @@ const sentence_parser = function(text, _opts = defaults$2) {
       } else {
         chunks[i + 1] = chunks[i] + chunks[i + 1];
       }
+      chunkStart[i + 1] = chunkStart[i];
       chunks[i] = "";
     } else if (chunks[i] && chunks[i].length > 0) {
       sentences.push(chunks[i]);
+      starts.push(chunkStart[i]);
       chunks[i] = "";
       noLetters = 0;
     }
   }
   if (sentences.length === 0) {
     sentences = [text];
+    starts.push(0);
   }
-  return sentences.map((str) => str.replace(/\n\s*/g, " ").replace(/ {2,}/g, " "));
+  sentences = sentences.map((str) => str.replace(/\n\s*/g, " ").replace(/ {2,}/g, " "));
+  return { sentences, starts };
 };
 
 const findSentences = function(paragraph, opts = defaults$2) {
-  let sentences = sentence_parser(paragraph.remaining, opts);
-  sentences = sentences.map((text) => fromText(text, opts));
-  if (sentences[0] && sentences[0].text && sentences[0].text[0] === ":") {
-    sentences = sentences.slice(1);
+  let { sentences, starts } = splitSentences(paragraph.remaining);
+  let blocks = sentences.map((text) => fromText(text, opts));
+  if (blocks[0] && blocks[0].text && blocks[0].text[0] === ":") {
+    blocks = blocks.slice(1);
+    starts = starts.slice(1);
   }
-  paragraph.sentences = sentences;
+  paragraph.sentences = blocks;
+  paragraph.starts = starts;
   return paragraph;
 };
 
@@ -14373,43 +15268,307 @@ const parseParagraph = function(str, opts = defaults$2) {
   return paragraph;
 };
 
-const parseParts = function(section, opts) {
-  const parts = [];
-  splitParts(section.remaining).forEach((chunk) => {
-    if (chunk.kind === "table") {
-      const { headers, rows } = parseTable(chunk.wiki, opts);
-      if (rows && rows.length > 0) {
-        parts.push({ kind: "table", data: { wiki: chunk.wiki, rows, headers } });
-      }
+const isBlock = (value) => {
+  return value !== null && typeof value === "object" && !Array.isArray(value) && typeof value.wiki === "string";
+};
+const exactSpans = (text, blocks) => {
+  const spans = [];
+  let cursor = 0;
+  blocks.forEach((block) => {
+    const at = block.wiki ? text.indexOf(block.wiki, cursor) : -1;
+    if (at === -1) {
       return;
     }
-    if (chunk.kind === "list") {
-      const items = grabList(chunk.wiki.split("\n"), 0, opts).filter((s) => s.text !== "");
-      if (items.length > 0) {
-        parts.push({ kind: "list", data: { items, wiki: chunk.wiki } });
-      }
+    spans.push({ start: at, end: at + block.wiki.length, block });
+    cursor = at + block.wiki.length;
+  });
+  return spans;
+};
+const spanAt = (spans, offset) => {
+  return spans.find((span) => span.start <= offset && offset <= span.end);
+};
+const attachAll = (spans, records, base) => {
+  records.forEach((record) => {
+    const found = spanAt(spans, record.span.start - base);
+    if (found) {
+      attach(found.block, record);
+    }
+  });
+};
+
+const imageCuts = (paragraph) => {
+  let text = paragraph.wiki;
+  const cuts = [];
+  (paragraph.images || []).forEach((image) => {
+    const at = text.indexOf(image.wiki);
+    if (at === -1) {
       return;
     }
-    if (chunk.kind === "image") {
-      const image = parseImgString(chunk.wiki, opts);
-      if (image) {
-        parts.push({ kind: "image", data: image });
+    cuts.push({ at, length: image.wiki.length, caption: image.caption });
+    text = text.slice(0, at) + text.slice(at + image.wiki.length);
+  });
+  return cuts;
+};
+const sentenceAt = (starts, offset) => {
+  let found = -1;
+  starts.forEach((start, i) => {
+    if (start <= offset) {
+      found = i;
+    }
+  });
+  return found;
+};
+const placeInParagraph = (paragraph, records, base) => {
+  const cuts = imageCuts(paragraph);
+  const starts = paragraph.starts || [];
+  records.forEach((record) => {
+    let offset = record.span.start - base;
+    for (const cut of cuts) {
+      if (offset >= cut.at + cut.length) {
+        offset -= cut.length;
+      } else if (offset >= cut.at) {
+        if (isBlock(cut.caption)) {
+          attach(cut.caption, record);
+        }
         return;
       }
     }
-    parts.push({ kind: "paragraph", data: parseParagraph(chunk.wiki, opts) });
+    const i = sentenceAt(starts, offset);
+    if (i !== -1) {
+      attach(paragraph.sentences[i], record);
+    }
+  });
+};
+
+const tableCells = (table) => {
+  const cells = [...table.headers || []];
+  table.rows.forEach((row) => {
+    Object.values(row).forEach((cell) => {
+      if (isBlock(cell)) {
+        cells.push(cell);
+      }
+    });
+  });
+  return cells;
+};
+const placeInTable = (table, records, base) => {
+  const spans = exactSpans(table.wiki, tableCells(table));
+  attachAll(spans, records, base);
+};
+
+const partWiki = (part) => {
+  if (part.kind === "template") {
+    return null;
+  }
+  return part.data.wiki || null;
+};
+const placeInPart = (part, records, base) => {
+  if (part.kind === "paragraph") {
+    placeInParagraph(part.data, records, base);
+  } else if (part.kind === "list") {
+    attachAll(exactSpans(part.data.wiki, part.data.items), records, base);
+  } else if (part.kind === "table") {
+    placeInTable(part.data, records, base);
+  } else if (part.kind === "image" && isBlock(part.data.caption)) {
+    records.forEach((record) => attach(part.data.caption, record));
+  }
+};
+
+const placeInField = (record) => {
+  const data = record.parent?.data;
+  if (!data || !record.field) {
+    return;
+  }
+  const value = data[record.field] ?? data[normalizeKey(record.field)];
+  if (isBlock(value)) {
+    attach(value, record);
+  }
+};
+const maxDepth = 20;
+const partAt = (placed, offset) => {
+  let lo = 0;
+  let hi = placed.length;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (placed[mid].start <= offset) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
+    }
+  }
+  for (let i = lo - 1; i >= 0 && i >= lo - maxDepth; i -= 1) {
+    if (offset <= placed[i].end) {
+      return placed[i];
+    }
+  }
+  return void 0;
+};
+const placeRoots = (section, starts, roots) => {
+  const placed = [];
+  section.parts.forEach((part, i) => {
+    const wiki = partWiki(part);
+    if (starts[i] !== null && wiki) {
+      placed.push({ start: starts[i], end: starts[i] + wiki.length, part });
+    }
+  });
+  placed.sort((a, b) => a.start - b.start);
+  const groups = /* @__PURE__ */ new Map();
+  roots.forEach((record) => {
+    const found = partAt(placed, record.span.start);
+    if (found) {
+      groups.set(found, (groups.get(found) || []).concat(record));
+    }
+  });
+  groups.forEach((records, found) => placeInPart(found.part, records, found.start));
+};
+const placeTemplates = (section, starts) => {
+  const records = Array.from(/* @__PURE__ */ new Set([...section.templates, ...section.references]));
+  records.filter((r) => r.parent).forEach(placeInField);
+  const roots = records.filter((r) => r.span && !r.parent && !r.block);
+  if (roots.length > 0) {
+    roots.sort((a, b) => a.span.start - b.span.start);
+    placeRoots(section, starts, roots);
+  }
+  return section;
+};
+
+const horizontalRule = (wiki) => {
+  return { template: "horizontal-rule", kind: "literal", display: "block", text: "", data: null, wiki };
+};
+const parseChunk = (chunk, section, opts) => {
+  if (chunk.kind === "table") {
+    const { headers, rows } = parseTable(chunk.wiki, opts);
+    if (rows && rows.length > 0) {
+      return { kind: "table", data: { wiki: chunk.wiki, rows, headers } };
+    }
+    return null;
+  }
+  if (chunk.kind === "list") {
+    const items = grabList(chunk.wiki.split("\n"), 0, opts).filter((s) => s.text !== "" || s.images);
+    if (items.length > 0) {
+      return { kind: "list", data: { items, wiki: chunk.wiki } };
+    }
+    return null;
+  }
+  if (chunk.kind === "rule") {
+    const data = horizontalRule(chunk.wiki);
+    section.templates.push(data);
+    return { kind: "template", data };
+  }
+  if (chunk.kind === "image") {
+    const image = parseImgString(chunk.wiki, opts);
+    if (image) {
+      return { kind: "image", data: image };
+    }
+  }
+  return { kind: "paragraph", data: parseParagraph(chunk.wiki, opts) };
+};
+const parseParts = function(section, opts) {
+  const parts = [];
+  const starts = [];
+  let base = 0;
+  const sequence = section.sequence || [{ text: section.remaining || "" }];
+  sequence.forEach((item) => {
+    if (item.template) {
+      parts.push({ kind: "template", data: item.template });
+      starts.push(null);
+      return;
+    }
+    splitParts(item.text).forEach((chunk) => {
+      const part = parseChunk(chunk, section, opts);
+      if (part) {
+        parts.push(part);
+        starts.push(base + chunk.start);
+      }
+    });
+    base += item.text.length;
   });
   section.parts = parts;
+  placeTemplates(section, starts);
   return section;
 };
 
 const parseSection = (section, opts = defaults$2) => {
   section = xmlTemplates(section, opts);
   section = parseHtml(section);
-  section = parseRefs(section, opts);
   section = sectionTemplates(section, opts);
   section = parseParts(section, opts);
   return section;
+};
+
+const normalize = (str) => str.toLowerCase().replace(/^citeref/, "").replace(/[\s_]+/g, "");
+const surname = (str) => str.includes(",") ? str.split(",")[0] : str.trim().split(" ").pop() || "";
+const yearOf = (str) => (str.match(/[0-9]{4}[a-z]?/) || [""])[0];
+const text = (data, key) => data?.[key]?.text || "";
+const first = (data, keys) => keys.map((k) => text(data, k)).find((s) => s) || "";
+const names = (data) => {
+  const found = [];
+  for (let i = 1; i <= 4; i += 1) {
+    const n = String(i);
+    const own = i === 1 ? ["last", "surname", "author", "last1", "surname1", "author1"] : ["last" + n, "surname" + n, "author" + n];
+    const name = first(data, own);
+    if (!name) {
+      break;
+    }
+    found.push(surname(name));
+  }
+  if (found.length > 0) {
+    return found;
+  }
+  for (let i = 1; i <= 4; i += 1) {
+    const n = String(i);
+    const own = i === 1 ? ["editor-last", "editor-surname", "editor", "editor1-last", "editor-last1"] : ["editor" + n + "-last", "editor-last" + n];
+    const name = first(data, own);
+    if (!name) {
+      break;
+    }
+    found.push(surname(name));
+  }
+  return found;
+};
+const citationKeys = (data) => {
+  const keys = [];
+  const year = text(data, "year") || yearOf(text(data, "date")) || yearOf(text(data, "publication-date"));
+  const who = names(data);
+  if (who.length > 0) {
+    keys.push(normalize(who.join("") + year));
+  }
+  const ref = text(data, "ref");
+  if (ref && ref !== "harv" && ref !== "none") {
+    keys.push(normalize(ref));
+  }
+  return keys;
+};
+const pointerKeys = (data) => {
+  const keys = [];
+  const who = ["author", "author2", "author3", "author4"].map((k) => text(data, k)).filter((s) => s);
+  if (who.length > 0) {
+    keys.push(normalize(who.join("") + text(data, "year")));
+  }
+  for (let i = 1; text(data, i + "a1"); i += 1) {
+    const group = [1, 2, 3, 4].map((j) => text(data, i + "a" + j)).filter((s) => s);
+    keys.push(normalize(group.join("") + text(data, i + "y")));
+  }
+  return keys;
+};
+
+const linkSources = (data) => {
+  const refs = data.sections.flatMap((section) => section.references || []);
+  const index = /* @__PURE__ */ new Map();
+  refs.filter((ref) => ref.format === "template").forEach((ref) => {
+    citationKeys(ref.data).forEach((key) => {
+      if (!index.has(key)) {
+        index.set(key, ref);
+      }
+    });
+  });
+  refs.filter((ref) => ref.format === "pointer").forEach((ref) => {
+    const found = pointerKeys(ref.data).map((key) => index.get(key)).find((source) => source);
+    if (found) {
+      ref.source = found;
+    }
+  });
+  return data;
 };
 
 const parse = function(input, opts = {}) {
@@ -14417,12 +15576,15 @@ const parse = function(input, opts = {}) {
   input = input.replace(/[\uD800-\uDFFF]/gu, "\uFFFD");
   let data = parsePage(input, opts);
   data.sections = data.sections.map((section) => parseSection(section, opts));
+  linkSources(data);
   delete data.remaining;
   data.sections.forEach((section) => {
     delete section.remaining;
+    delete section.sequence;
     section.parts.forEach((part) => {
       if (part.kind === "paragraph") {
         delete part.data.remaining;
+        delete part.data.starts;
       }
     });
   });
@@ -14667,6 +15829,21 @@ const retryWait = function(res) {
   }
   return 0;
 };
+const fromUrls = function(list) {
+  const hosts = /* @__PURE__ */ new Set();
+  const titles = list.map((item) => {
+    if (typeof item !== "string" || !isUrl.test(item)) {
+      return item;
+    }
+    const parsed = parseUrl(item);
+    hosts.add(parsed.domain);
+    return parsed.title;
+  });
+  if (hosts.size > 1) {
+    throw new Error(`Can not fetch pages from different wikis in one array: ${[...hosts].join(", ")}`);
+  }
+  return { titles, domain: [...hosts][0] };
+};
 const getJson = async function(url, headers, silent, isRetry) {
   let res;
   try {
@@ -14771,6 +15948,15 @@ const fetchPage = function(title, options) {
   opts.title = title;
   if (typeof title === "string" && isUrl.test(title)) {
     opts = { ...opts, ...parseUrl(title) };
+  }
+  if (isArray(title) && title.some((t) => typeof t === "string" && isUrl.test(t))) {
+    try {
+      const { titles, domain } = fromUrls(title);
+      title = titles;
+      opts = { ...opts, title: titles, domain };
+    } catch (e) {
+      return Promise.reject(e);
+    }
   }
   const headers = makeHeaders(opts);
   let groups = [opts.title];
