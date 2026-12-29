@@ -7,7 +7,6 @@ import {
   underline,
   red,
   cyan,
-  magenta,
   blue,
   redItalic,
   cyanItalic,

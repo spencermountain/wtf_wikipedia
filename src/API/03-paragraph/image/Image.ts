@@ -1,7 +1,7 @@
 import Links from '../link/Links.ts'
 import { partJson } from '../../_lib/jsonSize.ts'
 import Link from '../link/Link.ts'
-import Block from '../../Block/Block.ts'
+import blockJson from '../../_lib/blockJson.ts'
 import type { ImageData, DocInfo } from '../../../types/index.ts'
 import { isUrl, fileOf } from '../../_lib/pageImage.ts'
 const server = 'wikipedia.org'
@@ -140,9 +140,13 @@ class Image {
       delete json.wiki // wiki is added at xl
       delete json.caption
       if (this.#data.caption) {
-        const caption = new Block(this.#data.caption).json(size)
+        const caption = blockJson(this.#data.caption, size)
         delete caption.text
         delete caption.wiki
+        // an image within the caption renders like any other
+        if (caption.images && size !== 'xl') {
+          caption.images = caption.images.map((img) => new Image(img, { lang: this.#lang }).json(size))
+        }
         Object.assign(json, caption)
       }
       return json

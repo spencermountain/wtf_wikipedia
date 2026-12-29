@@ -32,7 +32,7 @@ means `'lg'`.
 | `sm` | `infobox` (the main infobox, every field as `{ text }`) and `sections`, each `{ title, depth, index, paragraphs, lists, images, tables }` with every part as `{ text, order }` |
 | `md` | structure on every part: `items` on lists, `file` and `url` on images, `rows` and `headers` on tables; `templates` and `references` on every section |
 | `lg` | `links`, `bolds` and `italics` on every block; `sentences` and inline `images` on paragraphs                           |
-| `xl` | `wiki` — the original markup of the document, each section, part, template and reference                               |
+| `xl` | `wiki` — the original markup of the document, each section, part, template and reference |
 
 ```js
 doc.json('xs') // one row per page

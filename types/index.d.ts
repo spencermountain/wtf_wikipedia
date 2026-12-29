@@ -205,6 +205,8 @@ declare class Table {
   ): Record<string, string>[] | (string | undefined)[] | (string | undefined)[][]
   cells(): Collection<Block>
   headers(): Collection<Block>
+  /** images inside the cells */
+  images(): ImageCollection
   /** One Block per row for the first column that exists; empty when none do */
   get(col: string | string[]): Collection<Block>
   /** One value per row */
@@ -265,6 +267,8 @@ declare class List {
   lines(): Collection<Block>
   items(): Collection<Block>
   links(): LinkCollection
+  /** images inside the items */
+  images(): ImageCollection
   /** One value per item */
   getText(): string[]
   getNumber(): (number | null)[]
@@ -277,6 +281,8 @@ declare class List {
 
 declare class Block {
   links(): LinkCollection
+  /** inline [[File:..]] images, removed from the text */
+  images(): ImageCollection
   /** the value a template handler parsed, or null */
   number(): number | null
   bolds(): FormattingJson[]
@@ -377,6 +383,7 @@ type BlockJson = {
   number?: number
   wiki?: string
   links?: LinkJson[]
+  images?: ImageJson[]
   bolds?: Array<FormattingJson>
   italics?: Array<FormattingJson>
 }

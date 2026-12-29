@@ -2933,11 +2933,14 @@ test('Toronto-Star', (t) => {
     'Toronto-Star: 27th sentence text'
   )
   t.equal(doc.sections()[6].title(), 'Competitive position', 'Toronto-Star: section [6] title')
+  // image markup in a field is an image, not text
+  t.equal(doc.infobox().get('image').text(), '', 'Toronto-Star: infobox image text')
   t.equal(
-    doc.infobox().get('image').text(),
+    doc.infobox().get('image').wikitext(),
     '[[File:Toronto Star frontpage.jpg|220px|border]]',
-    'Toronto-Star: infobox image'
+    'Toronto-Star: infobox image wikitext'
   )
+  t.equal(doc.infobox().image().file(), 'File:Toronto_Star_frontpage.jpg', 'Toronto-Star: infobox image file')
   t.equal(
     doc.section('History').sentences()[2].links()[0].page(),
     'Joseph E. Atkinson',

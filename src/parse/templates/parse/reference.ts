@@ -18,6 +18,8 @@ const stamp = (ref: TemplateData & { name?: string; group?: string }, node: Nest
 // its children pushed, and they take the tag's name and group. with none, the body itself is the reference,
 // kept as inline text. a ref always renders as a space, so the words on either side do not join
 const evaluateRef = (node: NestedNode, state, from: number, opts: DocInfo) => {
+  // what it defines sits where the tag sits - its children's records, and its own when the body is text
+  node.results = node.children.flatMap((child) => child.results || [])
   // a self-closing <ref name=x/> reuses a definition, and defines nothing
   if (node.reuse) {
     return ' '
@@ -27,6 +29,7 @@ const evaluateRef = (node: NestedNode, state, from: number, opts: DocInfo) => {
     const key = JSON.stringify([node.group, node.name])
     if (state.named.has(key)) {
       state.templates.length = from
+      node.results = []
       return ' '
     }
     state.named.add(key)
@@ -46,6 +49,7 @@ const evaluateRef = (node: NestedNode, state, from: number, opts: DocInfo) => {
   result.display = 'inline'
   stamp(result, node)
   state.templates.push(result)
+  node.results.push(result)
   return ' '
 }
 

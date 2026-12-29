@@ -1,6 +1,6 @@
 import parseTemplate from '../parse/index.ts'
 import evaluateRef from '../parse/reference.ts'
-import assemble from './_assemble.ts'
+import assemble, { place } from './_assemble.ts'
 import type { DocInfo } from '../../../types/index.ts'
 import type { NestedNode } from '../types.ts'
 
@@ -10,7 +10,8 @@ const evaluateNode = (node: NestedNode, state, opts: DocInfo) => {
   const from = state.templates.length
   // children render in page order, in one pass. Expanded equals signs are value text, not outer parameter assignments.
   const replacements = node.children.map((child) => evaluateNode(child, state, opts).replace(/=/g, '&#61;'))
-  node.body = assemble(node.body, node.children, replacements)
+  const { body, spans } = assemble(node.body, node.children, replacements)
+  node.body = body
 
   if (node.kind === 'ref') {
     return evaluateRef(node, state, from, opts)
@@ -20,6 +21,12 @@ const evaluateNode = (node: NestedNode, state, opts: DocInfo) => {
   if (result) {
     result.wiki = node.wiki
     state.templates.push(result)
+    // the children sit in this template's body
+    node.children.forEach((child, i) => place(child.results, spans[i], result))
+    node.results = [result]
+  } else {
+    // a template that kept no record passes its children up, to sit where it sits
+    node.results = node.children.flatMap((child) => child.results || [])
   }
 
   // Nested templates can double the text at each level, so expansion can only grow it so far.

@@ -15,6 +15,8 @@ export type NestedNode = {
   end: number
   // set once the node is evaluated - null when the template kept no data
   result?: TemplateData | null
+  // the records that sit where this node sits: its own, or - for a ref, or a template that kept no record - its children's
+  results?: TemplateData[]
   // a ref's attributes. a self-closing <ref name=x/> is a reuse, and defines nothing
   name?: string
   group?: string

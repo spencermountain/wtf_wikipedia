@@ -165,14 +165,24 @@ class Section {
     return Lists.from(ofKind(this.#data.parts || [], 'list').map((l) => new List(l.data)))
   }
 
-  // standalone images and inline images, in page order
+  // standalone images, inline images, and those inside list items and table cells, in page order
   images() {
+    const fromBlocks = (blocks: BlockData[]) => {
+      return blocks.flatMap((b) => (b.images || []).map((img) => new Image(img, this.#info)))
+    }
     const arr = (this.#data.parts || []).flatMap((part) => {
       if (part.kind === 'image') {
         return [new Image(part.data, this.#info)]
       }
       if (part.kind === 'paragraph') {
         return new Paragraph(part.data, this.#info).images()
+      }
+      if (part.kind === 'list') {
+        return fromBlocks(part.data.items)
+      }
+      if (part.kind === 'table') {
+        const cells = part.data.rows.flatMap((row) => Object.values(row)) as BlockData[]
+        return fromBlocks([...part.data.headers, ...cells])
       }
       return []
     })

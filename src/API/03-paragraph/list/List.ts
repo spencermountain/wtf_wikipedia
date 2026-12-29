@@ -1,4 +1,5 @@
 import Links from '../link/Links.ts'
+import Images from '../image/Images.ts'
 import { partJson } from '../../_lib/jsonSize.ts'
 import { normalizeText, type TextOptions } from '../../_lib/textOptions.ts'
 import type { ListData } from '../../../types/index.ts'
@@ -27,6 +28,10 @@ class List {
   links() {
     return Links.from(this.items().flatMap((block) => block.links()))
   }
+  // images inside the items - see Section.images() for the lang-aware form
+  images() {
+    return Images.from(this.items().flatMap((block) => block.images()))
+  }
 
   // sorta-typed accessors - one plain value per item, null where an item has none
   getText() {
@@ -53,7 +58,8 @@ class List {
 
   // 'bare' is one item per line, 'full' keeps the bullets and numbering
   text(options?: TextOptions) {
-    const items = this.#data.items
+    // an item that was only an image has no text
+    const items = this.#data.items.filter((s) => s.text !== '')
     if (normalizeText(options).lists === 'bare') {
       return items.map((s) => s.text.replace(/^\d+\) /, '')).join('\n')
     }

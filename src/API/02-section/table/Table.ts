@@ -1,4 +1,5 @@
 import Links from '../../03-paragraph/link/Links.ts'
+import Images from '../../03-paragraph/image/Images.ts'
 import { partJson } from '../../_lib/jsonSize.ts'
 import type { TableData } from '../../../types/index.ts'
 import Block from '../../Block/Block.ts'
@@ -30,6 +31,9 @@ class Table {
   }
   links() {
     return Links.from(this.cells().flatMap((block) => block.links()))
+  }
+  images() {
+    return Images.from(this.cells().flatMap((block) => block.images()))
   }
 
   cols() {

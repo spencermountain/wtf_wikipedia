@@ -40,7 +40,9 @@ test('rnli stations', (t) => {
 
   const east = doc.sections()[6]
   t.equal(east.title(), 'East Division', 'East Division')
-  t.deepEqual(east.images().length, 0, 'East-no-images')
+  // every station row carries a photo in a cell
+  t.deepEqual(east.images().length, 37, 'East-table-cell-images')
+  t.deepEqual(east.tables()[0].images().length, 37, 'East-table-images')
   t.deepEqual(east.lists().length, 0, 'East-no-lists')
   t.equal(east.sentences().length, 0, 'east-sentences')
 

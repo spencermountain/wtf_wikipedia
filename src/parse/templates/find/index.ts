@@ -1,6 +1,6 @@
 import findNested from './nested.ts'
 import evaluateNode from './_lib.ts'
-import { lookahead, glue } from './_assemble.ts'
+import { lookahead, glue, clamp, place, type Span } from './_assemble.ts'
 import parseLinks from '../../block/links/parse.ts'
 import type { DocInfo, SequenceItem, TemplateData } from '../../../types/index.ts'
 
@@ -30,9 +30,13 @@ const allTemplates = (wiki: string, opts: DocInfo) => {
   const sequence: SequenceItem[] = []
   // named: the <ref name=x> definitions seen, so a repeat defines nothing again
   const state = { templates: [], named: new Set<string>(), room: wiki.length * 4 + 10000 }
+  // base: the length of the runs so far - a template's offset counts from the start of the section's rendered text
+  let base = 0
+  // every run counts, blank ones too, so that offsets index the runs joined
   const pushText = (str: string) => {
-    if (str.trim() !== '') {
+    if (str !== '') {
       sequence.push({ text: str })
+      base += str.length
     }
   }
   // step-into each root to parse it - they're in page order
@@ -41,6 +45,8 @@ const allTemplates = (wiki: string, opts: DocInfo) => {
     pushText(wiki)
     return { templates: state.templates, sequence }
   }
+  // where each root's rendered text sits, stamped on its records once the text is settled
+  const spans: Span[] = []
   let out = ''
   let cursor = 0
   let depth = 0
@@ -60,16 +66,25 @@ const allTemplates = (wiki: string, opts: DocInfo) => {
         result.links = [...(result.links || []), ...rendered]
       }
       sequence.push({ template: result })
+      // a part takes no room in the text: it sits at the cut
+      spans.push({ start: base, end: base })
       out = ''
       continue
     }
     // a template that renders as nothing takes its glue punctuation with it
     const gap = (roots[i + 1]?.start ?? wiki.length) - end
-    const fixed = glue(out + between, replacement, lookahead(wiki, roots, replacements, i), gap)
+    const before = out + between
+    const fixed = glue(before, replacement, lookahead(wiki, roots, replacements, i), gap)
+    if (fixed.before.length < before.length) {
+      clamp(spans, base + fixed.before.length)
+    }
+    const start = base + fixed.before.length
+    spans.push({ start, end: start + fixed.replacement.length })
     cursor += fixed.skip
     out = fixed.before + fixed.replacement
   }
   pushText(out + wiki.slice(cursor))
+  roots.forEach((root, i) => place(root.results, spans[i]))
   return { templates: state.templates, sequence }
 }
 

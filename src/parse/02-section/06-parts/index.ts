@@ -22,8 +22,9 @@ const parseChunk = (chunk: PartChunk, section: SectionData, opts?: DocInfo): Par
     return null
   }
   if (chunk.kind === 'list') {
-    // a bullet whose template or ref was stripped leaves an empty item. a list of only those is dropped
-    const items = grabList(chunk.wiki.split('\n'), 0, opts).filter((s) => s.text !== '')
+    // a bullet whose template or ref was stripped leaves an empty item. a list of only those is dropped.
+    // an item that was only an image keeps its image
+    const items = grabList(chunk.wiki.split('\n'), 0, opts).filter((s) => s.text !== '' || s.images)
     if (items.length > 0) {
       return { kind: 'list', data: { items, wiki: chunk.wiki } }
     }

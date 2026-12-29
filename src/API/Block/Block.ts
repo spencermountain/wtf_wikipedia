@@ -1,7 +1,9 @@
 import type { BlockData } from '../../types/index.ts'
-import { atLeast } from '../_lib/jsonSize.ts'
+import blockJson from '../_lib/blockJson.ts'
 import Link from '../03-paragraph/link/Link.ts'
 import Links from '../03-paragraph/link/Links.ts'
+import Image from '../03-paragraph/image/Image.ts'
+import Images from '../03-paragraph/image/Images.ts'
 
 class Block {
   #data: BlockData
@@ -11,6 +13,11 @@ class Block {
   links() {
     const items = this.#data.links || []
     return Links.from(items.map((item) => new Link(item)))
+  }
+  // inline [[File:..]] images, removed from the text. the lang-specific url needs the section's info
+  images() {
+    const items = this.#data.images || []
+    return Images.from(items.map((item) => new Image(item)))
   }
   bolds() {
     return this.#data.bolds || []
@@ -25,25 +32,12 @@ class Block {
   number() {
     return this.#data.number ?? null
   }
+  // links, formatting and images arrive at lg. a parsed number is data, and stays at every size
   json(size = 'lg'): any {
-    const json = structuredClone(this.#data)
-    if (size === 'xl') {
-      return json
+    const json = blockJson(this.#data, size)
+    if (json.images && size !== 'xl') {
+      json.images = this.images().map((image) => image.json(size))
     }
-    // links and formatting arrive at lg. a parsed number is data, and stays at every size
-    if (!atLeast(size, 'lg')) {
-      return json.number === undefined ? { text: json.text } : { text: json.text, number: json.number }
-    }
-    delete json.wiki
-    json.links?.forEach((link) => {
-      delete link.wiki
-    })
-    json.bolds?.forEach((span) => {
-      delete span.wiki
-    })
-    json.italics?.forEach((span) => {
-      delete span.wiki
-    })
     return json
   }
   wikitext() {

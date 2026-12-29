@@ -30,6 +30,8 @@ export interface BlockData {
   // set when a template handler parsed the value as a number
   number?: number
   links?: LinkData[]
+  // inline [[File:..]] markup, removed from the text
+  images?: ImageData[]
   bolds?: FormattingData[]
   italics?: FormattingData[]
 }
@@ -49,6 +51,12 @@ export interface TemplateData {
   group?: string
   // the links not rendered into the template's text, for Section.links(). not in json(): every field carries its own
   links?: LinkData[]
+  // where its rendered text sits: in the section's rendered text for a top-level template, or in the enclosing
+  // template's body, with its children rendered, for a nested one. a block part sits at its cut, with start = end,
+  // and one inside a <ref>, or inside a template that kept no record, sits in that one's stretch. not in json()
+  span?: { start: number; end: number }
+  // the enclosing template of a nested one. an object reference, not in json()
+  parent?: TemplateData
   template: string
   kind: string | null
   wiki: string

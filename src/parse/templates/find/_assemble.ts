@@ -1,5 +1,9 @@
 import trimResidue from './_residue.ts'
 import type { NestedNode } from '../types.ts'
+import type { TemplateData } from '../../../types/index.ts'
+
+// where a node's rendered text sits in the text being built
+type Span = { start: number; end: number }
 
 // a ref's space is wanted between these: not after an opener or a space, not before a space, a separator or a closer
 const leftOf = /[^\s([{（［]$/u
@@ -35,21 +39,46 @@ const glue = (before: string, replacement: string, after: string, gap: number) =
   return { before: trimmed.before, replacement: spaced ? ' ' : '', skip }
 }
 
-// render the children into a body, in page order
+// residue trimming cut the text back to limit: a span that ran past it is cut back too
+const clamp = (spans: Span[], limit: number) => {
+  for (let i = spans.length - 1; i >= 0 && spans[i].end > limit; i -= 1) {
+    spans[i].start = Math.min(spans[i].start, limit)
+    spans[i].end = limit
+  }
+}
+
+// stamp a node's records with where its text sits, and the template it is nested in
+const place = (records: TemplateData[] | undefined, span: Span, parent?: TemplateData) => {
+  ;(records || []).forEach((record) => {
+    record.span = { start: span.start, end: span.end }
+    if (parent) {
+      record.parent = parent
+    }
+  })
+}
+
+// render the children into a body, in page order. returns the body, and where each child's text sits in it
 const assemble = (body: string, children: NestedNode[], replacements: string[]) => {
+  const spans: Span[] = []
   if (children.length === 0) {
-    return body
+    return { body, spans }
   }
   let out = ''
   let cursor = 0
   children.forEach((child, i) => {
     const gap = (children[i + 1]?.start ?? body.length) - child.end
-    const fixed = glue(out + body.slice(cursor, child.start), replacements[i], lookahead(body, children, replacements, i), gap)
+    const before = out + body.slice(cursor, child.start)
+    const fixed = glue(before, replacements[i], lookahead(body, children, replacements, i), gap)
+    if (fixed.before.length < before.length) {
+      clamp(spans, fixed.before.length)
+    }
+    spans.push({ start: fixed.before.length, end: fixed.before.length + fixed.replacement.length })
     cursor = child.end + fixed.skip
     out = fixed.before + fixed.replacement
   })
-  return out + body.slice(cursor)
+  return { body: out + body.slice(cursor), spans }
 }
 
-export { lookahead, glue }
+export { lookahead, glue, clamp, place }
+export type { Span }
 export default assemble
