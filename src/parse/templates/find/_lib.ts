@@ -25,6 +25,7 @@ const evaluateNode = (node: NestedNode, state, opts: DocInfo) => {
   node.body = body + node.body.slice(cursor)
 
   const { replacement, result } = parseTemplate(node.body, node.parserName, opts)
+  node.result = result
   if (result) {
     result.wiki = node.wiki
     state.templates.push(result)

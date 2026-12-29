@@ -8,6 +8,7 @@ const defaults = {
   tables: true,
   lists: true,
   paragraphs: true,
+  templates: true,
 }
 
 const doParagraph = (p, options) => {
@@ -35,15 +36,20 @@ const doSection = function (options) {
   }
   // then every part, in page order
   html += '  <div class="text">\n'
-  this.parts().forEach((part) => {
-    if (part.kind === 'image' && options.images === true) {
+  const kinds = this.order()
+  this.parts().forEach((part, i) => {
+    const kind = kinds[i]
+    if (kind === 'image' && options.images === true) {
       html += part.html(options) + '\n'
-    } else if (part.kind === 'table' && options.tables === true) {
+    } else if (kind === 'table' && options.tables === true) {
       html += part.html(options) + '\n'
-    } else if (part.kind === 'list' && options.lists === true) {
+    } else if (kind === 'list' && options.lists === true) {
       html += part.html(options) + '\n'
-    } else if (part.kind === 'paragraph' && options.paragraphs === true) {
+    } else if (kind === 'paragraph' && options.paragraphs === true) {
       html += doParagraph(part, options)
+    } else if (kind === 'template' && options.templates === true && part.text().trim()) {
+      // a block template with text, like a quote
+      html += '    <p class="template">' + escape(part.text().trim()) + '</p>\n'
     }
   })
   // flat mode - sentences without paragraph wrappers

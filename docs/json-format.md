@@ -24,8 +24,9 @@ below are from `wtf.fetch('Dogs Playing Poker')`.
 ## sm — adds `infobox` and `sections`
 
 The main infobox, with every field as `{ text }`, and each section's
-paragraphs, lists, images and tables as `{ text }`, with `order` saying how
-they interleave on the page:
+paragraphs, lists, images and tables as `{ text, order }`, where `order` is the
+part's place among all the parts of its section, so the arrays interleave back
+into page order:
 
 ```js
 {
@@ -49,24 +50,22 @@ they interleave on the page:
       title: '',                  // the lead section
       depth: 0,                   // 0 for ==h2==, 1 for ===h3===, …
       index: 0,                   // position in the page
-      order: ['paragraph', 'paragraph'],
       paragraphs: [
-        { text: 'Dogs Playing Poker is the informal name for a series of …' },
+        { text: 'Dogs Playing Poker is the informal name for a series of …', order: 2 },  // parts 0 and 1 are the redirect hatnote and the infobox
         …
       ],
       lists: [],
       images: [],
       tables: [],
     },
-    { title: 'Description', depth: 0, index: 1, order: […], paragraphs: […], lists: [], images: [], tables: [] },
+    { title: 'Description', depth: 0, index: 1, paragraphs: […], lists: [], images: [], tables: [] },
     {
       title: 'Coolidge paintings', depth: 0, index: 2,
-      order: ['image', 'image', …, 'paragraph', 'list', …],
-      paragraphs: [{ text: 'The titles in the Brown & Bigelow series are:' }, …],
-      lists: [{ text: " * A Bachelor's Dog – reading the mail\n * A Bold Bluff – poker\n * …" }, …],
+      paragraphs: [{ text: 'The titles in the Brown & Bigelow series are:', order: 9 }, …],
+      lists: [{ text: " * A Bachelor's Dog – reading the mail\n * A Bold Bluff – poker\n * …", order: 10 }, …],
       images: [
-        { text: 'Pinched with Four Aces (1903)' },    // the caption
-        { text: 'A Friend in Need (1903)' },
+        { text: 'Pinched with Four Aces (1903)', order: 0 },    // the caption
+        { text: 'A Friend in Need (1903)', order: 1 },
         …
       ],
       tables: [],
@@ -76,8 +75,11 @@ they interleave on the page:
 }
 ```
 
-Each array is in page order, and `order` lists the kind of every part in page
-order, so the nth `'image'` in `order` is `images[n]`. `text` is always a
+Each array is in page order, and every part carries `order`, its place among
+all the parts of its section, counting every kind, so sorting the four arrays
+together by it gives the page back. A block template on its own line - an
+infobox, a hatnote, a quote - is a part too: its entry in `templates`, which
+arrives at `md`, carries the same `order`, and other templates have none. `text` is always a
 plain string: a list is ` * ` lines, a table is tab-separated with a header
 line, an image is its caption. `images` holds standalone images; one inline in
 a paragraph stays with that paragraph, at `lg`.
@@ -108,14 +110,14 @@ Every section gets its templates and references. The lead section:
 ```js
 {
   title: '', depth: 0, index: 0,
-  order: […], paragraphs: […], lists: [], images: [], tables: [],
+  paragraphs: […], lists: [], images: [], tables: [],
   templates: [
     { template: 'short description', kind: 'short description', display: 'none', text: '',
       data: { description: { text: 'Set of paintings by Cassius Marcellus Coolidge' } } },
     { template: 'italic title', kind: null, display: 'none', text: '', data: {} },     // kind is null for unrecognized templates
-    { template: 'redirect', kind: 'redirect', display: 'block', text: '', data: { redirect: { text: 'A Friend in Need' } } },
+    { template: 'redirect', kind: 'redirect', display: 'block', order: 0, text: '', data: { redirect: { text: 'A Friend in Need' } } },  // a part of the section, so it has an order
     { template: 'Start date', kind: 'date', display: 'inline', text: '1894', data: { year: { text: '1894' }, text: { text: '1894' } } },
-    { template: 'Infobox artwork', kind: 'infobox', display: 'block', text: '',
+    { template: 'Infobox artwork', kind: 'infobox', display: 'block', order: 1, text: '',
       data: { title: { text: 'Dogs Playing Poker' }, artist: { text: 'Cassius Marcellus Coolidge' }, … } },
     …
   ],

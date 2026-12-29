@@ -69,7 +69,7 @@ test('every struct reference resolves', (t) => {
 })
 
 test('generators', (t) => {
-  t.equal(fields('sm', 'section').map((f) => f.name).join(','), 'title,depth,index,order,paragraphs,lists,images,tables', 'section fields at sm')
+  t.equal(fields('sm', 'section').map((f) => f.name).join(','), 'title,depth,index,paragraphs,lists,images,tables', 'section fields at sm')
   t.equal(duckdb.type({ list: { struct: 'span' } }, 'lg'), 'STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[]', 'duckdb type')
   t.equal(duckdb.type('bigint'), 'BIGINT', 'scalar')
   t.equal(sqlite.type({ list: 'string' }), 'TEXT', 'sqlite nested is text')

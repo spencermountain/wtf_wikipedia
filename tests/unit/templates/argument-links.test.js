@@ -48,7 +48,8 @@ test('templates that strip markup on purpose still do', (t) => {
 test('argument links in awkward spots', (t) => {
   let doc = wtf('{{hlist|[[a]]|banana}}')
   t.equal(doc.text(), 'a · banana', 'text')
-  t.deepEqual(doc.sentences()[0].links().map((l) => l.json()), [{ type: 'internal', page: 'A', text: 'a' }], 'one-letter link beside a word containing it')
+  // hlist is a block template, so its text is a part of its own rather than a sentence
+  t.deepEqual(doc.links().map((l) => l.json()), [{ type: 'internal', page: 'A', text: 'a' }], 'one-letter link beside a word containing it')
 
   doc = wtf('{{nowrap|[[File:Foo.jpg|thumb|Foo]]}}')
   t.equal(doc.links().length, 0, 'image links are not inline links')

@@ -16,19 +16,20 @@ CREATE TABLE pages (
     title VARCHAR,                        -- '' for the lead section
     depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===
     "index" INTEGER,                      -- position in the page
-    "order" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]
-    paragraphs STRUCT(text VARCHAR)[],    -- prose only
+    paragraphs STRUCT(text VARCHAR, "order" INTEGER)[], -- prose only
     lists STRUCT(
       text VARCHAR,
+      "order" INTEGER,                    -- its place among all the parts of its section
       items STRUCT(text VARCHAR, number DOUBLE)[]
     )[],
-    images STRUCT(text VARCHAR, file VARCHAR, url VARCHAR, alt VARCHAR)[], -- standalone images. inline ones sit in their paragraph
+    images STRUCT(text VARCHAR, "order" INTEGER, file VARCHAR, url VARCHAR, alt VARCHAR)[], -- standalone images. inline ones sit in their paragraph
     tables STRUCT(
       text VARCHAR,
+      "order" INTEGER,                    -- its place among all the parts of its section
       rows JSON[],
       headers STRUCT(text VARCHAR, number DOUBLE)[]
     )[],
-    templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON)[], -- includes infoboxes, excludes references
+    templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, "order" INTEGER, text VARCHAR, data JSON)[], -- includes infoboxes, excludes references
     "references" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, "group" VARCHAR, text VARCHAR, data JSON)[]
   )[]
 );

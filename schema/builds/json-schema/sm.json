@@ -141,7 +141,7 @@
     },
     "section": {
       "type": "object",
-      "description": "a section of the page. the lead section has an empty title and index 0. paragraphs, lists, images and tables each keep page order; `order` says how they interleave",
+      "description": "a section of the page. the lead section has an empty title and index 0. paragraphs, lists, images and tables each keep page order, and every part carries `order`, its place among all the parts, so the arrays interleave back into the page",
       "properties": {
         "title": {
           "type": "string",
@@ -157,19 +157,6 @@
             "null"
           ],
           "description": "position in the page"
-        },
-        "order": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": [
-              "paragraph",
-              "list",
-              "image",
-              "table"
-            ]
-          },
-          "description": "the kind of every part in page order - the nth 'table' is tables[n]"
         },
         "paragraphs": {
           "type": "array",
@@ -202,7 +189,6 @@
         "title",
         "depth",
         "index",
-        "order",
         "paragraphs",
         "lists",
         "images",
@@ -233,10 +219,15 @@
       "properties": {
         "text": {
           "type": "string"
+        },
+        "order": {
+          "type": "integer",
+          "description": "its place among all the parts of its section, counting every kind"
         }
       },
       "required": [
-        "text"
+        "text",
+        "order"
       ],
       "additionalProperties": false
     },
@@ -246,10 +237,15 @@
       "properties": {
         "text": {
           "type": "string"
+        },
+        "order": {
+          "type": "integer",
+          "description": "its place among all the parts of its section"
         }
       },
       "required": [
-        "text"
+        "text",
+        "order"
       ],
       "additionalProperties": false
     },
@@ -260,6 +256,10 @@
         "text": {
           "type": "string",
           "description": "the caption"
+        },
+        "order": {
+          "type": "integer",
+          "description": "a standalone image: its place among all the parts of its section. an image inline in a paragraph has none"
         }
       },
       "required": [
@@ -273,10 +273,15 @@
       "properties": {
         "text": {
           "type": "string"
+        },
+        "order": {
+          "type": "integer",
+          "description": "its place among all the parts of its section"
         }
       },
       "required": [
-        "text"
+        "text",
+        "order"
       ],
       "additionalProperties": false
     }

@@ -39,8 +39,10 @@ sizes.forEach((size) => {
     if (size !== 'xs') {
       t.equal(one(db, `SELECT json_extract(infobox, '$.template') FROM pages WHERE title = 'Radiohead'`), 'Infobox musical artist', 'infobox json')
       t.equal(one(db, `SELECT json_extract(sections, '$[0].title') FROM pages WHERE title = 'Radiohead'`), '', 'lead section')
-      const kinds = one(db, `SELECT count(DISTINCT k.value) FROM pages, json_each(sections) AS s, json_each(s.value, '$.order') AS k`)
-      t.equal(kinds, 4, 'every part kind appears')
+      const missing = one(db, `SELECT count(*) FROM pages, json_each(sections) AS s, json_each(s.value, '$.paragraphs') AS p WHERE json_extract(p.value, '$.order') IS NULL`)
+      t.equal(missing, 0, 'every paragraph has its order')
+      const first = one(db, `SELECT count(*) FROM pages, json_each(sections) AS s, json_each(s.value, '$.tables') AS tb WHERE json_extract(tb.value, '$.order') = 0`)
+      t.ok(first > 0, 'a table can be the first part')
     }
     if (size === 'xl') {
       t.equal(one(db, `SELECT count(*) FROM pages WHERE wiki IS NULL OR wiki = ''`), 0, 'page wiki')

@@ -1,5 +1,5 @@
 -- wtf_wikipedia doc.json('sm') in SQLite: one page per row.
--- adds the main infobox, and each section's paragraphs, lists, images and tables as text, with their page order.
+-- adds the main infobox, and each section's paragraphs, lists, images and tables as text, each with its place in the section.
 -- nested values are json text: use json_extract(sections, '$[0].title') or the json_each table function.
 
 CREATE TABLE pages (

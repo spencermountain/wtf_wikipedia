@@ -29,14 +29,14 @@ means `'lg'`.
 | size | adds                                                                                                                    |
 | ---- | ----------------------------------------------------------------------------------------------------------------------- |
 | `xs` | page metadata: `title, pageID, wikidata, description, intro, image, categories, redirect, isDisambiguation, isStub` |
-| `sm` | `infobox` (the main infobox, every field as `{ text }`) and `sections`, each `{ title, depth, index, order, paragraphs, lists, images, tables }` with every part as `{ text }` |
+| `sm` | `infobox` (the main infobox, every field as `{ text }`) and `sections`, each `{ title, depth, index, paragraphs, lists, images, tables }` with every part as `{ text, order }` |
 | `md` | structure on every part: `items` on lists, `file` and `url` on images, `rows` and `headers` on tables; `templates` and `references` on every section |
 | `lg` | `links`, `bolds` and `italics` on every block; `sentences` and inline `images` on paragraphs                           |
 | `xl` | `wiki` — the original markup of the document, each section, part, template and reference                               |
 
 ```js
 doc.json('xs') // one row per page
-doc.json('sm').sections[0].order // ['paragraph', 'image', 'list', …] - how the four arrays interleave
+doc.json('sm').sections[0].tables[0].order // 3 - its place among the section's parts, so the four arrays interleave
 doc.json('sm').sections[0].images // [{ text: 'a caption' }, …]
 doc.json('md').sections[0].templates // every template in the lead, the infobox included
 ```
@@ -145,27 +145,33 @@ Output:
 - `.title()` → `string` (empty for the lead section)
 - `.index()` → `number | null` — position in `doc.sections()`
 - `.depth()` → `number` — `0` for `==`, `1` for `===`, and so on
-- `.parts()` → `Array<Paragraph | List | Image | Table>` — every block-level
-  piece of the section in page order; switch on `.kind`
+- `.parts()` → `Array<Paragraph | List | Image | Table | Template | Infobox>` — every
+  block-level piece of the section in page order. A block template standing on its
+  own line is a part, as the Template (or Infobox) itself; its `.kind` is the
+  template's own, so read the part kind from `.order()`
 - `.order()` → `PartKind[]` — the kind of every part, in page order. The nth
-  `'table'` in it is `tables()[n]`
+  `'table'` in it is `tables()[n]`; the nth `'template'` is the nth of
+  `templates().block()`
 - `.sentences()`, `.paragraphs()`, `.links()`, `.tables()`, `.templates(clue?)`,
   `.coordinates()`, `.lists()`, `.images()`,
   `.references()`/`.citations()` — same as on Document, scoped to this section
   (not its subsections)
 - `.text(options?)`, `.json()`, `.wikitext()` — `.text()` takes the same [text options](#text-options) as Document
 
-`.json()` → `{ title, depth, index, order, paragraphs, lists, images, tables, templates, references }`.
+`.json()` → `{ title, depth, index, paragraphs, lists, images, tables, templates, references }`.
 `title` is a string. Each array holds that kind's own `.json()`, in page order,
-and `order` says how the arrays interleave. `images` holds standalone images;
-inline ones sit in their paragraph. Paragraphs and lists are joined into
-`.text()`; images and tables are not.
+and every part carries `order`, its place among all the section's parts, so the
+arrays interleave back into the page. A block template on its own line is a part
+too, and its entry in `templates` (from `md`) carries the same `order`. `images`
+holds standalone images; inline ones sit in their paragraph. Paragraphs, lists and the
+text of block templates (a quote, say) are joined into `.text()`; images and
+tables are not.
 
 ```js
 let doc = wtf('hi\n[[File:A.jpg|thumb|cap]]\n* one\n\n{|\n|x\n|}')
 doc.sections()[0].parts().map((p) => p.kind) // ['paragraph', 'image', 'list', 'table']
 doc.sections()[0].order() // the same
-doc.sections()[0].json().images // [{ text: 'cap', file: 'File:A.jpg', url, … }]
+doc.sections()[0].json().images // [{ text: 'cap', order: 1, file: 'File:A.jpg', url, … }]
 ```
 
 ```js
@@ -289,7 +295,10 @@ wtf('{{coord|43.6|-79.4}}').templates()[0].json()
 - `.display` → `'block' | 'inline' | 'none'` (property) — whether the template takes
   its own line on the page, sits within the prose, or renders nothing. Built-ins
   declare it by the folder they ship in, and `world.display` overrides it by kind
-  or name (`{ hatnote: 'block' }`). An unknown template is `'none'`
+  or name (`{ hatnote: 'block' }`). An unknown template is `'none'`. A block
+  template standing on its own line is a part of its section: it appears in
+  `section.parts()` and as `'template'` in `section.order()`. One inside a
+  table, a line of prose or another template is not
 - `.text()` → what the template renders inline (often `''`)
 - `.links()` → every link in the params, `.wikitext()`
 

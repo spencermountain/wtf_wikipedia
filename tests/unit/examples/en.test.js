@@ -331,9 +331,9 @@ test('Allen-R-Morris', (t) => {
     "Allen-R-Morris: 'Boards Served' section, 1st sentence links to 'Lone Star Emmy Awards'"
   )
   t.equal(
-    doc.sentences()[33].links()[1].text(),
+    doc.sentences()[32].links()[1].text(),
     'KDOG-TV',
-    "Allen-R-Morris: 34th sentence shows 'KDOG-TV' for KRIV (TV)"
+    "Allen-R-Morris: 33rd sentence shows 'KDOG-TV' for KRIV (TV)"
   )
   t.equal(
     doc.section('College').sentences()[0].text(),
@@ -342,7 +342,7 @@ test('Allen-R-Morris', (t) => {
   )
   t.equal(doc.sections()[2].title(), 'College', 'Allen-R-Morris: section [2] title')
   t.equal(doc.infobox().get('birth_place').text(), 'Dallas, Texas, U.S.', 'Allen-R-Morris: infobox birth_place')
-  t.equal(doc.sentences()[13].links()[0].page(), 'Howdy Doody', "Allen-R-Morris: 14th sentence links to 'Howdy Doody'")
+  t.equal(doc.sentences()[12].links()[0].page(), 'Howdy Doody', "Allen-R-Morris: 13th sentence links to 'Howdy Doody'")
   t.equal(doc.tables()[0].rows()[3]['year'], '1977–79', "Allen-R-Morris: table 1, row 4, 'year' column")
   t.ok(
     doc.section('Boards Served').sentences()[1].text().startsWith('He is also serving as the Co-Chair'),

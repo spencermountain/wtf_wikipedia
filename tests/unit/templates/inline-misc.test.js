@@ -110,7 +110,8 @@ test('photosynthesis pathways', (t) => {
 
 test('blockquote with a positional author and empty source', (t) => {
   const str = `he wrote:\n{{blockquote| It is constitutional to take from oligarchy. |Aristotle. ''Politics'', Book 4|source=}}`
-  t.equal(wtf(str).text(), 'he wrote: "It is constitutional to take from oligarchy."', 'quote text kept')
+  // a blockquote on its own line is a part of its own, so it sits below the line that introduces it
+  t.equal(wtf(str).text(), 'he wrote:\n\n"It is constitutional to take from oligarchy."', 'quote text kept')
   t.end()
 })
 

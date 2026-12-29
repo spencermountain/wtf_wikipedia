@@ -16,9 +16,9 @@ CREATE TABLE pages (
     title VARCHAR,                        -- '' for the lead section
     depth INTEGER,                        -- 0 for ==h2==, 1 for ===h3===
     "index" INTEGER,                      -- position in the page
-    "order" VARCHAR[],                    -- the kind of every part in page order - the nth 'table' is tables[n]
     paragraphs STRUCT(                    -- prose only
       text VARCHAR,
+      "order" INTEGER,                    -- its place among all the parts of its section, counting every kind
       sentences STRUCT(
         text VARCHAR,
         number DOUBLE,                    -- a template field a handler parsed as a number
@@ -28,6 +28,7 @@ CREATE TABLE pages (
       )[],
       images STRUCT(                      -- images inline in the paragraph
         text VARCHAR,                     -- the caption
+        "order" INTEGER,                  -- a standalone image: its place among all the parts of its section. an image inline in a paragraph has none
         file VARCHAR,                     -- 'File:Foo.jpg'
         url VARCHAR,                      -- a Special:Redirect/file url for the full-size image
         alt VARCHAR,
@@ -38,6 +39,7 @@ CREATE TABLE pages (
     )[],
     lists STRUCT(
       text VARCHAR,
+      "order" INTEGER,                    -- its place among all the parts of its section
       items STRUCT(
         text VARCHAR,
         number DOUBLE,                    -- a template field a handler parsed as a number
@@ -48,6 +50,7 @@ CREATE TABLE pages (
     )[],
     images STRUCT(                        -- standalone images. inline ones sit in their paragraph
       text VARCHAR,                       -- the caption
+      "order" INTEGER,                    -- a standalone image: its place among all the parts of its section. an image inline in a paragraph has none
       file VARCHAR,                       -- 'File:Foo.jpg'
       url VARCHAR,                        -- a Special:Redirect/file url for the full-size image
       alt VARCHAR,
@@ -57,6 +60,7 @@ CREATE TABLE pages (
     )[],
     tables STRUCT(
       text VARCHAR,
+      "order" INTEGER,                    -- its place among all the parts of its section
       rows JSON[],
       headers STRUCT(
         text VARCHAR,
@@ -66,7 +70,7 @@ CREATE TABLE pages (
         italics STRUCT(text VARCHAR, start INTEGER, "end" INTEGER)[]
       )[]
     )[],
-    templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, text VARCHAR, data JSON)[], -- includes infoboxes, excludes references
+    templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, "order" INTEGER, text VARCHAR, data JSON)[], -- includes infoboxes, excludes references
     "references" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, "group" VARCHAR, text VARCHAR, data JSON)[]
   )[]
 );

@@ -6,13 +6,15 @@ import { defaultWorld } from '../../../world/index.ts'
 // without parsing any of them. runs after templates and refs are gone, so
 // the block-level shapes left are tables, lists, standalone images, and prose.
 export interface PartChunk {
-  kind: 'paragraph' | 'list' | 'image' | 'table'
+  kind: 'paragraph' | 'list' | 'image' | 'table' | 'rule'
   wiki: string
 }
 
 const tableOpen = /^\s*\{\|/
 const tableClose = /^\s*\|\}/
 const blank = /^[ \t]*\r?$/
+// a horizontal rule, as mediawiki draws it: four or more dashes starting a line
+const rule = /^-{4,}[ \t]*\r?$/
 // Real sections have far fewer. Later tables stay in the text.
 const maxTables = 500
 // a caption may run over a few lines, but not many
@@ -106,6 +108,11 @@ const splitParts = function (wiki: string) {
         continue
       }
       flushBlock()
+      continue
+    }
+    if (rule.test(line)) {
+      flushBlock()
+      parts.push({ kind: 'rule', wiki: line })
       continue
     }
     // a run of list lines is one list

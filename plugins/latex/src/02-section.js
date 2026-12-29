@@ -40,14 +40,19 @@ const doSection = function (options) {
   }
 
   // then every part, in page order
-  this.parts().forEach((part) => {
-    if (part.kind === 'image' && options.images === true) {
+  const kinds = this.order()
+  this.parts().forEach((part, i) => {
+    const kind = kinds[i]
+    if (kind === 'image' && options.images === true) {
       out += part.latex(options)
-    } else if (part.kind === 'table' && options.tables === true) {
+    } else if (kind === 'table' && options.tables === true) {
       out += part.latex(options)
-    } else if (part.kind === 'list' && options.lists === true) {
+    } else if (kind === 'list' && options.lists === true) {
       out += part.latex(options)
-    } else if (part.kind === 'paragraph' && options.paragraphs === true) {
+    } else if (kind === 'template' && options.templates !== false && part.text().trim()) {
+      // a block template with text, like a quote
+      out += '\n' + part.text().trim() + '\n\n'
+    } else if (kind === 'paragraph' && options.paragraphs === true) {
       if (options.images === true) {
         out += part.images().map((img) => img.latex(options)).join('\n')
       }

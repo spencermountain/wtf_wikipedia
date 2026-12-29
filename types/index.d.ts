@@ -121,11 +121,11 @@ declare class Section {
   json(size?: JsonSize): SectionJson
   links(): LinkCollection
   lists(): Collection<List>
-  /** the kind of every part, in page order - the nth 'table' is tables()[n] */
+  /** the kind of every part, in page order - the nth 'table' is tables()[n], the nth 'template' is the nth block template in templates() */
   order(): PartKind[]
   paragraphs(): Paragraph[]
-  /** every block-level piece of the section, in page order: switch on `.kind` */
-  parts(): Array<Paragraph | List | Image | Table>
+  /** every block-level piece of the section, in page order. a block template on its own line is one, as the Template or Infobox itself - its `.kind` is the template's, so use order() for the part kind */
+  parts(): Array<Paragraph | List | Image | Table | Template | Infobox>
   references(): Collection<Reference>
   sentences(): Collection<Sentence>
   tables(): Collection<Table>
@@ -340,6 +340,8 @@ type TemplateJson = {
   template: string
   kind: string | null
   display: DisplayMode
+  /** set when the template is a part of its section (a block template on its own line): its place among all the parts */
+  order?: number
   wiki?: string
   text: string
   /** every text value is a block, a parsed number a block with `number`; positional params are keyed '1', '2', … */
@@ -382,12 +384,14 @@ type LinkJson = {
   wiki?: string
 }
 
-/** the kind of a section part */
-type PartKind = 'paragraph' | 'list' | 'image' | 'table'
+/** the kind of a section part - 'template' is a block template on its own line */
+type PartKind = 'paragraph' | 'list' | 'image' | 'table' | 'template'
 
 /** the json() shape of an Image: the caption is `text`. file and url arrive at md, the caption's links and formatting at lg, `wiki` at xl */
 type ImageJson = {
   text: string
+  /** its place among all the parts of its section, when it is a standalone image */
+  order?: number
   file?: string
   /** a Special:Redirect/file url for the full-size image */
   url?: string
@@ -400,6 +404,8 @@ type ImageJson = {
 /** the json() shape of a Table: rows and headers arrive at md, `wiki` at xl */
 type TableJson = {
   text: string
+  /** its place among all the parts of its section */
+  order: number
   rows?: Array<Record<string, BlockJson>>
   headers?: BlockJson[]
   wiki?: string
@@ -407,24 +413,26 @@ type TableJson = {
 /** the json() shape of a List: items arrive at md, `wiki` at xl */
 type ListJson = {
   text: string
+  /** its place among all the parts of its section */
+  order: number
   items?: BlockJson[]
   wiki?: string
 }
 /** the json() shape of a Paragraph: sentences and inline images arrive at lg, `wiki` at xl */
 type ParagraphJson = {
   text: string
+  /** its place among all the parts of its section */
+  order: number
   sentences?: BlockJson[]
   images?: ImageJson[]
   wiki?: string
 }
 
-/** the json() shape of a Section: title, order and each kind of part at sm, templates and references from md */
+/** the json() shape of a Section: title and each kind of part at sm, templates and references from md. every part carries `order`, its place among all the parts, so the arrays interleave back into page order */
 type SectionJson = {
   title: string
   depth: number
   index: number | null
-  /** the kind of every part in page order - the nth 'table' is tables[n] */
-  order: PartKind[]
   paragraphs: ParagraphJson[]
   lists: ListJson[]
   images: ImageJson[]

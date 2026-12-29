@@ -5,6 +5,7 @@ const defaults = {
   tables: true,
   lists: true,
   paragraphs: true,
+  templates: true,
 }
 
 const doParagraph = (p, options) => {
@@ -30,26 +31,31 @@ const doSection = function (options) {
   }
   // then every part, in page order
   let prev = null
-  this.parts().forEach((part) => {
+  const kinds = this.order()
+  this.parts().forEach((part, i) => {
+    const kind = kinds[i]
     let str = ''
-    if (part.kind === 'image' && options.images === true) {
+    if (kind === 'image' && options.images === true) {
       str = part.markdown()
-    } else if (part.kind === 'table' && options.tables === true) {
+    } else if (kind === 'table' && options.tables === true) {
       str = part.markdown(options)
-    } else if (part.kind === 'list' && options.lists === true) {
+    } else if (kind === 'list' && options.lists === true) {
       str = part.markdown(options)
-    } else if (part.kind === 'paragraph' && options.paragraphs === true) {
+    } else if (kind === 'paragraph' && options.paragraphs === true) {
       str = doParagraph(part, options)
+    } else if (kind === 'template' && options.templates === true) {
+      // a block template with text, like a quote
+      str = part.text().trim()
     }
     if (!str) {
       return
     }
     if (prev !== null) {
       // a list straight after its paragraph sits one line below it
-      md += prev === 'paragraph' && part.kind === 'list' ? '\n' : '\n\n'
+      md += prev === 'paragraph' && kind === 'list' ? '\n' : '\n\n'
     }
     md += str
-    prev = part.kind
+    prev = kind
   })
   return md
 }

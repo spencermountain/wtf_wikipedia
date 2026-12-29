@@ -150,7 +150,7 @@
     },
     "section": {
       "type": "object",
-      "description": "a section of the page. the lead section has an empty title and index 0. paragraphs, lists, images and tables each keep page order; `order` says how they interleave",
+      "description": "a section of the page. the lead section has an empty title and index 0. paragraphs, lists, images and tables each keep page order, and every part carries `order`, its place among all the parts, so the arrays interleave back into the page",
       "properties": {
         "title": {
           "type": "string",
@@ -166,19 +166,6 @@
             "null"
           ],
           "description": "position in the page"
-        },
-        "order": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "enum": [
-              "paragraph",
-              "list",
-              "image",
-              "table"
-            ]
-          },
-          "description": "the kind of every part in page order - the nth 'table' is tables[n]"
         },
         "paragraphs": {
           "type": "array",
@@ -227,7 +214,6 @@
         "title",
         "depth",
         "index",
-        "order",
         "paragraphs",
         "lists",
         "images",
@@ -284,6 +270,10 @@
         "text": {
           "type": "string"
         },
+        "order": {
+          "type": "integer",
+          "description": "its place among all the parts of its section, counting every kind"
+        },
         "sentences": {
           "type": "array",
           "items": {
@@ -303,6 +293,7 @@
       },
       "required": [
         "text",
+        "order",
         "sentences",
         "images",
         "wiki"
@@ -316,6 +307,10 @@
         "text": {
           "type": "string"
         },
+        "order": {
+          "type": "integer",
+          "description": "its place among all the parts of its section"
+        },
         "items": {
           "type": "array",
           "items": {
@@ -328,6 +323,7 @@
       },
       "required": [
         "text",
+        "order",
         "items",
         "wiki"
       ],
@@ -340,6 +336,10 @@
         "text": {
           "type": "string",
           "description": "the caption"
+        },
+        "order": {
+          "type": "integer",
+          "description": "a standalone image: its place among all the parts of its section. an image inline in a paragraph has none"
         },
         "file": {
           "type": "string",
@@ -389,6 +389,10 @@
         "text": {
           "type": "string"
         },
+        "order": {
+          "type": "integer",
+          "description": "its place among all the parts of its section"
+        },
         "rows": {
           "type": "array",
           "items": {
@@ -410,6 +414,7 @@
       },
       "required": [
         "text",
+        "order",
         "rows",
         "headers",
         "wiki"
@@ -434,6 +439,10 @@
         "display": {
           "type": "string",
           "description": "'block', 'inline' or 'none' - how it sits on the page"
+        },
+        "order": {
+          "type": "integer",
+          "description": "set when the template is a part of its section - a block template on its own line: its place among all the parts"
         },
         "text": {
           "type": "string",

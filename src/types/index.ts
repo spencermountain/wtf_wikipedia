@@ -80,12 +80,16 @@ export interface TableData {
   headers: BlockData[]
 }
 
-// a block-level piece of a section, in page order
+// a block-level piece of a section, in page order. a template part shares its record with section.templates
 export type PartData =
   | { kind: 'paragraph'; data: ParagraphData }
   | { kind: 'list'; data: ListData }
   | { kind: 'image'; data: ImageData }
   | { kind: 'table'; data: TableData }
+  | { kind: 'template'; data: TemplateData }
+
+// one item of a section's sequence: a stretch of text with templates rendered into it, or a block template standing on its own
+export type SequenceItem = { text: string; template?: undefined } | { template: TemplateData; text?: undefined }
 
 export interface SectionData {
   title: BlockData
@@ -93,6 +97,7 @@ export interface SectionData {
   wiki: string
   index: number
   remaining?: string
+  sequence?: SequenceItem[]
   templates: TemplateData[]
   references: ReferenceData[]
   parts: PartData[]

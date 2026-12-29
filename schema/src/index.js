@@ -18,7 +18,7 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
 // what each size adds, for file headers
 const sizeNotes = {
   xs: 'page metadata only.',
-  sm: "adds the main infobox, and each section's paragraphs, lists, images and tables as text, with their page order.",
+  sm: "adds the main infobox, and each section's paragraphs, lists, images and tables as text, each with its place in the section.",
   md: 'adds structure to every part: list items, image file and url, table rows and headers. plus templates and references on every section',
   lg: 'adds sentences to every paragraph, and links, bolds and italics to every block.',
   xl: 'adds wiki, the original markup, on the page and everything in it.',
@@ -56,14 +56,12 @@ const infobox = {
 }
 
 // ---- a == section == of the page ----
-const partKinds = ['paragraph', 'list', 'image', 'table']
 const section = {
-  note: 'a section of the page. the lead section has an empty title and index 0. paragraphs, lists, images and tables each keep page order; `order` says how they interleave',
+  note: 'a section of the page. the lead section has an empty title and index 0. paragraphs, lists, images and tables each keep page order, and every part carries `order`, its place among all the parts, so the arrays interleave back into the page',
   fields: [
     { name: 'title', type: 'string', note: "'' for the lead section" },
     { name: 'depth', type: 'int', note: '0 for ==h2==, 1 for ===h3===' },
     { name: 'index', type: 'int', nullable: true, note: 'position in the page' },
-    { name: 'order', type: { list: 'string' }, enum: partKinds, note: "the kind of every part in page order - the nth 'table' is tables[n]" },
     { name: 'paragraphs', type: { list: { struct: 'paragraph' } }, note: 'prose only' },
     { name: 'lists', type: { list: { struct: 'list' } } },
     { name: 'images', type: { list: { struct: 'image' } }, note: 'standalone images. inline ones sit in their paragraph' },
@@ -79,6 +77,7 @@ const paragraph = {
   note: 'a run of prose. sentences and inline images arrive at lg',
   fields: [
     { name: 'text', type: 'string' },
+    { name: 'order', type: 'int', note: 'its place among all the parts of its section, counting every kind' },
     { name: 'sentences', type: { list: { struct: 'block' } }, size: 'lg' },
     { name: 'images', type: { list: { struct: 'image' } }, size: 'lg', note: 'images inline in the paragraph' },
     { name: 'wiki', type: 'string', size: 'xl' },
@@ -89,6 +88,7 @@ const list = {
   note: 'a bulleted or numbered list. text is " * " lines',
   fields: [
     { name: 'text', type: 'string' },
+    { name: 'order', type: 'int', note: 'its place among all the parts of its section' },
     { name: 'items', type: { list: { struct: 'block' } }, size: 'md' },
     { name: 'wiki', type: 'string', size: 'xl' },
   ],
@@ -98,6 +98,7 @@ const image = {
   note: 'an image. text is the caption - its links and formatting sit beside the file, at lg',
   fields: [
     { name: 'text', type: 'string', note: 'the caption' },
+    { name: 'order', type: 'int', optional: true, note: 'a standalone image: its place among all the parts of its section. an image inline in a paragraph has none' },
     { name: 'file', type: 'string', size: 'md', note: "'File:Foo.jpg'" },
     { name: 'url', type: 'string', size: 'md', note: 'a Special:Redirect/file url for the full-size image' },
     { name: 'alt', type: 'string', size: 'md', optional: true },
@@ -112,6 +113,7 @@ const table = {
   note: 'a table. text is tab-separated with a header line. a row is keyed by its lowercased header, so it is json in sql',
   fields: [
     { name: 'text', type: 'string' },
+    { name: 'order', type: 'int', note: 'its place among all the parts of its section' },
     { name: 'rows', type: { list: { map: { struct: 'block' } } }, size: 'md' },
     { name: 'headers', type: { list: { struct: 'block' } }, size: 'md' },
     { name: 'wiki', type: 'string', size: 'xl' },
@@ -125,6 +127,7 @@ const template = {
     { name: 'template', type: 'string', note: 'the name, with its wikitext casing' },
     { name: 'kind', type: 'string', nullable: true, note: "the parser that handled it: 'infobox', 'date', 'citation'..." },
     { name: 'display', type: 'string', note: "'block', 'inline' or 'none' - how it sits on the page" },
+    { name: 'order', type: 'int', optional: true, note: 'set when the template is a part of its section - a block template on its own line: its place among all the parts' },
     { name: 'text', type: 'string', note: 'what the template renders to, usually empty' },
     { name: 'data', type: { json: { map: 'any' } }, nullable: true, note: "{ key: block | block[] | nested }. null for the 'html' and 'literal' kinds. the links sit on each block" },
     { name: 'wiki', type: 'string', size: 'xl' },

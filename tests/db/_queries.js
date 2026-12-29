@@ -26,8 +26,9 @@ const sm = [
   { name: 'infobox values are blocks', sql: `SELECT infobox.data->'name'->>'text' FROM pages WHERE title = 'Radiohead'`, expect: 'Radiohead' },
   { name: 'lead section comes first', sql: `SELECT sec.title FROM pages, unnest(sections) AS s(sec) WHERE title = 'Radiohead' AND sec."index" = 0`, expect: '' },
   { name: 'sections nest by depth', sql: `SELECT count(*) FROM pages, unnest(sections) AS s(sec) WHERE sec.depth > 0`, expect: (n) => n > 50 },
-  { name: 'every part kind appears', sql: `SELECT count(DISTINCT k) FROM pages, unnest(sections) AS s(sec), unnest(sec."order") AS kk(k)`, expect: 4 },
-  { name: 'order counts the parts', sql: `SELECT count(*) FROM pages, unnest(sections) AS s(sec) WHERE len(sec."order") != len(sec.paragraphs) + len(sec.lists) + len(sec.images) + len(sec.tables)`, expect: 0 },
+  { name: 'every part has its order', sql: `SELECT count(*) FROM ${paragraphs} WHERE p."order" IS NULL`, expect: 0 },
+  { name: 'orders are distinct within a section', sql: `SELECT count(*) FROM pages, unnest(sections) AS s(sec) WHERE len(list_distinct(list_concat(list_concat(list_transform(sec.paragraphs, lambda p: p."order"), list_transform(sec.lists, lambda l: l."order")), list_concat(list_transform(sec.images, lambda i: i."order"), list_transform(sec.tables, lambda t: t."order"))))) != len(sec.paragraphs) + len(sec.lists) + len(sec.images) + len(sec.tables)`, expect: 0 },
+  { name: 'a table can come first', sql: `SELECT count(*) FROM ${tables} WHERE tbl."order" = 0`, expect: (n) => n > 0 },
   { name: 'paragraph text is never null', sql: `SELECT count(*) FROM ${paragraphs} WHERE p.text IS NULL`, expect: 0 },
   { name: 'table text is never null', sql: `SELECT count(*) FROM ${tables} WHERE tbl.text IS NULL`, expect: 0 },
 ]
@@ -39,6 +40,8 @@ const md = [
   { name: 'tables have headers', sql: `SELECT count(*) FROM ${tables} WHERE tbl.headers IS NULL`, expect: 0 },
   { name: 'every list has items', sql: `SELECT count(*) FROM ${lists} WHERE len(l.items) = 0`, expect: 0 },
   { name: 'the infobox is a template', sql: `SELECT tm.data->'name'->>'text' FROM ${templates} WHERE title = 'Radiohead' AND tm.kind = 'infobox'`, expect: 'Radiohead' },
+  { name: 'block templates are parts', sql: `SELECT count(*) FROM ${templates} WHERE tm."order" IS NOT NULL`, expect: (n) => n > 100 },
+  { name: 'only block templates are parts', sql: `SELECT count(*) FROM ${templates} WHERE tm."order" IS NOT NULL AND tm.display != 'block'`, expect: 0 },
   { name: 'citations are references', sql: `SELECT count(*) FROM ${refs} WHERE ref.template ILIKE 'cite%'`, expect: (n) => n > 100 },
   { name: 'template data values are blocks', sql: `SELECT json_type(tm.data->'description') FROM ${templates} WHERE title = 'Radiohead' AND tm.kind = 'short description'`, expect: 'OBJECT' },
 ]

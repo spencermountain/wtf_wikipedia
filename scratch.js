@@ -8,14 +8,16 @@ let str = ''
 str = `
 hello [[cool|cool times]] {{foo|[[nice]]}}
 
-{{Infobox settlement
-| spouse = {{marriage|[[Michael Cooper (editor)]]}}
-| cool = {{ubl|[[Parlophone]]|[[XL Recordings|XL]]}}
-| more = [[Toronto Raptors|Raptors]]
-}}
+{{-r|American War of Independence}}
+
+{{comma separated entries|entry1|entry2|entry3|entry4|entry5|...}}
+
+{{Inflation|UK|2000|1968|r=-2|fmt=eq|cursign=£}}
+end
 `
 const doc = wtf(str)
-console.log(doc.templates().json('lg')[0])
+console.log(doc.text())
+// console.log(doc.section(0).json())
 // console.log(doc.infobox().json('lg'))
 
 // wtf.fetch('Toronto_Raptors').then((doc) => {

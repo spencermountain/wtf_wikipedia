@@ -17,9 +17,10 @@ of the library.
 | classify empty result `{ detail, type, score }` | always `{ root, type, score, details }`                                 | classify v3 |
 | runs on Node 12/14/16, uses cross-fetch         | native fetch, Node ≥ 18                                                 | v11         |
 | `paragraph.lists()`                             | removed — lists, block images and tables are **section parts**: `section.parts()` / `section.lists()` | v11 |
-| `section.json().paragraphs[0].lists`            | lists, block images and tables are section arrays: `section.json().lists`, `.images`, `.tables`; `.order` says how they interleave; `title` is a string | v11 |
+| `section.json().paragraphs[0].lists`            | lists, block images and tables are section arrays: `section.json().lists`, `.images`, `.tables`; each part's `order` is its place in the section, so they interleave; `title` is a string | v11 |
 | `image.json().caption.text`                     | `image.json().text` — the caption is the image's text; its links sit beside `file` | v11 |
 | `doc.json({ sentences: false })`                | sizes: `doc.json('xs' \| 'sm' \| 'md' \| 'lg' \| 'xl')`; an options object means `'lg'` | v11 |
+| a quote's text is in `doc.sentences()`           | a block template on its own line (`{{quote}}`, `{{blockquote}}`, an infobox, a hatnote) is a part of its section, not prose: its text is in `section.text()` and in `section.parts()`, and it shows as `'template'` in `.order()` and carries `order` in json, but it is in no paragraph or sentence | v11 |
 | `doc.infoboxes()` sorted biggest-first          | page order; `doc.infobox()` is the first in the lead; infoboxes are also in `.templates()` | v11 |
 | `template.json().data.title` is a string        | every data value is a block: `data.title.text`; a parsed number is `data.lat.number`; same for references | v11 |
 | positional params in `template.json().data.list` | keyed as mediawiki numbers them: `data['1']`, `data['2']`, …                | v11         |
