@@ -23,7 +23,7 @@ let templates = {
 
 // templates that we simply grab their insides as plaintext - comma-separated, to keep the file small
 let zeros = [
-  'nastaliq,defn,lino,finedetail,nobold,noitalic,nocaps,vanchor,taste,baseball secondary style,nowrap,nobr,big',
+  'nastaliq,nq,defn,lino,finedetail,nobold,noitalic,nocaps,vanchor,taste,baseball secondary style,nowrap,nobr,big',
   'cquote,pull quote,smaller,midsize,larger,kbd,bigger,large,mono,strongbad,stronggood,huge,xt,xt2,!xt,xtn,xtd,dc',
   'dcr,mxt,!mxt,mxtn,mxtd,bxt,!bxt,bxtn,bxtd,pre,var,mvar,pre2,code,char,symb,dabsearch',
   // these should escape certain chars

@@ -45,6 +45,7 @@ let aliases = {
   localdayname: 'currentdayname',
   localyear: 'currentyear',
   'date table sorting': 'dts',
+  '-r': 'no redirect',
   quotebox: 'quote box',
   'end date and age': 'start date and age',
   'in language': 'in lang',

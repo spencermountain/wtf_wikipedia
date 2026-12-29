@@ -253,6 +253,16 @@ export default {
       }
       return { data: null, replacement: year }
     }
+    // a month and day with no year - {{dts||10|17}} → 'October 17'
+    if (obj.month) {
+      let date = ymd([0, obj.month, obj.date])
+      let name = months[date.month - 1]
+      if (name) {
+        let day = date.date ? String(date.date) : ''
+        let str = isYes(obj.df) ? `${day} ${name}` : `${name} ${day}`
+        return { data: null, replacement: str.trim() }
+      }
+    }
     return { data: null, replacement: '' }
   },
 

@@ -306,7 +306,33 @@ const removeFirstWord = (tmpl, parse = defaultParse) => {
   return { data: null, replacement: arr.slice(1).join(' ') }
 }
 
+// '1500000' → '1,500,000'
+const commas = (digits) => {
+  let out = ''
+  for (let i = 0; i < digits.length; i += 1) {
+    if (i > 0 && (digits.length - i) % 3 === 0) {
+      out += ','
+    }
+    out += digits[i]
+  }
+  return out
+}
+
+// https://en.wikipedia.org/wiki/Template:Inflation - {{Inflation|UK|2000|1968|fmt=eq|cursign=£}}
+// we carry no inflation indexes, so the amount is kept as written, with its currency sign - '£2,000'
+const inflation = (tmpl, parse = defaultParse) => {
+  let obj = parse(tmpl, ['index', 'value', 'start_year', 'end_year'])
+  let value = String(obj.value || '').trim()
+  let sign = obj.cursign || ''
+  let m = value.match(/^(-?)(\d+)(\.\d+)?$/)
+  if (!m) {
+    return { data: null, replacement: value ? sign + value : '' }
+  }
+  return { data: null, replacement: sign + m[1] + commas(m[2]) + (m[3] || '') }
+}
+
 export default {
+  inflation,
   roman,
   binary,
   nts,

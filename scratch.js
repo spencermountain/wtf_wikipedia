@@ -17,7 +17,7 @@ end
 `
 const doc = wtf(str)
 console.log(doc.text())
-// console.log(doc.section(0).json())
+console.log(doc.section(0).json())
 // console.log(doc.infobox().json('lg'))
 
 // wtf.fetch('Toronto_Raptors').then((doc) => {
