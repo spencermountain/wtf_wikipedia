@@ -32,19 +32,6 @@ const redirectPage = (link: any) => {
   return link.anchor ? `${link.page}#${link.anchor}` : link.page
 }
 
-// the main infobox, as plain strings
-const flatInfobox = (box: Infobox | null) => {
-  if (!box) {
-    return null
-  }
-  const json = box.json()
-  const data = {}
-  Object.entries(json.data).forEach(([k, v]: [string, any]) => {
-    data[k] = Array.isArray(v) ? v.map((b) => b.text) : v.text
-  })
-  return { template: json.template, data }
-}
-
 class Document {
   #data: PageData
   #info: DocInfo
@@ -332,7 +319,7 @@ class Document {
     return arr.join('\n\n')
   }
 
-  // xs: page metadata. sm: the main infobox and sections. xl: wikitext
+  // xs: page metadata. sm: the main infobox and sections, each sized like its parts. xl: wikitext
   json(size: any = 'lg') {
     size = normalize(size)
     const data: any = {
@@ -347,7 +334,7 @@ class Document {
       isStub: this.isStub(),
     }
     if (atLeast(size, 'sm')) {
-      data.infobox = flatInfobox(this.infobox())
+      data.infobox = this.infobox()?.json(size) ?? null
       // each section.json() is already a fresh copy
       data.sections = this.sections().map((i) => i.json(size))
     }

@@ -23,7 +23,7 @@ const xs = [
 
 const sm = [
   { name: 'infobox template name', sql: `SELECT infobox.template FROM pages WHERE title = 'Radiohead'`, expect: 'Infobox musical artist' },
-  { name: 'infobox values are strings', sql: `SELECT infobox.data->>'name' FROM pages WHERE title = 'Radiohead'`, expect: 'Radiohead' },
+  { name: 'infobox values are blocks', sql: `SELECT infobox.data->'name'->>'text' FROM pages WHERE title = 'Radiohead'`, expect: 'Radiohead' },
   { name: 'lead section comes first', sql: `SELECT sec.title FROM pages, unnest(sections) AS s(sec) WHERE title = 'Radiohead' AND sec."index" = 0`, expect: '' },
   { name: 'sections nest by depth', sql: `SELECT count(*) FROM pages, unnest(sections) AS s(sec) WHERE sec.depth > 0`, expect: (n) => n > 50 },
   { name: 'every part kind appears', sql: `SELECT count(DISTINCT k) FROM pages, unnest(sections) AS s(sec), unnest(sec."order") AS kk(k)`, expect: 4 },

@@ -10,7 +10,7 @@ import type {
 /**
  * json() output sizes, smallest first. each size only adds keys to the one before it.
  * - xs: page metadata, categories, intro, image url
- * - sm: the main infobox as plain strings, and sections with their parts as text
+ * - sm: the main infobox and sections, with every field and part as text
  * - md: parts gain data; sections gain templates and references
  * - lg: sentences, links and formatting on every block (the default)
  * - xl: the wikitext of every piece
@@ -338,7 +338,8 @@ type BlockJson = {
   italics?: Array<FormattingJson>
 }
 
-type InfoboxJson = Omit<TemplateJson, 'data'> & {
+/** the json() shape of an Infobox: each field is a block, so its links arrive at lg. no template-level links */
+type InfoboxJson = Omit<TemplateJson, 'data' | 'links'> & {
   data: Record<string, BlockJson | BlockJson[]>
 }
 
@@ -415,12 +416,6 @@ type SectionJson = {
   wiki?: string
 }
 
-/** the main infobox, as plain strings */
-type FlatInfoboxJson = {
-  template: string
-  data: Record<string, string | string[]>
-}
-
 /** the json() shape of a Document: page metadata at xs, infobox and sections from sm */
 type DocumentJson = {
   title: string | null
@@ -433,7 +428,7 @@ type DocumentJson = {
   redirect: string | null
   isDisambiguation: boolean
   isStub: boolean
-  infobox?: FlatInfoboxJson | null
+  infobox?: InfoboxJson | null
   sections?: SectionJson[]
   wiki?: string
 }

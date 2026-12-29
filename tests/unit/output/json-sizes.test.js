@@ -61,9 +61,9 @@ test('xs - page metadata only', (t) => {
   t.end()
 })
 
-test('sm - infobox strings and parts as text', (t) => {
+test('sm - infobox fields and parts as text', (t) => {
   const json = wtf(str).json('sm')
-  t.deepEqual(json.infobox, { template: 'Infobox person', data: { name: 'Jane Doe', occupation: 'Writer' } }, 'flat infobox')
+  t.deepEqual(json.infobox, { template: 'Infobox person', kind: 'infobox', text: '', data: { name: { text: 'Jane Doe' }, occupation: { text: 'Writer' } } }, 'infobox fields are text')
   const lead = json.sections[0]
   t.deepEqual(Object.keys(lead).sort(), ['depth', 'images', 'index', 'lists', 'order', 'paragraphs', 'tables', 'title'], 'section keys')
   t.equal(lead.title, '', 'title is a string')
@@ -128,7 +128,8 @@ test('sizes on a real page', (t) => {
   }
   const sm = doc.json('sm')
   t.equal(sm.infobox.template.toLowerCase().includes('infobox'), true, 'infobox template name')
-  t.equal(typeof sm.infobox.data.name, 'string', 'infobox values are strings')
+  t.equal(typeof sm.infobox.data.name.text, 'string', 'infobox values are text blocks')
+  t.equal(sm.infobox.links, undefined, 'no template-level links')
   t.ok(sm.sections.every((s) => s.tables.every((p) => p.rows === undefined)), 'sm tables have no rows')
   t.ok(sm.sections.every((s) => s.order.length === s.paragraphs.length + s.lists.length + s.images.length + s.tables.length), 'order counts every part')
   t.end()

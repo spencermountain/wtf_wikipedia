@@ -6,17 +6,18 @@ import { readPage } from './tests/_examples/index.js'
 let str = ''
 
 str = `
+hello [[cool|cool times]
+
 {{Infobox settlement
 | spouse = {{marriage|[[Michael Cooper (editor)]]}}
-| links = {{ubl|[[Parlophone]]|[[XL Recordings|XL]]}}
+| cool = {{ubl|[[Parlophone]]|[[XL Recordings|XL]]}}
+| more = [[Toronto Raptors|Raptors]]
 }}
 `
-// const doc = wtf(str)
-// console.log(doc.links().json())
-// console.log(doc.text())
+const doc = wtf(str)
+console.log(doc.json('lg').infobox.data)
+// console.log(doc.infobox().json('lg'))
 
-// console.log(doc.infobox().get('spouse').json())
-wtf.fetch('Toronto_Raptors').then((doc) => {
-  // console.log(doc.infobox().getDate('founded').json())
-  console.dir(doc.json('md'), { depth: 5 })
-})
+// wtf.fetch('Toronto_Raptors').then((doc) => {
+//   console.dir(doc.json('md'), { depth: 5 })
+// })

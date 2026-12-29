@@ -78,7 +78,7 @@ test('generators', (t) => {
   t.ok(duckdb.table('xs', { name: 'wiki' }).includes('CREATE TABLE wiki ('), 'table name')
   t.ok(duckdb.columns('xl').startsWith(`{"title": 'VARCHAR'`), 'read_json columns')
   const structure = JSON.parse(duckdb.structure('md'))
-  t.deepEqual(structure.infobox, { template: 'VARCHAR', data: 'JSON' }, 'structure nests structs')
+  t.deepEqual(structure.infobox, { template: 'VARCHAR', kind: 'VARCHAR', text: 'VARCHAR', data: 'JSON' }, 'structure nests structs')
   t.deepEqual(structure.categories, ['VARCHAR'], 'structure lists')
   t.throws(() => duckdb.table('huge'), /unknown size/, 'unknown size throws')
   t.equal(sqlite.insert('xs'), 'INSERT INTO pages (title, pageID, description, intro, image, categories, redirect, isDisambiguation, isStub) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', 'insert')

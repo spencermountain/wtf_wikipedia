@@ -12,6 +12,6 @@ CREATE TABLE pages (
   redirect TEXT,                          -- 'Page#Anchor' for a redirect page, else null
   "isDisambiguation" BOOLEAN,
   "isStub" BOOLEAN,
-  infobox JSONB,                          -- the main infobox, or null. data is { key: string | string[] }
+  infobox JSONB,                          -- the main infobox, or null. data is { key: block | block[] }
   sections JSONB
 );

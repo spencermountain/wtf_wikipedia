@@ -61,7 +61,7 @@
       "oneOf": [
         {
           "$ref": "#/$defs/infobox",
-          "description": "the main infobox, or null. data is { key: string | string[] }"
+          "description": "the main infobox, or null. data is { key: block | block[] }"
         },
         {
           "type": "null"
@@ -97,31 +97,49 @@
   "$defs": {
     "infobox": {
       "type": "object",
-      "description": "the main infobox, with every value as a plain string (or a list of them)",
+      "description": "the main infobox: a template of kind infobox, with each field as a block (or a list of them). the fields carry the links, so there are none on the infobox itself",
       "properties": {
         "template": {
-          "type": "string"
+          "type": "string",
+          "description": "the name, with its wikitext casing"
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "always 'infobox'"
+        },
+        "text": {
+          "type": "string",
+          "description": "always empty"
         },
         "data": {
           "type": "object",
           "additionalProperties": {
             "oneOf": [
               {
-                "type": "string"
+                "$ref": "#/$defs/block"
               },
               {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "$ref": "#/$defs/block"
                 }
               }
             ]
           }
+        },
+        "wiki": {
+          "type": "string"
         }
       },
       "required": [
         "template",
-        "data"
+        "kind",
+        "text",
+        "data",
+        "wiki"
       ],
       "additionalProperties": false
     },
@@ -211,6 +229,41 @@
         "tables",
         "templates",
         "references",
+        "wiki"
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object",
+      "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/link"
+          }
+        },
+        "bolds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        },
+        "italics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        },
+        "wiki": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
         "wiki"
       ],
       "additionalProperties": false
@@ -444,41 +497,6 @@
         "kind",
         "text",
         "data",
-        "wiki"
-      ],
-      "additionalProperties": false
-    },
-    "block": {
-      "type": "object",
-      "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
-      "properties": {
-        "text": {
-          "type": "string"
-        },
-        "links": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/link"
-          }
-        },
-        "bolds": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/span"
-          }
-        },
-        "italics": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/span"
-          }
-        },
-        "wiki": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "text",
         "wiki"
       ],
       "additionalProperties": false

@@ -61,7 +61,7 @@
       "oneOf": [
         {
           "$ref": "#/$defs/infobox",
-          "description": "the main infobox, or null. data is { key: string | string[] }"
+          "description": "the main infobox, or null. data is { key: block | block[] }"
         },
         {
           "type": "null"
@@ -92,22 +92,34 @@
   "$defs": {
     "infobox": {
       "type": "object",
-      "description": "the main infobox, with every value as a plain string (or a list of them)",
+      "description": "the main infobox: a template of kind infobox, with each field as a block (or a list of them). the fields carry the links, so there are none on the infobox itself",
       "properties": {
         "template": {
-          "type": "string"
+          "type": "string",
+          "description": "the name, with its wikitext casing"
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "always 'infobox'"
+        },
+        "text": {
+          "type": "string",
+          "description": "always empty"
         },
         "data": {
           "type": "object",
           "additionalProperties": {
             "oneOf": [
               {
-                "type": "string"
+                "$ref": "#/$defs/block"
               },
               {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "$ref": "#/$defs/block"
                 }
               }
             ]
@@ -116,6 +128,8 @@
       },
       "required": [
         "template",
+        "kind",
+        "text",
         "data"
       ],
       "additionalProperties": false
@@ -188,6 +202,19 @@
         "lists",
         "images",
         "tables"
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object",
+      "description": "a run of text: a sentence, list item, table cell or caption. links and formatting arrive at lg",
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
       ],
       "additionalProperties": false
     },

@@ -29,7 +29,7 @@ means `'lg'`.
 | size | adds                                                                                                                    |
 | ---- | ----------------------------------------------------------------------------------------------------------------------- |
 | `xs` | page metadata: `title, pageID, wikidata, description, intro, image, categories, redirect, isDisambiguation, isStub` |
-| `sm` | `infobox` (the main infobox, as plain strings) and `sections`, each `{ title, depth, index, order, paragraphs, lists, images, tables }` with every part as `{ text }` |
+| `sm` | `infobox` (the main infobox, every field as `{ text }`) and `sections`, each `{ title, depth, index, order, paragraphs, lists, images, tables }` with every part as `{ text }` |
 | `md` | structure on every part: `items` on lists, `file` and `url` on images, `rows` and `headers` on tables; `templates` and `references` on every section |
 | `lg` | `links`, `bolds` and `italics` on every block; `sentences` and inline `images` on paragraphs                           |
 | `xl` | `wiki` — the original markup of the document, each section, part, template and reference                               |
@@ -307,7 +307,7 @@ inf.image() // Image | undefined
 inf.images() // every image field
 inf.coordinates() // Coordinate | null
 inf.links() // links in any field
-inf.json() // { template: 'Infobox person', kind: 'infobox', text: '', data: { name: { text }, … } }
+inf.json() // { template: 'Infobox person', kind: 'infobox', text: '', data: { name: { text, links }, … } } - fields are blocks; links arrive at lg
 ```
 
 ## Table

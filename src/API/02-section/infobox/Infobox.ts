@@ -8,6 +8,7 @@ import parseImage from '../../../parse/03-paragraph/02-images/parse.ts'
 import nested_find from '../../../parse/03-paragraph/02-images/nested_find.ts'
 import defaults from '../../../_lib/defaults.ts'
 import { defaultWorld } from '../../../world/index.ts'
+import templateJson from '../../_lib/templateJson.ts'
 import dmsCoordinates from './_lib.ts'
 import { toNumber, toDate, toPage, toPageOrText } from '../../_lib/values.ts'
 import { normalizeKey } from '../../../_lib/helpers.ts'
@@ -122,22 +123,7 @@ class Infobox {
   }
 
   json(size = 'lg') {
-    const json: any = structuredClone(this.#data)
-    if (size === 'xl') {
-      return json
-    }
-    delete json.wiki
-    json.links?.forEach((link) => {
-      delete link.wiki
-    })
-    // each value is a block, or a list of blocks
-    const toJson = (b) => new Block(b).json(size)
-    const data = {}
-    Object.entries(this.#data.data).forEach(([k, v]) => {
-      data[k] = Array.isArray(v) ? v.map(toJson) : toJson(v)
-    })
-    json.data = data
-    return json
+    return templateJson(this.#data, size)
   }
 
   wikitext() {

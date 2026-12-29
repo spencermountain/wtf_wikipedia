@@ -37,17 +37,20 @@ const page = {
     { name: 'redirect', type: 'string', nullable: true, note: "'Page#Anchor' for a redirect page, else null" },
     { name: 'isDisambiguation', type: 'bool' },
     { name: 'isStub', type: 'bool' },
-    { name: 'infobox', type: { struct: 'infobox' }, size: 'sm', nullable: true, note: 'the main infobox, or null. data is { key: string | string[] }' },
+    { name: 'infobox', type: { struct: 'infobox' }, size: 'sm', nullable: true, note: 'the main infobox, or null. data is { key: block | block[] }' },
     { name: 'sections', type: { list: { struct: 'section' } }, size: 'sm' },
     { name: 'wiki', type: 'string', size: 'xl', note: 'the original wikitext' },
   ],
 }
 
 const infobox = {
-  note: 'the main infobox, with every value as a plain string (or a list of them)',
+  note: 'the main infobox: a template of kind infobox, with each field as a block (or a list of them). the fields carry the links, so there are none on the infobox itself',
   fields: [
-    { name: 'template', type: 'string' },
-    { name: 'data', type: { json: { map: { oneOf: ['string', { list: 'string' }] } } } },
+    { name: 'template', type: 'string', note: 'the name, with its wikitext casing' },
+    { name: 'kind', type: 'string', nullable: true, note: "always 'infobox'" },
+    { name: 'text', type: 'string', note: 'always empty' },
+    { name: 'data', type: { json: { map: { oneOf: [{ struct: 'block' }, { list: { struct: 'block' } }] } } } },
+    { name: 'wiki', type: 'string', size: 'xl' },
   ],
 }
 

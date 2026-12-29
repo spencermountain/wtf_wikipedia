@@ -23,21 +23,23 @@ below are from `wtf.fetch('Dogs Playing Poker')`.
 
 ## sm — adds `infobox` and `sections`
 
-The main infobox, with every value as a plain string, and each section's
+The main infobox, with every field as `{ text }`, and each section's
 paragraphs, lists, images and tables as `{ text }`, with `order` saying how
 they interleave on the page:
 
 ```js
 {
   …xs,
-  infobox: {                      // null when the page has none
+  infobox: {                      // null when the page has none. the same shape as its entry in templates, at md
     template: 'Infobox artwork',
+    kind: 'infobox',
+    text: '',
     data: {
-      title: 'Dogs Playing Poker',
-      artist: 'Cassius Marcellus Coolidge',
-      year: '1894–1910',
-      medium: 'Oil on canvas (series of 18 works)',
-      museum: 'Lucas Museum of Narrative Art (Poker Game, 1894)',
+      title: { text: 'Dogs Playing Poker' },
+      artist: { text: 'Cassius Marcellus Coolidge' },
+      year: { text: '1894–1910' },
+      medium: { text: 'Oil on canvas (series of 18 works)' },
+      museum: { text: 'Lucas Museum of Narrative Art (Poker Game, 1894)' },
       …
     },
   },
@@ -113,8 +115,7 @@ Every section gets its templates and references. The lead section:
     { template: 'redirect', kind: 'redirect', text: '', data: { redirect: 'A Friend in Need', links: [] } },
     { template: 'Start date', kind: 'date', text: '1894', data: { year: '1894', text: '1894' } },
     { template: 'Infobox artwork', kind: 'infobox', text: '',
-      data: { title: { text: 'Dogs Playing Poker' }, artist: { text: 'Cassius Marcellus Coolidge' }, … },
-      links: [{ type: 'internal', page: 'Cassius Marcellus Coolidge', text: 'Cassius Marcellus Coolidge' }, …] },
+      data: { title: { text: 'Dogs Playing Poker' }, artist: { text: 'Cassius Marcellus Coolidge' }, … } },  // no links of its own: each field is a block, and gets its links at lg
     …
   ],
   references: [
@@ -158,8 +159,8 @@ other block of text (a list item, a table cell, a caption), is
 }
 ```
 
-List items and table cells get the same `links`, `bolds` and `italics` keys at
-this size. An image caption's land on the image itself, beside `file`:
+List items, table cells and infobox fields get the same `links`, `bolds` and
+`italics` keys at this size. An image caption's land on the image itself, beside `file`:
 
 ```js
 { text: "A Bachelor's Dog – reading the mail", italics: [{ text: "A Bachelor's Dog", start: 0, end: 16 }] }

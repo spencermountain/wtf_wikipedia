@@ -12,7 +12,7 @@ CREATE TABLE pages (
   redirect TEXT,                          -- 'Page#Anchor' for a redirect page, else null
   isDisambiguation INTEGER,               -- 0 or 1
   isStub INTEGER,                         -- 0 or 1
-  infobox TEXT CHECK (infobox IS NULL OR json_valid(infobox)), -- json - the main infobox, or null. data is { key: string | string[] }
+  infobox TEXT CHECK (infobox IS NULL OR json_valid(infobox)), -- json - the main infobox, or null. data is { key: block | block[] }
   sections TEXT CHECK (sections IS NULL OR json_valid(sections)), -- json
   wiki TEXT                               -- the original wikitext
 );
