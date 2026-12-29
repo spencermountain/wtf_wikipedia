@@ -31,6 +31,12 @@ type TextOptions = {
 interface ImageCollectionMethods {}
 type ImageCollection = Collection<Image> & ImageCollectionMethods
 
+/** doc.references(): every reference, with resolve() to fill each pointer from its source */
+type ReferenceCollection = Collection<Reference> & {
+  /** copy each pointer's source fields onto it, in place */
+  resolve(): ReferenceCollection
+}
+
 /** a partial date - month and day are often missing on wikipedia */
 type DateJson = { year: number; month?: number; date?: number }
 
@@ -54,7 +60,7 @@ declare class Image {
 
 declare class Document {
   categories(): string[]
-  citations(): Collection<Reference>
+  citations(): ReferenceCollection
   /** HTML comments found in the wikitext, e.g. '<!-- note -->' */
   comments(): string[]
   coordinates(): Coordinate[]
@@ -84,7 +90,7 @@ declare class Document {
   redirect(): LinkJson | null
   redirectsTo(): LinkJson | null
   redirectTo(): LinkJson | null
-  references(): Collection<Reference>
+  references(): ReferenceCollection
   /** Selects by index or trimmed, case-insensitive title; defaults to 0. Returns an empty Section if missing. */
   section(clue?: string | number): Section
   sections(): SectionCollection
@@ -113,7 +119,7 @@ declare class Document {
 
 declare class Section {
   static empty(): Section
-  citations(): Collection<Reference>
+  citations(): ReferenceCollection
   coordinates(): Coordinate[]
   depth(): number
   images(): ImageCollection
@@ -126,7 +132,7 @@ declare class Section {
   paragraphs(): Paragraph[]
   /** every block-level piece of the section, in page order. a block template on its own line is one, as the Template or Infobox itself - its `.kind` is the template's, so use order() for the part kind */
   parts(): Array<Paragraph | List | Image | Table | Template | Infobox>
-  references(): Collection<Reference>
+  references(): ReferenceCollection
   sentences(): Collection<Sentence>
   tables(): Collection<Table>
   /** all templates, infoboxes included; a clue matches a template's name, type or kind (eg. 'infobox') */
@@ -215,8 +221,15 @@ declare class Table {
 }
 
 declare class Reference {
+  /** the template that made it - 'cite web', 'sfn' - or null for a bare <ref> */
   readonly kind: string | null
-  json(size?: JsonSize): TemplateJson
+  /** what the reference is: a citation template with its own fields, a pointer to one elsewhere on the page, or text - a bare <ref>, or a footnote template */
+  readonly format: ReferenceFormat
+  /** the full citation a pointer like {{sfn}} refers to, found on the page by surnames and year, or null */
+  source(): Reference | null
+  /** copy the source's fields onto a pointer, keeping the pointer's own, such as its page */
+  resolve(): this
+  json(size?: JsonSize): ReferenceJson
   links(): LinkCollection
   text(): string
   title(): string
@@ -335,6 +348,16 @@ type DocumentOptions = {
 /** how a template sits on the page: its own line, within the prose, or nowhere */
 type DisplayMode = 'block' | 'inline' | 'none'
 
+/** what a reference is */
+type ReferenceFormat = 'template' | 'pointer' | 'text'
+
+/** the json() shape of a Reference: a template's, plus its format and the <ref> tag's name and group */
+type ReferenceJson = TemplateJson & {
+  format: ReferenceFormat
+  name?: string
+  group?: string
+}
+
 /** Template identity, recognized parser kind, display and parsed payload. */
 type TemplateJson = {
   template: string
@@ -438,7 +461,7 @@ type SectionJson = {
   images: ImageJson[]
   tables: TableJson[]
   templates?: TemplateJson[]
-  references?: TemplateJson[]
+  references?: ReferenceJson[]
   wiki?: string
 }
 
@@ -625,6 +648,7 @@ export type {
   TemplateCollection,
   InfoboxCollection,
   ImageCollection,
+  ReferenceCollection,
   ImageCollectionMethods,
   Document,
   Section,
@@ -642,6 +666,8 @@ export type {
   BlockJson,
   InfoboxJson,
   TemplateJson,
+  ReferenceJson,
+  ReferenceFormat,
   DisplayMode,
   LinkJson,
   ImageJson,

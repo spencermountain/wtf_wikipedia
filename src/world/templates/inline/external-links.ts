@@ -49,6 +49,29 @@ const pdb = (tmpl, parse = defaultParse) => {
   return { data: { ids }, replacement: `PDB: ${links.join(', ')}` }
 }
 
+// {{google books|id|title|page=12}} → [url title], p. 12, at Google Books - or the bare url with plainurl=yes
+const googleBooks = (tmpl, parse = defaultParse, opts: any = {}) => {
+  let obj = parse(tmpl, ['id', 'title'])
+  let id = (obj.id || '').trim()
+  if (!id) {
+    return { data: obj, replacement: '' }
+  }
+  let page = obj.page || obj.pg || obj.p || ''
+  let url = `https://books.google.com/books?id=${encodeURIComponent(id)}`
+  if (page) {
+    url += `&pg=PA${encodeURIComponent(page)}`
+  }
+  if (isYes(obj.plainurl) || isYes(obj['plain-url'])) {
+    return { data: obj, replacement: url }
+  }
+  let title = obj.title || opts.title || 'Google Books'
+  let str = `[${url} ${title}]`
+  if (page) {
+    str += `, p. ${page},`
+  }
+  return { data: obj, replacement: `${str} at Google Books` }
+}
+
 const makeHandler = (name: string, entry: Entry) => {
   return (tmpl, parse = defaultParse, opts: any = {}) => {
     let obj = parse(tmpl, entry.order)
@@ -105,7 +128,7 @@ const makeHandler = (name: string, entry: Entry) => {
   }
 }
 
-let templates: Record<string, any> = { bibleverse, pdb }
+let templates: Record<string, any> = { bibleverse, pdb, 'google books': googleBooks }
 Object.keys(entries).forEach((name) => {
   templates[name] = makeHandler(name, entries[name])
 })

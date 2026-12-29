@@ -119,9 +119,9 @@ test('AACTA-Award-For-Outstanding-Achievement-In-Short-Film-Screen-Craft', (t) =
     "AACTA-Award-For-Outstanding-Achievement-In-Short-Film-Screen-Craft: 1st sentence starts 'The AACTA Award for Outstandin…'"
   )
   t.equal(
-    doc.lists()[2].lines()[0].text(),
+    doc.lists()[1].lines()[0].text(),
     'The Australian Academy of Cinema and Television Arts Official website',
-    'AACTA-Award-For-Outstanding-Achievement-In-Short-Film-Screen-Craft: list 3, item 1'
+    'AACTA-Award-For-Outstanding-Achievement-In-Short-Film-Screen-Craft: list 2, item 1'
   )
   t.equal(
     doc.categories()[0],
@@ -177,7 +177,7 @@ test('Al-Haytham', (t) => {
   )
   t.equal(
     doc.references()[16].title(),
-    'Al-Haytham the man of experience. First steps in the science of vision',
+    'Philosophy in the Islamic World: A History of Philosophy Without Any Gaps',
     'Al-Haytham: 17th reference title'
   )
   t.ok(
@@ -498,9 +498,9 @@ test('Anarchism', (t) => {
     "Anarchism: 18th sentence starts 'But to claim that this central…'"
   )
   t.equal(
-    doc.lists()[3].lines()[5].text(),
+    doc.lists()[3].lines()[6].text(),
     "Daily Bleed's Anarchist Encyclopedia&nbsp;–700+ entries, with short biographies, links and dedicated pages",
-    'Anarchism: list 4, item 5'
+    'Anarchism: list 4, item 7'
   )
   t.equal(doc.images()[1].file(), 'File:WilliamGodwin.jpg', 'Anarchism: 2nd image file')
   t.equal(doc.categories()[6], 'Far-left politics', 'Anarchism: 7th category')
@@ -537,7 +537,7 @@ test('Antique-Band', (t) => {
     'Royal Dutch Shell',
     "Antique-Band: 17th sentence links to 'Royal Dutch Shell'"
   )
-  t.equal(doc.references()[0].title(), 'ΒΙΟΓΡΑΦΙΚΟ Ελενα Παπαρίζου', 'Antique-Band: 1st reference title')
+  t.equal(doc.references()[0].title(), 'Έλενα Παπαρίζου: Baby Tiger', 'Antique-Band: 1st reference title')
   t.ok(
     doc.sentences()[6].text().startsWith('At that time, some record producers were'),
     "Antique-Band: 7th sentence starts 'At that time, some record prod…'"
@@ -605,7 +605,7 @@ test('Anwar-Kamal-Khan', (t) => {
     'Lady Reading Hospital',
     "Anwar-Kamal-Khan: 9th sentence links to 'Lady Reading Hospital'"
   )
-  t.equal(doc.links()[0].page(), 'The Economist', "Anwar-Kamal-Khan: link [0] is 'The Economist'")
+  t.equal(doc.links()[0].text(), 'PML-N provincial leader dies', "Anwar-Kamal-Khan: link [0] is 'PML-N provincial leader dies'")
   t.end()
 })
 
@@ -714,7 +714,7 @@ test('Bodmin', (t) => {
     'Thailand',
     "Bodmin: 'Other sites' section, 5th sentence links to 'Thailand'"
   )
-  t.equal(doc.references()[39].title(), 'Fringe Magnetic – review', 'Bodmin: 40th reference title')
+  t.equal(doc.references()[39].title(), 'Cornish Guardian: Bodmin wheelchair racer breaks European record | Cornish Guardian, accessdate: 23 June 2016', 'Bodmin: 40th reference title')
   t.ok(
     doc.section('Rebellions').sentences()[4].text().startsWith('In 1549, Cornishmen, allied with other rebels'),
     "Bodmin: 'Rebellions' section, 5th sentence starts 'In 1549, Cornishmen, allied wi…'"
@@ -1012,7 +1012,7 @@ test('Chemical-Biology', (t) => {
   )
   t.equal(
     doc.references()[31].title(),
-    'Dry amyloid fibril assembly in a yeast prion peptide is mediated by long-lived structures containing water wires',
+    'Opposing Activities Protect Against Age-Onset Proteotoxicity',
     'Chemical-Biology: 32nd reference title'
   )
   t.ok(
@@ -1176,7 +1176,7 @@ test('Direct-Representation', (t) => {
     'Plurality (voting)',
     "Direct-Representation: 2nd sentence links to 'Plurality (voting)'"
   )
-  t.equal(doc.references()[1].title(), 'Direct Representation', 'Direct-Representation: 2nd reference title')
+  t.equal(doc.references()[1].title(), 'A More Proportional Representation', 'Direct-Representation: 2nd reference title')
   t.ok(
     doc.sentences()[1].text().startsWith('This is in contrast to conventional forms'),
     "Direct-Representation: 2nd sentence starts 'This is in contrast to convent…'"
@@ -1236,7 +1236,7 @@ test('Dollar-Point-California', (t) => {
   )
   t.equal(
     doc.references()[5].title(),
-    'US Gazetteer files: 2010, 2000, and 1990',
+    'Google map: Creek boundaries -Retrieved 2015-3-4',
     'Dollar-Point-California: 6th reference title'
   )
   t.ok(
@@ -1452,9 +1452,9 @@ test('Gregory-Serper', (t) => {
     "Gregory-Serper: 6th sentence starts 'In this strong tournament Serp…'"
   )
   t.equal(
-    doc.lists()[0].lines()[1].text(),
+    doc.lists()[0].lines()[3].text(),
     'US Chess Federation: Grandmaster Gregory Serper',
-    'Gregory-Serper: list 1, item 2'
+    'Gregory-Serper: list 1, item 4'
   )
   t.equal(
     doc.sentences()[20].bolds()[0].text,
@@ -2123,7 +2123,7 @@ test('Radiohead', (t) => {
     'Rock and Roll Hall of Fame',
     "Radiohead: 'Accolades' section, 6th sentence links to 'Rock and Roll Hall of Fame'"
   )
-  t.equal(doc.references()[34].title(), '500 Greatest Albums of All Time', 'Radiohead: 35th reference title')
+  t.equal(doc.references()[34].title(), 'Beatles, Radiohead albums voted best ever', 'Radiohead: 35th reference title')
   t.ok(
     doc
       .section('2017–2021: Hiatus and reissues')
@@ -2180,7 +2180,7 @@ test('Raith-Rovers', (t) => {
     'Scottish League Cup',
     "Raith-Rovers: 4th sentence links to 'Scottish League Cup'"
   )
-  t.equal(doc.references()[18].title(), 'Weymss Cup', 'Raith-Rovers: 19th reference title')
+  t.equal(doc.references()[18].title(), 'No Headline Present', 'Raith-Rovers: 19th reference title')
   t.ok(
     doc.sentences()[14].text().startsWith('A Raith Rovers victory in the 1960s'),
     "Raith-Rovers: 15th sentence starts 'A Raith Rovers victory in the…'"
@@ -2483,7 +2483,7 @@ test('Royal-Cinema', (t) => {
   t.equal(doc.sections()[2].title(), 'References', 'Royal-Cinema: section [2] title')
   t.equal(doc.infobox().get('address').text(), '608 College Street', 'Royal-Cinema: infobox address')
   t.equal(doc.sentences()[0].links()[1].page(), 'Movie theater', "Royal-Cinema: 1st sentence links to 'Movie theater'")
-  t.equal(doc.references()[1].title(), 'The Best Place to Watch a Film in Toronto', 'Royal-Cinema: 2nd reference title')
+  t.equal(doc.references()[1].title(), 'Toronto’s old movie theatres—the Royal Theatre (the Pylon)', 'Royal-Cinema: 2nd reference title')
   t.equal(doc.lists()[0].lines()[0].text(), 'List of cinemas in Toronto', 'Royal-Cinema: list 1, item 1')
   t.equal(doc.sentences()[6].bolds()[0].text, 'Theatre D', "Royal-Cinema: 7th sentence bolds 'Theatre D'")
   t.equal(doc.images()[0].file(), 'File:Royal_Cinema.JPG', 'Royal-Cinema: 1st image file')
@@ -2606,7 +2606,7 @@ test('Senate-Of-Pakistan', (t) => {
     'Sindh',
     "Senate-Of-Pakistan: table 1, row 3, 'province/territory' column"
   )
-  t.equal(doc.references()[3].title(), 'Brief History of Senate', 'Senate-Of-Pakistan: 4th reference title')
+  t.equal(doc.references()[3].title(), '[Article 59(3)(a) in Chapter 2: The Parliament of Part III: The Federation of Pakistan in the Constitution of Pakistan', 'Senate-Of-Pakistan: 4th reference title')
   t.ok(
     doc.section('Appointment').sentences()[1].text().startsWith('(2) Election to fill seats in the'),
     "Senate-Of-Pakistan: 'Appointment' section, 2nd sentence starts '(2) Election to fill seats in…'"
@@ -2708,7 +2708,7 @@ test('Teymanak-E-Olya', (t) => {
     'Jolgeh-ye Musaabad Rural District',
     "Teymanak-E-Olya: 1st sentence links to 'Jolgeh-ye Musaabad Rural District'"
   )
-  t.equal(doc.links()[12].page(), 'Romanize', "Teymanak-E-Olya: link [12] is 'Romanize'")
+  t.equal(doc.links()[12].page(), 'GEOnet Names Server', "Teymanak-E-Olya: link [12] is 'GEOnet Names Server'")
   t.ok(doc.templates('Portal').length > 0, 'Teymanak-E-Olya: has a {{Portal}} template')
   t.equal(doc.links()[2].page(), 'Provinces of Iran', "Teymanak-E-Olya: link [2] is 'Provinces of Iran'")
   t.end()
@@ -3048,7 +3048,7 @@ test('United-Kingdom', (t) => {
   )
   t.equal(
     doc.references()[26].title(),
-    'Devolution of powers to Scotland, Wales and Northern Ireland',
+    "The Anglo-Irish Treaty was signed on 6 December 1921 to resolve the Irish War of Independence. When it took effect one year later, it established the Irish Free State as a separate dominion within the Commonwealth. The UK's current name was adopted to reflect the change.",
     'United-Kingdom: 27th reference title'
   )
   t.ok(
@@ -3151,7 +3151,7 @@ test('Willow', (t) => {
   t.equal(doc.sentences()[28].links()[0].page(), 'Type species', "Willow: 29th sentence links to 'Type species'")
   t.equal(
     doc.references()[27].title(),
-    'Proverbs 30:18–19 in the light of ancient mesopotamian cuneiform texts',
+    'Investigating the healing arts of Ancient Mesopotamia',
     'Willow: 28th reference title'
   )
   t.ok(
@@ -3210,7 +3210,7 @@ test('Wimbledon-Championships', (t) => {
   t.equal(doc.tables()[1].rows()[2]['col4'], '£174,000', "Wimbledon-Championships: table 2, row 3, 'col4' column")
   t.equal(
     doc.references()[6].title(),
-    "Wimbledon's strawberries and cream has Tudor roots",
+    'Wimbledon Tennis 2013: Why Historic Tournament Is Most Prestigious Grand GMR Slam',
     'Wimbledon-Championships: 7th reference title'
   )
   t.ok(

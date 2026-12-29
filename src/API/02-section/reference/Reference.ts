@@ -12,8 +12,13 @@ class Reference {
     this.#data = data
   }
 
+  // the template that made it - 'cite web', 'sfn' - or null for a bare <ref>
   get kind() {
     return this.#data.kind
+  }
+  // what the reference is: 'template', 'pointer' or 'text'
+  get format() {
+    return this.#data.format
   }
 
   // every link in the citation's fields, or in a bare reference's inline text
@@ -25,8 +30,34 @@ class Reference {
     return '' //nah, skip these.
   }
 
+  // a citation's title; a pointer's author and year, until it is resolved; the text of a text reference
   title() {
-    return this.#data.data?.title?.text || ''
+    const data = this.#data.data || {}
+    if (this.#data.format === 'text') {
+      return data.inline?.text || ''
+    }
+    if (this.#data.format === 'pointer' && !data.title) {
+      return [data.author?.text, data.year?.text].filter((s) => s).join(' ')
+    }
+    return data.title?.text || ''
+  }
+
+  // the full citation a pointer refers to, found on the page by its surnames and year - or null
+  source() {
+    return this.#data.source ? new Reference(this.#data.source) : null
+  }
+
+  // copy the source's fields onto a pointer, keeping the pointer's own (its page, say)
+  resolve() {
+    const source = this.#data.source
+    if (source && source.data) {
+      Object.keys(source.data).forEach((key) => {
+        if (this.#data.data[key] === undefined) {
+          this.#data.data[key] = source.data[key]
+        }
+      })
+    }
+    return this
   }
 
   wikitext() {
@@ -37,7 +68,7 @@ class Reference {
     return templateJson(this.#data, size)
   }
   static empty() {
-    return new Reference({ template: '', kind: 'reference', display: 'inline', wiki: '', text: '', data: {} })
+    return new Reference({ template: 'ref', kind: null, format: 'text', display: 'inline', wiki: '', text: '', data: {} })
   }
 }
 

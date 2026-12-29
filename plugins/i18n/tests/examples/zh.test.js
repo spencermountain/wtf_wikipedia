@@ -21,7 +21,7 @@ test('Dogs-Playing-Poker-Zh', (t) => {
   )
   t.ok(doc.section('参考文献'), 'Dogs-Playing-Poker-Zh: 参考文献 section')
   t.equal(doc.sentences()[0].links()[1].page(), '油画', "Dogs-Playing-Poker-Zh: 1st sentence links to '油画'")
-  t.equal(doc.references()[0].title(), 'Dogs Playing Poker', 'Dogs-Playing-Poker-Zh: 1st reference title')
+  t.equal(doc.references()[0].title(), 'Lucky Dog!', 'Dogs-Playing-Poker-Zh: 1st reference title')
   t.equal(doc.categories()[0], '饮食题材画作', 'Dogs-Playing-Poker-Zh: 1st category')
   t.equal(doc.images()[0].caption(), '玩扑克的狗，1894年', 'Dogs-Playing-Poker-Zh: 1st image caption')
   t.equal(doc.sections().length, 2, 'Dogs-Playing-Poker-Zh: 2 sections')

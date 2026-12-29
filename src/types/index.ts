@@ -37,8 +37,16 @@ export interface BlockData {
 // how a template sits on the page: its own line, within the prose, or nowhere
 export type DisplayMode = 'block' | 'inline' | 'none'
 
+// what a reference is: a citation template with its own fields, a pointer to one elsewhere on the page, or text - a bare <ref>, or a footnote template
+export type ReferenceFormat = 'template' | 'pointer' | 'text'
+
 export interface TemplateData {
   display: DisplayMode
+  // set on a template that is a reference - a citation or a footnote
+  format?: ReferenceFormat
+  // a <ref> tag's attributes, or a footnote template's own
+  name?: string
+  group?: string
   // the links not rendered into the template's text, for Section.links(). not in json(): every field carries its own
   links?: LinkData[]
   template: string
@@ -49,8 +57,9 @@ export interface TemplateData {
 }
 
 export interface ReferenceData extends TemplateData {
-  name?: string
-  group?: string
+  format: ReferenceFormat
+  // a pointer's full citation, once found on the page. an object reference, not in json()
+  source?: ReferenceData
 }
 
 export interface InfoboxData extends TemplateData {}

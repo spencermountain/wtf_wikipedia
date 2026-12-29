@@ -1,10 +1,10 @@
 const open = '{'
 const close = '}'
 
-// Collect outermost template invocations, tracking individual braces.
-const findFlat = (wiki: string) => {
+// Collect outermost template invocations, tracking individual braces - as { start, end } offsets
+const findSpans = (wiki: string) => {
   let depth = 0
-  const list = []
+  const list: Array<{ start: number; end: number }> = []
   let start = -1
   const len = wiki.length
   for (let i = 0; i < len; i += 1) {
@@ -29,7 +29,7 @@ const findFlat = (wiki: string) => {
           const tmpl = wiki.slice(start, i + 1)
           //last check
           if (tmpl.includes('{{') && tmpl.includes('}}')) {
-            list.push(tmpl)
+            list.push({ start, end: i + 1 })
           }
           continue
         }
@@ -43,4 +43,9 @@ const findFlat = (wiki: string) => {
   }
   return list
 }
+
+// the same, as the invocations themselves
+const findFlat = (wiki: string) => findSpans(wiki).map((span) => wiki.slice(span.start, span.end))
+
+export { findSpans }
 export default findFlat

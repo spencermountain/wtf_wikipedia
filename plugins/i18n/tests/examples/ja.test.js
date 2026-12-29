@@ -83,7 +83,7 @@ test('Willow-Ja', (t) => {
     'セイヨウシロヤナギ',
     "Willow-Ja: 30th sentence links to 'セイヨウシロヤナギ'"
   )
-  t.equal(doc.references()[34].title(), '世界の樹木をめぐる80の物語', 'Willow-Ja: 35th reference title')
+  t.equal(doc.references()[33].title(), '世界の樹木をめぐる80の物語', 'Willow-Ja: 34th reference title')
   t.equal(
     doc.lists()[4].lines()[0].text(),
     'セイヨウシロヤナギ／柳、川柳 - 聖書植物園 Biblical Botanical Garden 西南学院大学',
@@ -135,7 +135,7 @@ test('Wimbledon-Championships-Ja', (t) => {
   t.equal(doc.tables()[1].rows()[7]['時代'], '1968年以前', "Wimbledon-Championships-Ja: table 2, row 8, '時代' column")
   t.equal(
     doc.references()[26].title(),
-    'テニスのウィンブルドン大会、今年はロシアとベラルーシの選手出場認める',
+    'ウィンブルドンはポイント付与せず ロシアなど除外「公平性に反す」',
     'Wimbledon-Championships-Ja: 27th reference title'
   )
   t.equal(

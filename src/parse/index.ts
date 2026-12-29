@@ -1,6 +1,7 @@
 import { withDefaults } from '../_lib/defaults.ts'
 import parsePage from './01-page/index.ts'
 import parseSection from './02-section/index.ts'
+import linkSources from './03-sources/index.ts'
 
 import type { DocInfo, PageData } from '../types/index.ts'
 
@@ -12,6 +13,8 @@ const parse = function (input: string, opts: DocInfo = {}) {
   let data: PageData = parsePage(input, opts)
   // interpret
   data.sections = data.sections.map((section) => parseSection(section, opts))
+  // pointers like {{sfn}} find their full citation across the page
+  linkSources(data)
 
   // Discard parser scratch text before handing data to the API.
   delete data.remaining

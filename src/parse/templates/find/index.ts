@@ -1,6 +1,6 @@
 import findNested from './nested.ts'
 import evaluateNode from './_lib.ts'
-import trimResidue from './_residue.ts'
+import { lookahead, glue } from './_assemble.ts'
 import parseLinks from '../../block/links/parse.ts'
 import type { DocInfo, SequenceItem, TemplateData } from '../../../types/index.ts'
 
@@ -22,28 +22,34 @@ const isPart = (result: TemplateData | null | undefined, wiki: string, at: numbe
   return result?.display === 'block' && depth <= 0 && ownLine(wiki, at, end)
 }
 
-// Evaluate children before parents, collecting results in that same order.
+// Evaluate children before parents, collecting results in that same order - templates and <ref> tags alike.
 // The text comes back as a sequence: stretches of wikitext with templates rendered into them,
 // alternating with the block templates that stand on their own.
 const allTemplates = (wiki: string, opts: DocInfo) => {
   const roots = findNested(wiki)
   const sequence: SequenceItem[] = []
-  const state = { templates: [], room: wiki.length * 4 + 10000 }
+  // named: the <ref name=x> definitions seen, so a repeat defines nothing again
+  const state = { templates: [], named: new Set<string>(), room: wiki.length * 4 + 10000 }
   const pushText = (str: string) => {
     if (str.trim() !== '') {
       sequence.push({ text: str })
     }
   }
+  // step-into each root to parse it - they're in page order
+  const replacements = roots.map((root) => evaluateNode(root, state, opts))
+  if (roots.length === 0) {
+    pushText(wiki)
+    return { templates: state.templates, sequence }
+  }
   let out = ''
   let cursor = 0
   let depth = 0
-  // step-into each root to parse it - they're in page order
   for (let i = 0; i < roots.length; i += 1) {
-    const at = wiki.indexOf(roots[i].wiki, cursor)
-    const end = at + roots[i].wiki.length
+    const at = roots[i].start
+    const end = roots[i].end
     const between = wiki.slice(cursor, at)
     depth += tableDepth(between)
-    const replacement = evaluateNode(roots[i], state, opts)
+    const replacement = replacements[i]
     cursor = end
     if (isPart(roots[i].result, wiki, at, end, depth)) {
       pushText(out + between)
@@ -57,14 +63,11 @@ const allTemplates = (wiki: string, opts: DocInfo) => {
       out = ''
       continue
     }
-    let before = out + between
     // a template that renders as nothing takes its glue punctuation with it
-    if (replacement === '') {
-      const trimmed = trimResidue(before, wiki.slice(cursor, cursor + 100))
-      before = trimmed.before
-      cursor += trimmed.skip
-    }
-    out = before + replacement
+    const gap = (roots[i + 1]?.start ?? wiki.length) - end
+    const fixed = glue(out + between, replacement, lookahead(wiki, roots, replacements, i), gap)
+    cursor += fixed.skip
+    out = fixed.before + fixed.replacement
   }
   pushText(out + wiki.slice(cursor))
   return { templates: state.templates, sequence }

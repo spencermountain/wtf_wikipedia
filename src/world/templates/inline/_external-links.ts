@@ -291,6 +291,38 @@ const entries: Record<string, Entry> = {
     site: 'Wikiquote',
   },
 }
+// {{In Our Time|Anarchism|p0038x9t}} → [url Anarchism] on In Our Time at the BBC
+entries['in our time'] = {
+  order: ['title', 'id'],
+  url: (d) => `https://www.bbc.co.uk/programmes/${enc(d.id)}`,
+  label: (d, title) => d.title || title,
+  site: 'In Our Time at the BBC',
+  joiner: 'on',
+}
+// {{wikiatlas|United Kingdom}} → [url Wikimedia Atlas of United Kingdom]
+entries.wikiatlas = {
+  order: ['name'],
+  url: (d, title) => `https://commons.wikimedia.org/wiki/Atlas_of_${underscore(d.name || title)}`,
+  label: (d, title) => `Wikimedia Atlas of ${d.name || title}`,
+}
+// {{osmrelation-inline|62149}} → Geographic data related to [url Page] at OpenStreetMap
+entries['osmrelation-inline'] = {
+  order: ['id'],
+  url: (d) => `https://www.openstreetmap.org/relation/${enc(d.id)}`,
+  label: (d, title) => d.name || title,
+  prefix: 'Geographic data related to',
+  site: 'OpenStreetMap',
+}
+// {{BillboardURLbyName|artist=radiohead|chart=Billboard 200}} → the bare url
+const billboardUrl = (d: Args) => {
+  if (!d.artist) {
+    return ''
+  }
+  const chart = d.chart && d.chart !== 'all' ? enc(d.chart.toLowerCase().replace(/ /g, '-')) : ''
+  return `https://www.billboard.com/artist/${enc(d.artist)}/chart-history/${chart}`
+}
+entries.billboardurlbyname = { order: [], url: billboardUrl, label: billboardUrl }
+
 // the common shape, as a string table: {{name|id|label}} → '[url label] at Site', with {id} in the url
 // a third value is the joiner, as in 'name on Twitter'
 const byIdName: Record<string, [string, string, string?]> = {
@@ -329,6 +361,11 @@ const byIdTitle: Record<string, [string, string, string?]> = {
   'discogs release': ['https://www.discogs.com/release/{id}', 'Discogs'],
   'discogs master': ['https://www.discogs.com/master/{id}', 'Discogs'],
   'goodreads book': ['https://www.goodreads.com/book/show/{id}', 'Goodreads'],
+  'afdb name': ['https://www.adultfilmdatabase.com/actor.cfm?actorid={id}', 'the Adult Film Database'],
+  'iafd name': ['https://www.iafd.com/person.rme/perfid={id}', 'the Internet Adult Film Database'],
+  'iaaf name': ['https://www.worldathletics.org/en/athletes/{id}', 'World Athletics'],
+  fide: ['https://ratings.fide.com/profile/{id}', 'FIDE'],
+  'chessgames player': ['https://www.chessgames.com/perl/chessplayer?pid={id}', 'Chessgames.com'],
 }
 const fromTable = (order: string[], tbl: Record<string, [string, string, string?]>) => {
   Object.entries(tbl).forEach(([name, [url, site, joiner]]) => {

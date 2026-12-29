@@ -1,4 +1,5 @@
 import type { SectionData, DocInfo } from '../../../types/index.ts'
+import findRefs from '../../templates/find/refs.ts'
 //okay, i know you're not supposed to regex html, but...
 //https://en.wikipedia.org/wiki/Help:HTML_in_wikitext
 
@@ -25,6 +26,19 @@ const anyChar = '\\s\\S' //including newline
 //bound the content-length, so unclosed tags don't scan to the end of large pages
 //and stop at the next opening tag of the same name, so that repeated unclosed tags don't each scan that far
 const noThanks = new RegExp(`${openTag}(?:(?!< ?\\1)[${anyChar}]){0,40000}?${closeTag}`, 'gi')
+
+const strayTag = / ?<[ /]?(?!ref\b)[a-z0-9]{1,8}[a-z0-9=" ]{2,20}[ /]?> ?/g
+
+// apply a cleanup to the text between <ref> tags, leaving the tags and their bodies as they are
+const outsideRefs = (wiki: string, fn: (str: string) => string) => {
+  let out = ''
+  let cursor = 0
+  findRefs(wiki).forEach((span) => {
+    out += fn(wiki.slice(cursor, span.start)) + wiki.slice(span.start, span.end)
+    cursor = span.end
+  })
+  return out + fn(wiki.slice(cursor))
+}
 
 const parseHtml = function (section: SectionData, _opts?: DocInfo) {
   let wiki = section.remaining
@@ -73,6 +87,12 @@ const parseHtml = function (section: SectionData, _opts?: DocInfo) {
   ) //<abbr>, </abbr>
   wiki = wiki.replace(/ ?<[ /]?h[0-9][ /]?> ?/g, (m) => toTemplate(m, ' ')) //<h2>, </h2>
   wiki = wiki.replace(/ ?< ?br ?\/> ?/g, (m) => toTemplate(m, '\n')) //<br />
+  // Reference-list wrappers hold <ref> definitions, which the template walker finds on its own.
+  // (attributes stop at the next '<', so that repeated unclosed tags don't each scan to the end of the page)
+  wiki = wiki.replace(/<\/?references\b[^<>]*>/gi, '')
+  // stray wrappers that are left - outside the <ref> tags, whose bodies the template walker reads as written
+  wiki = outsideRefs(wiki, (str) => str.replace(strayTag, (found: string) => toTemplate(found, ' ')))
+
   section.remaining = wiki.trim()
   return section
 }

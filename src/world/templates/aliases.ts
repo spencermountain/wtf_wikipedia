@@ -211,7 +211,9 @@ let multi = {
 
   abbr: ['tooltip', 'abbrv', 'define'],
 
-  sfn: ['sfnref', 'harvid', 'harvnb', 'snf'],
+  sfn: ['sfnp', 'harvnb', 'snf'],
+  sfnref: ['harvid'],
+  refn: ['efn', 'efn-ua', 'efn-lr', 'efn-lg', 'efn-ur', 'efn-ug', 'notetag', 'note tag'],
 
   'birth date and age': ['death date and age', 'bda', 'b-da', 'birthdate and age', 'birthdateandage'],
 

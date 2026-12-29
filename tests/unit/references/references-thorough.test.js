@@ -33,7 +33,8 @@ test('references - named refs', (t) => {
 test('references - cite templates', (t) => {
   const book = refs('A.<ref>{{cite book|last=Smith|first=John|title=The Book|year=2001|publisher=Pub}}</ref>')[0].json()
   t.equal(book.template, 'cite book', 'cite book template')
-  t.equal(book.kind, 'citation', 'citation kind')
+  t.equal(book.kind, 'cite book', 'kind is the citation template')
+  t.equal(book.format, 'template', 'a cite template is a template reference')
   t.equal(book.data.last.text, 'Smith', 'last')
   t.equal(book.data.first.text, 'John', 'first')
   t.equal(book.data.title.text, 'The Book', 'title')
@@ -57,9 +58,10 @@ test('references - cite templates', (t) => {
 
 test('references - plain and linked refs', (t) => {
   const plain = refs('A.<ref>Plain text ref.</ref>')[0]
-  t.equal(plain.json().kind, 'reference', 'plain ref kind')
+  t.equal(plain.json().kind, null, 'a bare ref has no template kind')
+  t.equal(plain.json().format, 'text', 'a bare ref is text')
   t.equal(plain.json().data.inline.text, 'Plain text ref.', 'plain ref inline text')
-  t.equal(plain.title(), '', 'plain ref has no title')
+  t.equal(plain.title(), 'Plain text ref.', 'a plain ref is titled by its text')
 
   const linked = refs('A.<ref>[http://example.com Example site]</ref>')[0]
   t.equal(linked.links().length, 1, 'external link inside ref')

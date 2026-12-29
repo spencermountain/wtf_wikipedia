@@ -435,20 +435,31 @@
     },
     "reference": {
       "type": "object",
-      "description": "a <ref>: a citation template, or a bare reference",
+      "description": "a reference: a citation template, in a <ref> or bare in the text, or a <ref> with no template in it",
       "properties": {
         "template": {
-          "type": "string"
+          "type": "string",
+          "description": "the template name, with its wikitext casing - 'ref' for a bare <ref>"
         },
         "kind": {
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "the template that made it: 'cite web', 'sfn'... null for a bare <ref>"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "template",
+            "pointer",
+            "text"
+          ],
+          "description": "a citation template with its own fields, a pointer to one elsewhere on the page, or text - a bare <ref>, or a footnote template"
         },
         "display": {
           "type": "string",
-          "description": "'block', 'inline' or 'none' - how it sits on the page"
+          "description": "always 'inline' - the marker sits in the prose"
         },
         "name": {
           "type": "string",
@@ -471,6 +482,7 @@
       "required": [
         "template",
         "kind",
+        "format",
         "display",
         "text",
         "data"

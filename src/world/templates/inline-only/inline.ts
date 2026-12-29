@@ -63,6 +63,25 @@ const harvnb = (tmpl, parse = defaultParse) => {
   return { data: null, replacement: str }
 }
 
+// several works by one author - https://en.wikipedia.org/wiki/Template:Harvs
+// {{harvs|nb|last=Smith|year=2001|year2=2003}} → Smith 2001, 2003
+const harvs = (tmpl, parse = defaultParse) => {
+  let obj = parse(tmpl)
+  let arr = (obj.list || []).map((s) => s.trim())
+  let name = obj.last || obj.last1 || obj.author || ''
+  let years = [obj.year, obj.year2, obj.year3, obj.year4, obj.year5].filter((s) => s).join(', ')
+  if (!name || !years) {
+    return { data: null, replacement: name || years }
+  }
+  if (arr.includes('nb')) {
+    return { data: null, replacement: `${name} ${years}` }
+  }
+  if (arr.includes('txt') || obj.txt) {
+    return { data: null, replacement: `${name} (${years})` }
+  }
+  return { data: null, replacement: `(${name} ${years})` }
+}
+
 // https://en.wikipedia.org/wiki/Template:Section_link
 // {{section link|Foo|Bar|Baz}} → Foo § Bar and § Baz
 const sectionLink = (tmpl, parse = defaultParse) => {
@@ -300,7 +319,15 @@ const categoryLink = (tmpl, parse = defaultParse) => {
   return { data: null, replacement: `[[:Category:${name}|${obj.text || 'Category:' + name}]]` }
 }
 
+// {{sfnref|Smith|Jones|2001}} → CITEREFSmithJones2001 - the anchor a citation's ref= field names, as MediaWiki builds it
+const sfnref = (tmpl, parse = defaultParse) => {
+  let obj = parse(tmpl)
+  let arr = (obj.list || []).map((s) => s.trim()).filter((s) => s)
+  return { data: null, replacement: 'CITEREF' + arr.join('') }
+}
+
 export default {
+  sfnref,
   'in lang': inLang,
   done,
   'link note': linkNote,
@@ -310,6 +337,7 @@ export default {
   harv,
   harvtxt,
   'harvard citation no brackets': harvnb,
+  harvs,
   'section link': sectionLink,
   updated,
   'century name from decade or year': centuryName,

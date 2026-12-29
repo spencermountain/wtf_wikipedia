@@ -135,11 +135,12 @@ const template = {
 }
 
 const reference = {
-  note: 'a <ref>: a citation template, or a bare reference',
+  note: 'a reference: a citation template, in a <ref> or bare in the text, or a <ref> with no template in it',
   fields: [
-    { name: 'template', type: 'string' },
-    { name: 'kind', type: 'string', nullable: true },
-    { name: 'display', type: 'string', note: "'block', 'inline' or 'none' - how it sits on the page" },
+    { name: 'template', type: 'string', note: "the template name, with its wikitext casing - 'ref' for a bare <ref>" },
+    { name: 'kind', type: 'string', nullable: true, note: "the template that made it: 'cite web', 'sfn'... null for a bare <ref>" },
+    { name: 'format', type: 'string', enum: ['template', 'pointer', 'text'], note: 'a citation template with its own fields, a pointer to one elsewhere on the page, or text - a bare <ref>, or a footnote template' },
+    { name: 'display', type: 'string', note: "always 'inline' - the marker sits in the prose" },
     { name: 'name', type: 'string', optional: true, note: 'the <ref name=...>' },
     { name: 'group', type: 'string', optional: true, note: 'the <ref group=...>' },
     { name: 'text', type: 'string', note: 'what the reference renders to, always empty' },

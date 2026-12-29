@@ -21,6 +21,7 @@ of the library.
 | `image.json().caption.text`                     | `image.json().text` — the caption is the image's text; its links sit beside `file` | v11 |
 | `doc.json({ sentences: false })`                | sizes: `doc.json('xs' \| 'sm' \| 'md' \| 'lg' \| 'xl')`; an options object means `'lg'` | v11 |
 | a quote's text is in `doc.sentences()`           | a block template on its own line (`{{quote}}`, `{{blockquote}}`, an infobox, a hatnote) is a part of its section, not prose: its text is in `section.text()` and in `section.parts()`, and it shows as `'template'` in `.order()` and carries `order` in json, but it is in no paragraph or sentence | v11 |
+| `ref.kind === 'citation'`                        | `kind` is the template that made it (`'cite web'`, `'sfn'`, `null` for a bare `<ref>`); `ref.format` says what it is: `'template'`, `'pointer'` or `'text'`, and `ref.source()` finds a pointer's citation. References come in page order, with `<ref>` tags and templates found in one pass | v11 |
 | `doc.infoboxes()` sorted biggest-first          | page order; `doc.infobox()` is the first in the lead; infoboxes are also in `.templates()` | v11 |
 | `template.json().data.title` is a string        | every data value is a block: `data.title.text`; a parsed number is `data.lat.number`; same for references | v11 |
 | positional params in `template.json().data.list` | keyed as mediawiki numbers them: `data['1']`, `data['2']`, …                | v11         |

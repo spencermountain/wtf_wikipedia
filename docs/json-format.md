@@ -122,17 +122,22 @@ Every section gets its templates and references. The lead section:
     …
   ],
   references: [
-    { template: 'Cite web', kind: 'citation', display: 'inline', name: 'luckydog', text: '',   // name and group are optional
+    { template: 'Cite web', kind: 'cite web', format: 'template', display: 'inline', name: 'luckydog', text: '',   // name and group are optional
       data: { url: { text: 'http://www.tenbyten.net/luckydog.html' }, title: { text: 'Lucky Dog!' }, first: { text: 'Annette' },
               last: { text: 'Ferrara' }, work: { text: 'Ten by Ten Magazine' }, date: { text: 'April 2008' }, location: { text: 'Chicago' }, … } },
-    { template: 'ref', kind: 'reference', display: 'inline', text: '',       // a bare <ref> with no cite template
+    { template: 'ref', kind: null, format: 'text', display: 'inline', text: '',        // a bare <ref> with no cite template
       data: { inline: { text: '"A New York auction offers artistic treats for dog lovers", San Jose Mercury News (Feb 11, 2005).' } } },
     …
   ],
 }
 ```
 
-`templates` includes infoboxes (`kind: 'infobox'`) and excludes references.
+`templates` includes infoboxes (`kind: 'infobox'`) and excludes references. A
+reference's `kind` is the template that made it, like any template, and `format`
+says what it is: `'template'`, `'pointer'` (an `{{sfn}}` pointing at a citation
+elsewhere on the page) or `'text'` (a bare `<ref>`, or a footnote template). A
+pointer's json holds only its own fields; `doc.references().resolve()` first copies
+its source's in.
 Template names keep their wikitext casing (`Cite web` and `cite web` both
 occur). `text` is what the template renders to, and is usually empty. `display`
 is `'block'`, `'inline'` or `'none'`: whether the template takes its own line on the

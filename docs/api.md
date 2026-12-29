@@ -282,7 +282,7 @@ wtf('{{coord|43.6|-79.4}}').templates()[0].json()
 
 - `.json()` → `{ template, kind, display, text, data }` — `template` is the
   name as written, `kind` is the parser family that handled it (`'coord'`,
-  `'citation'`, `'infobox'`, … or `null` for unknown templates), `data` the
+  `'cite web'`, `'infobox'`, … or `null` for unknown templates), `data` the
   parsed params. Every value in `data` is a block `{ text, links?, … }`, a
   number a handler parsed rides beside the text as `number`, and positional
   params are keyed `'1'`, `'2'`, … — see [json format](json-format.md)
@@ -402,9 +402,19 @@ doc.section('History').text({ headings: 'bare', lists: false })
 
 ## Reference
 
-- `.title()` → `string` — best-effort human title of the citation
-- `.kind` → `'citation'` for `{{cite …}}` templates, else `null`
-- `.json()` → `{ template, kind, display, text, data, name?, group? }` — `display` is `'inline'`
+- `.title()` → `string` — a citation's title, a pointer's author and year
+  until it is resolved, the text of a text reference
+- `.kind` → `string | null` — the template that made it, as for any template:
+  `'cite web'`, `'cite book'`, `'sfn'`; `null` for a bare `<ref>` with no template
+- `.format` → `'template' | 'pointer' | 'text'` — what the reference is: a
+  citation template with its own fields, a pointer (`{{sfn}}`, `{{harvnb}}`) to one
+  elsewhere on the page, or text: a bare `<ref>`, or a footnote template (`{{refn}}`,
+  `{{efn}}`), kept as `data.inline`
+- `.source()` → `Reference | null` — the citation a pointer refers to, found on
+  the page by the surnames and year both build their anchor from
+- `.resolve()` → `this` — copy the source's fields onto a pointer, keeping the
+  pointer's own, such as its page. `doc.references().resolve()` does them all
+- `.json()` → `{ template, kind, format, display, text, data, name?, group? }` — `display` is `'inline'`
 - `.links()`, `.wikitext()`; `.text()` returns `''`
 
 ## Coordinate (plain object, not a class)

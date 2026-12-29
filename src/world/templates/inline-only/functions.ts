@@ -489,6 +489,30 @@ export default {
     return { data: null, replacement: arr.join('\n\n') }
   },
 
+  // {{portal-inline|Science fiction}} → Science fiction portal
+  'portal-inline': (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['portal'])
+    return { data: null, replacement: obj.portal ? `${obj.portal} portal` : '' }
+  },
+
+  // {{EC number|2.6.1.12}} → EC 2.6.1.12
+  'ec number': (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['id'])
+    return { data: null, replacement: obj.id ? `EC ${obj.id}` : '' }
+  },
+
+  // https://en.wikipedia.org/wiki/Template:Lookfrom
+  lookfrom: (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl, ['prefix'])
+    return { data: null, replacement: obj.prefix ? `All pages with titles beginning with ${obj.prefix}` : '' }
+  },
+
+  // an archive link to a deprecated host - only the title is still shown
+  'deprecated archive': (tmpl, parse = defaultParse) => {
+    let obj = parse(tmpl)
+    return { data: null, replacement: obj.title || '' }
+  },
+
   //https://en.wikipedia.org/wiki/Template:Term
   term: (tmpl, parse = defaultParse) => {
     let obj = parse(tmpl, ['term'])

@@ -30,6 +30,6 @@ CREATE TABLE pages (
       headers STRUCT(text VARCHAR, number DOUBLE)[]
     )[],
     templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, "order" INTEGER, text VARCHAR, data JSON)[], -- includes infoboxes, excludes references
-    "references" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, "group" VARCHAR, text VARCHAR, data JSON)[]
+    "references" STRUCT(template VARCHAR, kind VARCHAR, format VARCHAR, display VARCHAR, name VARCHAR, "group" VARCHAR, text VARCHAR, data JSON)[]
   )[]
 );

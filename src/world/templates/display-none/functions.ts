@@ -73,8 +73,24 @@ export default {
   },
 
   //https://en.wikipedia.org/wiki/Template:Sfn
+  // {{sfn|Smith|Jones|2001|p=4}} - up to four surnames, then the year
   sfn: (tmpl, parser = defaultParse) => {
-    let obj = parser(tmpl, ['author', 'year', 'location'])
+    let obj = parser(tmpl)
+    const list = (obj.list || []).map((s) => s.trim()).filter((s) => s)
+    delete obj.list
+    if (list.length > 1 && (/^[0-9]{4}[a-z]?$|^n\.d\.$/i.test(list.at(-1)) || list.length > 4)) {
+      obj.year = list.pop()
+    }
+    list.slice(0, 4).forEach((name, i) => {
+      obj[i === 0 ? 'author' : 'author' + (i + 1)] = name
+    })
+    return { data: obj, replacement: '' }
+  },
+
+  //https://en.wikipedia.org/wiki/Template:Refn
+  // an explanatory footnote - its text is the reference, like a bare <ref>
+  refn: (tmpl, parser = defaultParse) => {
+    let obj = parser(tmpl, ['inline'])
     return { data: obj, replacement: '' }
   },
 

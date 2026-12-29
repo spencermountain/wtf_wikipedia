@@ -51,7 +51,7 @@ test('redirect-list', (t) => {
 test('templates-in-templates', (t) => {
   const str = `{{marriage|[[Mileva Marić]]<br>|1903|1919|end=div}}<br />{{nowrap|{{marriage|[[Elsa Löwenthal]]<br>|1919|1936|end=died}}<ref>{{cite book |editor-last=Heilbron |editor-first=John L. |title=The Oxford Companion to the History of Modern Science |url=https://books.google.com/books?id=abqjP-_KfzkC&pg=PA233 |date=2003 |publisher=Oxford University Press |isbn=978-0-19-974376-6 |page=233}}</ref>{{sfnp|Pais|1982|p=301}}}}`
   const ref = wtf(str).citations()[0].json()
-  t.equal(ref.kind, 'citation', 'cite-book')
+  t.equal(ref.kind, 'cite book', 'cite-book')
   t.equal(ref.data.url.text, 'https://books.google.com/books?id=abqjP-_KfzkC&pg=PA233', 'url')
   t.equal(ref.data.isbn.text, '978-0-19-974376-6', 'isbn')
   const templates = wtf(str)
@@ -61,7 +61,10 @@ test('templates-in-templates', (t) => {
   t.equal(templates[4].template, 'marriage', 'marriage2')
   t.equal(templates[4].data?.spouse.text, 'Elsa Löwenthal', 'marriage-1-name')
   t.equal(templates[3].data?.spouse.text, 'Mileva Marić', 'marriage2-name')
-  t.equal(templates[5].template, 'sfnp', 'sfnp')
+  // a pointer citation is a reference, not a template
+  const refs = wtf(str).references().map((r) => r.json())
+  t.equal(refs[1].template, 'sfnp', 'sfnp')
+  t.equal(refs[1].format, 'pointer', 'sfnp is a pointer')
   t.end()
 })
 

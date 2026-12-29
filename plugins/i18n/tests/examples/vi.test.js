@@ -100,7 +100,7 @@ test('Toronto-Vi', (t) => {
   t.equal(doc.tables()[0].rows()[8]['2006'], '13,605', "Toronto-Vi: table 1, row 9, '2006' column")
   t.equal(
     doc.references()[16].title(),
-    'Population estimates, July 1, by census division, 2021 boundaries',
+    'Toronto now fourth largest city in North America | Toronto & GTA | News',
     'Toronto-Vi: 17th reference title'
   )
   t.ok(

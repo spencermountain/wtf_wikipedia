@@ -153,9 +153,10 @@ test('microsoft currency parsing', (t) => {
 | net_income = {{Increase}} {{US$|21.20&nbsp;billion}}<ref name="xbrlus_1" />
 }}`
   const infobox = wtf(microsoft).infobox().json().data
-  t.equal(infobox.revenue.text, 'US$89.95\xa0billion', 'revenue =' + infobox.revenue.text)
-  t.equal(infobox.operating_income.text, 'US$22.27\xa0billion', 'operating_income =' + infobox.operating_income.text)
-  t.equal(infobox.net_income.text, 'US$21.20\xa0billion', 'net_income =' + infobox.net_income.text)
+  // {{increase}} renders as a trend arrow
+  t.equal(infobox.revenue.text, '▲ US$89.95\xa0billion', 'revenue =' + infobox.revenue.text)
+  t.equal(infobox.operating_income.text, '▲ US$22.27\xa0billion', 'operating_income =' + infobox.operating_income.text)
+  t.equal(infobox.net_income.text, '▲ US$21.20\xa0billion', 'net_income =' + infobox.net_income.text)
   t.end()
 })
 

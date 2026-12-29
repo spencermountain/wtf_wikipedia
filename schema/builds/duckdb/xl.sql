@@ -79,7 +79,7 @@ CREATE TABLE pages (
       wiki VARCHAR
     )[],
     templates STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, "order" INTEGER, text VARCHAR, data JSON, wiki VARCHAR)[], -- includes infoboxes, excludes references
-    "references" STRUCT(template VARCHAR, kind VARCHAR, display VARCHAR, name VARCHAR, "group" VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)[],
+    "references" STRUCT(template VARCHAR, kind VARCHAR, format VARCHAR, display VARCHAR, name VARCHAR, "group" VARCHAR, text VARCHAR, data JSON, wiki VARCHAR)[],
     wiki VARCHAR
   )[],
   wiki VARCHAR                            -- the original wikitext

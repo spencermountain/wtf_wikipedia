@@ -11,6 +11,7 @@ import fmtName from './toJSON/_fmtName.ts'
 import makeResult from '../result.ts'
 import { toBlock, numberPositional } from './toJSON/toBlock.ts'
 import displayOf from './_display.ts'
+import normalizeCite from '../../../world/templates/inline/_cite-params.ts'
 
 // Handlers supply payload and replacement; only this boundary builds public results.
 const finish = (wiki, kind, payload, opts, replacement = '') => {
@@ -33,11 +34,14 @@ const parseTemplate = (wiki: string, name: string, opts: DocInfo = defaults) => 
     return { replacement: '', result: null }
   }
   if (/^cite [a-z]/.test(name)) {
-    // a dedicated handler (eg. 'cite gnis') knows its own fields; otherwise parse generically
+    // a dedicated handler (eg. 'cite gnis') knows its own fields; otherwise parse generically.
+    // the kind is the template's name, like any template - unless the handler read it as another form
     const cite = resolve(name, opts)
     const payload =
       cite?.handler != null ? runParser(cite.handler, wiki, opts).data : parseTextArguments(wiki, [], opts)
-    return finish(wiki, 'citation', payload, opts)
+    const kind = payload?.template && payload.template !== name ? fmtName(payload.template) : name
+    // param synonyms fold onto their canonical names
+    return finish(wiki, kind, normalizeCite(payload), opts)
   }
   const found = resolve(name, opts)
   if (!found || found.handler === null || found.handler === undefined) {
@@ -52,9 +56,10 @@ const parseTemplate = (wiki: string, name: string, opts: DocInfo = defaults) => 
   if (payload?.template && payload.template !== name) {
     kind = fmtName(payload.template)
   }
-  // aliases inherit the display of the name they resolve to, and a plugin handler may declare its own
+  // aliases inherit the display of the name they resolve to, and a plugin handler may declare its own.
+  // a reference's marker is inline whatever its handler says
   const out = finish(wiki, kind, payload, opts, replacement)
-  if (out.result) {
+  if (out.result && !out.result.format) {
     out.result.display = displayOf(kind, found.name, handler, opts, replacement)
   }
   return out

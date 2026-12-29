@@ -40,7 +40,7 @@ test('Radiohead-Ru', (t) => {
   )
   t.equal(
     doc.references()[38].title(),
-    'Radiohead interview: The Golden Age of Radiohead',
+    'Рэндалл 2021',
     'Radiohead-Ru: 39th reference title'
   )
   t.ok(
@@ -152,7 +152,7 @@ test('Wimbledon-Championships-Ru', (t) => {
     '2-й круг квалификации',
     "Wimbledon-Championships-Ru: table 4, row 2, 'круг' column"
   )
-  t.equal(doc.references()[26].title(), 'History - 1930s', 'Wimbledon-Championships-Ru: 27th reference title')
+  t.equal(doc.references()[26].title(), 'Barrett 2001', 'Wimbledon-Championships-Ru: 27th reference title')
   t.ok(
     doc.section('Призовые суммы').sentences()[6].text().startsWith('На первом открытом Уимблдоне общая сумма призовых'),
     "Wimbledon-Championships-Ru: 'Призовые суммы' section, 7th sentence starts 'На первом открытом Уимблдоне о…'"

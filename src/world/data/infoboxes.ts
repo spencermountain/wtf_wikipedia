@@ -17,6 +17,8 @@ export default {
   subspeciesbox: true,
   'starbox short': true,
   taxobox: true,
+  enzyme: true,
+  'motogp race report': true,
   生物分類表: true, //ja taxobox
   nhlteamseason: true,
   'asian games bid': true,

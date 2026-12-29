@@ -1,29 +1,20 @@
 import parseTemplate from '../parse/index.ts'
-import trimResidue from './_residue.ts'
+import evaluateRef from '../parse/reference.ts'
+import assemble from './_assemble.ts'
 import type { DocInfo } from '../../../types/index.ts'
 import type { NestedNode } from '../types.ts'
 
-// Evaluate a template's children, then the template. Returns the text to replace it with.
+// Evaluate a node's children, then the node. Returns the text to replace it with.
 const evaluateNode = (node: NestedNode, state, opts: DocInfo) => {
-  let body = ''
-  let cursor = 0
-  // Children update this node's body before its handler runs - in page order, in one pass.
-  node.children.forEach((child) => {
-    const at = node.body.indexOf(child.wiki, cursor)
-    // Expanded equals signs are value text, not outer parameter assignments.
-    const replacement = evaluateNode(child, state, opts).replace(/=/g, '&#61;')
-    let before = body + node.body.slice(cursor, at)
-    cursor = at + child.wiki.length
-    // a child that renders as nothing takes its glue punctuation with it
-    if (replacement === '') {
-      const trimmed = trimResidue(before, node.body.slice(cursor, cursor + 100))
-      before = trimmed.before
-      cursor += trimmed.skip
-    }
-    body = before + replacement
-  })
-  node.body = body + node.body.slice(cursor)
+  // the records pushed while the children are evaluated - a ref reads its citations from them
+  const from = state.templates.length
+  // children render in page order, in one pass. Expanded equals signs are value text, not outer parameter assignments.
+  const replacements = node.children.map((child) => evaluateNode(child, state, opts).replace(/=/g, '&#61;'))
+  node.body = assemble(node.body, node.children, replacements)
 
+  if (node.kind === 'ref') {
+    return evaluateRef(node, state, from, opts)
+  }
   const { replacement, result } = parseTemplate(node.body, node.parserName, opts)
   node.result = result
   if (result) {

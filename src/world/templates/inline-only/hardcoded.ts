@@ -108,8 +108,10 @@ export default {
   spaces: '    ',
   in5: '     ',
   tombstone: '◻',
-  // increase: '▲',
-  // decrease: '▼',
+  // trend arrows in statistics tables - wikipedia draws them as small images
+  increase: '▲',
+  decrease: '▼',
+  steady: '▬',
   'no.': '#',
   'thin space': ' ',
   thinspace: ' ',
