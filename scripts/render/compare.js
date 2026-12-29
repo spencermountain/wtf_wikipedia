@@ -1,76 +1,59 @@
 /* eslint-disable no-console */
-// compare our .text() output against two wikipedia plaintext baselines:
-//   text-api  - TextExtracts (action=query&prop=extracts&explaintext)
-//   html-api  - action=parse html, stripped to text by ./_htmlToText.js
-// red is a paragraph the baseline has and we are missing; green is one we have that it does not
-// usage: node scripts/render/compare.js "Toronto Raptors" [lang] [--all] [--headings=bare] [--lists=bare]
-import fs from 'fs'
-import path from 'path'
-import { fileURLToPath } from 'url'
-import fetchHtml from './fetch-html.js'
-import fetchText from './fetch-text.js'
-import toText from './_htmlToText.js'
-import { onlyIn, wordCount } from './_lib/paragraphs.js'
-import { bold, dim, red, green, cyan, magenta } from './_lib/colors.js'
-import wtf from '../../src/index.ts'
+// plaintext qa: diff our doc.text() against wikipedia's own plaintext (the TextExtracts api)
+//   pnpm render "Toronto Raptors" --lang=en
+//   pnpm render --pages=50          scoreboard over the first 50 of ./important-pages.js
+// options:
+//   --section=History   only sections whose title contains this
+//   --context=8         equal words shown either side of a change
+//   --all               every hunk, not the first 20 per section
+//   --strict            keep nbsp distinct from a space
+//   --fresh             refetch the baseline and wikitext instead of using _output/
+//   --html              also diff against the html-derived baseline in ./html
+//   --headings= --lists=  passed to doc.text(); defaults mirror TextExtracts so sections align
+// red italic is text the baseline has that we are missing; cyan italic is text we have that it lacks.
+// the edit link's section number follows the page's own headings - one transcluded from a
+// template shifts the numbers after it by one.
+import { parseArgs, textOptions } from './_lib/args.js'
+import { write } from './_lib/cache.js'
+import { wordCount } from './_lib/sections.js'
+import { loadPage, comparePage } from './_lib/page.js'
+import { renderSection, summary } from './_lib/render.js'
+import { bold, dim } from './_lib/colors.js'
 
-const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '_output')
-const args = process.argv.slice(2).filter((a) => !a.startsWith('--'))
-const showAll = process.argv.includes('--all')
-// --headings=bare --lists=none become doc.text() options
-const textOpts = Object.fromEntries(
-  process.argv
-    .filter((a) => /^--(headings|lists)=/.test(a))
-    .map((a) => a.slice(2).split('='))
-)
-const title = args[0] || 'Delta Toronto Hotel'
-const lang = args[1] || 'en'
-const slug = title.replace(/\s+/g, '_')
-const limit = showAll ? Infinity : 12
+const opts = parseArgs(process.argv.slice(2))
+if (opts.pages) {
+  await import('./scoreboard.js')
+} else {
+  const { title, lang } = opts
+  const limit = opts.all ? Infinity : 20
+  const page = await loadPage(title, lang, opts, textOptions(opts))
+  const { slug } = page
 
-const tint = { 'text-api': cyan, 'html-api': magenta, ours: bold }
+  const report = (label, theirs) => {
+    const { sections, total, same } = comparePage(page, theirs, opts)
+    const tag = label === 'text-api' ? '' : dim(label + '  ')
+    console.log(`\n${tag}${summary(same, total)}`)
+    sections
+      .filter((s) => s.counts.del + s.counts.ins > 0)
+      .filter((s) => !opts.section || s.title.toLowerCase().includes(String(opts.section).toLowerCase()))
+      .forEach((s) => renderSection(s, lang, slug, limit))
+  }
 
-const write = (kind, text) => {
-  const file = path.join(dir, `${slug}.${kind}.txt`)
-  fs.writeFileSync(file, text)
-  return file
-}
+  console.log(bold(title) + dim(`  (${lang})`))
+  console.log(
+    dim(`  ours      ${String(wordCount(page.ours)).padStart(6)} words  scripts/render/_output/${slug}.ours.txt`)
+  )
+  console.log(
+    dim(
+      `  text-api  ${String(wordCount(page.baseline)).padStart(6)} words  scripts/render/_output/${slug}.text-api.txt`
+    )
+  )
 
-const listLines = (lines, paint) => {
-  lines.slice(0, limit).forEach((l) => console.log('  ' + paint('│ ' + l.slice(0, 200))))
-  if (lines.length > limit) {
-    console.log(dim(`  … ${lines.length - limit} more (pass --all)`))
+  report('text-api', page.baseline)
+  if (opts.html) {
+    const { default: htmlBaseline } = await import('./html/index.js')
+    const text = await htmlBaseline(title, lang, slug, opts.fresh)
+    write(lang, slug, 'html-api', text)
+    report('html-api', text)
   }
 }
-
-// what a baseline has that we lack (red), and what we have that it lacks (green)
-const report = (api, forms, ignore) => {
-  const missing = onlyIn(forms[api], forms.ours, ignore)
-  const extra = onlyIn(forms.ours, forms[api], ignore)
-  console.log(`\n${bold('vs ' + api)}  ${red(missing.length + ' missing')}  ${green(extra.length + ' extra')}`)
-  listLines(missing, red)
-  listLines(extra, green)
-}
-
-const [html, textApi, doc] = await Promise.all([fetchHtml(title, lang), fetchText(title, lang), wtf.fetch(title, lang)])
-const forms = {
-  'text-api': textApi,
-  'html-api': toText(html),
-  ours: doc.text(textOpts),
-}
-
-fs.mkdirSync(dir, { recursive: true })
-write('wiki', doc.wikitext())
-write('html', html)
-
-console.log(bold(title) + dim(`  (${lang})`))
-Object.entries(forms).forEach(([kind, text]) => {
-  const file = path.relative(process.cwd(), write(kind, text))
-  const words = String(wordCount(text)).padStart(6)
-  console.log(`  ${tint[kind](kind.padEnd(9))} ${words} words  ${dim(file)}`)
-})
-
-// bare headings read as 'Title:' lines - not paragraphs
-const headings = new Set(doc.sections().map((s) => s.title() + ':'))
-report('text-api', forms, headings)
-report('html-api', forms, headings)

@@ -15,6 +15,9 @@ const chrome = [
   '[style*="display:none"], [style*="display: none"]', // hidden tracking text
 ].join(', ')
 
+// U+2029 paragraph separator: keeps paragraph boundaries distinct until the final newline conversion
+const sep = '\u2029'
+
 const toText = (html) => {
   const $ = cheerio.load(html)
   $(chrome).remove()
@@ -31,11 +34,14 @@ const toText = (html) => {
       }
     })
 
-  // Keep paragraph boundaries distinct until the final newline conversion.
-  $('.mw-heading').replaceWith(' ')
-  $('p').prepend(' ').append(' ')
-
-  $('li').prepend('* ')
+  // headings become '== Title ==' lines, so sections align with the other baselines
+  $('.mw-heading').each((_, el) => {
+    const m = ($(el).attr('class') || '').match(/mw-heading(\d)/)
+    const bar = '='.repeat(m ? Number(m[1]) : 2)
+    const title = $(el).find('h1, h2, h3, h4, h5, h6').first().text().trim() || $(el).text().trim()
+    $(el).replaceWith(title ? `${sep}${bar} ${title} ${bar}${sep}` : sep)
+  })
+  $('p').prepend(sep).append(sep)
 
   const lineBreaks =
     'div, br, li, ul, ol, h1, h2, h3, h4, h5, h6, section, article, header, footer, blockquote, pre, dl, dt, dd, hr'
@@ -43,12 +49,12 @@ const toText = (html) => {
 
   let text = $('body')
     .text()
-    .split(' ')
+    .split(sep)
     .map((section) =>
       section
         .split('\n')
         .map((line) => line.replace(/[^\S\n]+/g, ' ').trim())
-        .filter((line) => line !== '' && line !== '*') // drop blanks and bullets that only wrapped a nested list
+        .filter((line) => line !== '')
         .join('\n')
     )
     .filter(Boolean)
