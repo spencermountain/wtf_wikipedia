@@ -1,10 +1,10 @@
 /* eslint-disable no-console */
 import aliases from './aliases.ts'
 import parseShortcut from './_shortcuts.ts'
-import textTmpl from './text-only/index.ts'
-import dataTmpl from './data-only/index.ts'
-import bothTmpl from './text-and-data/index.ts'
-import i18n, { byLang, byProject } from './i18n/index.ts'
+import textTmpl from './inline-only/index.ts'
+import dataTmpl from './display-none/index.ts'
+import bothTmpl from './inline/index.ts'
+import i18n, { byLang, byProject } from './i18n.ts'
 
 let templates = { ...textTmpl, ...dataTmpl, ...bothTmpl }
 

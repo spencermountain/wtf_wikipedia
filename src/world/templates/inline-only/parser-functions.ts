@@ -1,6 +1,6 @@
 import strip from '../../../parse/templates/parse/toJSON/_strip.ts'
 import pipeSplitter from '../../../parse/templates/parse/toJSON/01-pipe-splitter.ts'
-import { toText, toTextBritish, ymd } from '../text-and-data/dates/_format.ts'
+import { toText, toTextBritish, ymd } from '../inline/dates/_format.ts'
 import languages from '../../data/languages.ts'
 import roundNumber from './_lib.ts'
 

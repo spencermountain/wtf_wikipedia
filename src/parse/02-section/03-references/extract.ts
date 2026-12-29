@@ -8,7 +8,7 @@ import makeResult from '../../templates/result.ts'
 import getTemplates from '../../templates/find/flat.ts'
 import { resolve } from '../../../world/templates/index.ts'
 import runParser from '../../templates/parse/run-parser.ts'
-import normalizeCite from '../../../world/templates/text-and-data/_cite-params.ts'
+import normalizeCite from '../../../world/templates/inline/_cite-params.ts'
 
 // Keep the existing limits for plain, self-closing, and attributed references.
 // a body may not contain another <ref tag, so one <ref is never rescanned from a later start (redos)

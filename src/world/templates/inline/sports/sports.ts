@@ -1,5 +1,5 @@
 import defaultParse from '../../../../parse/templates/parse/toJSON/text.ts'
-import { findFlag } from '../../text-only/flags.ts'
+import { findFlag } from '../../inline-only/flags.ts'
 import playoffBracket from './_lib.ts'
 import { asLink } from '../../_lib.ts'
 

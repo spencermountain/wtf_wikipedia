@@ -1,5 +1,5 @@
 import languages from '../../data/languages.ts'
-import { langDash } from '../text-and-data/languages.ts'
+import { langDash } from '../inline/languages.ts'
 
 let templates = {}
 let more = [

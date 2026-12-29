@@ -1,5 +1,5 @@
-import misc from '../text-and-data/misc.ts'
-import parsers from '../text-and-data/dates/_parsers.ts'
+import misc from './inline/misc.ts'
+import parsers from './inline/dates/_parsers.ts'
 
 // The base registry is English Wikipedia. These overlays add the template names other wikis
 // use for the same things, and are applied only when a document's lang/project matches.
