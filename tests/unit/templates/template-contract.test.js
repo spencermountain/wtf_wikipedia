@@ -9,7 +9,7 @@ test('template envelope preserves unknown names and simplifies arguments', (t) =
     {
       template: 'FoobarContract',
       kind: null,
-      display: 'inline',
+      display: 'none',
       text: '',
       data: {
         one: { text: 'yes' },

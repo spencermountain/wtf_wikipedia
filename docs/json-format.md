@@ -112,8 +112,8 @@ Every section gets its templates and references. The lead section:
   templates: [
     { template: 'short description', kind: 'short description', display: 'none', text: '',
       data: { description: { text: 'Set of paintings by Cassius Marcellus Coolidge' } } },
-    { template: 'italic title', kind: null, display: 'inline', text: '', data: {} },   // kind is null for unrecognized templates
-    { template: 'redirect', kind: 'redirect', display: 'none', text: '', data: { redirect: { text: 'A Friend in Need' } } },
+    { template: 'italic title', kind: null, display: 'none', text: '', data: {} },     // kind is null for unrecognized templates
+    { template: 'redirect', kind: 'redirect', display: 'block', text: '', data: { redirect: { text: 'A Friend in Need' } } },
     { template: 'Start date', kind: 'date', display: 'inline', text: '1894', data: { year: { text: '1894' }, text: { text: '1894' } } },
     { template: 'Infobox artwork', kind: 'infobox', display: 'block', text: '',
       data: { title: { text: 'Dogs Playing Poker' }, artist: { text: 'Cassius Marcellus Coolidge' }, … } },
@@ -132,7 +132,10 @@ Every section gets its templates and references. The lead section:
 
 `templates` includes infoboxes (`kind: 'infobox'`) and excludes references.
 Template names keep their wikitext casing (`Cite web` and `cite web` both
-occur). `text` is what the template renders to, and is usually empty.
+occur). `text` is what the template renders to, and is usually empty. `display`
+is `'block'`, `'inline'` or `'none'`: whether the template takes its own line on the
+page, sits within the prose, or renders nothing. Unrecognized templates render
+nothing, so they are `'none'`.
 
 Every template is `{ template, kind, display, text, data }`, whether or not a
 handler knows it. Every value in `data` is a block like any other text on the

@@ -21,8 +21,8 @@ test('template display modes', (t) => {
   t.equal(first(`{{weather box/concise c|1|2|3}}`).display, 'block', 'weather box is block')
   t.equal(first(`{{portuguese name|Silva|Santos}}`).display, 'block', 'portuguese name is block')
   t.equal(first(`{{blockquote|some words}}`).display, 'block', 'blockquote is block')
-  // unknown templates are inline
-  t.equal(first(`{{nonsense template|a}}`).display, 'inline', 'unknown is inline')
+  // unknown templates render nothing, so they are none
+  t.equal(first(`{{nonsense template|a}}`).display, 'none', 'unknown is none')
   t.equal(first(`{{nonsense template|a}}`).kind, null, 'unknown has null kind')
   // aliases inherit the display of their target
   t.equal(first(`{{seealso|Foo}}`).display, 'block', 'hatnote alias is block')
@@ -62,12 +62,12 @@ hello {{start date|1894}} and {{nonsense template|a}}
   )
   t.deepEqual(
     all.inline().map((tmpl) => tmpl.type),
-    ['date', 'nonsense template'],
+    ['date'],
     'inline templates'
   )
   t.deepEqual(
     all.displayNone().map((tmpl) => tmpl.type),
-    ['short description'],
+    ['short description', 'nonsense template'],
     'none templates'
   )
   t.equal(all.block().json().length, 3, 'filtered collection still chains')

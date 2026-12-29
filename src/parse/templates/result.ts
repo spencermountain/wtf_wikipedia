@@ -29,7 +29,7 @@ const makeResult = (
     template,
     kind,
     // by kind, then by normalized name. the registry path refines this with the alias-resolved name
-    display: displayOf(kind, getName(wiki) || template.toLowerCase(), null, opts),
+    display: displayOf(kind, getName(wiki) || template.toLowerCase(), null, opts, String(replacement)),
     wiki,
     text: parseBlock(String(replacement), opts).text,
     data,

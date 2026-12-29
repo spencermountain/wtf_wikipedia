@@ -23,6 +23,11 @@ const makeWorld = function (): WorldData {
       'election box': 'block',
       'game log section': 'block',
       'mma record start': 'block',
+      'nba coach statistics': 'block',
+      'nba player statistics': 'block',
+      'nba roster statistics': 'block',
+      // visible, though it renders no text
+      chem: 'inline',
     },
     meta: {
       languages,

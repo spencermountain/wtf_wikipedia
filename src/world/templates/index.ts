@@ -53,17 +53,20 @@ const resolve = (name: string, opts: any = {}) => {
   }
   return null
 }
-// the folder a built-in ships in says how it displays. only the non-inline folders need a set
+// the folder a built-in ships in says how it displays - null for a name that is not a built-in
 const displayNone = new Set(Object.keys(dataTmpl))
 const displayBlock = new Set(Object.keys(blockTmpl))
-const folderDisplay = (name: string): DisplayMode => {
+const folderDisplay = (name: string): DisplayMode | null => {
   if (displayBlock.has(name)) {
     return 'block'
   }
   if (displayNone.has(name)) {
     return 'none'
   }
-  return 'inline'
+  if (Object.hasOwn(textTmpl, name) || Object.hasOwn(bothTmpl, name)) {
+    return 'inline'
+  }
+  return null
 }
 export { builtins, resolve, i18n, folderDisplay }
 export default templates

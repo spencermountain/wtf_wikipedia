@@ -55,7 +55,7 @@ const parseTemplate = (wiki: string, name: string, opts: DocInfo = defaults) => 
   // aliases inherit the display of the name they resolve to, and a plugin handler may declare its own
   const out = finish(wiki, kind, payload, opts, replacement)
   if (out.result) {
-    out.result.display = displayOf(kind, found.name, handler, opts)
+    out.result.display = displayOf(kind, found.name, handler, opts, replacement)
   }
   return out
 }
