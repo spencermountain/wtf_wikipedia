@@ -7,12 +7,9 @@
 //
 // reads _output/templates.json, writes _output/renders.json
 import { pageWikitext, embeddedIn, renderHtml } from './_lib/api.js'
-import { parseArgs, readJson, writeJson, onlySet } from './_lib/io.js'
+import { parseArgs, isMain, readJson, writeJson, onlySet } from './_lib/io.js'
 import { findInvocation } from './_lib/invocation.js'
 
-const args = parseArgs()
-const SAMPLES = Number(args.samples) || 2
-const only = onlySet(args)
 const START = 'WTFSTART'
 const END = 'WTFEND'
 
@@ -20,13 +17,13 @@ const END = 'WTFEND'
 const usable = (inv) => inv.length < 3000 && !/\|\s*(embed|child|subbox)\s*=\s*yes/i.test(inv)
 
 // top up a template's fixture invocations with ones from live articles
-const sampleInvocations = async (tmpl) => {
-  const out = tmpl.invocations.filter((s) => usable(s.invocation)).slice(0, SAMPLES)
-  if (out.length >= SAMPLES) {
+const sampleInvocations = async (tmpl, samples) => {
+  const out = tmpl.invocations.filter((s) => usable(s.invocation)).slice(0, samples)
+  if (out.length >= samples) {
     return out
   }
   for (const title of await embeddedIn(tmpl.name)) {
-    if (out.length >= SAMPLES) {
+    if (out.length >= samples) {
       break
     }
     const inv = findInvocation(await pageWikitext(title), tmpl.name)
@@ -47,16 +44,18 @@ const renderSample = async (sample) => {
 }
 
 // a network failure on one template should not lose the run
-const safeSamples = async (tmpl) => {
+const safeSamples = async (tmpl, samples) => {
   try {
-    return await sampleInvocations(tmpl)
+    return await sampleInvocations(tmpl, samples)
   } catch (e) {
     console.error(`  ${tmpl.name}: ${e.message}`)
     return []
   }
 }
 
-const main = async () => {
+const main = async (args = parseArgs()) => {
+  const samples = Number(args.samples) || 2
+  const only = onlySet(args)
   let list = readJson('templates.json')
   if (only) {
     list = list.filter((t) => only.has(t.name.toLowerCase()))
@@ -66,14 +65,18 @@ const main = async () => {
   }
   const out = []
   for (const tmpl of list) {
-    const samples = []
-    for (const sample of await safeSamples(tmpl)) {
-      samples.push(await renderSample(sample))
+    const rendered = []
+    for (const sample of await safeSamples(tmpl, samples)) {
+      rendered.push(await renderSample(sample))
     }
-    console.error(`${String(out.length + 1).padStart(4)}/${list.length}  ${tmpl.name}  (${samples.length} samples)`)
-    out.push({ name: tmpl.name, count: tmpl.count, fixture: tmpl.fixture, samples })
+    console.error(`${String(out.length + 1).padStart(4)}/${list.length}  ${tmpl.name}  (${rendered.length} samples)`)
+    out.push({ name: tmpl.name, count: tmpl.count, fixture: tmpl.fixture, samples: rendered })
   }
   writeJson('renders.json', out)
   console.error(`wrote ${out.length} templates to _output/renders.json`)
 }
-main()
+
+if (isMain(import.meta.url)) {
+  main()
+}
+export default main

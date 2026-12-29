@@ -120,11 +120,6 @@ const internetquelle = {
 const citations = {
   'cita web': citeWeb,
   'cite chapter': citeBook,
-  'cite manual': citeBook,
-  'cite website': citeWeb,
-  'cite work': citeBook,
-  'citebook': citeBook,
-  'citeweb': citeWeb,
   'citiranje weba': citeWeb,
   'internetquelle': internetquelle,
   'web cite': citeWeb,

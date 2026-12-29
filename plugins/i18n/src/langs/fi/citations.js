@@ -80,7 +80,6 @@ const citeBook = {
 
 const citations = {
   'cite magazine': citeJournal,
-  'citeweb': citeWeb,
   'kirjaviite': citeBook,
   'lehtiviite': citeJournal,
   'verkkoviite': citeWeb,

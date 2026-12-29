@@ -146,8 +146,6 @@ const citeJournal = {
 
 const citations = {
   'bokref': citeBook,
-  'cite manual': citeBook,
-  'citebook': citeBook,
   'citiraj knjigu': citeBook,
   'citiranje knjige': citeBook,
   'citiranje knjige/1': citeBook,

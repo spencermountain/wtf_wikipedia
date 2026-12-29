@@ -9,7 +9,7 @@
 //   node scripts/inline-block/03-classify.js
 //
 // reads _output/renders.json, writes _output/classified.json
-import { readJson, writeJson } from './_lib/io.js'
+import { isMain, readJson, writeJson } from './_lib/io.js'
 
 const START = 'WTFSTART'
 const END = 'WTFEND'
@@ -132,8 +132,8 @@ const main = () => {
   console.error(`wrote ${out.length} templates to _output/classified.json`, tally)
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/^.*scripts/, 'scripts'))) {
+if (isMain(import.meta.url)) {
   main()
 }
-
 export { classify, verdict }
+export default main

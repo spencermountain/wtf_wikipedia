@@ -832,8 +832,6 @@ const citations = {
   'cita libro': citeBook,
   'cita publicación': citeJournal,
   'cita web': citeWeb,
-  'cite manual': citeBook,
-  'citeweb': citeWeb,
   'cw': citeWeb,
   'internetquelle': internetquelle,
   'web cite': citeWeb,

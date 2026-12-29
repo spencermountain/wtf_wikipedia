@@ -106,8 +106,6 @@ const citations = {
   'citar publicació': citeJournal,
   'citar web': citeWeb,
   'cite paper': citeJournal,
-  'cite website': citeWeb,
-  'cite work': citeBook,
   'ref llibre': citeBook,
   'ref publicació': citeJournal,
   'ref web': citeWeb,

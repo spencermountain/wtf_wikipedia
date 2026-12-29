@@ -32,7 +32,6 @@ const citations = {
   'citation journal': citeJournal,
   'cite magazine article': citeJournal,
   'cite paper': citeJournal,
-  'citejournal': citeJournal,
   'citepaper': citeJournal,
   'internetquelle': internetquelle,
 }

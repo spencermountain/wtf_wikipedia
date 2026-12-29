@@ -336,7 +336,8 @@ let multi = {
   portal: ['portal box'],
   'cite journal': ['citejournal', 'bibisbn'],
   'cite book': ['book source', 'cite manual', 'cite work', 'citebook', 'citebooks'],
-  'cite web': ['cita web', 'cite web/german', 'cite website', 'citeweb', 'internetquelle', 'web link', 'web-cite'],
+  // the german and spanish names live in wtf-plugin-i18n, with their param maps
+  'cite web': ['cite web/german', 'cite website', 'citeweb', 'web link', 'web-cite'],
 
   'start-date': [
     'end-date',

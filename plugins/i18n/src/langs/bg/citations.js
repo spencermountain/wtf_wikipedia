@@ -36,7 +36,6 @@ const citeJournal = {
 
 const citations = {
   'cita web': citeWeb,
-  'citeweb': citeWeb,
   'цитат книга': citeBook,
   'цитат периодика': citeJournal,
   'цитат уеб': citeWeb,

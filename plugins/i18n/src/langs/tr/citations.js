@@ -544,7 +544,6 @@ const citeBook = {
 const citations = {
   'akademik dergi kaynağı': citeJournal,
   'cite science': citeJournal,
-  'citeweb': citeWeb,
   'internetquelle': internetquelle,
   'i̇nternet kaynağı': citeWeb,
   'kaynak': citation,

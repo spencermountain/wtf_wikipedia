@@ -67,6 +67,7 @@
     "check": "tsc --noEmit",
     "test": "pnpm run test:unit",
     "render": "node ./scripts/render/compare.js",
+    "inline-block": "node ./scripts/inline-block/index.js",
     "test:unit": "tape --strict \"tests/unit/**/*.test.js\" | tap-dancer",
     "test:types": "tsc -p ./tests/types && tsc -p ./tests/types/node10.tsconfig.json && tsc -p ./tests/types/plugins.tsconfig.json && tsc -p ./tests/types/plugins-cjs.tsconfig.json",
     "test:fetch": "tape --strict \"tests/fetch/**/*.test.js\" | tap-dancer",

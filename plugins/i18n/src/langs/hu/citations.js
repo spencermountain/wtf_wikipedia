@@ -45,7 +45,6 @@ const citations = {
   'cite chapter': citeBook,
   'cite paper': citeJournal,
   'cite-web': citeWeb,
-  'citeweb': citeWeb,
   'internetquelle': internetquelle,
   'web cite': citeWeb,
   'weblap hivatkozás': citeWeb,

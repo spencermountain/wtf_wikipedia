@@ -5,7 +5,7 @@
 //
 // reads _output/classified.json, writes _output/results.tsv and _output/suggested.json
 import wtf from '../../src/index.ts'
-import { readJson, writeJson, writeText } from './_lib/io.js'
+import { isMain, readJson, writeJson, writeText } from './_lib/io.js'
 import { verdict } from './03-classify.js'
 
 // what wtf says for one invocation. text templates like {{convert}} never reach .templates(),
@@ -61,4 +61,8 @@ const main = () => {
     console.log(`... ${bad.length - 60} more in _output/results.tsv`)
   }
 }
-main()
+
+if (isMain(import.meta.url)) {
+  main()
+}
+export default main

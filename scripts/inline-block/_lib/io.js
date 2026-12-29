@@ -34,6 +34,9 @@ const writeJson = (name, data) => {
   fs.writeFileSync(path.join(outDir, name), JSON.stringify(data, null, 2))
 }
 
+// true when this module is the file node was started with, not an import
+const isMain = (url) => Boolean(process.argv[1]) && fileURLToPath(url) === path.resolve(process.argv[1])
+
 const writeText = (name, str) => {
   fs.mkdirSync(outDir, { recursive: true })
   fs.writeFileSync(path.join(outDir, name), str)
@@ -53,4 +56,4 @@ const normName = (name) => {
   return str.charAt(0).toUpperCase() + str.slice(1)
 }
 
-export { root, outDir, cacheDir, parseArgs, readJson, writeJson, writeText, onlySet, normName }
+export { root, outDir, cacheDir, parseArgs, isMain, readJson, writeJson, writeText, onlySet, normName }

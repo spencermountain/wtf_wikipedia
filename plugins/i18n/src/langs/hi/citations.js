@@ -113,9 +113,7 @@ const citeBook = {
 
 const citations = {
   'cite blog': citeWeb,
-  'cite website': citeWeb,
   'cite-web': citeWeb,
-  'citejournal': citeJournal,
   'web cite': citeWeb,
   'web kaynağı': citeWeb,
   'उद्धरण': citation,

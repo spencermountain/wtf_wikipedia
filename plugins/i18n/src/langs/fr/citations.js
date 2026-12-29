@@ -183,7 +183,6 @@ const citations = {
   'cite magazine': citeJournal,
   'cite pr': citeWeb,
   'cite press release': citeWeb,
-  'citeweb': citeWeb,
   'cytuj stronę': citeWeb,
   'lien news': citeJournal,
   'lien web': citeWeb,

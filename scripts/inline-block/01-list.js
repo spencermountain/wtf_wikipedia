@@ -9,12 +9,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { api } from './_lib/api.js'
-import { root, parseArgs, writeJson, onlySet, normName } from './_lib/io.js'
+import { root, parseArgs, isMain, writeJson, onlySet, normName } from './_lib/io.js'
 import { scanTemplates } from './_lib/invocation.js'
-
-const args = parseArgs()
-const TOP = Number(args.top) || 300
-const only = onlySet(args)
 
 // ---------- the fixture pages ----------
 const walk = (dir) => {
@@ -50,7 +46,7 @@ const fromFixtures = () => {
 // Module:Transclusion_count/data/<Letter> are lua tables: return { ["Reflist"] = 5123456, ... }
 // skip the plumbing that never appears in article wikitext
 const skip = /\/|^(WikiProject|WPBanner|Template |Documentation|Module|Sandbox|Testcases|Country data|Talk|Archive|Redirect category|R from|R to|Db-|Noinclude|Includeonly|Yesno|Main other|Category handler|Str |Ifsubst|Trim$|Ns0|Namespace detect|Delink|Unstrip|Transclude|Error$|Pp-|Lang-)/i
-const fromTop = async () => {
+const fromTop = async (top) => {
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').concat(['other'])
   const titles = letters.map((c) => 'Module:Transclusion_count/data/' + c)
   const rows = []
@@ -69,15 +65,16 @@ const fromTop = async () => {
     throw new Error('found no transclusion counts - has Module:Transclusion_count/data/ moved?')
   }
   rows.sort((a, b) => b.count - a.count)
-  return rows.filter((r) => !skip.test(r.name)).slice(0, TOP)
+  return rows.filter((r) => !skip.test(r.name)).slice(0, top)
 }
 
-const main = async () => {
+const main = async (args = parseArgs()) => {
+  const only = onlySet(args)
   const fixtures = fromFixtures()
   console.error(`${Object.keys(fixtures).length} templates in the fixture pages`)
   const counts = {}
   if (!args['no-top']) {
-    for (const row of await fromTop()) {
+    for (const row of await fromTop(Number(args.top) || 300)) {
       counts[row.name] = row.count
     }
     console.error(`${Object.keys(counts).length} templates from the transclusion counts`)
@@ -97,4 +94,8 @@ const main = async () => {
   writeJson('templates.json', list)
   console.error(`wrote ${list.length} templates to _output/templates.json`)
 }
-main()
+
+if (isMain(import.meta.url)) {
+  main()
+}
+export default main

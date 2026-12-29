@@ -43,24 +43,6 @@ const citeJournal = {
     'archivedate': 'archive-date',
   },
 }
-const citation = {
-  template: 'citation',
-  map: {
-    'surname': 'last',
-    'surname1': 'last',
-    'given': 'first',
-    'given1': 'first',
-    'editor1': 'editor',
-    'contribution': 'chapter',
-    'periodical': 'work',
-    'place': 'location',
-    'publication-place': 'location',
-    'number': 'issue',
-    'accessdate': 'access-date',
-    'archiveurl': 'archive-url',
-    'archivedate': 'archive-date',
-  },
-}
 const internetquelle = {
   template: 'cite web',
   map: {
@@ -85,18 +67,10 @@ const citations = {
   'cite blog': citeWeb,
   'cite book/draft/cite book': citeBook,
   'cite magazine': citeJournal,
-  'cite manual': citeBook,
   'cite paper': citeJournal,
-  'cite study': citation,
   'cite url': citeWeb,
-  'cite web/german': citeWeb,
   'cite web/和書': citeWeb,
-  'cite website': citeWeb,
-  'cite work': citeBook,
   'cite-web': citeWeb,
-  'citebook': citeBook,
-  'citejournal': citeJournal,
-  'citeweb': citeWeb,
   'cw': citeWeb,
   'internetquelle': internetquelle,
   'ref web': citeWeb,

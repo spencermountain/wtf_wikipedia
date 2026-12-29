@@ -71,10 +71,6 @@ const internetquelle = {
 
 const citations = {
   'cita libro': citeBook,
-  'cite manual': citeBook,
-  'cite website': citeWeb,
-  'citebook': citeBook,
-  'citeweb': citeWeb,
   'internetquelle': internetquelle,
   'lien web': citeWeb,
   'ouvrage': citeBook,

@@ -89,7 +89,6 @@ const citations = {
   'citeer boek': citeBook,
   'citeer journal': citeJournal,
   'citeer web': citeWeb,
-  'citeweb': citeWeb,
   'jayden54~nlwiki/voetnoot web': citeWeb,
   'voetnoot web': citeWeb,
 }
