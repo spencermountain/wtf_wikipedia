@@ -111,6 +111,7 @@
   - **[fix]** - `{{convert}}` follows `order=flip`, and `disp=or`, `out`, `number`, `comma`, `semicolon` and `sqbr`
   - **[fix]** - `{{tlit}}`, `{{translit}}`, `{{xlit}}` and `{{x10^}}` keep their text
   - **[fix]** - `{{Deg2HMS|83.5}}` carries rounded seconds into the minutes, instead of showing `60.0s`
+  - **[fix]** - `{{age}}`, `{{age in days}}` and the others read whole dates and named parameters, and ages in the first century are right
 
 - **[change]** - default image URL improvements for in-browser CORS
 - **[fix]** - better pass-through for links in templates

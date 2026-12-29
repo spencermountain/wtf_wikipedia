@@ -1,6 +1,11 @@
 import parseDate from '../../../parsers/date.ts'
 
-const toDate = (obj) => new Date(Date.UTC(obj.year || 0, (obj.month || 1) - 1, obj.date || 1))
+// not Date.UTC(), which reads the year 53 as 1953
+const toDate = (obj) => {
+  const d = new Date(0)
+  d.setUTCFullYear(obj.year || 0, (obj.month || 1) - 1, obj.date || 1)
+  return d
+}
 
 // calendar-accurate difference between two y/m/d objects
 const delta = function (from, to) {
@@ -25,7 +30,7 @@ const delta = function (from, to) {
   }
   const totalDays = Math.round((b.getTime() - a.getTime()) / (1000 * 60 * 60 * 24))
   // days since the last whole year
-  const anniversary = new Date(Date.UTC(a.getUTCFullYear() + years, a.getUTCMonth(), a.getUTCDate()))
+  const anniversary = toDate({ year: a.getUTCFullYear() + years, month: a.getUTCMonth() + 1, date: a.getUTCDate() })
   const yearDays = Math.round((b.getTime() - anniversary.getTime()) / (1000 * 60 * 60 * 24))
   let obj: any = { totalDays, yearDays }
   if (years > 0) {
