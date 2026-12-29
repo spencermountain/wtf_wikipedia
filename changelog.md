@@ -94,6 +94,7 @@
   - **[fix]** - `{{±|5}}` keeps its number, and `{{val}}` shows different upper and lower uncertainties
   - **[new]** - support `{{duration}}`, often used for the length in music and film infoboxes
   - **[fix]** - `{{convert|100|kn|mph}}` converts between any two units of the same kind, not only to the default unit
+  - **[fix]** - `{{convert|5|x|6|x|7|m|ft}}` keeps every value and the unit, and converts dimensions like ranges
   - **[fix]** - `{{tlit}}`, `{{translit}}`, `{{xlit}}` and `{{x10^}}` keep their text
 
 - **[change]** - default image URL improvements for in-browser CORS
