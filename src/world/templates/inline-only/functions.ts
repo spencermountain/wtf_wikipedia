@@ -186,6 +186,34 @@ const convertUnits = (value: string, from: string, to?: string, opts: any = {}) 
   return `${out} ${outUnit(to, out)}`
 }
 
+// the unit {{convert}} uses when none is given - ft → m, C → F
+const defaultUnit = (from = '') => {
+  const code = unitCode(from)
+  if (/^(deg|°)?C$/.test(code)) {
+    return 'F'
+  }
+  if (/^(deg|°)?[FK]$/.test(code)) {
+    return 'C'
+  }
+  return (units[code] || units[code.toLowerCase()])?.to || ''
+}
+// what goes between both sides of {{convert}} - https://en.wikipedia.org/wiki/Template:Convert#Display_options
+const joinSides = (left: string, right: string, disp = '') => {
+  if (disp === 'or') {
+    return `${left} or ${right}`
+  }
+  if (disp === 'comma') {
+    return `${left}, ${right}`
+  }
+  if (disp === 'semicolon') {
+    return `${left}; ${right}`
+  }
+  if (disp === 'sqbr') {
+    return `${left} [${right}]`
+  }
+  return `${left} (${right})`
+}
+
 // between the values of {{convert}} - https://en.wikipedia.org/wiki/Template:Convert#Ranges_of_values
 const rangeWords = new Set(['-', '–', 'to', 'and', 'or', 'by', 'x', 'xx', '×'])
 
@@ -657,6 +685,26 @@ export default {
     }
     const fmtNum = (n = '') => (/^-?\d+(\.\d+)?$/.test(n) && obj.comma !== 'off' ? withCommas(n) : n)
     const input = (unit = '', value = '') => (spellInput(obj) ? unitName(unit, value, obj) : unitSymbol(unit))
+    // both sides as { text, num, unit, last }, where last is the number that decides the plural
+    const show = (from, to) => {
+      if (/^(output )?number( only)?$/.test(obj.disp)) {
+        return to.num
+      }
+      const isFlip = obj.order === 'flip'
+      const isOr = obj.disp === 'or'
+      // the side that is not first is abbreviated, except in '5 miles or 8 kilometres'
+      const spelled = (side) => `${side.num}${obj.adj === 'on' ? '-' : ' '}${input(side.unit, side.last)}`
+      const short = (side) => `${side.num} ${spellOutput(obj) ? unitName(side.unit, side.last, obj) : unitSymbol(side.unit)}`
+      const left = isFlip ? spelled(to) : from.text
+      let right = isFlip ? short(from) : to.text
+      if (isOr) {
+        right = spelled(isFlip ? from : to)
+      }
+      if (obj.disp === 'out' || obj.disp === 'output only') {
+        return isFlip ? left : right
+      }
+      return joinSides(left, right, obj.disp)
+    }
     // {{convert|7|to|8|km}}, {{convert|5|x|6|x|7|m|ft}}
     const args = [obj.two, obj.three, obj.four, obj.five, obj.six, obj.seven, obj.eight, obj.nine]
     const values = [{ sep: '', num: obj.num }]
@@ -666,12 +714,16 @@ export default {
     }
     if (values.length > 1) {
       const [from, to] = args
-      let str = `${values.map((o) => o.sep + fmtNum(o.num)).join('')} ${input(from, values.at(-1).num)}`
+      const last = values.at(-1).num
+      const num = values.map((o) => o.sep + fmtNum(o.num)).join('')
+      const str = `${num} ${input(from, last)}`
       // {{cvt|68|and|70|cm|in}} → 68 and 70 cm (27 and 28 in)
       const converted = values.map((o) => (to ? convertUnits(o.num, from, to, { abbr: obj.abbr }) : null))
       if (converted.every((c) => c)) {
         const unit = converted.at(-1).replace(/^[^ ]+/, '')
-        str += ` (${values.map((o, k) => o.sep + converted[k].split(' ')[0]).join('')}${unit})`
+        const out = values.map((o, k) => o.sep + converted[k].split(' ')[0]).join('')
+        const side = { text: out + unit, num: out, unit: to, last: converted.at(-1).split(' ')[0] }
+        return { data: null, replacement: show({ text: str, num, unit: from, last }, side) }
       }
       return { data: null, replacement: str }
     }
@@ -702,10 +754,10 @@ export default {
       abbr: obj.abbr,
       sp: obj.sp,
     })
-    if (converted && obj.disp !== 'output only' && obj.disp !== 'number') {
-      str += ` (${converted})`
-    } else if (converted && obj.disp === 'output only') {
-      str = converted
+    if (converted) {
+      const [out] = converted.split(' ')
+      const side = { text: converted, num: out, unit: to || defaultUnit(obj.two), last: out }
+      str = show({ text: str, num: fmtNum(obj.num), unit: obj.two, last: obj.num }, side)
     }
     return { data: null, replacement: str }
   },
