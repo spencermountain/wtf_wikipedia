@@ -86,6 +86,7 @@
   - **[fix]** - #599 Keep template list values in their table cells
   - **[fix]** - #303 Image caption parsing
   - **[fix]** - #324 Equals signs in nested templates
+  - **[fix]** - `{{plural|2|foot|feet}}` uses the given plural, and 'day' becomes 'days' instead of 'daies'
   - **[fix]** - #419 Infobox fields with several images return each one from `infobox.images()`
   - **[fix]** - `{{val}}` and `{{formatnum}}` keep every digit, and no longer follow the system locale
   - **[fix]** - `{{ship}}` keeps the id and the prefix as written, and the ship templates follow the format option

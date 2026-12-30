@@ -794,17 +794,13 @@ export default {
       }
       return { data: null, replacement: obj.plural ?? obj.singular ?? '' }
     }
-    let obj = parse(tmpl, ['num', 'word'])
-    let num = Number(obj.num)
-    let word = obj.word
-    if (num !== 1) {
-      if (/.y$/.test(word)) {
-        word = word.replace(/y$/, 'ies')
-      } else {
-        word += 's'
-      }
+    const { num = '', word = '', plural } = parse(tmpl, ['num', 'word', 'plural'])
+    if (Math.abs(Number(num.replace(/,/g, ''))) === 1) {
+      return { data: null, replacement: `${num} ${word}` }
     }
-    return { data: null, replacement: num + ' ' + word }
+    // 'city' → 'cities', but 'day' → 'days'
+    const guess = /[^aeiou]y$/.test(word) ? word.replace(/y$/, 'ies') : `${word}s`
+    return { data: null, replacement: `${num} ${plural || guess}`.trim() }
   },
 
   //https://en.wikipedia.org/wiki/Template:DEC
