@@ -100,6 +100,7 @@
   - **[new]** - support `{{duration}}`, often used for the length in music and film infoboxes
   - **[fix]** - `{{convert|100|kn|mph}}` converts between any two units of the same kind, not only to the default unit
   - **[fix]** - `{{convert|5|x|6|x|7|m|ft}}` keeps every value and the unit, and converts dimensions like ranges
+  - **[fix]** - `{{convert}}` follows `order=flip`, and `disp=or`, `out`, `number`, `comma`, `semicolon` and `sqbr`
   - **[fix]** - `{{tlit}}`, `{{translit}}`, `{{xlit}}` and `{{x10^}}` keep their text
   - **[fix]** - `{{Deg2HMS|83.5}}` carries rounded seconds into the minutes, instead of showing `60.0s`
 
