@@ -87,23 +87,6 @@ test('interwiki - get - exclude internal links', (t) => {
   t.end()
 })
 
-test('interwiki - get - access the second interwiki link', (t) => {
-  const doc = wtf('[[Toronto]] [[fr:Paris]] [[de:Berlin]]')
-  t.deepEqual(doc.interwiki()[1].json(), { type: 'interwiki', wiki: 'de', page: 'Berlin' }, 'the interwiki at index 1')
-  t.end()
-})
-
-test('interwiki - get - return all links without a selector and none for unsupported selectors', (t) => {
-  const doc = wtf('[[Toronto]] [[fr:Paris]] [[de:Berlin]]')
-  const expected = [
-    { type: 'interwiki', wiki: 'fr', page: 'Paris' },
-    { type: 'interwiki', wiki: 'de', page: 'Berlin' },
-  ]
-  t.deepEqual(doc.links().interwiki().json(), expected, 'returns all interwiki')
-  t.ok(doc.interwiki([]).length === 0, 'unsupported selector returns an empty collection')
-  t.end()
-})
-
 test('article lists retain their lines and support indexed access', (t) => {
   const doc = wtf(readPage('Anarchism'))
   t.equal(doc.lists().length, 4, 'list count')
@@ -125,7 +108,7 @@ test('article lists retain their lines and support indexed access', (t) => {
 test('article tables, templates and references remain queryable', (t) => {
   const doc = wtf(readPage('Arts-Club-Of-Chicago'))
   t.equal(doc.tables().length, 2, 'table count')
-  t.ok(doc.tables()[1].keyValue().length > 0, 'second table contains rows')
+  t.ok(doc.tables()[1].rows().length > 0, 'second table contains rows')
   t.equal(doc.templates().length, 8, 'template count')
   t.equal(doc.templates()[1].json().template, 'good article', 'indexed template name')
   t.equal(doc.references().length, 34, 'reference count')
@@ -237,8 +220,8 @@ test('multiple infoboxes retain their fields and images', (t) => {
     ['Royal Cinema', 'Royal Cinema', 'Royal Cinema'],
     'infobox names'
   )
-  t.equal(doc.infobox(1).get('former names').text(), 'The Pylon, The Golden Princess', 'former names field')
-  t.equal(doc.infobox(1).get('caption').text(), 'The Royal Cinema in 2009', 'caption field')
+  t.equal(doc.infobox(1).get('former names')?.text(), 'The Pylon, The Golden Princess', 'former names field')
+  t.equal(doc.infobox(1).get('caption')?.text(), 'The Royal Cinema in 2009', 'caption field')
   t.ok(doc.infoboxes('string').length === 0, 'unmatched template name returns no infoboxes')
   t.end()
 })

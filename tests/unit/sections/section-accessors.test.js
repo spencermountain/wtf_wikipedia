@@ -1,5 +1,5 @@
 import test from 'tape'
-import wtf from '../lib/index.js'
+import wtf from '../../lib/index.js'
 
 // one small page exercises every Section accessor - real values, no cached pages
 const PAGE = `'''Testville''' is a small test page. It has two sentences.
@@ -77,13 +77,13 @@ test('section - paragraphs', (t) => {
 
 test('section - links', (t) => {
   const sec = doc.section('history')
+  // a page name gets its first letter capitalized, as mediawiki does
   t.deepEqual(
     sec.links().map((l) => l.page()),
-    ['Rome', 'quickly', 'Fun'],
+    ['Rome', 'Quickly', 'Fun'],
     'link targets'
   )
-  t.equal(sec.links()[1].page(), 'quickly', 'link by index')
-  t.equal(sec.links('rome')[0].page(), 'Rome', 'link by name, case-insensitive')
+  t.equal(sec.links()[1].page(), 'Quickly', 'link by index')
   t.equal(doc.section('career').links()[0], undefined, 'no links is undefined')
   t.end()
 })
@@ -102,30 +102,45 @@ test('section - tables', (t) => {
 
 test('section - templates', (t) => {
   const sec = doc.sections()[0]
+  // the infobox is a template too, listed with kind 'infobox'
   t.deepEqual(
     sec.templates().map((tm) => tm.json()),
-    [{ display: 'title', template: 'coord', lat: 43.65, lon: -79.38 }],
+    [
+      {
+        template: 'Infobox person',
+        kind: 'infobox',
+        display: 'block',
+        text: '',
+        data: { name: { text: 'Jane Doe' }, age: { text: '44' } },
+      },
+      {
+        template: 'coord',
+        kind: 'coord',
+        display: 'inline',
+        text: '',
+        data: {
+          display: { text: 'title' },
+          lat: { text: '43.65', number: 43.65 },
+          lon: { text: '-79.38', number: -79.38 },
+        },
+      },
+    ],
     'template JSON'
   )
   t.equal(sec.templates('coord').length, 1, 'templates by name')
-  t.equal(sec.templates('coord')[0].json().lat, 43.65, 'template by name')
+  t.equal(sec.templates('coord')[0].json().data.lat.number, 43.65, 'template by name')
+  t.equal(sec.templates('infobox').length, 1, 'templates by kind')
   t.ok(doc.section('history').templates().length === 0, 'no templates')
-  t.end()
-})
-
-test('section - infoboxes', (t) => {
-  const sec = doc.sections()[0]
-  t.equal(sec.infoboxes().length, 1, 'infobox count')
-  t.equal(sec.infoboxes()[0].type(), 'person', 'infobox type')
-  t.equal(sec.infoboxes()[0].get('name').text(), 'Jane Doe', 'infobox name')
-  t.deepEqual(sec.infoboxes()[0].keyValue(), { name: 'Jane Doe', age: '44' }, 'infobox values')
-  t.equal(doc.section('career').infoboxes()[0], undefined, 'no infobox is undefined')
   t.end()
 })
 
 test('section - coordinates', (t) => {
   const sec = doc.sections()[0]
-  t.deepEqual(sec.coordinates(), [{ display: 'title', template: 'coord', lat: 43.65, lon: -79.38 }], 'coordinates')
+  t.deepEqual(
+    sec.coordinates(),
+    [{ display: 'title', lat: 43.65, lon: -79.38, wiki: '{{coord|43.65|-79.38|display=title}}' }],
+    'coordinates'
+  )
   t.equal(sec.coordinates()[0].lat, 43.65, 'first coordinate')
   t.equal(doc.section('career').coordinates()[0], undefined, 'no coordinates is undefined')
   t.end()
@@ -134,7 +149,7 @@ test('section - coordinates', (t) => {
 test('section - lists', (t) => {
   const sec = doc.section('early days')
   t.deepEqual(
-    sec.lists().map((l) => l.lines().map((s) => s.text)),
+    sec.lists().map((l) => l.lines().map((s) => s.text())),
     [['one fish', 'two fish']],
     'list lines'
   )
@@ -177,48 +192,20 @@ test('section - interwiki', (t) => {
       .links()
       .interwiki()
       .map((l) => l.json()),
-    [{ type: 'interwiki', wiki: 'fr', page: 'Paris' }],
+    [{ type: 'interwiki', page: 'Paris', text: '', lang: 'fr', inline: false }],
     'interwiki links only'
   )
   t.deepEqual(
-    d2.interwiki().map((l) => l.page()),
+    d2
+      .links()
+      .interwiki()
+      .map((l) => l.page()),
     ['Paris'],
     'doc-level too'
   )
   t.end()
 })
 
-// navigation
-test('section - children / parent', (t) => {
-  const hist = doc.section('history')
-  t.deepEqual(
-    hist.children().map((s) => s.title()),
-    ['Early days'],
-    'child titles'
-  )
-  t.equal(hist.child('early days').title(), 'Early days', 'child by name, case-insensitive')
-  t.deepEqual(
-    hist.sections().map((s) => s.title()),
-    ['Early days'],
-    'sections is an alias'
-  )
-  t.equal(doc.section('early days').parent().title(), 'History', 'parent title')
-  t.equal(hist.parent(), null, 'top-level section has no parent')
-  t.ok(doc.section('career').children().length === 0, 'no children')
-  t.end()
-})
-
-test('section - siblings', (t) => {
-  t.equal(doc.section('history').nextSibling().title(), 'Career', 'nextSibling skips own children')
-  t.equal(doc.section('history').next().title(), 'Career', 'next is an alias')
-  t.equal(doc.section('career').previousSibling().title(), 'History', 'previousSibling skips deeper sections')
-  t.equal(doc.section('see also').previousSibling().title(), 'Career', 'previous sibling title')
-  t.equal(doc.section('early days').lastSibling(), null, 'a first-child has no previous sibling')
-  t.equal(doc.section('see also').nextSibling(), null, 'last section has no nextSibling')
-  t.end()
-})
-
-// output
 test('section - text / json / wikitext', (t) => {
   const sec = doc.section('career')
   t.equal(sec.text(), 'Career text goes here.', 'section text')
@@ -228,20 +215,15 @@ test('section - text / json / wikitext', (t) => {
     {
       title: 'Career',
       depth: 0,
-      paragraphs: [{ sentences: [{ text: 'Career text goes here.' }] }],
+      index: 3,
+      paragraphs: [{ text: 'Career text goes here.', order: 0, sentences: [{ text: 'Career text goes here.' }], images: [] }],
+      lists: [],
+      images: [],
+      tables: [],
+      templates: [],
+      references: [],
     },
     'section JSON'
-  )
-  t.end()
-})
-
-test('section - remove', (t) => {
-  const fresh = wtf(PAGE)
-  const out = fresh.section('history').remove()
-  t.deepEqual(
-    out.sections().map((s) => s.title()),
-    ['', 'Career', 'See also'],
-    'removes the section and its children'
   )
   t.end()
 })

@@ -10,13 +10,13 @@ test('named link lookup skips external links', (t) => {
     true,
     'external link is retained'
   )
-  t.equal(doc.links('target')[0].page(), 'Target', 'document lookup ignores case')
+  t.equal(doc.links('target')[0]?.page(), 'Target', 'document lookup ignores case')
   t.deepEqual(
     doc.links('TARGET').map((link) => link.text()),
     ['first', 'second'],
     'document lookup retains all matches in order'
   )
-  t.equal(section.links('target')[0].page(), 'Target', 'section lookup ignores case')
+  t.equal(section.links('target')[0]?.page(), 'Target', 'section lookup ignores case')
   t.deepEqual(
     section.links('TARGET').map((link) => link.text()),
     ['first', 'second'],
