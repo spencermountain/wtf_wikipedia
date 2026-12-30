@@ -4,6 +4,15 @@ import roundNumber from './_lib.ts'
 import { superscript } from './_subsup.ts'
 import { splitItems, titlecase, percentage, toOrdinal, shipLink } from '../_lib.ts'
 import { units, links, symbols as unitSymbols, names as unitNames } from './data/units.ts'
+import usStates from './data/us-states.ts'
+
+// 'CA' and 'California' → { abbr: 'CA', name: 'California' }
+const usState = (str = '') => {
+  if (Object.hasOwn(usStates, str)) {
+    return { abbr: str, name: usStates[str] }
+  }
+  return { abbr: Object.keys(usStates).find((key) => usStates[key] === str) || str, name: str }
+}
 
 // 2001, 2002 → '02'  (1999, 2000 → '2000')
 // far more than any real page asks for
@@ -1105,29 +1114,22 @@ export default {
   },
   // https://en.wikipedia.org/wiki/Template:Ushr
   ushr: (tmpl, parse = defaultParse) => {
-    let { state, num, type } = parse(tmpl, ['state', 'num', 'type'])
-    let link = ''
-    if (num === 'AL') {
-      link = `${state}'s at-large congressional district`
-    } else {
-      num = toOrdinal(Number(num))
-      return { data: null, replacement: `${state}'s ${num} congressional district` }
-    }
-    if (type) {
-      type = type.toLowerCase()
-      num = num === 'AL' ? 'At-large' : num
-      // there are many of these
-      if (type === 'e') {
-        return { data: null, replacement: `[[${link}|${num}]]` }
-      }
-      if (type === 'u') {
-        return { data: null, replacement: `[[${link}|${state}]]` }
-      }
-      if (type === 'b' || type === 'x') {
-        return { data: null, replacement: `[[${link}|${state} ${num}]]` }
-      }
-    }
-    return { data: null, replacement: `[[${link}]]` }
+    const obj = parse(tmpl, ['state', 'num', 'type'])
+    const { abbr, name } = usState(obj.state)
+    const type = obj.type || ''
+    const isAtLarge = /^(?:al|at-large)$/i.test(obj.num || '')
+    const nth = isAtLarge ? 'at-large' : toOrdinal(Number(obj.num))
+    const short = isAtLarge ? 'At-large' : obj.num
+    const link = `${name}'s ${nth} congressional district`
+    const shown = {
+      e: short,
+      t: `${name} ${nth}`,
+      u: name,
+      x: `${name} ${short}`,
+      b: `${abbr} ${short}`,
+    }[type.toLowerCase()]
+    // any other type is the text of the link
+    return { data: null, replacement: `[[${link}|${shown || type || link}]]` }
   },
 
   // transit station links

@@ -95,6 +95,7 @@
   - **[fix]** - `{{ship}}` keeps the id and the prefix as written, and the ship templates follow the format option
   - **[fix]** - .interwiki() returned every link, instead of just interwiki links
   - **[fix]** - section .previousSibling() returned the raw previous section, instead of the actual sibling
+  - **[fix]** - `{{ushr|CA|5}}` spells out the state, and follows the display type for numbered districts
   - **[fix]** - paragraph .references()/.citations() crashed on reference-less paragraphs
   - **[fix]** - .title() could return undefined instead of null
   - **[fix]** - link .json() no longer includes an undefined text key
