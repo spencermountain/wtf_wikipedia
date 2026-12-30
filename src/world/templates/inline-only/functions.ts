@@ -230,11 +230,11 @@ export default {
     if (!Number.isFinite(deg)) {
       return { data: null, replacement: (obj.degrees || '') + '°' }
     }
-    // 360° = 24h
-    let total = (((deg % 360) + 360) % 360) / 15
-    let h = Math.floor(total)
-    let m = Math.floor((total - h) * 60)
-    let sec = ((total - h) * 60 - m) * 60
+    // 360° = 24h, counted in tenths of a second so that 60.0s carries into the minutes
+    let tenths = Math.round((((deg % 360) + 360) % 360) * 2400) % 864000
+    let h = Math.floor(tenths / 36000)
+    let m = Math.floor((tenths % 36000) / 600)
+    let sec = (tenths % 600) / 10
     let str = `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${sec.toFixed(1).padStart(4, '0')}s`
     return { data: null, replacement: str }
   },
