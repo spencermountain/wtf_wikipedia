@@ -1,4 +1,3 @@
-import strip from '../../../../parse/templates/parse/toJSON/_strip.ts'
 import defaultParse from '../../../../parse/templates/parse/toJSON/text.ts'
 import { delta } from './_lib.ts'
 import { ymd, toText, fmt } from './_format.ts'
@@ -9,21 +8,30 @@ const template = (date) => {
   return { ...date, template: 'date' }
 }
 
-const getBoth = function (tmpl) {
-  tmpl = strip(tmpl)
-  let arr = tmpl.split('|')
-  let from = ymd(arr.slice(1, 4))
-  let to = arr.slice(4, 7)
+// one date, and the arguments after it - 'June 6, 1980' is one argument, 1980|6|6 is three
+const takeDate = (list) => {
+  const written = /^-?\d+$/.test(list[0]) ? null : parseDate(list[0])
+  if (written) {
+    return [written, list.slice(1)]
+  }
+  return [ymd(list.slice(0, 3)), list.slice(3)]
+}
+
+const getBoth = (tmpl, parse) => {
+  const obj = parse(tmpl)
+  let [from, rest] = takeDate(obj.list || [])
+  let [to] = takeDate(rest)
+  // {{age|year1=1980|month1=6|day1=6|year2=2000|month2=7|day2=8}}
+  if (obj.year1 || obj.year) {
+    from = ymd([obj.year1 || obj.year, obj.month1 || obj.month, obj.day1 || obj.day])
+    to = ymd([obj.year2, obj.month2, obj.day2])
+  }
   //assume now, if 'to' is empty
-  if (to.length === 0) {
-    let d = new Date()
-    to = [d.getFullYear(), d.getMonth() + 1, d.getDate()]
+  if (!to.year) {
+    const d = new Date()
+    to = ymd([d.getFullYear(), d.getMonth() + 1, d.getDate()])
   }
-  to = ymd(to)
-  return {
-    from: from,
-    to: to,
-  }
+  return { from, to }
 }
 
 const unit = (num, word) => (num === 1 ? `1 ${word}` : `${num} ${word}s`)
@@ -91,14 +99,14 @@ const parsers = {
     return { data: template(date), replacement: toText(date) }
   },
 
-  age: (tmpl) => {
-    let d = getBoth(tmpl)
+  age: (tmpl, parse = defaultParse) => {
+    let d = getBoth(tmpl, parse)
     let diff = delta(d.from, d.to)
     return { data: null, replacement: diff.years || 0 }
   },
 
-  'diff-y': (tmpl) => {
-    let d = getBoth(tmpl)
+  'diff-y': (tmpl, parse = defaultParse) => {
+    let d = getBoth(tmpl, parse)
     let diff = delta(d.from, d.to)
     if (diff.years === 1) {
       return { data: null, replacement: diff.years + ' year' }
@@ -106,8 +114,8 @@ const parsers = {
     return { data: null, replacement: (diff.years || 0) + ' years' }
   },
 
-  'diff-ym': (tmpl) => {
-    let d = getBoth(tmpl)
+  'diff-ym': (tmpl, parse = defaultParse) => {
+    let d = getBoth(tmpl, parse)
     let diff = delta(d.from, d.to)
     let arr = []
     if (diff.years === 1) {
@@ -123,8 +131,8 @@ const parsers = {
     return { data: null, replacement: arr.join(', ') }
   },
 
-  'diff-ymd': (tmpl) => {
-    let d = getBoth(tmpl)
+  'diff-ymd': (tmpl, parse = defaultParse) => {
+    let d = getBoth(tmpl, parse)
     let diff = delta(d.from, d.to)
     let arr = []
     if (diff.years === 1) {
@@ -145,8 +153,8 @@ const parsers = {
     return { data: null, replacement: arr.join(', ') }
   },
 
-  'diff-yd': (tmpl) => {
-    let d = getBoth(tmpl)
+  'diff-yd': (tmpl, parse = defaultParse) => {
+    let d = getBoth(tmpl, parse)
     let diff = delta(d.from, d.to)
     let arr = []
     if (diff.years) {
@@ -158,8 +166,8 @@ const parsers = {
     return { data: null, replacement: arr.join(', ') }
   },
 
-  'diff-d': (tmpl) => {
-    let d = getBoth(tmpl)
+  'diff-d': (tmpl, parse = defaultParse) => {
+    let d = getBoth(tmpl, parse)
     let diff = delta(d.from, d.to)
     return { data: null, replacement: unit(diff.totalDays, 'day') }
   },
