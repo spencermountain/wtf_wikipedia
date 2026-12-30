@@ -40,6 +40,21 @@ const delta = function (from, to) {
   return obj
 }
 
+// the last day of a date with no month, or no day - 1950 → 1950-12-31
+const lastDay = (obj) => {
+  const month = obj.month || 12
+  const date = obj.date || new Date(Date.UTC(obj.year, month, 0)).getUTCDate()
+  return { year: obj.year, month, date }
+}
+
+// '50', or '49–50' when the birthday may not have been reached yet
+const ageRange = (birth, death) => {
+  const youngest = lastDay(birth)
+  const min = toDate(youngest) > toDate(death) ? 0 : delta(youngest, death).years || 0
+  const max = delta(birth, lastDay(death)).years || 0
+  return min < max ? `${min}–${max}` : String(max)
+}
+
 //not all too fancy - used in {{timesince}}
 // https://en.wikipedia.org/wiki/Template:Time_ago
 // shows the largest whole unit, like '26 years ago' or '3 months from now'
@@ -81,4 +96,4 @@ const timeSince = function (str) {
 
 const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
-export { days, timeSince, delta }
+export { days, timeSince, ageRange, delta }
