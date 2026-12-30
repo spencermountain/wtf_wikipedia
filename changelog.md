@@ -98,6 +98,7 @@
   - **[fix]** - API fetchList handles an empty batch result without reducing an empty array
   - **[fix]** - `{{convert|5120|km|0}}` reads the number as the precision and converts to the default unit, instead of dropping the conversion
   - **[fix]** - `{{±|5}}` keeps its number, and `{{val}}` shows different upper and lower uncertainties
+  - **[fix]** - `{{convert|2+1/2|in|mm}}` converts fractions, instead of dropping the conversion
   - **[new]** - support `{{duration}}`, often used for the length in music and film infoboxes
   - **[new]** - `{{convert}}` knows volume, power, pressure, force and torque units. `kN` is no longer read as knots
   - **[fix]** - `{{convert|100|kn|mph}}` converts between any two units of the same kind, not only to the default unit
