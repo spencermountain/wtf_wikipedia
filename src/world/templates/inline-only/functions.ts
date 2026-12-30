@@ -17,6 +17,18 @@ const shortYear = (year, after) => {
 }
 
 const unitSymbol = (unit = '') => unitSymbols[unit] || unit
+// '1/2' and '2+1/2' - {{convert}} shows '1/2' for '1//2' too
+const fractionReg = /^([-−]?)(?:([\d,]+)\+)?(\d+)\/{1,2}(\d+)$/
+// '2+1/2' → 2.5
+const readNumber = (value: string) => {
+  const m = value.match(fractionReg)
+  if (!m) {
+    return Number(value.replace(/,/g, ''))
+  }
+  const [, sign, int = '0', top, bottom] = m
+  const n = Number(int.replace(/,/g, '')) + Number(top) / Number(bottom)
+  return sign ? -n : n
+}
 // '37 feet', '1 foot', 'kilometers' with sp=us - temperatures are always symbols
 const unitName = (unit = '', value = '', opts: any = {}) => {
   let names = unitNames[unit] || unitNames[unit.toLowerCase()]
@@ -24,7 +36,9 @@ const unitName = (unit = '', value = '', opts: any = {}) => {
     return unitSymbol(unit)
   }
   const us = opts.sp === 'us' && names.length === 4
-  const plural = opts.adj !== 'on' && Number(String(value).replace(/,/g, '')) !== 1
+  // '1 mile' and '1/2 mile', but '0.5 miles'
+  const isSingular = fractionReg.test(value) ? Math.abs(readNumber(value)) <= 1 : Number(String(value).replace(/,/g, '')) === 1
+  const plural = opts.adj !== 'on' && !isSingular
   let i = plural ? 1 : 0
   if (us) {
     i += 2
@@ -60,6 +74,10 @@ const defaultPlaces = (value: string, n: number, out: number, to: string, kelvin
     while (prec > -int.length && int[int.length + prec - 1] === '0') {
       prec -= 1
     }
+  }
+  const fraction = value.match(fractionReg)
+  if (fraction) {
+    prec = Math.max(Math.log10(Number(fraction[4])), 1)
   }
   // tolerance for float noise and our six-digit unit factors
   const fudge = 1e-6
@@ -140,7 +158,7 @@ const convertUnits = (value: string, from: string, to?: string, opts: any = {}) 
   // acres have no abbreviation
   const outUnit = (unit: string, out: string) =>
     spellOutput(opts) || unit === 'acre' ? unitName(unit, out, opts) : unitSymbol(unit)
-  let n = Number(value.replace(/,/g, ''))
+  let n = readNumber(value)
   if (!Number.isFinite(n)) {
     return null
   }
@@ -683,7 +701,12 @@ export default {
     if (obj.template === 'cvt' && obj.abbr === undefined) {
       obj.abbr = 'on'
     }
-    const fmtNum = (n = '') => (/^-?\d+(\.\d+)?$/.test(n) && obj.comma !== 'off' ? withCommas(n) : n)
+    const fmtNum = (n = '') => {
+      if (fractionReg.test(n)) {
+        return n.replace('//', '/')
+      }
+      return /^-?\d+(\.\d+)?$/.test(n) && obj.comma !== 'off' ? withCommas(n) : n
+    }
     const input = (unit = '', value = '') => (spellInput(obj) ? unitName(unit, value, obj) : unitSymbol(unit))
     // both sides as { text, num, unit, last }, where last is the number that decides the plural
     const show = (from, to) => {
