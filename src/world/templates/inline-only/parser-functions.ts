@@ -1,6 +1,6 @@
 import strip from '../../../parse/templates/parse/toJSON/_strip.ts'
 import pipeSplitter from '../../../parse/templates/parse/toJSON/01-pipe-splitter.ts'
-import { toText, toTextBritish, ymd } from '../inline/dates/_format.ts'
+import { readTime, formatTime } from './_time.ts'
 import languages from '../../data/languages.ts'
 import roundNumber from './_lib.ts'
 
@@ -265,34 +265,13 @@ const templates = {
     }
     return { data: null, replacement: arr.join('/') }
   },
-  // {{#time: j F Y | 2001-05-03 }} - a few common php date formats
+  // {{#time: j F Y | 2001-05-03 }} - php date formats
   '#time': (tmpl) => {
-    let [format = '', date = ''] = rawArgs(tmpl)
-    format = format.trim()
-    let m = date.trim().match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?/)
-    let d = m ? ymd([m[1], m[2], m[3] || '1']) : null
-    if (!d) {
-      let now = new Date()
-      d = ymd([now.getFullYear(), now.getMonth() + 1, now.getDate()])
-    }
-    const pad = (n) => String(n).padStart(2, '0')
-    const months = toText({ year: 2000, month: d.month, date: 1 }).replace(/ 1, 2000$/, '')
-    const known = {
-      'Y-m-d': `${d.year}-${pad(d.month)}-${pad(d.date)}`,
-      'j F Y': toTextBritish(d),
-      'F j, Y': toText(d),
-      'd F Y': `${pad(d.date)} ${months} ${d.year}`,
-      'F Y': `${months} ${d.year}`,
-      Y: String(d.year),
-      F: months,
-      j: String(d.date),
-      'd/m/Y': `${pad(d.date)}/${pad(d.month)}/${d.year}`,
-      'm/d/Y': `${pad(d.month)}/${pad(d.date)}/${d.year}`,
-    }
-    if (Object.hasOwn(known, format)) {
-      return { data: null, replacement: known[format] }
-    }
-    return { data: null, replacement: date.trim() }
+    const [format = '', date = ''] = rawArgs(tmpl)
+    const time = readTime(date.trim())
+    // keep the date as written, when we can't read it
+    const replacement = (time && formatTime(format.trim(), time)) ?? date.trim()
+    return { data: null, replacement }
   },
 }
 export default templates
