@@ -19,6 +19,12 @@ let templates = {
   sort: 1, //https://en.wikipedia.org/wiki/'Sort',
   color: 1,
   'background color': 1,
+  bg: 1, // {{bg|red|text}}
+  'color box': 1, // {{color box|red|text}}
+  'colour box': 1,
+  legend0: 1, // {{legend0|red|text}}
+  legend2: 1,
+  'legend inline': 1,
 }
 
 // templates that we simply grab their insides as plaintext - comma-separated, to keep the file small
@@ -35,6 +41,8 @@ let zeros = [
   'em,strong,sc,smallcaps,smallcaps all,smallcaps2,s,strike,del,u,ul,tiny,serif,sans-serif,avoid wrap,wrap',
   'nowraplinks,nobreak,no wiki,strip,keyboard,button,varserif,tqq,tq2,poem,tqi,tqb,tq3,noredlink,script/arabic',
   'script/hebrew,script/nastaliq,script/cyrillic,script/greek,script/thai,hanja,hangul,hebrew,arabic,cuneiform',
+  'small caps,sc2,tt,key,monospace,codett,highlight round,emphasis,uline,vertical text,no bold,no italics',
+  'noitalics,italics correction,italic correction',
   // inline-cleanup spans wrap article prose
   'citation needed span,clarify span,dubious span,copyedit span,who span,when span',
   // https://en.wikipedia.org/wiki/Template:Not_a_typo
