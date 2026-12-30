@@ -217,6 +217,13 @@ const joinSides = (left: string, right: string, disp = '') => {
 // between the values of {{convert}} - https://en.wikipedia.org/wiki/Template:Convert#Ranges_of_values
 const rangeWords = new Set(['-', '–', 'to', 'and', 'or', 'by', 'x', 'xx', '×'])
 
+// {{sum}}, {{min}} and {{max}} skip blanks and text
+const onlyNumbers = (list: string[] = []) =>
+  list
+    .filter((str) => str.trim() !== '')
+    .map(Number)
+    .filter((n) => !isNaN(n))
+
 // '5' → '±5', but '+5−3' when the lower one is different
 const plusMinus = (upper = '', lower = '') => {
   const [up, low] = [upper, lower].map((str) => str.replace(/^[-+−±]/, ''))
@@ -1058,26 +1065,12 @@ export default {
   },
   // some math
   min: (tmpl, parse = defaultParse) => {
-    let arr = parse(tmpl).list || []
-    let min = Number(arr[0]) || 0
-    arr.forEach((str) => {
-      let n = Number(str)
-      if (!isNaN(n) && n < min) {
-        min = n
-      }
-    })
-    return { data: null, replacement: String(min) }
+    const nums = onlyNumbers(parse(tmpl).list)
+    return { data: null, replacement: nums.length > 0 ? String(Math.min(...nums)) : '' }
   },
   max: (tmpl, parse = defaultParse) => {
-    let arr = parse(tmpl).list || []
-    let max = Number(arr[0]) || 0
-    arr.forEach((str) => {
-      let n = Number(str)
-      if (!isNaN(n) && n > max) {
-        max = n
-      }
-    })
-    return { data: null, replacement: String(max) }
+    const nums = onlyNumbers(parse(tmpl).list)
+    return { data: null, replacement: nums.length > 0 ? String(Math.max(...nums)) : '' }
   },
   // US-politics
   uspolabbr: (tmpl, parse = defaultParse) => {
@@ -1401,8 +1394,9 @@ export default {
     return { data: null, replacement: Number(data.a) * Number(data.b) }
   },
   sum: (tmpl, parse = defaultParse) => {
-    let data = parse(tmpl, ['a', 'b'])
-    return { data: null, replacement: Number(data.a) + Number(data.b) }
+    const total = onlyNumbers(parse(tmpl).list).reduce((sum, n) => sum + n, 0)
+    // 0.1 + 0.2 → 0.3
+    return { data: null, replacement: String(Number(total.toPrecision(14))) }
   },
   round: (tmpl, parse = defaultParse) => {
     const data = parse(tmpl, ['val', 'decimals'])
