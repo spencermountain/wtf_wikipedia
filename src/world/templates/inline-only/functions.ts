@@ -752,16 +752,22 @@ export default {
       values.push({ sep: sep === 'xx' ? ' × ' : ` ${sep} `, num })
     }
     if (values.length > 1) {
-      const [from, to] = args
+      let [from, to, precision] = args
+      // a number in place of the output unit is the precision
+      if (/^-?\d+$/.test(to || '') && !precision) {
+        precision = to
+        to = undefined
+      }
+      const opts = { precision, sigfig: obj.sigfig, abbr: obj.abbr, sp: obj.sp }
       const last = values.at(-1).num
       const num = values.map((o) => o.sep + fmtNum(o.num)).join('')
       const str = `${num} ${input(from, last)}`
       // {{cvt|68|and|70|cm|in}} → 68 and 70 cm (27 and 28 in)
-      const converted = values.map((o) => (to ? convertUnits(o.num, from, to, { abbr: obj.abbr }) : null))
+      const converted = values.map((o) => (to || precision !== undefined ? convertUnits(o.num, from, to, opts) : null))
       if (converted.every((c) => c)) {
         const unit = converted.at(-1).replace(/^[^ ]+/, '')
         const out = values.map((o, k) => o.sep + converted[k].split(' ')[0]).join('')
-        const side = { text: out + unit, num: out, unit: to, last: converted.at(-1).split(' ')[0] }
+        const side = { text: out + unit, num: out, unit: to || defaultUnit(from), last: converted.at(-1).split(' ')[0] }
         return { data: null, replacement: show({ text: str, num, unit: from, last }, side) }
       }
       return { data: null, replacement: str }
