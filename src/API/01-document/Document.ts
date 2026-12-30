@@ -18,7 +18,7 @@ import parseDisambig from './disambiguation/index.ts'
 import isStub from './isStub.ts'
 import getIntro from './intro.ts'
 import fromTemplates from './description.ts'
-import sectionMap from './_sectionMap.ts'
+import nth from '../_lib/nth.ts'
 import { normalizeText, type TextOptions } from '../_lib/textOptions.ts'
 import parseImage from '../../parse/03-paragraph/02-images/parse.ts'
 import { isUrl, fileOf } from '../_lib/pageImage.ts'
@@ -203,9 +203,12 @@ class Document {
     return this.#data.comments || []
   }
 
-  sections() {
+  sections(clue?: number) {
     let arr = this.#data.sections || []
-    return arr.map((section) => new Section(section, this.#info))
+    return nth(
+      arr.map((section) => new Section(section, this.#info)),
+      clue
+    )
   }
 
   section(clue: string | number = 0): Section {
@@ -218,15 +221,21 @@ class Document {
     return found ?? Section.empty()
   }
 
-  paragraphs() {
-    return this.sections().flatMap((section) => section.paragraphs())
+  paragraphs(clue?: number) {
+    return nth(
+      this.sections().flatMap((section) => section.paragraphs()),
+      clue
+    )
   }
-  sentences() {
-    return Blocks.from(this.sections().flatMap((section) => section.sentences()))
+  sentences(clue?: number) {
+    return Blocks.from(nth(
+      this.sections().flatMap((section) => section.sentences()),
+      clue
+    ))
   }
 
   // searches the whole page, including infobox and gallery templates, for images
-  images() {
+  images(clue?: number) {
     let arr = []
     // grab image from fetch/dumpster metadata
     if (this.#info.pageImage) {
@@ -242,7 +251,7 @@ class Document {
         arr.push(img)
       }
     })
-    arr = arr.concat(sectionMap(this, 'images', null))
+    arr = arr.concat(this.sections().flatMap((sec) => sec.images()))
     // Both gallery forms share the same payload.
     this.templates('gallery').forEach((template) => {
       const data = template.json().data
@@ -253,41 +262,48 @@ class Document {
         }
       })
     })
-    return Images.from(arr)
+    return Images.from(nth(arr, clue))
   }
 
-  links(clue?: string) {
+  // a string clue keeps the links to that page
+  links(clue?: string | number) {
     let arr = this.sections().flatMap((sec) => sec.links())
-    if (clue) {
+    if (typeof clue === 'string') {
       arr = arr.filter((l) => l.page() === clue)
     }
-    return Links.from(arr)
+    return Links.from(nth(arr, clue))
   }
-  link(clue?: string) {
+  link(clue?: string | number) {
     return this.links(clue)[0] ?? null
   }
 
-  lists() {
-    return Lists.from(sectionMap(this, 'lists', null))
+  lists(clue?: number) {
+    return Lists.from(nth(
+      this.sections().flatMap((sec) => sec.lists()),
+      clue
+    ))
   }
 
-  tables() {
-    return Tables.from(sectionMap(this, 'tables', null))
+  tables(clue?: number) {
+    return Tables.from(nth(
+      this.sections().flatMap((sec) => sec.tables()),
+      clue
+    ))
   }
-  templates(clue?: string) {
-    const items = this.sections().flatMap((sec) => sec.templates())
-    if (clue) {
-      return Templates.from(items.filter((t) => matchesClue(t, clue)))
+  templates(clue?: string | number) {
+    let items = this.sections().flatMap((sec) => sec.templates())
+    if (typeof clue === 'string') {
+      items = items.filter((t) => matchesClue(t, clue))
     }
-    return Templates.from(items)
+    return Templates.from(nth(items, clue))
   }
-  template(clue?: string) {
+  template(clue?: string | number) {
     return this.templates(clue)[0] ?? null
   }
 
-  references() {
+  references(clue?: number) {
     const items = this.sections().flatMap((sec) => sec.references())
-    return References.from(items)
+    return References.from(nth(items, clue))
   }
 
   citations() {
@@ -295,15 +311,18 @@ class Document {
   }
 
   // TODO: Coordinates contain plain data, not models. Keep the existing array API for now.
-  coordinates() {
-    return sectionMap(this, 'coordinates', null)
+  coordinates(clue?: number) {
+    return nth(
+      this.sections().flatMap((sec) => sec.coordinates()),
+      clue
+    )
   }
 
   // every infobox on the page, in page order. an infobox is a template of kind 'infobox'
-  infoboxes() {
+  infoboxes(clue?: number) {
     const sections = this.#data.sections || []
     const arr = sections.flatMap((sec) => topInfoboxes(sec.templates).map((t) => new Infobox(t, this.#info)))
-    return Infoboxes.from(arr)
+    return Infoboxes.from(nth(arr, clue))
   }
 
   // sections joined by a blank line - an empty section only appears when headings are shown

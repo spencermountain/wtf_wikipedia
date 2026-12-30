@@ -1,4 +1,5 @@
 import matchesClue from '../_lib/templateClue.ts'
+import nth from '../_lib/nth.ts'
 import { atLeast } from '../_lib/jsonSize.ts'
 import { normalizeText, renderHeading, type TextOptions } from '../_lib/textOptions.ts'
 import topInfoboxes from '../_lib/infoboxes.ts'
@@ -74,8 +75,11 @@ class Section {
     return this.#data.depth || 0
   }
 
-  sentences() {
-    return Blocks.from(this.paragraphs().flatMap((p) => p.sentences()))
+  sentences(clue?: number) {
+    return Blocks.from(nth(
+      this.paragraphs().flatMap((p) => p.sentences()),
+      clue
+    ))
   }
 
   // every block-level piece of the section, in page order. a block template is one, as a Template or Infobox
@@ -83,15 +87,18 @@ class Section {
     return (this.#data.parts || []).map((part) => toPart(part, this.#info))
   }
 
-  paragraphs() {
-    return ofKind(this.#data.parts || [], 'paragraph').map((p) => new Paragraph(p.data, this.#info))
+  paragraphs(clue?: number) {
+    return nth(
+      ofKind(this.#data.parts || [], 'paragraph').map((p) => new Paragraph(p.data, this.#info)),
+      clue
+    )
   }
 
   wikitext() {
     return this.#data.wiki || ''
   }
 
-  links() {
+  links(clue?: number) {
     // Stable group order; source-position ordering would require parser offsets.
     let arr = []
     // section headers can have links
@@ -125,21 +132,24 @@ class Section {
     })
 
     arr = arr.flat().filter((val) => val !== undefined) //filter out all the undefined from the flattened empty arrays
-    return Links.from(arr)
+    return Links.from(nth(arr, clue))
   }
 
-  tables() {
-    return Tables.from(ofKind(this.#data.parts || [], 'table').map((t) => new Table(t.data)))
+  tables(clue?: number) {
+    return Tables.from(nth(
+      ofKind(this.#data.parts || [], 'table').map((t) => new Table(t.data)),
+      clue
+    ))
   }
-  templates(clue?: string) {
+  templates(clue?: string | number) {
     let arr = this.#data.templates.map((t) => new Template(t))
-    if (clue) {
-      return Templates.from(arr.filter((t) => matchesClue(t, clue)))
+    if (typeof clue === 'string') {
+      arr = arr.filter((t) => matchesClue(t, clue))
     }
-    return Templates.from(arr)
+    return Templates.from(nth(arr, clue))
   }
 
-  coordinates() {
+  coordinates(clue?: number) {
     let arr = this.templates('coord')
     // each field as its number, or its text, through nested objects like props
     const plain = (value: any) => {
@@ -158,15 +168,18 @@ class Section {
     if (coordinates) {
       list.push(coordinates)
     }
-    return list
+    return nth(list, clue)
   }
 
-  lists() {
-    return Lists.from(ofKind(this.#data.parts || [], 'list').map((l) => new List(l.data)))
+  lists(clue?: number) {
+    return Lists.from(nth(
+      ofKind(this.#data.parts || [], 'list').map((l) => new List(l.data)),
+      clue
+    ))
   }
 
   // standalone images, inline images, and those inside list items and table cells, in page order
-  images() {
+  images(clue?: number) {
     const fromBlocks = (blocks: BlockData[]) => {
       return blocks.flatMap((b) => (b.images || []).map((img) => new Image(img, this.#info)))
     }
@@ -186,12 +199,12 @@ class Section {
       }
       return []
     })
-    return Images.from(arr)
+    return Images.from(nth(arr, clue))
   }
 
-  references() {
+  references(clue?: number) {
     const arr = this.#data.references || []
-    return References.from(arr.map((r) => new Reference(r)))
+    return References.from(nth(arr.map((r) => new Reference(r)), clue))
   }
 
   //outputs

@@ -39,9 +39,15 @@ const findRefs = (wiki: string): RefSpan[] => {
       group: attribute(opening, groupReg),
     })
   }
-  // an unclosed <ref>, or one whose body ran past the cap, leaves its tags behind: swallow them
+  // an unclosed <ref>, or one whose body ran past the cap, leaves its tags behind: swallow them.
+  // pairs and tags both arrive in page order, so one index walks the pairs as the tags advance
+  const pairs = spans.length
+  let i = 0
   for (const m of wiki.matchAll(orphanReg)) {
-    const inside = spans.some((s) => m.index >= s.start && m.index < s.end)
+    while (i < pairs && spans[i].end <= m.index) {
+      i += 1
+    }
+    const inside = i < pairs && m.index >= spans[i].start
     if (!inside) {
       spans.push({ start: m.index, end: m.index + m[0].length, wiki: m[0], body: null, name: '', group: '' })
     }

@@ -76,10 +76,6 @@ class Template {
   sentence() {
     return this.#data.block ? new Block(this.#data.block) : null
   }
-  // the parameter of the enclosing template this sits in - positional ones by number - or null at the top level
-  field() {
-    return this.#data.field ?? null
-  }
   json(size = 'lg') {
     return templateJson(this.#data, size)
   }

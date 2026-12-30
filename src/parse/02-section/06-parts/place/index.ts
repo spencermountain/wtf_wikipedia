@@ -1,18 +1,18 @@
 import { partWiki, placeInPart } from './part.ts'
 import attach from '../../../_lib/attach.ts'
-import { isBlock } from './_lib.ts'
+import { isBlock, type Item } from './_lib.ts'
 import { normalizeKey } from '../../../../_lib/helpers.ts'
-import type { SectionData, TemplateData, PartData } from '../../../../types/index.ts'
+import type { SectionData, TemplateData, PartData, Placement } from '../../../../types/index.ts'
 
 type Placed = { start: number; end: number; part: PartData }
 
 // a nested template sits in a parameter of its parent: attach it to that parameter's block, when there is one
-const placeInField = (record: TemplateData) => {
-  const data = record.parent?.data
-  if (!data || !record.field) {
+const placeInField = (record: TemplateData, placement: Placement) => {
+  const data = placement.parent?.data
+  if (!data || !placement.field) {
     return
   }
-  const value = data[record.field] ?? data[normalizeKey(record.field)]
+  const value = data[placement.field] ?? data[normalizeKey(placement.field)]
   if (isBlock(value)) {
     attach(value, record)
   }
@@ -43,7 +43,7 @@ const partAt = (placed: Placed[], offset: number) => {
 }
 
 // hand each root record to the part it sits in, by its place in the section's rendered text
-const placeRoots = (section: SectionData, starts: (number | null)[], roots: TemplateData[]) => {
+const placeRoots = (section: SectionData, starts: (number | null)[], roots: Item[]) => {
   const placed: Placed[] = []
   section.parts.forEach((part, i) => {
     const wiki = partWiki(part)
@@ -53,25 +53,36 @@ const placeRoots = (section: SectionData, starts: (number | null)[], roots: Temp
   })
   placed.sort((a, b) => a.start - b.start)
   // the records of each part, in order
-  const groups = new Map<Placed, TemplateData[]>()
-  roots.forEach((record) => {
-    const found = partAt(placed, record.span.start)
+  const groups = new Map<Placed, Item[]>()
+  roots.forEach((item) => {
+    const found = partAt(placed, item.start)
     if (found) {
-      groups.set(found, (groups.get(found) || []).concat(record))
+      groups.set(found, (groups.get(found) || []).concat(item))
     }
   })
-  groups.forEach((records, found) => placeInPart(found.part, records, found.start))
+  groups.forEach((items, found) => placeInPart(found.part, items, found.start))
 }
 
 // find the block of text each template and reference sits in: a sentence, list item, table cell, caption,
 // or a parameter of the template around it. the section still owns every record; this only says where each sits
 const placeTemplates = (section: SectionData, starts: (number | null)[]) => {
+  const placements = section.placements || new Map<TemplateData, Placement>()
   const records = Array.from(new Set([...section.templates, ...section.references]))
-  records.filter((r) => r.parent).forEach(placeInField)
-  // a heading's references already sit in the title
-  const roots = records.filter((r) => r.span && !r.parent && !r.block)
+  const roots: Item[] = []
+  records.forEach((record) => {
+    const placement = placements.get(record)
+    if (!placement) {
+      return
+    }
+    if (placement.parent) {
+      placeInField(record, placement)
+    } else if (!record.block) {
+      // a heading's references already sit in the title
+      roots.push({ record, start: placement.start })
+    }
+  })
   if (roots.length > 0) {
-    roots.sort((a, b) => a.span.start - b.span.start)
+    roots.sort((a, b) => a.start - b.start)
     placeRoots(section, starts, roots)
   }
   return section

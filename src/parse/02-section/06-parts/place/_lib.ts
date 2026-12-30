@@ -3,6 +3,9 @@ import type { BlockData, TemplateData } from '../../../../types/index.ts'
 
 type Span = { start: number; end: number; block: BlockData }
 
+// a record with where its rendered text starts, in the section's rendered text
+type Item = { record: TemplateData; start: number }
+
 const isBlock = (value: unknown): value is BlockData => {
   return value !== null && typeof value === 'object' && !Array.isArray(value) && typeof (value as any).wiki === 'string'
 }
@@ -29,14 +32,14 @@ const spanAt = (spans: Span[], offset: number) => {
 }
 
 // hand each record to the block at its offset, when there is one
-const attachAll = (spans: Span[], records: TemplateData[], base: number) => {
-  records.forEach((record) => {
-    const found = spanAt(spans, record.span.start - base)
+const attachAll = (spans: Span[], items: Item[], base: number) => {
+  items.forEach((item) => {
+    const found = spanAt(spans, item.start - base)
     if (found) {
-      attach(found.block, record)
+      attach(found.block, item.record)
     }
   })
 }
 
 export { isBlock, exactSpans, spanAt, attachAll }
-export type { Span }
+export type { Span, Item }

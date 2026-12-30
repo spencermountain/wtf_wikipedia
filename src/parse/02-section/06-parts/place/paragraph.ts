@@ -1,6 +1,6 @@
 import attach from '../../../_lib/attach.ts'
-import { isBlock } from './_lib.ts'
-import type { ParagraphData, TemplateData } from '../../../../types/index.ts'
+import { isBlock, type Item } from './_lib.ts'
+import type { ParagraphData } from '../../../../types/index.ts'
 
 type Cut = { at: number; length: number; caption?: unknown }
 
@@ -33,26 +33,26 @@ const sentenceAt = (starts: number[], offset: number) => {
 }
 
 // place records into a paragraph's sentences, or into the caption of an inline image
-const placeInParagraph = (paragraph: ParagraphData, records: TemplateData[], base: number) => {
+const placeInParagraph = (paragraph: ParagraphData, items: Item[], base: number) => {
   const cuts = imageCuts(paragraph)
   // the sentence splitter says where each sentence starts, in the text with the images cut out
   const starts = paragraph.starts || []
-  records.forEach((record) => {
-    let offset = record.span.start - base
+  items.forEach((item) => {
+    let offset = item.start - base
     // carry the offset past each cut image - or into its caption
     for (const cut of cuts) {
       if (offset >= cut.at + cut.length) {
         offset -= cut.length
       } else if (offset >= cut.at) {
         if (isBlock(cut.caption)) {
-          attach(cut.caption, record)
+          attach(cut.caption, item.record)
         }
         return
       }
     }
     const i = sentenceAt(starts, offset)
     if (i !== -1) {
-      attach(paragraph.sentences[i], record)
+      attach(paragraph.sentences[i], item.record)
     }
   })
 }

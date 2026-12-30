@@ -53,14 +53,6 @@ export interface TemplateData {
   group?: string
   // the links not rendered into the template's text, for Section.links(). not in json(): every field carries its own
   links?: LinkData[]
-  // where its rendered text sits: in the section's rendered text for a top-level template, or in the enclosing
-  // template's body, with its children rendered, for a nested one. a block part sits at its cut, with start = end,
-  // and one inside a <ref>, or inside a template that kept no record, sits in that one's stretch. not in json()
-  span?: { start: number; end: number }
-  // the enclosing template of a nested one. an object reference, not in json()
-  parent?: TemplateData
-  // the parameter of the enclosing template it sits in - positional ones by number. not in json()
-  field?: string
   // the sentence, list item, table cell, caption or field value it sits in. an object reference, not in json()
   block?: BlockData
   template: string
@@ -116,6 +108,11 @@ export type PartData =
 // one item of a section's sequence: a stretch of text with templates rendered into it, or a block template standing on its own
 export type SequenceItem = { text: string; template?: undefined } | { template: TemplateData; text?: undefined }
 
+// where a record's rendered text sits, while the section is parsed: in the section's rendered text for a top-level
+// record, or in the enclosing template's body for a nested one, with the parameter it sits in. a block part sits
+// at its cut, with start = end. parser scratch - never on the record itself
+export type Placement = { start: number; end: number; parent?: TemplateData; field?: string }
+
 export interface SectionData {
   title: BlockData
   depth: number
@@ -123,6 +120,7 @@ export interface SectionData {
   index: number
   remaining?: string
   sequence?: SequenceItem[]
+  placements?: Map<TemplateData, Placement>
   templates: TemplateData[]
   references: ReferenceData[]
   parts: PartData[]

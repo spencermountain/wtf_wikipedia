@@ -4,6 +4,7 @@ import Images from './image/Images.ts'
 import Image from './image/Image.ts'
 import Links from './link/Links.ts'
 import Block from '../Block/Block.ts'
+import nth from '../_lib/nth.ts'
 import { joinSentences } from '../../_lib/helpers.ts'
 import type { ParagraphData, DocInfo } from '../../types/index.ts'
 
@@ -21,18 +22,18 @@ class Paragraph {
     return 'paragraph' as const
   }
 
-  sentences() {
+  sentences(clue?: number) {
     const arr = this.#data.sentences || []
-    return Blocks.from(arr.map((s) => new Block(s)))
+    return Blocks.from(nth(arr.map((s) => new Block(s)), clue))
   }
 
   // inline images only - a standalone image is its own section part
-  images() {
+  images(clue?: number) {
     const arr = this.#data.images || []
-    return Images.from(arr.map((i) => new Image(i, this.#info)))
+    return Images.from(nth(arr.map((i) => new Image(i, this.#info)), clue))
   }
 
-  links() {
+  links(clue?: number) {
     // Within a paragraph, collect inline images, then sentences.
     let links = []
     this.images().forEach((i) => {
@@ -41,7 +42,7 @@ class Paragraph {
     this.sentences().forEach((s) => {
       links.push(s.links())
     })
-    return Links.from(links.flat())
+    return Links.from(nth(links.flat(), clue))
   }
 
   text() {

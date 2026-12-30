@@ -2,7 +2,7 @@ import findNested from './nested.ts'
 import evaluateNode from './_lib.ts'
 import { lookahead, glue, clamp, place, type Span } from './_assemble.ts'
 import parseLinks from '../../block/links/parse.ts'
-import type { DocInfo, SequenceItem, TemplateData } from '../../../types/index.ts'
+import type { DocInfo, SequenceItem, TemplateData, Placement } from '../../../types/index.ts'
 
 // is the template alone on its line(s)? only whitespace between it and the newline on either side
 const ownLine = (wiki: string, start: number, end: number) => {
@@ -28,8 +28,9 @@ const isPart = (result: TemplateData | null | undefined, wiki: string, at: numbe
 const allTemplates = (wiki: string, opts: DocInfo) => {
   const roots = findNested(wiki)
   const sequence: SequenceItem[] = []
-  // named: the <ref name=x> definitions seen, so a repeat defines nothing again
-  const state = { templates: [], named: new Set<string>(), room: wiki.length * 4 + 10000 }
+  // named: the <ref name=x> definitions seen, so a repeat defines nothing again. placements: where each record sits
+  const placements = new Map<TemplateData, Placement>()
+  const state = { templates: [], named: new Set<string>(), room: wiki.length * 4 + 10000, placements }
   // base: the length of the runs so far - a template's offset counts from the start of the section's rendered text
   let base = 0
   // every run counts, blank ones too, so that offsets index the runs joined
@@ -43,9 +44,9 @@ const allTemplates = (wiki: string, opts: DocInfo) => {
   const replacements = roots.map((root) => evaluateNode(root, state, opts))
   if (roots.length === 0) {
     pushText(wiki)
-    return { templates: state.templates, sequence }
+    return { templates: state.templates, sequence, placements }
   }
-  // where each root's rendered text sits, stamped on its records once the text is settled
+  // where each root's rendered text sits, noted for its records once the text is settled
   const spans: Span[] = []
   let out = ''
   let cursor = 0
@@ -84,8 +85,8 @@ const allTemplates = (wiki: string, opts: DocInfo) => {
     out = fixed.before + fixed.replacement
   }
   pushText(out + wiki.slice(cursor))
-  roots.forEach((root, i) => place(root.results, spans[i]))
-  return { templates: state.templates, sequence }
+  roots.forEach((root, i) => place(placements, root.results, spans[i]))
+  return { templates: state.templates, sequence, placements }
 }
 
 export default allTemplates

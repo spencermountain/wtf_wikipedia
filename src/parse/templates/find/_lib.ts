@@ -24,7 +24,7 @@ const evaluateNode = (node: NestedNode, state, opts: DocInfo) => {
     state.templates.push(result)
     // the children sit in this template's body, each in one of its parameters
     const fields = node.children.length > 0 ? argSpans(node.body) : []
-    node.children.forEach((child, i) => place(child.results, spans[i], result, fieldAt(fields, spans[i].start)))
+    node.children.forEach((child, i) => place(state.placements, child.results, spans[i], result, fieldAt(fields, spans[i].start)))
     node.results = [result]
   } else {
     // a template that kept no record passes its children up, to sit where it sits

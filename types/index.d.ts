@@ -63,12 +63,12 @@ declare class Document {
   citations(): ReferenceCollection
   /** HTML comments found in the wikitext, e.g. '<!-- note -->' */
   comments(): string[]
-  coordinates(): Coordinate[]
+  coordinates(clue?: number): Coordinate[]
   debug(): Document
   domain: string | null
-  images(): ImageCollection
+  images(clue?: number): ImageCollection
   /** every infobox on the page, in page order; an infobox is a template of kind 'infobox' */
-  infoboxes(): InfoboxCollection
+  infoboxes(clue?: number): InfoboxCollection
   /** the main infobox: the first in the lead section, else the first anywhere, or null */
   infobox(): Infobox | null
   isDisambig(): boolean
@@ -79,27 +79,27 @@ declare class Document {
   intro(): string | null
   json(size?: JsonSize): DocumentJson
   language: string | null
-  links(): LinkCollection
+  links(clue?: string | number): LinkCollection
   /** The first link, or the first link to the given page name; null when none. */
-  link(clue?: string): Link | null
-  lists(): Collection<List>
+  link(clue?: string | number): Link | null
+  lists(clue?: number): Collection<List>
   namespace: string | number | null
   options(): DocumentOptions
   pageID: number | null
-  paragraphs(): Paragraph[]
+  paragraphs(clue?: number): Paragraph[]
   redirect(): LinkJson | null
   redirectsTo(): LinkJson | null
   redirectTo(): LinkJson | null
-  references(): ReferenceCollection
+  references(clue?: number): ReferenceCollection
   /** Selects by index or trimmed, case-insensitive title; defaults to 0. Returns an empty Section if missing. */
   section(clue?: string | number): Section
-  sections(): SectionCollection
-  sentences(): Collection<Sentence>
-  tables(): Collection<Table>
-  /** all templates, infoboxes included; a clue matches a template's name, type or kind (eg. 'infobox') */
-  templates(clue?: string): TemplateCollection
+  sections(clue?: number): SectionCollection
+  sentences(clue?: number): Collection<Sentence>
+  tables(clue?: number): Collection<Table>
+  /** all templates, infoboxes included; a number picks the nth as a one-element array; a string matches a template's name, type or kind (eg. 'infobox') */
+  templates(clue?: string | number): TemplateCollection
   /** The first template, or the first with the given name; null when none. */
-  template(clue?: string): Template | null
+  template(clue?: string | number): Template | null
   text(options?: TextOptions): string
   title: string | null
   url(): string | null
@@ -120,23 +120,23 @@ declare class Document {
 declare class Section {
   static empty(): Section
   citations(): ReferenceCollection
-  coordinates(): Coordinate[]
+  coordinates(clue?: number): Coordinate[]
   depth(): number
-  images(): ImageCollection
+  images(clue?: number): ImageCollection
   index(): number | null
   json(size?: JsonSize): SectionJson
-  links(): LinkCollection
-  lists(): Collection<List>
+  links(clue?: number): LinkCollection
+  lists(clue?: number): Collection<List>
   /** the kind of every part, in page order - the nth 'table' is tables()[n], the nth 'template' is the nth block template in templates() */
   order(): PartKind[]
-  paragraphs(): Paragraph[]
+  paragraphs(clue?: number): Paragraph[]
   /** every block-level piece of the section, in page order. a block template on its own line is one, as the Template or Infobox itself - its `.kind` is the template's, so use order() for the part kind */
   parts(): Array<Paragraph | List | Image | Table | Template | Infobox>
-  references(): ReferenceCollection
-  sentences(): Collection<Sentence>
-  tables(): Collection<Table>
-  /** all templates, infoboxes included; a clue matches a template's name, type or kind (eg. 'infobox') */
-  templates(clue?: string): TemplateCollection
+  references(clue?: number): ReferenceCollection
+  sentences(clue?: number): Collection<Sentence>
+  tables(clue?: number): Collection<Table>
+  /** all templates, infoboxes included; a number picks the nth as a one-element array; a string matches a template's name, type or kind (eg. 'infobox') */
+  templates(clue?: string | number): TemplateCollection
   text(options?: TextOptions): string
   title(): string
   wikitext(): string
@@ -194,8 +194,6 @@ declare class Template {
   getPageOrText(key: string | string[]): string | null
   /** the sentence, list item, table cell, caption or field value this sits in - or null, for one that stands alone */
   sentence(): Block | null
-  /** the parameter of the enclosing template this sits in - positional ones by number - or null at the top level */
-  field(): string | null
   text(): string
   wikitext(): string
 }
@@ -237,8 +235,6 @@ declare class Reference {
   resolve(): this
   /** the sentence, list item, table cell, caption or field value this sits in - or null, for one that stands alone */
   sentence(): Block | null
-  /** the parameter of the enclosing template this sits in - 'coach', say - or null at the top level */
-  field(): string | null
   json(size?: JsonSize): ReferenceJson
   links(): LinkCollection
   text(): string
@@ -250,10 +246,10 @@ declare class Paragraph {
   /** 'paragraph' - the kind of section part this is */
   readonly kind: 'paragraph'
   /** inline images only; a standalone image is its own section part */
-  images(): ImageCollection
+  images(clue?: number): ImageCollection
   json(size?: JsonSize): ParagraphJson
-  links(): LinkCollection
-  sentences(): Collection<Sentence>
+  links(clue?: number): LinkCollection
+  sentences(clue?: number): Collection<Sentence>
   text(): string
   wikitext(): string
 }

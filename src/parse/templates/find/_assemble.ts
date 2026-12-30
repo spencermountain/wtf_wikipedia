@@ -1,6 +1,6 @@
 import trimResidue from './_residue.ts'
 import type { NestedNode } from '../types.ts'
-import type { TemplateData } from '../../../types/index.ts'
+import type { TemplateData, Placement } from '../../../types/index.ts'
 
 // where a node's rendered text sits in the text being built
 type Span = { start: number; end: number }
@@ -47,16 +47,23 @@ const clamp = (spans: Span[], limit: number) => {
   }
 }
 
-// stamp a node's records with where its text sits, and the template it is nested in
-const place = (records: TemplateData[] | undefined, span: Span, parent?: TemplateData, field?: string) => {
+// note where a node's records sit, and the template they are nested in - kept apart from the records, for the placer
+const place = (
+  placements: Map<TemplateData, Placement>,
+  records: TemplateData[] | undefined,
+  span: Span,
+  parent?: TemplateData,
+  field?: string
+) => {
   ;(records || []).forEach((record) => {
-    record.span = { start: span.start, end: span.end }
+    const placement: Placement = { start: span.start, end: span.end }
     if (parent) {
-      record.parent = parent
+      placement.parent = parent
     }
     if (field) {
-      record.field = field
+      placement.field = field
     }
+    placements.set(record, placement)
   })
 }
 

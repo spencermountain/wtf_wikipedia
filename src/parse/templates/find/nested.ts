@@ -1,5 +1,5 @@
 import { findSpans } from './flat.ts'
-import findRefs from './refs.ts'
+import findRefs, { type RefSpan } from './refs.ts'
 import getName from '../parse/toJSON/_getName.ts'
 import type { NestedNode } from '../types.ts'
 const hasMore = /\{\{|<ref\b/i
@@ -8,7 +8,8 @@ const hasMore = /\{\{|<ref\b/i
 // seconds to parse - evaluation cost grows ~cubically with depth.
 const maxDepth = 40
 
-type Span = { kind: 'template' | 'ref'; start: number; end: number }
+// a ref span carries its record, so it needs no lookup later
+type Span = { kind: 'template' | 'ref'; start: number; end: number; ref?: RefSpan }
 
 // the outermost templates and ref tags of one string, as nodes, with spans shifted by `offset` into the parent's body.
 // a span inside an earlier one is left for that node's own search. a ref straddling a template's edge wins over it,
@@ -17,7 +18,7 @@ const findNodes = (str: string, offset = 0): NestedNode[] => {
   const refs = findRefs(str)
   const spans: Span[] = [
     ...findSpans(str).map((s) => ({ kind: 'template' as const, start: s.start, end: s.end })),
-    ...refs.map((r) => ({ kind: 'ref' as const, start: r.start, end: r.end })),
+    ...refs.map((r) => ({ kind: 'ref' as const, start: r.start, end: r.end, ref: r })),
   ].sort((a, b) => a.start - b.start)
   const nodes: NestedNode[] = []
   spans.forEach((span) => {
@@ -29,7 +30,7 @@ const findNodes = (str: string, offset = 0): NestedNode[] => {
       nodes.pop()
     }
     if (span.kind === 'ref') {
-      const ref = refs.find((r) => r.start === span.start)
+      const ref = span.ref
       nodes.push({
         kind: 'ref',
         wiki: ref.wiki,

@@ -313,8 +313,6 @@ wtf('{{coord|43.6|-79.4}}').templates()[0].json()
 - `.sentence()` → `Block | null` — the sentence, list item, table cell, caption
   or field value the template sits in. `null` for a block template standing on
   its own line, or one alone on a line that rendered as nothing
-- `.field()` → `string | null` — for a template inside another, the parameter it
-  sits in: `'coach'`, or `'1'` for a positional one
 - `.links()` → every link in the params, `.wikitext()`
 
 Which templates appear in `.templates()`:
@@ -432,8 +430,7 @@ doc.section('History').text({ headings: 'bare', lists: false })
 - `.sentence()` → `Block | null` — the sentence, list item, table cell, caption
   or infobox field the reference sits in. A citation inside a `<ref>` sits where
   the tag was; a bare bibliography bullet, dropped as an empty list item, sits in nothing
-- `.field()` → `string | null` — the parameter it sits in, for one inside a template:
-  `doc.infobox().get('coach').references()` lists the same ones
+- `doc.infobox().get('coach').references()` lists the ones in that field
 - `.json()` → `{ template, kind, format, display, text, data, name?, group? }` — `display` is `'inline'`
 - `.links()`, `.wikitext()`; `.text()` returns `''`
 

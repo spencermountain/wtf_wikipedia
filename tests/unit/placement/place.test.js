@@ -25,7 +25,6 @@ test('references sit in their sentence', (t) => {
   t.deepEqual(sentences[2].templates().map((tmpl) => tmpl.type), ['date'], 'a data template sits in its sentence; convert keeps no record')
   const ref = wtf(page).references()[0]
   t.equal(ref.sentence().text(), 'Smith was born in Paris.', 'a reference knows its sentence')
-  t.equal(ref.field(), null, 'and sits in no field')
   t.end()
 })
 
@@ -47,16 +46,16 @@ test('nested templates sit in a field of their parent', (t) => {
   const doc = wtf(page)
   const name = doc.infobox().get('name')
   t.deepEqual(name.references().title(), ['Smith the Book'], 'an infobox field lists its references')
-  t.equal(name.references()[0].field(), 'name', 'the reference names the field')
-  t.equal(name.references()[0].sentence().text(), 'Smith', 'and the field is its block')
+  t.equal(name.references()[0].sentence().text(), 'Smith', 'the field is its block')
   t.equal(doc.infobox().get('coach').templates().length, 0, 'nowrap keeps no record')
   const nested = wtf('{{refn|name=x|{{cite magazine|title=Mag}}}}').references()
   t.equal(nested.length, 2, 'the footnote and its citation')
   const cite = nested.filter((r) => r.kind === 'cite magazine')[0]
-  t.equal(cite.field(), '1', 'a child in an empty trailing slot is positional, not the parameter before it')
+  t.equal(cite.sentence(), null, 'a footnote keeps no block for its citation to sit in')
+  const slot = wtf('{{foo|a=b|before {{cite web|title=Pos}} after}}').references()[0]
+  t.equal(slot.sentence().text(), 'before after', 'a child in a trailing positional slot sits in it, not the parameter before it')
   const inside = wtf('{{Infobox a|born={{start date|2001|3|4}} in Rome}}').templates()[0]
-  t.equal(inside.field(), 'born', 'a data template in a field')
-  t.equal(inside.sentence().text(), 'March 4, 2001 in Rome', 'and its block is the field value')
+  t.equal(inside.sentence().text(), 'March 4, 2001 in Rome', 'a data template sits in its field value')
   t.end()
 })
 
@@ -73,7 +72,7 @@ test('placement edge cases', (t) => {
   const image = wtf('Some text [[File:a.jpg|thumb|A pic.<ref>{{cite web|title=Inline}}</ref>]] goes on.').references()[0]
   t.equal(image.sentence().text(), 'A pic.', 'a ref in an inline image sits in its caption')
   const block = wtf('Text.\n{{Infobox a|b=c<ref>x</ref>}}\nMore.').sections()[0]
-  t.equal(block.references()[0].field(), 'b', 'a block template is not placed, but its children are')
+  t.equal(block.references()[0].sentence().text(), 'c', 'a block template is not placed, but its children are')
   t.end()
 })
 
@@ -84,7 +83,6 @@ test('placement leaves json alone', (t) => {
   const field = doc.infobox().get('name').json('xl')
   t.notOk('templates' in field, 'nor on a field value')
   t.notOk('block' in doc.references()[0].json('xl'), 'no block on a reference')
-  t.notOk('field' in doc.references()[2].json('xl'), 'no field on a reference')
   t.doesNotThrow(() => JSON.stringify(doc.json('xl')), 'json has no cycles')
   t.end()
 })

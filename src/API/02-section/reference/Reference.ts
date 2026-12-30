@@ -65,10 +65,6 @@ class Reference {
   sentence() {
     return this.#data.block ? new Block(this.#data.block) : null
   }
-  // the parameter of the enclosing template this sits in - 'coach', say - or null at the top level
-  field() {
-    return this.#data.field ?? null
-  }
 
   wikitext() {
     return this.#data.wiki || ''
