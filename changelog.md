@@ -5,6 +5,10 @@
 
 #### [11.0.0 ] Oct 2026
 
+- collections:
+  - **[fix]** - every plural accessor takes a number again: `doc.templates(0)` is a one-element array, and a missing index is `[]` instead of throwing
+  - **[fix]** - parsing a page with tens of thousands of references, or inline images, is linear instead of quadratic
+
 - drop old methods:
   - **[remove]** - Section `.children()` `.nextSibling()` `.prevSibling()` navigation
   - **[remove]** - deprecated method aliases `.plaintext()` etc

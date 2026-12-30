@@ -201,6 +201,8 @@ test('limits on pathological input', (t) => {
 // function arguments overflow at around 120,000
 test('very long lists do not overflow', (t) => {
   const count = 150000
+  // these are big enough to take a few seconds honestly - the guard is for a quadratic regression, which takes a minute
+  const longMs = MAX_MS * 5
   const arr = [
     ['nested templates', each((i) => `{{a|{{b${i}}}}} `, count), (doc) => doc.templates().length, count * 2],
     ['references', each((i) => `<ref>a${i}</ref> `, count), (doc) => doc.references().length, count],
@@ -208,7 +210,11 @@ test('very long lists do not overflow', (t) => {
     ['sentences', each((i) => `[[a${i}]]. `, count), (doc) => doc.links().length, count],
   ]
   arr.forEach(([label, str, measure, want]) => {
-    t.equal(measure(wtf(str)), want, label)
+    const begin = Date.now()
+    const doc = wtf(str)
+    const ms = Date.now() - begin
+    t.equal(measure(doc), want, label)
+    t.ok(ms < longMs, `${label} took ${ms}ms`)
   })
   t.end()
 })

@@ -57,7 +57,12 @@ const placeRoots = (section: SectionData, starts: (number | null)[], roots: Item
   roots.forEach((item) => {
     const found = partAt(placed, item.start)
     if (found) {
-      groups.set(found, (groups.get(found) || []).concat(item))
+      const group = groups.get(found)
+      if (group) {
+        group.push(item)
+      } else {
+        groups.set(found, [item])
+      }
     }
   })
   groups.forEach((items, found) => placeInPart(found.part, items, found.start))

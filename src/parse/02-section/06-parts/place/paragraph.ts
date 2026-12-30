@@ -21,15 +21,19 @@ const imageCuts = (paragraph: ParagraphData): Cut[] => {
 }
 
 // the sentence an offset sits in: the last one starting at or before it. a reference after the
-// period belongs to the sentence it follows
+// period belongs to the sentence it follows. starts are ascending, so binary search
 const sentenceAt = (starts: number[], offset: number) => {
-  let found = -1
-  starts.forEach((start, i) => {
-    if (start <= offset) {
-      found = i
+  let lo = 0
+  let hi = starts.length
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2)
+    if (starts[mid] <= offset) {
+      lo = mid + 1
+    } else {
+      hi = mid
     }
-  })
-  return found
+  }
+  return lo - 1
 }
 
 // place records into a paragraph's sentences, or into the caption of an inline image

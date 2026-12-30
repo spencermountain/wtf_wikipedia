@@ -1,5 +1,5 @@
 import test from 'tape'
-import wtf from '../../src/index.ts'
+import wtf from '../../lib/index.js'
 
 test('collection isEmpty counts items', (t) => {
   const doc = wtf('[[Toronto]]')

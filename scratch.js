@@ -6,16 +6,13 @@ import { readPage } from './tests/_examples/index.js'
 let str = ''
 
 str = `
-hello {{foo|[[nice]]}}
+hello {{ul|[[nice]]}}
 {{foobar|welp|33}} world
 `
 
 const doc = wtf(str)
-console.log(doc.templates(0).json())
-// console.log(doc.section(0).json())
-// console.log(doc.infobox().json('lg'))
-
-// console.log(doc.section().sentences(20).json())
+console.log(doc.json())
+console.log(doc.text())
 
 // wtf.fetch('Toronto_Raptors').then((doc) => {
 //   console.dir(doc.json('md'), { depth: 5 })

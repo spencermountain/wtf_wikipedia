@@ -108,27 +108,29 @@ wtf('#REDIRECT [[Toronto Raptors]]').redirectTo()
 // { type: 'internal', page: 'Toronto Raptors', text: 'Toronto Raptors', wiki: '[[Toronto Raptors]]' }
 ```
 
-Content accessors — all search the whole document:
+Content accessors — all search the whole document. Every plural takes an optional
+**number**: `doc.links(3)` is the fourth link as a **one-element array**, and a
+missing index is `[]`, so the result is always a collection:
 
 | method                           | returns                 | notes                                                                                                                |
 | -------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `.categories()`                  | `string[]`              |                                                                                                                      |
 | `.comments()`                    | `string[]`              | raw `<!-- html comments -->`                                                                                         |
-| `.sections()`                    | `Section[]`             | flat list, in page order, including the lead section                                                                 |
+| `.sections(n?)`                  | `Section[]`             | flat list, in page order, including the lead section                                                                 |
 | `.section(clue?)`                | `Section`               | by **index** or **title** (trimmed, case-insensitive); defaults to `0`. Misses return an empty Section, never `null` |
-| `.paragraphs()`                  | `Paragraph[]`           |                                                                                                                      |
-| `.sentences()`                   | `Collection<Sentence>`  |                                                                                                                      |
-| `.images()`                      | `Collection<Image>`     | infobox and gallery images first, then inline ones                                                                   |
-| `.links()`                       | `LinkCollection`        | in document order                                                                                                    |
-| `.link(clue?)`                   | `Link \| null`          | the first link, or the first to the given page name                                                                  |
-| `.lists()`                       | `Collection<List>`      |                                                                                                                      |
-| `.tables()`                      | `Collection<Table>`     |                                                                                                                      |
-| `.templates(clue?)`              | `TemplateCollection`    | string clue filters by template name                                                                                 |
-| `.template(clue?)`               | `Template \| null`      | the first template, or the first with that name                                                                      |
-| `.infoboxes()`                   | `InfoboxCollection`     | every top-level infobox, in page order                                                                               |
+| `.paragraphs(n?)`                | `Paragraph[]`           |                                                                                                                      |
+| `.sentences(n?)`                 | `Collection<Sentence>`  |                                                                                                                      |
+| `.images(n?)`                    | `Collection<Image>`     | infobox and gallery images first, then inline ones                                                                   |
+| `.links(clue?)`                  | `LinkCollection`        | in document order; a string clue keeps the links to that page                                                        |
+| `.link(clue?)`                   | `Link \| null`          | the first link, the nth, or the first to the given page name                                                         |
+| `.lists(n?)`                     | `Collection<List>`      |                                                                                                                      |
+| `.tables(n?)`                    | `Collection<Table>`     |                                                                                                                      |
+| `.templates(clue?)`              | `TemplateCollection`    | a string clue filters by template name, type or kind; a number picks the nth                                         |
+| `.template(clue?)`               | `Template \| null`      | the first template, the nth, or the first with that name                                                             |
+| `.infoboxes(n?)`                 | `InfoboxCollection`     | every top-level infobox, in page order                                                                               |
 | `.infobox()`                     | `Infobox \| null`       | the main infobox: the first in the lead section, else the first on the page                                          |
-| `.references()` / `.citations()` | `Collection<Reference>` |                                                                                                                      |
-| `.coordinates()`                 | `Coordinate[]`          | plain objects, see below                                                                                             |
+| `.references(n?)` / `.citations()` | `Collection<Reference>` |                                                                                                                    |
+| `.coordinates(n?)`               | `Coordinate[]`          | plain objects, see below                                                                                             |
 
 Output:
 
@@ -155,7 +157,8 @@ Output:
 - `.sentences()`, `.paragraphs()`, `.links()`, `.tables()`, `.templates(clue?)`,
   `.coordinates()`, `.lists()`, `.images()`,
   `.references()`/`.citations()` — same as on Document, scoped to this section
-  (not its subsections)
+  (not its subsections). Each takes the same optional number, picking the nth
+  within the section
 - `.text(options?)`, `.json()`, `.wikitext()` — `.text()` takes the same [text options](#text-options) as Document
 
 `.json()` → `{ title, depth, index, paragraphs, lists, images, tables, templates, references }`.
