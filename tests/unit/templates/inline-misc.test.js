@@ -51,6 +51,18 @@ test('century', (t) => {
   t.end()
 })
 
+test('deg2hms', (t) => {
+  check(t, [
+    ['{{Deg2HMS|83.82}}', '05h 35m 16.8s'],
+    ['{{Deg2HMS|-15}}', '23h 00m 00.0s'],
+    // rounded seconds carry into the minutes, hours and day
+    ['{{Deg2HMS|83.5}}', '05h 34m 00.0s'],
+    ['{{Deg2HMS|15.25}}', '01h 01m 00.0s'],
+    ['{{Deg2HMS|359.9999}}', '00h 00m 00.0s'],
+  ])
+  t.end()
+})
+
 test('years ago', (t) => {
   const year = new Date().getFullYear()
   check(t, [

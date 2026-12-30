@@ -97,6 +97,7 @@
   - **[fix]** - `{{convert|100|kn|mph}}` converts between any two units of the same kind, not only to the default unit
   - **[fix]** - `{{convert|5|x|6|x|7|m|ft}}` keeps every value and the unit, and converts dimensions like ranges
   - **[fix]** - `{{tlit}}`, `{{translit}}`, `{{xlit}}` and `{{x10^}}` keep their text
+  - **[fix]** - `{{Deg2HMS|83.5}}` carries rounded seconds into the minutes, instead of showing `60.0s`
 
 - **[change]** - default image URL improvements for in-browser CORS
 - **[fix]** - better pass-through for links in templates
