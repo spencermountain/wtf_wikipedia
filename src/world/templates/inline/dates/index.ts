@@ -1,6 +1,6 @@
 import parsers from './_parsers.ts'
 import defaultParse from '../../../../parse/templates/parse/toJSON/text.ts'
-import { days, timeSince, delta } from './_lib.ts'
+import { days, timeSince, ageRange, delta } from './_lib.ts'
 import { toOrdinal } from '../../_lib.ts'
 import { ymd, toText, toTextBritish, fmt, isYes } from './_format.ts'
 import parseDate from '../../../parsers/date.ts'
@@ -93,9 +93,10 @@ export default {
       let now = new Date()
       to = ymd([now.getFullYear(), now.getMonth() + 1, now.getDate()])
     }
-    if (from.year && to.year && date.month) {
-      let age = delta(from, to).years || 0
-      str += isDeath ? ` (aged ${age})` : ` (age ${age})`
+    if (isDeath && from.year && to.year) {
+      str += ` (aged ${ageRange(from, to)})`
+    } else if (from.year && to.year && date.month) {
+      str += ` (age ${delta(from, to).years || 0})`
     }
     return { data: payload, replacement: str }
   },
