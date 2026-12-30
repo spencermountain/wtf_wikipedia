@@ -83,6 +83,7 @@
   - **[fix]** - #300 Words that repeat in a sentence no longer move or drop links, bold and italics in the html, markdown and latex plugins.
   - **[fix]** - #572 Transliteration text and nihongo extra text are retained.
   - **[fix]** - #303 Image captions survive reordered size and layout options.
+  - **[fix]** - `{{#time: Y-m-d | 3 February 2009 }}` reads written dates, instead of showing today, and supports the php date formats
   - **[fix]** - #599 Keep template list values in their table cells
   - **[fix]** - #303 Image caption parsing
   - **[fix]** - #324 Equals signs in nested templates
