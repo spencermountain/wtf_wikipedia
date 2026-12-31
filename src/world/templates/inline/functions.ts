@@ -40,9 +40,11 @@ let templates = {
   //minor planet - https://en.wikipedia.org/wiki/Template:MPC
   mpc: (tmpl, parse = defaultParse) => {
     let obj = parse(tmpl, ['number', 'text'])
+    // a space would end the url: '2010 JL88' → '2010+JL88'
+    let id = encodeURI((obj.number || '').replace(/(\s|%20|&nbsp;)+/g, '+'))
     return {
       data: obj,
-      replacement: `[https://minorplanetcenter.net/db_search/show_object?object_id=P/2011+NO1 ${obj.text || obj.number}]`,
+      replacement: `[https://minorplanetcenter.net/db_search/show_object?object_id=${id} ${obj.text || obj.number}]`,
     }
   },
 
