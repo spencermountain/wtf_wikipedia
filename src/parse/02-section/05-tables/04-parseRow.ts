@@ -10,7 +10,7 @@ const parseRow = function (arr, headers, opts) {
     h = normalizeKey(h.slice(0, 2000))
 
     let s = parseBlock(str, opts)
-    s.text = cleanText(s.text)
+    s.text = cleanText(s.text, str)
     row[h] = s
   })
   // row attributes from the '|-' line, hidden from json/key-iteration
