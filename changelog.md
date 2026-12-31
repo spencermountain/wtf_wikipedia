@@ -86,6 +86,7 @@
   - **[fix]** - #303 Image captions survive reordered size and layout options.
   - **[fix]** - `{{#time: Y-m-d | 3 February 2009 }}` reads written dates, instead of showing today, and supports the php date formats
   - **[fix]** - #599 Keep template list values in their table cells
+  - **[fix]** - Keep table cell text around encoded pipes, like `&#124;` and {{pipe}}
   - **[fix]** - #303 Image caption parsing
   - **[fix]** - #324 Equals signs in nested templates
   - **[fix]** - `{{plural|2|foot|feet}}` uses the given plural, and 'day' becomes 'days' instead of 'daies'
