@@ -25,7 +25,20 @@ const shortYear = (year, after) => {
   return String(after)
 }
 
-const unitSymbol = (unit = '') => unitSymbols[unit] || unit
+// 'e6acre' is a million acres - https://en.wikipedia.org/wiki/Help:Convert#Engineering_notation
+const powerNames = { 3: 'thousand', 6: 'million', 9: 'billion', 12: 'trillion' }
+const splitPower = (str = '') => {
+  const [, power = '', unit = str] = str.match(/^e(3|6|9|12)([a-z].*)$/i) || []
+  return { power, unit }
+}
+const unitSymbol = (str = '') => {
+  const { power, unit } = splitPower(str)
+  const symbol = unitSymbols[unit] || unit
+  if (power) {
+    return `×10${superscript(power)} ${unit === 'acre' ? 'acres' : symbol}`
+  }
+  return symbol
+}
 // '1/2' and '2+1/2' - {{convert}} shows '1/2' for '1//2' too
 const fractionReg = /^([-−]?)(?:([\d,]+)\+)?(\d+)\/{1,2}(\d+)$/
 // '2+1/2' → 2.5
@@ -39,7 +52,12 @@ const readNumber = (value: string) => {
   return sign ? -n : n
 }
 // '37 feet', '1 foot', 'kilometers' with sp=us - temperatures are always symbols
-const unitName = (unit = '', value = '', opts: any = {}) => {
+const unitName = (str = '', value = '', opts: any = {}) => {
+  const { power, unit } = splitPower(str)
+  if (power) {
+    // '3 million acres', '3-million-acre'
+    return powerNames[power] + (opts.adj === 'on' ? '-' : ' ') + unitName(unit, power, opts)
+  }
   let names = unitNames[unit] || unitNames[unit.toLowerCase()]
   if (!names) {
     return unitSymbol(unit)
@@ -162,8 +180,12 @@ const findFactor = (from: string, to: string) => {
 }
 // {{convert|37|ft|m}} → 11 m, or null when we don't know the units
 const convertUnits = (value: string, from: string, to?: string, opts: any = {}) => {
-  from = unitCode(from)
-  to = unitCode(to)
+  // {{convert|3.5|e6acre|e3km2}} converts acre to km2, and then a million to thousands
+  const powers = [splitPower(from), splitPower(to)]
+  const scale = Math.pow(10, Number(powers[0].power) - Number(powers[1].power))
+  const shown = to
+  from = unitCode(powers[0].unit)
+  to = unitCode(powers[1].unit)
   // acres have no abbreviation
   const outUnit = (unit: string, out: string) =>
     spellOutput(opts) || unit === 'acre' ? unitName(unit, out, opts) : unitSymbol(unit)
@@ -209,13 +231,13 @@ const convertUnits = (value: string, from: string, to?: string, opts: any = {}) 
   if (!factor) {
     return null
   }
-  const out = format(n * factor)
-  return `${out} ${outUnit(to, out)}`
+  const out = format(n * factor * scale)
+  return `${out} ${outUnit(powers[1].power ? shown : to, out)}`
 }
 
 // the unit {{convert}} uses when none is given - ft → m, C → F
 const defaultUnit = (from = '') => {
-  const code = unitCode(from)
+  const code = unitCode(splitPower(from).unit)
   if (/^(deg|°)?C$/.test(code)) {
     return 'F'
   }
@@ -224,6 +246,8 @@ const defaultUnit = (from = '') => {
   }
   return (units[code] || units[code.toLowerCase()])?.to || ''
 }
+// '3.5 ×10⁶ acres' → '3.5×10⁶ acres'
+const joinPower = (str: string) => str.replace(/ (×10[³⁶⁹¹])/g, '$1')
 // what goes between both sides of {{convert}} - https://en.wikipedia.org/wiki/Template:Convert#Display_options
 const joinSides = (left: string, right: string, disp = '') => {
   if (disp === 'or') {
@@ -762,9 +786,9 @@ export default {
         const unit = converted.at(-1).replace(/^[^ ]+/, '')
         const out = values.map((o, k) => o.sep + converted[k].split(' ')[0]).join('')
         const side = { text: out + unit, num: out, unit: to, last: converted.at(-1).split(' ')[0] }
-        return { data: null, replacement: show({ text: str, num, unit: from, last }, side) }
+        return { data: null, replacement: joinPower(show({ text: str, num, unit: from, last }, side)) }
       }
-      return { data: null, replacement: str }
+      return { data: null, replacement: joinPower(str) }
     }
     if (obj.two === '-' || obj.two === 'to' || obj.two === 'and') {
       return { data: null, replacement: `${fmtNum(obj.num)} ${obj.two} ${input(obj.three, obj.num)}` }
@@ -798,7 +822,7 @@ export default {
       const side = { text: converted, num: out, unit: to || defaultUnit(obj.two), last: out }
       str = show({ text: str, num: fmtNum(obj.num), unit: obj.two, last: obj.num }, side)
     }
-    return { data: null, replacement: str }
+    return { data: null, replacement: joinPower(str) }
   },
 
   // https://en.wikipedia.org/wiki/Template:Tl - {{tl|foo}} → {{foo}}, {{tlx|foo|bar}} → {{foo|bar}}
