@@ -2,6 +2,14 @@ import defaultParse from '../../../parse/templates/parse/toJSON/text.ts'
 import strip from '../../../parse/templates/parse/toJSON/_strip.ts'
 import { splitItems, shipLink } from '../_lib.ts'
 
+// the longer parameter names of {{height}}
+const heightNames = {
+  m: ['metre', 'metres', 'meter', 'meters'],
+  cm: ['centimetre', 'centimetres', 'centimeter', 'centimeters'],
+  ft: ['foot', 'feet'],
+  in: ['inch', 'inches'],
+}
+
 let templates = {
   // https://en.wikipedia.org/wiki/Template:Math
   math: (tmpl, parse = defaultParse) => {
@@ -236,6 +244,12 @@ let templates = {
     let result = []
     let units = ['m', 'cm', 'ft', 'in'] //order matters
     units.forEach((unit) => {
+      // {{height|metre=1.8}} is the same as {{height|m=1.8}}
+      const name = heightNames[unit].find((key) => Object.hasOwn(obj, key))
+      if (name && !Object.hasOwn(obj, unit)) {
+        obj[unit] = obj[name]
+        delete obj[name]
+      }
       if (Object.hasOwn(obj, unit) === true) {
         result.push(obj[unit] + ' ' + unit)
       }

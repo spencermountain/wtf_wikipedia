@@ -102,6 +102,7 @@
   - **[fix]** - `{{death date and age|2000|3|4|1950}}` shows 'aged 49–50' when the birthday is not known
   - **[fix]** - API fetchList handles an empty batch result without reducing an empty array
   - **[fix]** - `{{convert|5120|km|0}}` reads the number as the precision and converts to the default unit, instead of dropping the conversion
+  - **[fix]** - `{{number to words}}` and `{{spellnum}}` keep their number, `{{fl.|1100|1150}}` keeps its end, and `{{height|metre=1.8}}` works like `m=`
   - **[fix]** - `{{±|5}}` keeps its number, and `{{val}}` shows different upper and lower uncertainties
   - **[fix]** - `{{convert|2+1/2|in|mm}}` converts fractions, instead of dropping the conversion
   - **[new]** - support `{{duration}}`, often used for the length in music and film infoboxes
