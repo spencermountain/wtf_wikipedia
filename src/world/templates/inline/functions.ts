@@ -364,11 +364,13 @@ let templates = {
       template: 'video game release',
       releases: [],
     }
-    for (let i = 0; i < order.length; i += 2) {
-      if (obj[order[i]]) {
+    // any number of pairs - the ones after the fourth are in the list
+    let values = [...order.map((key) => obj[key]), ...(obj.list || [])]
+    for (let i = 0; i < values.length; i += 2) {
+      if (values[i]) {
         template.releases.push({
-          region: obj[order[i]],
-          date: obj[order[i + 1]],
+          region: values[i],
+          date: values[i + 1],
         })
       }
     }

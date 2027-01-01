@@ -92,6 +92,7 @@
   - **[fix]** - #419 Infobox fields with several images return each one from `infobox.images()`
   - **[fix]** - `{{val}}` and `{{formatnum}}` keep every digit, and no longer follow the system locale
   - **[fix]** - `{{sum|3|2|7}}` adds every number, and `{{min}}` and `{{max}}` skip blank values
+  - **[fix]** - `{{video game release}}` keeps every region, not only the first four
   - **[fix]** - `{{ship}}` keeps the id and the prefix as written, and the ship templates follow the format option
   - **[fix]** - .interwiki() returned every link, instead of just interwiki links
   - **[fix]** - section .previousSibling() returned the raw previous section, instead of the actual sibling
