@@ -10,5 +10,5 @@
     "skipLibCheck": false,
     "types": []
   },
-  "files": ["./esm.mts", "./cjs.cts", "./plural-collections.mts", "./collections.mts"]
+  "files": ["./esm.mts", "./cjs.cts", "./plural-collections.mts", "./collections.mts", "./link-filters.mts"]
 }

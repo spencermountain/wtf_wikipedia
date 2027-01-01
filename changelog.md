@@ -1,6 +1,8 @@
 <!--
 ####
 
+- **[fix]** - TypeScript recognizes `.internal()`, `.external()` and `.interwiki()` on link collections
+
 -->
 
 #### [11.0.0 ] Oct 2026
