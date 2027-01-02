@@ -185,6 +185,33 @@ test('html: redirect soft landing', (t) => {
 test('html: content order', (t) => {
   const html = tidy(wtf('intro text.\n* one\n* two\n').html())
   t.ok(html.indexOf('intro text.') < html.indexOf('<ul'), 'list stays after the intro')
+
+  const disambig = wtf(`{{Wiktionary|test|Test}}
+'''Test(s)''', '''testing''', or '''TEST''' may refer to:
+{{TOC right}}
+* [[Test (assessment)]], an assessment
+* [[Software testing]]
+
+== Science and technology ==
+* [[Test (Unix)]], a command`).html()
+  t.ok(
+    disambig.indexOf('<p class="paragraph">') < disambig.indexOf('<ul class="list">'),
+    'disambiguation intro paragraph renders before its list'
+  )
+  t.ok(
+    disambig.indexOf('may refer to:') < disambig.indexOf('Test (assessment)'),
+    'may refer to precedes list items'
+  )
+
+  const interleaved = wtf('first.\n* a\n\nsecond.\n{|\n! h\n|-\n| c\n|}\n* b').html()
+  t.ok(interleaved.indexOf('first.') < interleaved.indexOf('>a<'), 'first paragraph before first list')
+  t.ok(interleaved.indexOf('>a<') < interleaved.indexOf('second.'), 'first list before second paragraph')
+  t.ok(interleaved.indexOf('second.') < interleaved.indexOf('<table'), 'second paragraph before table')
+  t.ok(interleaved.indexOf('<table') < interleaved.indexOf('>b<'), 'table before second list')
+
+  const flatList = wtf('intro text.\n* one\n* two\n').html({ paragraphs: false, sentences: true })
+  t.notOk(flatList.includes('<p'), 'flat mode has no <p>')
+  t.ok(flatList.indexOf('intro text.') < flatList.indexOf('<ul'), 'flat mode keeps intro before list')
   t.end()
 })
 
