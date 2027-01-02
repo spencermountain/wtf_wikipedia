@@ -90,7 +90,7 @@ test('Willow-Ja', (t) => {
     'Willow-Ja: list 5, item 1'
   )
   t.equal(doc.images()[0].file(), 'File:Yanagi.jpg', 'Willow-Ja: 1st image file')
-  t.equal(doc.categories()[0], 'ヤナギ属', 'Willow-Ja: 1st category')
+  t.equal(doc.categories()[0], '木', 'Willow-Ja: 1st category')
   t.equal(doc.section('日本人とヤナギ').depth(), 1, "Willow-Ja: '日本人とヤナギ' is a depth-1 subsection")
   t.equal(doc.sections().length, 16, 'Willow-Ja: 16 sections')
   t.end()

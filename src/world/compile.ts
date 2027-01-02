@@ -9,9 +9,9 @@ const compile = function (world: WorldData): WorldCache {
   const i18n = world.i18n
   return {
     // '#REDIRECT [[Foo]]'
-    redirectReg: new RegExp('^[ \n\t]*?#(' + alternation(i18n.redirects) + ') *?(\\[\\[.{2,180}?\\]\\])', 'i'),
+    redirectReg: new RegExp('^[ \n\t]*?#(' + alternation(i18n.redirects) + ') *?(\\[\\[.{1,180}?\\]\\])', 'i'),
     // '[[Category:Foo]]'
-    catReg: new RegExp('\\[\\[(' + alternation(i18n.categories) + '):(.{2,178}?)]](w{0,10})', 'gi'),
+    catReg: new RegExp('\\[\\[(' + alternation(i18n.categories) + '):(.{1,178}?)]](w{0,10})', 'gi'),
     catRemoveReg: new RegExp('^\\[\\[:?(' + alternation(i18n.categories) + '):', 'gi'),
     // 'Foo (disambiguation)' page titles
     disambigTitleReg: new RegExp('. \\((' + alternation(i18n.disambig_titles) + ')\\)$', 'i'),
