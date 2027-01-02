@@ -403,6 +403,17 @@ export default {
     return { data: null, replacement: str }
   },
 
+  // https://en.wikipedia.org/wiki/Template:Floruit
+  // {{fl.|1100}} → fl. 1100, {{fl.|1100|1150}} → fl. 1100 – c. 1150
+  'fl.': (tmpl, parse = defaultParse) => {
+    const obj = parse(tmpl, ['start', 'end'])
+    let str = `fl. ${obj.start || ''}`
+    if (obj.start && obj.end) {
+      str += ` – c. ${obj.end}`
+    }
+    return { data: null, replacement: str }
+  },
+
   // https://en.wikipedia.org/wiki/Template:Duration
   // {{duration|1|2|3}} → 1:02:03, {{duration|m=4|s=5}} → 4:05, {{duration|3:45}} → 3:45
   duration: (tmpl, parse = defaultParse) => {

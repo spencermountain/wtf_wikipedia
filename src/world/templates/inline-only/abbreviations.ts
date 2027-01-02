@@ -9,7 +9,6 @@ let shorthands = [
 
   // date abbreviations
   ['cf.', 'cf. '],
-  ['fl.', 'fl. '],
   ['born in', 'b. '],
   ['died-in', 'd. '],
   ['married-in', 'm. '],
