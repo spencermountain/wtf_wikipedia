@@ -5,13 +5,22 @@ import { argSpans, fieldAt } from './_fields.ts'
 import type { DocInfo } from '../../../types/index.ts'
 import type { NestedNode } from '../types.ts'
 
+// is this position inside an open [[link]]?
+const inLink = (str: string, at: number) => str.lastIndexOf('[[', at) > str.lastIndexOf(']]', at)
+
 // Evaluate a node's children, then the node. Returns the text to replace it with.
 const evaluateNode = (node: NestedNode, state, opts: DocInfo) => {
   // the records pushed while the children are evaluated - a ref reads its citations from them
   const from = state.templates.length
   // children render in page order, in one pass. Expanded equals signs are value text, not outer parameter assignments.
   const replacements = node.children.map((child) => evaluateNode(child, state, opts).replace(/=/g, '&#61;'))
-  const { body, spans } = assemble(node.body, node.children, replacements)
+  let { body, spans } = assemble(node.body, node.children, replacements)
+  // an expanded {{!}} is value text too, not a parameter separator - unless it is the pipe of a link
+  const pipes = replacements.map((str, i) => node.kind === 'template' && str === '|' && !inLink(body, spans[i].start))
+  if (pipes.includes(true)) {
+    const encoded = replacements.map((str, i) => (pipes[i] ? '&#124;' : str))
+    ;({ body, spans } = assemble(node.body, node.children, encoded))
+  }
   node.body = body
 
   if (node.kind === 'ref') {
