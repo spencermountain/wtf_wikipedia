@@ -17,7 +17,12 @@ type CollectionItem = {
 
 type Collection<T extends CollectionItem> = T[] & WrappedMethods<T>
 
-type LinkCollection = Collection<Link>
+// The link filters use Array.filter, which returns an ordinary array.
+type LinkCollection = Collection<Link> & {
+  internal(): Link[]
+  external(): Link[]
+  interwiki(): Link[]
+}
 type SectionCollection = Section[]
 // a template collection also narrows by display mode
 type TemplateCollection = Collection<Template> & {
