@@ -68,30 +68,34 @@ const timeSince = function (str) {
   if (!parsed) {
     return ''
   }
-  let d = toDate(parsed)
-  let now = new Date()
-  let delt = now.getTime() - d.getTime()
+  // compare whole days, in UTC
+  const today = new Date()
+  today.setUTCHours(0, 0, 0, 0)
+  let from = toDate(parsed)
+  let to = today
   let predicate = 'ago'
-  if (delt < 0) {
+  if (from > to) {
     predicate = 'from now'
-    delt = Math.abs(delt)
+    ;[from, to] = [to, from]
+  }
+  const days = Math.round((to.getTime() - from.getTime()) / (1000 * 60 * 60 * 24))
+  let months = (to.getUTCFullYear() - from.getUTCFullYear()) * 12 + to.getUTCMonth() - from.getUTCMonth()
+  // the last month is not over yet
+  if (to.getUTCDate() < from.getUTCDate()) {
+    months -= 1
   }
   //figure out units
-  let hours = delt / 1000 / 60 / 60
-  let days = hours / 24
-  let num = 0
+  let num = days
   let unit = 'day'
-  if (days >= 365) {
-    num = Math.floor(days / 365.25)
+  if (months >= 12) {
+    num = Math.floor(months / 12)
     unit = 'year'
-  } else if (days >= 30) {
-    num = Math.floor(days / 30.4375)
+  } else if (months > 0) {
+    num = months
     unit = 'month'
   } else if (days >= 7) {
     num = Math.floor(days / 7)
     unit = 'week'
-  } else {
-    num = Math.floor(days)
   }
   if (num !== 1) {
     unit += 's'
