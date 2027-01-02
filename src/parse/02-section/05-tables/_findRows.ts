@@ -46,8 +46,8 @@ const findRows = function (lines) {
       if (startChar === '|' || startChar === '!') {
         line = line.substring(1)
       }
-      //look for '||' inline row-splitter
-      line = line.split(/(?:\|\||!!)/) //eslint-disable-line
+      //look for '||' inline row-splitter - '!!' only splits a header line, elsewhere it's text
+      line = line.split(startChar === '!' ? /\|\||!!/ : '||')
       // add leading ! back, because we later read it in header parsing functions
       if (startChar === '!') {
         line[0] = startChar + line[0]
