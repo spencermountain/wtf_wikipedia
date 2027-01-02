@@ -94,6 +94,7 @@
   - **[fix]** - `{{val}}` and `{{formatnum}}` keep every digit, and no longer follow the system locale
   - **[fix]** - `{{sum|3|2|7}}` adds every number, and `{{min}}` and `{{max}}` skip blank values
   - **[fix]** - `{{ship}}` keeps the id and the prefix as written, and the ship templates follow the format option
+  - **[fix]** - `[[#Section]]` shows its anchor instead of nothing, and `[[Media:a.ogg|listen]]` is a link instead of raw wikitext
   - **[fix]** - .interwiki() returned every link, instead of just interwiki links
   - **[fix]** - `!!` is text in a table's data rows, so a title like `Twang!!` no longer splits its cell
   - **[fix]** - section .previousSibling() returned the raw previous section, instead of the actual sibling

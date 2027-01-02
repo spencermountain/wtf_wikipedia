@@ -5,7 +5,7 @@ import parse_interwiki from './interwiki.ts'
 import normalizePage from './normalize-page.ts'
 
 const ignore_links =
-  /^(category|catégorie|kategorie|categoría|categoria|categorie|kategoria|تصنيف|image|file|fichier|datei|media):/i
+  /^(category|catégorie|kategorie|categoría|categoria|categorie|kategoria|تصنيف|image|file|fichier|datei):/i
 const link_reg = /\[\[((?:\[[^[\]\r\n]*\]|[^[\]\r\n]){0,1600})\]\]([a-z]+)?/gi //allow dangling suffixes - "[[flanders]]s"
 
 const internal_links = function (wiki: string, opts: DocInfo = defaults) {
@@ -30,10 +30,6 @@ const internal_links = function (wiki: string, opts: DocInfo = defaults) {
     if (link.match(ignore_links)) {
       return s
     }
-    //kill off just these just-anchor links [[#history]]
-    // if (link.match(/^#/i)) {
-    //   return s
-    // }
     //remove anchors from end [[toronto#history]]
     let obj: InternalLinkData = {
       type: 'internal',
@@ -45,7 +41,8 @@ const internal_links = function (wiki: string, opts: DocInfo = defaults) {
       obj.anchor = b
       return ''
     })
-    obj.text = obj.page
+    //links to a section of the same page show the '#' - [[#history]]
+    obj.text = obj.page || (obj.anchor ? `#${obj.anchor}` : '')
     //grab any fr:Paris parts
     obj = parse_interwiki(obj, opts)
 
