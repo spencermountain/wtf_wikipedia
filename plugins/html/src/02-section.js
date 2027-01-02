@@ -45,17 +45,18 @@ const doSection = function (options) {
       html += part.html(options) + '\n'
     } else if (kind === 'list' && options.lists === true) {
       html += part.html(options) + '\n'
-    } else if (kind === 'paragraph' && options.paragraphs === true) {
-      html += doParagraph(part, options)
+    } else if (kind === 'paragraph') {
+      if (options.paragraphs === true) {
+        html += doParagraph(part, options)
+      } else if (options.sentences === true && part.sentences().length > 0) {
+        // flat mode - sentences without paragraph wrappers, in page order
+        html += '      ' + joinSentences(part.sentences(), (s) => s.html(options)) + '\n'
+      }
     } else if (kind === 'template' && options.templates === true && part.text().trim()) {
       // a block template with text, like a quote
       html += '    <p class="template">' + escape(part.text().trim()) + '</p>\n'
     }
   })
-  // flat mode - sentences without paragraph wrappers
-  if (options.paragraphs !== true && options.sentences === true) {
-    html += '      ' + joinSentences(this.sentences(), (s) => s.html(options)) + '\n'
-  }
   html += '  </div>\n'
   return '<div class="section">\n' + html + '</div>\n'
 }
