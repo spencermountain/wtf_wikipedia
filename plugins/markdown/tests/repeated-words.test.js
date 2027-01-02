@@ -13,6 +13,9 @@ test('markdown: each link stands on its own words', (t) => {
     ['a_b [[A|a_b]] or [[B|a_b]]', 'a\\_b [a\\_b](./A) or [a\\_b](./B)'],
     ['caf&eacute; [[E]] or [[F|e]]', 'caf&eacute; [E](./E) or [e](./F)'],
     ['AT&T; [[T]] and T', 'AT&T; [T](./T) and T'],
+    ['1914&ndash;18 or [[A|1914&ndash;18]]', '1914–18 or [1914–18](./A)'],
+    ['6&#8211;3 or 6&#x2013;3 or [[A|6–3]]', '6–3 or 6–3 or [6–3](./A)'],
+    ['co&shy;op or [[A|co&shy;op]]', 'coop or [coop](./A)'],
     ['Toronto [[fr:Toronto]] is', 'Toronto is'],
   ]
   arr.forEach(([str, want]) => {

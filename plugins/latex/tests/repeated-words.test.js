@@ -12,6 +12,9 @@ test('latex: each link stands on its own words', (t) => {
     ['the cat, [[cat]]s, a [[cat]]', 'the cat, \\href{./Cat}{cats}, a \\href{./Cat}{cat}'],
     ['caf&eacute; [[E]] or [[F|e]]', 'caf&eacute; \\href{./E}{E} or \\href{./F}{e}'],
     ['AT&T; [[T]] and T', 'AT&T; \\href{./T}{T} and T'],
+    ['1914&ndash;18 or [[A|1914&ndash;18]]', '1914–18 or \\href{./A}{1914–18}'],
+    ['6&#8211;3 or 6&#x2013;3 or [[A|6–3]]', '6–3 or 6–3 or \\href{./A}{6–3}'],
+    ['co&shy;op or [[A|co&shy;op]]', 'coop or \\href{./A}{coop}'],
     ['Toronto [[fr:Toronto]] is', 'Toronto is'],
     ['[[Barry (2016 film)]], a film', '\\href{./Barry_(2016_film)}{Barry (2016 film)}, a film'],
   ]

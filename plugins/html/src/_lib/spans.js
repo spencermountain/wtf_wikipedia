@@ -1,5 +1,35 @@
 const entities = /&#?\w{1,8};/g
 
+// the named entities that core decodes, besides the spaces, &nbsp; and &amp;
+const named = {
+  '&ndash;': '–',
+  '&mdash;': '—',
+  '&quot;': '"',
+  '&apos;': "'",
+  '&copy;': '©',
+  '&reg;': '®',
+  '&trade;': '™',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&shy;': '',
+  '&zwj;': '',
+  '&zwnj;': '',
+  '&hellip;': '…',
+  '&minus;': '−',
+  '&times;': '×',
+  '&deg;': '°',
+}
+
+// the same character that core puts in the text. the letters in the others are not words
+const decode = (entity) => {
+  if (Object.hasOwn(named, entity)) {
+    return named[entity]
+  }
+  const [, hex, decimal] = entity.match(/^&#(?:x([\da-f]+)|(\d+));$/i) || []
+  const code = hex ? parseInt(hex, 16) : Number(decimal)
+  return code <= 0x10ffff ? String.fromCodePoint(code) : ' '
+}
+
 // rough plaintext of some wikitext, enough to count words. `kept` has the entities that are still in the text
 const stripWiki = (str, kept) =>
   str
@@ -12,7 +42,7 @@ const stripWiki = (str, kept) =>
     .replace(/'{2,}/g, '')
     .replace(/&nbsp;/g, '\xa0')
     .replace(/&amp;/g, '&')
-    .replace(entities, (entity) => (kept.has(entity) ? entity : ' ')) // the letters in the others are not words
+    .replace(entities, (entity) => (kept.has(entity) ? entity : decode(entity)))
 
 // outermost first. spans of the same words keep their order
 const sortSpans = (spans) => spans.sort((a, b) => a.start - b.start || b.end - a.end)
