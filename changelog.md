@@ -111,6 +111,7 @@
   - **[new]** - `{{convert}}` knows volume, power, pressure, force and torque units. `kN` is no longer read as knots
   - **[fix]** - `{{convert|100|kn|mph}}` converts between any two units of the same kind, not only to the default unit
   - **[fix]** - `{{convert|5|x|6|x|7|m|ft}}` keeps every value and the unit, and converts dimensions like ranges
+  - **[fix]** - `{{convert|3.5|e6acre|km2}}` reads thousands, millions and billions of a unit, instead of showing `3.5 e6acre`
   - **[fix]** - `{{convert}}` follows `order=flip`, and `disp=or`, `out`, `number`, `comma`, `semicolon` and `sqbr`
   - **[fix]** - `{{tlit}}`, `{{translit}}`, `{{xlit}}` and `{{x10^}}` keep their text
   - **[fix]** - `{{Deg2HMS|83.5}}` carries rounded seconds into the minutes, instead of showing `60.0s`
