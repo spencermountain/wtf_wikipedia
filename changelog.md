@@ -89,6 +89,7 @@
   - **[fix]** - `{{hs|1}}` is a hidden sort key, and no longer adds a ship called 'HS 1' to table cells
   - **[fix]** - #303 Image caption parsing
   - **[fix]** - #324 Equals signs in nested templates
+  - **[fix]** - decode every named HTML entity, like `&eacute;`, `&rarr;` and `&frac12;`, and decode them once, so `&amp;lt;` is `&lt;`
   - **[fix]** - `{{plural|2|foot|feet}}` uses the given plural, and 'day' becomes 'days' instead of 'daies'
   - **[fix]** - #419 Infobox fields with several images return each one from `infobox.images()`
   - **[fix]** - `{{val}}` and `{{formatnum}}` keep every digit, and no longer follow the system locale
