@@ -72,6 +72,15 @@ const googleBooks = (tmpl, parse = defaultParse, opts: any = {}) => {
   return { data: obj, replacement: `${str} at Google Books` }
 }
 
+// these ones take more ids, like {{OCLC|1|2|3}}
+const severalIds = ['doi', 'issn', 'oclc', 'pmid', 'pmc', 'arxiv', 'bibcode', 'mr', 'zbl', 'hdl', 'ssrn', 's2cid']
+// the ids after the first one - a blank one ends the list
+const moreIds = (list: string[] = []) => {
+  const ids = list.map((s) => s.trim())
+  const end = ids.indexOf('')
+  return end === -1 ? ids : ids.slice(0, end)
+}
+
 const makeHandler = (name: string, entry: Entry) => {
   return (tmpl, parse = defaultParse, opts: any = {}) => {
     let obj = parse(tmpl, entry.order)
@@ -99,6 +108,11 @@ const makeHandler = (name: string, entry: Entry) => {
     let str = label
     if (url && label) {
       str = `[${url} ${label}]`
+    }
+    // {{OCLC|1|2|3}} → OCLC 1, 2, 3
+    if (url && severalIds.includes(name)) {
+      const links = moreIds(obj.list).map((id) => `[${entry.url({ ...d, id })} ${id}]`)
+      str = [str, ...links].join(', ')
     }
     // 'Archived 2020-01-01 at the Wayback Machine'
     if (name === 'webarchive' || name === 'wayback') {

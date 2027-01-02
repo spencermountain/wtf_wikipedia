@@ -19,7 +19,9 @@ let templates = {
 
   isbn: (tmpl, parse = defaultParse) => {
     let obj = parse(tmpl, ['id', 'id2', 'id3'])
-    return { data: obj, replacement: 'ISBN ' + (obj.id || '') }
+    // {{ISBN|978-0-306-40615-7|0-306-40615-2}} → ISBN 978-0-306-40615-7, 0-306-40615-2
+    const ids = [obj.id, obj.id2, obj.id3, ...(obj.list || [])].filter((id) => id)
+    return { data: obj, replacement: 'ISBN ' + ids.join(', ') }
   },
 
   //https://en.wikipedia.org/wiki/Template:Based_on
