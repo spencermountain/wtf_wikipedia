@@ -98,6 +98,7 @@
   - **[fix]** - `{{ushr|CA|5}}` spells out the state, and follows the display type for numbered districts
   - **[fix]** - paragraph .references()/.citations() crashed on reference-less paragraphs
   - **[fix]** - .title() could return undefined instead of null
+  - **[fix]** - categories and redirects with a one-character name, like `[[Category:猫]]` or `#REDIRECT [[C]]`, are no longer missed
   - **[fix]** - link .json() no longer includes an undefined text key
   - **[fix]** - `{{death date and age|2000|3|4|1950}}` shows 'aged 49–50' when the birthday is not known
   - **[fix]** - API fetchList handles an empty batch result without reducing an empty array
